@@ -491,8 +491,8 @@ function parseStory(
   return {
     slug,
     title: asText(record.title, 'Title'),
-    summary: asText(record.summary, 'Summary'),
-    coverUrl: asHttpUrl(record.coverUrl, 'Cover URL'),
+    summary: typeof record.summary === 'string' ? record.summary.trim() : '',
+    coverUrl: optionalCover(record.coverUrl),
     destination: parseDestination(record.destination),
     creator: options.creator ?? parseCreator(record.creator),
     spots,
