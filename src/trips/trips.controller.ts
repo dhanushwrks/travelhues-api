@@ -17,12 +17,16 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
+import { TripPlanningService } from './trip-planning.service.js';
 import { TripsService } from './trips.service.js';
 
 /** Shared trips: travellers, reservations, attachments and expenses. */
 @Controller()
 export class TripsController {
-  constructor(private readonly trips: TripsService) {}
+  constructor(
+    private readonly trips: TripsService,
+    private readonly planning: TripPlanningService,
+  ) {}
 
   @Get('trips/:slug')
   @UseGuards(UserGuard)
@@ -203,5 +207,143 @@ export class TripsController {
   @UseGuards(UserGuard)
   removeSettlement(@Req() request: AuthedRequest, @Param('slug') slug: string, @Param('id') id: string) {
     return this.trips.removeSettlement(request.user, slug, id);
+  }
+
+  // ── Setup: dates, a copied itinerary, transport lookup ──
+
+  @Put('trips/:slug/details')
+  @UseGuards(UserGuard)
+  saveDetails(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.planning.saveDetails(request.user, slug, body);
+  }
+
+  @Post('trips/:slug/apply-itinerary')
+  @HttpCode(201)
+  @UseGuards(UserGuard)
+  applyItinerary(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.planning.applyItinerary(request.user, slug, body);
+  }
+
+  @Post('trips/lookup/transport')
+  @UseGuards(UserGuard)
+  lookupTransport(@Body() body: unknown) {
+    return this.planning.lookupTransport(body);
+  }
+
+  // ── Invites ──
+
+  @Post('trips/:slug/invites')
+  @HttpCode(201)
+  @UseGuards(UserGuard)
+  createInvite(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.planning.createInvite(request.user, slug, body);
+  }
+
+  @Get('trip-invites/:token/card')
+  inviteCard(@Param('token') token: string) {
+    return this.planning.publicCard(token);
+  }
+
+  @Get('trip-invites/:token')
+  @UseGuards(UserGuard)
+  previewInvite(@Req() request: AuthedRequest, @Param('token') token: string) {
+    return this.planning.previewInvite(request.user, token);
+  }
+
+  @Post('trip-invites/:token/accept')
+  @UseGuards(UserGuard)
+  acceptInvite(@Req() request: AuthedRequest, @Param('token') token: string) {
+    return this.planning.acceptInvite(request.user, token);
+  }
+
+  // ── Inbox ──
+
+  @Get('trips/:slug/inbox')
+  @UseGuards(UserGuard)
+  inbox(@Req() request: AuthedRequest, @Param('slug') slug: string) {
+    return this.planning.inbox(request.user, slug);
+  }
+
+  @Post('trips/:slug/inbox')
+  @HttpCode(201)
+  @UseGuards(UserGuard)
+  addInbox(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.planning.addInbox(request.user, slug, body);
+  }
+
+  @Post('trips/:slug/inbox/:id/place')
+  @UseGuards(UserGuard)
+  placeInbox(
+    @Req() request: AuthedRequest,
+    @Param('slug') slug: string,
+    @Param('id') id: string,
+    @Body() body: unknown,
+  ) {
+    return this.planning.placeInbox(request.user, slug, id, body);
+  }
+
+  @Post('trips/:slug/inbox/:id/find')
+  @HttpCode(201)
+  @UseGuards(UserGuard)
+  findFromInbox(
+    @Req() request: AuthedRequest,
+    @Param('slug') slug: string,
+    @Param('id') id: string,
+  ) {
+    return this.planning.findFromInbox(request.user, slug, id);
+  }
+
+  @Delete('trips/:slug/inbox/:id')
+  @HttpCode(204)
+  @UseGuards(UserGuard)
+  async removeInbox(@Req() request: AuthedRequest, @Param('slug') slug: string, @Param('id') id: string) {
+    await this.planning.removeInbox(request.user, slug, id);
+  }
+
+  // ── Vault ──
+
+  @Get('trips/:slug/documents')
+  @UseGuards(UserGuard)
+  documents(@Req() request: AuthedRequest, @Param('slug') slug: string) {
+    return this.trips.documents(request.user, slug);
+  }
+
+  @Post('trips/:slug/documents')
+  @HttpCode(201)
+  @UseGuards(UserGuard)
+  addDocument(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.trips.addDocument(request.user, slug, body);
+  }
+
+  @Delete('trips/:slug/documents/:id')
+  @HttpCode(204)
+  @UseGuards(UserGuard)
+  async removeDocument(
+    @Req() request: AuthedRequest,
+    @Param('slug') slug: string,
+    @Param('id') id: string,
+  ) {
+    await this.trips.removeDocument(request.user, slug, id);
+  }
+
+  // ── Chat and push registration ──
+
+  @Get('trips/:slug/messages')
+  @UseGuards(UserGuard)
+  messages(@Req() request: AuthedRequest, @Param('slug') slug: string, @Query('after') after = '') {
+    return this.planning.messages(request.user, slug, after);
+  }
+
+  @Post('trips/:slug/messages')
+  @HttpCode(201)
+  @UseGuards(UserGuard)
+  postMessage(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.planning.postMessage(request.user, slug, body);
+  }
+
+  @Post('me/devices')
+  @UseGuards(UserGuard)
+  registerDevice(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.planning.registerDevice(request.user, body);
   }
 }

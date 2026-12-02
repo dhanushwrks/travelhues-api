@@ -125,6 +125,8 @@ export class TripsService {
         this.memberView(row.userId, row.role, this.profileOf(row.userId), 'Traveller'),
       ),
     ];
+    const details = this.trips.detail(story.slug);
+    const now = Date.now();
     return {
       slug: story.slug,
       title: story.title,
@@ -133,6 +135,29 @@ export class TripsService {
       members,
       canEdit: myRole !== 'viewer',
       canInvite: myRole === 'owner' && invitees.length < maxTripInvitees,
+      details: details
+        ? {
+            startDate: details.startDate,
+            endDate: shiftDate(details.startDate, Math.max(0, details.days - 1)),
+            days: details.days,
+            nights: Math.max(0, details.days - 1),
+            origin: details.origin,
+            setupStep: details.setupStep,
+            sourceItinerary: details.sourceItinerary,
+          }
+        : null,
+      pendingInvites:
+        myRole === 'owner'
+          ? this.trips
+              .invites(story.slug)
+              .filter((item) => !item.acceptedBy && Date.parse(item.expiresAt) > now)
+              .map((item) => ({
+                id: item.id,
+                role: item.role,
+                expiresAt: item.expiresAt,
+                url: `${this.store.getSettings().app.publicUrl.replace(/\/$/, '')}/trip-invite/${item.token}`,
+              }))
+          : [],
     };
   }
 
@@ -243,6 +268,9 @@ export class TripsService {
       updatedAt: now,
     };
     await this.trips.put('reservations', row);
+    if (row.direction === 'outbound' && row.endAt) await this.noteArrival(slug, row.endAt);
+    const label = row.kind === 'stay' ? 'stay' : row.kind;
+    await this.note(slug, user.id, `${user.username} added a ${label}`);
     return this.reservationView(row, []);
   }
 
@@ -273,6 +301,42 @@ export class TripsService {
     return row;
   }
 
+  /** A one-line chat event. A failure here must not undo the booking. */
+  private async note(slug: string, senderId: string, body: string) {
+    try {
+      await this.trips.put('messages', {
+        id: randomUUID(),
+        storySlug: slug,
+        senderId,
+        kind: 'system',
+        body,
+        attachmentId: '',
+        createdAt: new Date().toISOString(),
+      });
+    } catch {
+      // The booking is already saved.
+    }
+  }
+
+  /** Day 1 of a copied plan hears when the outbound leg arrives. */
+  private async noteArrival(slug: string, endAt: string) {
+    if (typeof this.store.update !== 'function') return;
+    const when = endAt.length > 10 ? endAt.slice(11, 16) : endAt;
+    const body = `Arrives ${when}. The plan starts after you arrive.`;
+    try {
+      await this.store.update((draft) => {
+        const story = draft.stories.find((item) => item.slug === slug);
+        const plan = story?.itineraries?.find((item) => !item.archived && !item.deletedAt);
+        const day = plan?.days[0];
+        if (!day) return;
+        if (day.blocks.some((block) => block.kind === 'note' && block.body.startsWith('Arrives '))) return;
+        day.blocks.unshift({ kind: 'note', body });
+      });
+    } catch {
+      // Arrival is a hint, not the booking.
+    }
+  }
+
   private reservationView(row: TripReservation, attachments: TripAttachment[]) {
     const { costPaise, storySlug: _slug, ...rest } = row;
     return {
@@ -287,14 +351,45 @@ export class TripsService {
 
   // ── Attachments ─────────────────────────────────────────────────────────
 
+  documents(user: Actor, slug: string) {
+    this.requireTrip(user, slug);
+    return this.trips
+      .attachments(slug)
+      .filter((item) => !item.reservationId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(attachmentView);
+  }
+
+  async addDocument(user: Actor, slug: string, body: unknown) {
+    this.requireEditor(user, slug);
+    const existing = this.trips.attachments(slug).filter((item) => !item.reservationId);
+    if (existing.length >= 30) throw new ConflictException('Up to 30 files in the vault');
+    return this.writeAttachment(slug, '', body, user.id);
+  }
+
+  async removeDocument(user: Actor, slug: string, id: string) {
+    this.requireEditor(user, slug);
+    const row = this.trips.attachment(id);
+    if (!row || row.storySlug !== slug || row.reservationId) {
+      throw new NotFoundException('That file was not found');
+    }
+    await this.trips.remove('attachments', (item) => item.id === id);
+    await this.deleteFile(row);
+  }
+
   async addAttachment(user: Actor, slug: string, reservationId: string, body: unknown) {
     this.requireEditor(user, slug);
     this.requireReservation(slug, reservationId);
-    const input = record(body, 'Attachment');
     const existing = this.trips.attachments(slug).filter((item) => item.reservationId === reservationId);
     if (existing.length >= maxAttachmentsPerReservation) {
       throw new ConflictException(`Up to ${maxAttachmentsPerReservation} files per reservation`);
     }
+    return this.writeAttachment(slug, reservationId, body, user.id);
+  }
+
+  private async writeAttachment(slug: string, reservationId: string, body: unknown, userId: string) {
+    const input = record(body, 'Attachment');
+    const id = randomUUID();
     const matched = /^data:([a-z0-9.+/-]+);base64,([a-z0-9+/=\s]+)$/i.exec(
       typeof input.dataUrl === 'string' ? input.dataUrl : '',
     );
@@ -310,7 +405,6 @@ export class TripsService {
     if (!kind.matches(bytes)) {
       throw new BadRequestException('That file does not look like a real ' + kind.ext.toUpperCase());
     }
-    const id = randomUUID();
     const row: TripAttachment = {
       id,
       storySlug: slug,
@@ -319,7 +413,7 @@ export class TripsService {
       mimeType,
       sizeBytes: bytes.length,
       storageName: `${id}.${kind.ext}`,
-      uploadedBy: user.id,
+      uploadedBy: userId,
       createdAt: new Date().toISOString(),
     };
     const path = this.filePath(row);
@@ -574,6 +668,14 @@ export class TripsService {
       })),
     };
   }
+}
+
+function shiftDate(day: string, extra: number) {
+  if (!day) return '';
+  const parsed = new Date(`${day}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return '';
+  parsed.setUTCDate(parsed.getUTCDate() + extra);
+  return parsed.toISOString().slice(0, 10);
 }
 
 function attachmentView(row: TripAttachment) {

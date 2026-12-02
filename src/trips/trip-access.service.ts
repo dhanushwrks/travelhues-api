@@ -33,10 +33,15 @@ export class TripAccessService {
   collabSummary(story: Story, user: Actor) {
     const role = this.roleFor(story, user);
     if (!role || !this.isPersonalTrip(story)) return undefined;
+    const details = this.trips.detail(story.slug);
     return {
       role,
       members: 1 + this.trips.members(story.slug).length,
       ownerName: this.ownerProfile(story)?.displayName || story.creator.displayName,
+      setupStep: details?.setupStep ?? 'done',
+      startDate: details?.startDate ?? '',
+      days: details?.days ?? 0,
+      origin: details?.origin ?? '',
     };
   }
 

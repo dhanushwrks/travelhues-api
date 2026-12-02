@@ -108,6 +108,70 @@ export class ContentService {
     );
   }
 
+  /** Creator itineraries for a destination: owned first, then an exact match, then nearby. */
+  itinerariesByDestination(
+    viewerId: string,
+    query: { name?: string; country?: string; lat?: string; lng?: string },
+  ) {
+    const name = (query.name ?? '').trim().toLowerCase();
+    if (!name) return [];
+    const country = (query.country ?? '').trim().toUpperCase();
+    const lat = Number(query.lat);
+    const lng = Number(query.lng);
+    const hasPoint = Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) + Math.abs(lng) > 0;
+    const owned = new Set(
+      this.store
+        .getPurchases()
+        .filter((item) => item.buyerId === viewerId && item.kind === 'itinerary')
+        .map((item) => `${item.storySlug}:${item.itemId}`),
+    );
+    const popularity = new Map<string, number>();
+    for (const item of this.store.getPurchases()) {
+      if (item.kind !== 'itinerary') continue;
+      const key = `${item.storySlug}:${item.itemId}`;
+      popularity.set(key, (popularity.get(key) ?? 0) + 1);
+    }
+    const rows: DestinationItinerary[] = [];
+    for (const story of this.publishedStories(viewerId)) {
+      if (country && story.destination.country.toUpperCase() !== country) continue;
+      const sameName = story.destination.name.trim().toLowerCase() === name;
+      const km = hasPoint
+        ? distanceKm(lat, lng, story.destination.lat, story.destination.lng)
+        : Number.POSITIVE_INFINITY;
+      const match = sameName ? 'exact' : km <= 50 ? 'nearby' : '';
+      if (!match) continue;
+      for (const plan of story.itineraries) {
+        if (plan.archived || plan.deletedAt) continue;
+        const key = `${story.slug}:${plan.slug}`;
+        rows.push({
+          storySlug: story.slug,
+          itinerarySlug: plan.slug,
+          title: plan.title,
+          summary: plan.summary,
+          coverUrl: plan.coverUrl || story.coverUrl,
+          dayCount: plan.days.length,
+          priceInr: plan.priceInr ?? 99,
+          purchaseOnly: Boolean(plan.purchaseOnly),
+          free: !plan.purchaseOnly,
+          owned: owned.has(key),
+          creatorName: story.creator.displayName,
+          creatorUsername: story.creator.username,
+          destinationName: story.destination.name,
+          distanceKm: Number.isFinite(km) ? Math.round(km) : null,
+          match,
+          uses: popularity.get(key) ?? 0,
+        });
+      }
+    }
+    rows.sort((a, b) => {
+      if (a.owned !== b.owned) return a.owned ? -1 : 1;
+      if (a.match !== b.match) return a.match === 'exact' ? -1 : 1;
+      if (a.uses !== b.uses) return b.uses - a.uses;
+      return a.title.localeCompare(b.title);
+    });
+    return rows.slice(0, 30);
+  }
+
   listDestinations(query: { country?: string; limit?: string }): Story[] {
     const country = (query.country ?? '').trim();
     const limit = Math.min(50, Math.max(1, Number.parseInt(query.limit ?? '10', 10) || 10));
@@ -200,6 +264,35 @@ function withLiveCreator(
       avatarUrl: profile.avatarUrl,
     },
   };
+}
+
+type DestinationItinerary = {
+  storySlug: string;
+  itinerarySlug: string;
+  title: string;
+  summary: string;
+  coverUrl: string;
+  dayCount: number;
+  priceInr: number;
+  purchaseOnly: boolean;
+  free: boolean;
+  owned: boolean;
+  creatorName: string;
+  creatorUsername: string;
+  destinationName: string;
+  distanceKm: number | null;
+  match: 'exact' | 'nearby';
+  uses: number;
+};
+
+function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number) {
+  const radius = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return 2 * radius * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
 function matchesDestinationCountry(stored: string, selected: string) {

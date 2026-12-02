@@ -2,14 +2,20 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type {
-  TripAttachment,
-  TripData,
-  TripExpense,
-  TripKind,
-  TripMember,
-  TripReservation,
-  TripSettlement,
+import {
+  normalizeReservation,
+  type DeviceToken,
+  type TripAttachment,
+  type TripData,
+  type TripDetails,
+  type TripExpense,
+  type TripInboxItem,
+  type TripInvite,
+  type TripKind,
+  type TripMember,
+  type TripMessage,
+  type TripReservation,
+  type TripSettlement,
 } from './trips.types.js';
 
 type RowOf = {
@@ -18,6 +24,11 @@ type RowOf = {
   attachments: TripAttachment;
   expenses: TripExpense;
   settlements: TripSettlement;
+  details: TripDetails;
+  invites: TripInvite;
+  inbox: TripInboxItem;
+  messages: TripMessage;
+  devices: DeviceToken;
 };
 
 const tables: Record<TripKind, string> = {
@@ -26,10 +37,26 @@ const tables: Record<TripKind, string> = {
   attachments: 'trip_attachments',
   expenses: 'trip_expenses',
   settlements: 'trip_settlements',
+  details: 'trip_details',
+  invites: 'trip_invites',
+  inbox: 'trip_inbox',
+  messages: 'trip_messages',
+  devices: 'device_tokens',
 };
 
 function blank(): TripData {
-  return { members: [], reservations: [], attachments: [], expenses: [], settlements: [] };
+  return {
+    members: [],
+    reservations: [],
+    attachments: [],
+    expenses: [],
+    settlements: [],
+    details: [],
+    invites: [],
+    inbox: [],
+    messages: [],
+    devices: [],
+  };
 }
 
 /**
@@ -93,6 +120,38 @@ export class TripsStore implements OnModuleInit {
     return this.data.settlements.find((item) => item.storySlug === storySlug && item.id === id);
   }
 
+  detail(storySlug: string) {
+    return this.data.details.find((item) => item.storySlug === storySlug);
+  }
+
+  invites(storySlug: string) {
+    return this.data.invites.filter((item) => item.storySlug === storySlug);
+  }
+
+  inviteByToken(token: string) {
+    return this.data.invites.find((item) => item.token === token);
+  }
+
+  inbox(storySlug: string) {
+    return this.data.inbox.filter((item) => item.storySlug === storySlug);
+  }
+
+  inboxItem(storySlug: string, id: string) {
+    return this.data.inbox.find((item) => item.storySlug === storySlug && item.id === id);
+  }
+
+  messages(storySlug: string) {
+    return this.data.messages.filter((item) => item.storySlug === storySlug);
+  }
+
+  devicesOf(userId: string) {
+    return this.data.devices.filter((item) => item.userId === userId);
+  }
+
+  deviceByToken(userId: string, token: string) {
+    return this.data.devices.find((item) => item.userId === userId && item.token === token);
+  }
+
   /** Inserts or replaces a row. Resolves once it is saved. */
   async put<K extends TripKind>(kind: K, row: RowOf[K], check?: () => void): Promise<void> {
     await this.run(async () => {
@@ -100,7 +159,7 @@ export class TripsStore implements OnModuleInit {
       if (this.supabase) {
         const result = await this.supabase
           .from(tables[kind])
-          .upsert(toDbRow(row), { onConflict: kind === 'members' ? 'story_slug,user_id' : 'id' });
+          .upsert(toDbRow(row), { onConflict: conflictColumn(kind) });
         if (result.error) throw new Error(result.error.message);
       }
       const list = this.data[kind] as RowOf[K][];
@@ -125,7 +184,9 @@ export class TripsStore implements OnModuleInit {
               ? await query
                   .eq('story_slug', (row as TripMember).storySlug)
                   .eq('user_id', (row as TripMember).userId)
-              : await query.eq('id', (row as { id: string }).id);
+              : kind === 'details'
+                ? await query.eq('story_slug', (row as TripDetails).storySlug)
+                : await query.eq('id', (row as { id: string }).id);
           if (result.error) throw new Error(result.error.message);
         }
       }
@@ -170,7 +231,7 @@ export class TripsStore implements OnModuleInit {
         if (result.error) {
           if (/does not exist|schema cache/.test(result.error.message)) {
             console.error(
-              `Supabase is connected, but public.${tables[kind]} does not exist yet. Apply supabase/migrations/20261203120000_trip_collaboration.sql, then restart the API. Trips use a local JSON file until then.`,
+              `Supabase is connected, but public.${tables[kind]} does not exist yet. Apply supabase/migrations/20261203120000_trip_collaboration.sql and 20261205120000_trip_setup.sql, then restart the API. Trips use a local JSON file until then.`,
             );
             return false;
           }
@@ -179,7 +240,9 @@ export class TripsStore implements OnModuleInit {
         rows.push(...(result.data as Record<string, unknown>[]));
         if (result.data.length < 1000) break;
       }
-      (next as Record<TripKind, unknown[]>)[kind] = rows.map(fromDbRow);
+      const mapped = rows.map(fromDbRow);
+      (next as Record<TripKind, unknown[]>)[kind] =
+        kind === 'reservations' ? mapped.map((row) => normalizeReservation(row as TripReservation)) : mapped;
     }
     this.data = next;
     return true;
@@ -193,7 +256,9 @@ export class TripsStore implements OnModuleInit {
   private async loadFile() {
     try {
       const parsed = JSON.parse(await readFile(this.filePath(), 'utf8')) as Partial<TripData>;
-      this.data = { ...blank(), ...parsed };
+      const next = { ...blank(), ...parsed };
+      next.reservations = (next.reservations ?? []).map(normalizeReservation);
+      this.data = next;
     } catch (error) {
       const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
       if (code !== 'ENOENT') throw error;
@@ -210,11 +275,20 @@ export class TripsStore implements OnModuleInit {
   }
 }
 
+function conflictColumn(kind: TripKind) {
+  if (kind === 'members') return 'story_slug,user_id';
+  if (kind === 'details') return 'story_slug';
+  return 'id';
+}
+
 function sameRow(kind: TripKind, left: unknown, right: unknown) {
   if (kind === 'members') {
     const a = left as TripMember;
     const b = right as TripMember;
     return a.storySlug === b.storySlug && a.userId === b.userId;
+  }
+  if (kind === 'details') {
+    return (left as TripDetails).storySlug === (right as TripDetails).storySlug;
   }
   return (left as { id: string }).id === (right as { id: string }).id;
 }
@@ -227,14 +301,28 @@ function camel(key: string) {
   return key.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
 }
 
-/** Top-level keys only: `shares` is jsonb and keeps its own camelCase. */
+const emptyAsNull = new Set(['reservation_id', 'accepted_by', 'accepted_at']);
+
+/** Top-level keys only: `shares` and `details` are jsonb and keep their own shape. */
 function toDbRow(row: object) {
-  return Object.fromEntries(Object.entries(row).map(([key, value]) => [snake(key), value]));
+  return Object.fromEntries(
+    Object.entries(row).map(([key, value]) => {
+      const column = snake(key);
+      if (emptyAsNull.has(column) && value === '') return [column, null];
+      return [column, value];
+    }),
+  );
 }
 
 function fromDbRow(row: Record<string, unknown>) {
   return Object.fromEntries(
-    Object.entries(row).map(([key, value]) => [camel(key), key === 'size_bytes' || key.endsWith('_paise') ? numeric(value) : value]),
+    Object.entries(row).map(([key, value]) => {
+      let next = value;
+      if (key === 'size_bytes' || key.endsWith('_paise') || key === 'days') next = numeric(value);
+      if (emptyAsNull.has(key) && (next === null || next === undefined)) next = '';
+      if (key === 'day_ref' && (next === null || next === undefined)) next = null;
+      return [camel(key), next];
+    }),
   );
 }
 

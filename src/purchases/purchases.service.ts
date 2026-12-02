@@ -94,6 +94,29 @@ export class PurchasesService {
     return { ok: true, alreadyOwned: false, purchase: saved };
   }
 
+  list(user: AuthUser) {
+    return this.store
+      .getPurchases()
+      .filter((item) => item.buyerId === user.id)
+      .map((item) => {
+        const story = this.store.getStories().find((entry) => entry.slug === item.storySlug);
+        const itinerary =
+          item.kind === 'itinerary'
+            ? story?.itineraries.find((entry) => entry.slug === item.itemId)
+            : undefined;
+        const spot = item.kind === 'spot' ? story?.spots.find((entry) => entry.id === item.itemId) : undefined;
+        const blog = item.kind === 'blog' ? story?.blogs?.find((entry) => entry.slug === item.itemId) : undefined;
+        return {
+          ...item,
+          title: itinerary?.title || spot?.title || blog?.title || item.itemId,
+          coverUrl: itinerary?.coverUrl || spot?.images[0] || blog?.coverUrl || story?.coverUrl || '',
+          destinationName: story?.destination.name ?? '',
+          destinationCountry: story?.destination.country ?? '',
+          dayCount: itinerary?.days.length ?? 0,
+        };
+      });
+  }
+
   private parse(body: unknown): {
     storySlug: string;
     kind: PurchaseKind;

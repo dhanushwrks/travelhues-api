@@ -211,6 +211,18 @@ export class ContentController {
     return this.content.getItinerary(slug, itinerarySlug, request.user);
   }
 
+  @Get('itineraries/by-destination')
+  @UseGuards(UserGuard)
+  itinerariesByDestination(
+    @Req() request: AuthedRequest,
+    @Query('name') name = '',
+    @Query('country') country = '',
+    @Query('lat') lat = '',
+    @Query('lng') lng = '',
+  ) {
+    return this.content.itinerariesByDestination(request.user.id, { name, country, lat, lng });
+  }
+
   @Get('destinations')
   listDestinations(@Query('country') country = '', @Query('limit') limit = '') {
     return this.content.listDestinations({ country, limit });

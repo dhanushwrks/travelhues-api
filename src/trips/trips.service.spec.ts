@@ -120,7 +120,7 @@ describe('reservations and attachments', () => {
 
   it('validates reservation fields', async () => {
     const service = await setup();
-    await expect(service.createReservation(asha, trip.slug, { kind: 'train', title: 'x' })).rejects.toThrow(/Type/);
+    await expect(service.createReservation(asha, trip.slug, { kind: 'rocket', title: 'x' })).rejects.toThrow(/Type/);
     await expect(service.createReservation(asha, trip.slug, { kind: 'stay' })).rejects.toThrow(/Title/);
     await expect(
       service.createReservation(asha, trip.slug, {

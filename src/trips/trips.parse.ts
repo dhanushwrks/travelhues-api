@@ -2,12 +2,22 @@ import { BadRequestException } from '@nestjs/common';
 import { toPaise } from './expense-split.js';
 import {
   expenseCategories,
+  inboxTypes,
+  isRoutedKind,
+  reservationDirections,
   reservationKinds,
+  reservationStatuses,
+  setupSteps,
   splitModes,
   type ExpenseCategory,
+  type InboxType,
   type InviteRole,
+  type ReservationDirection,
   type ReservationKind,
+  type ReservationSource,
+  type ReservationStatus,
   type SplitMode,
+  type TripSetupStep,
 } from './trips.types.js';
 
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
@@ -46,7 +56,7 @@ export function rupees(value: unknown, label: string, options: { allowZero?: boo
 }
 
 export function pick<T extends string>(value: unknown, allowed: readonly T[], label: string, fallback?: T): T {
-  if ((value === undefined || value === null || value === '') && fallback) return fallback;
+  if ((value === undefined || value === null || value === '') && fallback !== undefined) return fallback;
   if (typeof value !== 'string' || !allowed.includes(value as T)) {
     throw new BadRequestException(`${label} must be one of: ${allowed.join(', ')}`);
   }
@@ -84,6 +94,10 @@ export type ReservationDraft = {
   location: string;
   costPaise: number | null;
   notes: string;
+  direction: ReservationDirection;
+  status: ReservationStatus;
+  details: Record<string, string | number | boolean>;
+  source: ReservationSource;
 };
 
 export function parseReservation(body: unknown): ReservationDraft {
@@ -94,7 +108,10 @@ export function parseReservation(body: unknown): ReservationDraft {
     throw new BadRequestException('End cannot be before the start');
   }
   const kind = pick(input.kind, reservationKinds, 'Type');
+  const routed = isRoutedKind(kind);
   const costGiven = input.costInr !== undefined && input.costInr !== null && input.costInr !== '';
+  let source: ReservationSource = input.source === 'simulated_lookup' ? 'simulated_lookup' : 'manual';
+  if (source === 'simulated_lookup' && (process.env.TRANSPORT_LOOKUP ?? 'off') === 'off') source = 'manual';
   return {
     kind,
     title: text(input.title, 'Title', { max: 120, required: true }),
@@ -102,11 +119,114 @@ export function parseReservation(body: unknown): ReservationDraft {
     confirmationCode: text(input.confirmationCode, 'Confirmation code', { max: 60 }),
     startAt,
     endAt,
-    fromPlace: kind === 'flight' ? text(input.fromPlace, 'From', { max: 80 }) : '',
-    toPlace: kind === 'flight' ? text(input.toPlace, 'To', { max: 80 }) : '',
+    fromPlace: routed ? text(input.fromPlace, 'From', { max: 80 }) : '',
+    toPlace: routed ? text(input.toPlace, 'To', { max: 80 }) : '',
     location: kind === 'flight' ? '' : text(input.location, 'Location', { max: 160 }),
     costPaise: costGiven ? rupees(input.costInr, 'Cost', { allowZero: true }) : null,
     notes: text(input.notes, 'Notes', { max: 1000 }),
+    direction: pick(input.direction, reservationDirections, 'Direction', ''),
+    status: pick(input.status, reservationStatuses, 'Status', 'booked'),
+    details: flatDetails(input.details),
+    source,
+  };
+}
+
+function flatDetails(value: unknown) {
+  const out: Record<string, string | number | boolean> = {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return out;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!/^[a-zA-Z][a-zA-Z0-9]{0,32}$/.test(key)) continue;
+    if (typeof raw === 'string') out[key] = raw.trim().slice(0, 200);
+    else if (typeof raw === 'boolean') out[key] = raw;
+    else if (typeof raw === 'number' && Number.isFinite(raw)) out[key] = raw;
+  }
+  return out;
+}
+
+export type DetailsDraft = {
+  startDate: string;
+  days: number;
+  origin: string;
+  setupStep: TripSetupStep;
+  allowPast: boolean;
+};
+
+export function parseDetails(body: unknown): DetailsDraft {
+  const input = record(body, 'Trip');
+  const startDate = text(input.startDate, 'Start date', { max: 10, required: true });
+  if (!isoDate.test(startDate) || Number.isNaN(Date.parse(startDate))) {
+    throw new BadRequestException('Start date must be a date like 2026-12-31');
+  }
+  const daysRaw = typeof input.days === 'string' ? Number(input.days) : input.days;
+  if (typeof daysRaw !== 'number' || !Number.isInteger(daysRaw) || daysRaw < 1 || daysRaw > 30) {
+    throw new BadRequestException('Days must be a whole number from 1 to 30');
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const allowPast = input.allowPast === true;
+  if (!allowPast && startDate < today) {
+    throw new BadRequestException('Start date cannot be in the past');
+  }
+  return {
+    startDate,
+    days: daysRaw,
+    origin: text(input.origin, 'Origin', { max: 80 }),
+    setupStep: pick(input.setupStep, setupSteps, 'Step', 'getting-there'),
+    allowPast,
+  };
+}
+
+export function parseInvite(body: unknown): { role: InviteRole } {
+  const input = record(body, 'Invite');
+  return { role: pick(input.role, ['editor', 'viewer'] as const, 'Role', 'viewer') };
+}
+
+export function parseInbox(body: unknown): { url: string; note: string; type: InboxType | '' } {
+  const input = record(body, 'Link');
+  const url = text(input.url, 'Link', { max: 2000, required: true });
+  const type = input.type === undefined || input.type === '' ? '' : pick(input.type, inboxTypes, 'Type');
+  return { url, note: text(input.note, 'Note', { max: 300 }), type };
+}
+
+export function parseInboxPlace(body: unknown): { day: number } {
+  const input = record(body, 'Day');
+  const day = typeof input.day === 'string' ? Number(input.day) : input.day;
+  if (typeof day !== 'number' || !Number.isInteger(day) || day < 0 || day > 29) {
+    throw new BadRequestException('Choose a day on the trip');
+  }
+  return { day };
+}
+
+export function parseMessage(body: unknown): {
+  body: string;
+  kind: 'text' | 'link' | 'image' | 'file';
+  attachmentId: string;
+} {
+  const input = record(body, 'Message');
+  const kind =
+    input.kind === 'link' || input.kind === 'image' || input.kind === 'file' ? input.kind : 'text';
+  const attachmentId = typeof input.attachmentId === 'string' ? input.attachmentId.trim() : '';
+  if ((kind === 'image' || kind === 'file') && !attachmentId) {
+    throw new BadRequestException('Attach the file before sending it');
+  }
+  return {
+    body: text(input.body, 'Message', { max: 2000, required: true }),
+    kind,
+    attachmentId,
+  };
+}
+
+export function parseDevice(body: unknown): {
+  token: string;
+  platform: 'ios' | 'android' | 'other';
+  provider: 'fcm' | 'install';
+} {
+  const input = record(body, 'Device');
+  const platform = input.platform === 'ios' || input.platform === 'android' ? input.platform : 'other';
+  const provider = input.provider === 'fcm' ? 'fcm' : 'install';
+  return {
+    token: text(input.token, 'Token', { max: 512, required: true }),
+    platform,
+    provider,
   };
 }
 
