@@ -1,10 +1,11 @@
 # TravelHues ecosystem
 
-Three repositories share product vocabulary and API contracts. Each repo has its own `wiki/`; keep this page aligned across repos when links or ports change.
+Four repositories share product vocabulary and API contracts. Each repo has its own `wiki/`; keep this page aligned across repos when links or ports change.
 
 | Repo | Role | Default local |
 |------|------|----------------|
 | `travelhues-app` | Consumer/creator Next.js PWA | `npm run dev` |
+| `travelhues-mapp` | Flutter traveler + creator + admin mobile | `flutter run` |
 | `travelhues-api` | NestJS API + Supabase content | `npm run start:dev` → port **4000** |
 | `travelhues-admin` | Story/settings admin desk | `npm run dev -- --port 3002` |
 

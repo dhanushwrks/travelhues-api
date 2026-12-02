@@ -201,13 +201,13 @@ export class ContentController {
   }
 
   @Get('stories/:slug/itineraries/:itinerarySlug')
-  @UseGuards(UserGuard)
+  @UseGuards(OptionalUserGuard)
   getItinerary(
-    @Req() request: AuthedRequest,
+    @Req() request: MaybeAuthedRequest,
     @Param('slug') slug: string,
     @Param('itinerarySlug') itinerarySlug: string,
   ) {
-    return this.content.getItinerary(slug, itinerarySlug, request.user.id);
+    return this.content.getItinerary(slug, itinerarySlug, request.user?.id);
   }
 
   @Get('destinations')

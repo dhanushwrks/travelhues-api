@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Travelhues API on one t4g.micro with a stable public address.
+Description: Travelhues API on one t4g.micro (ap-south-1, Mumbai) with a stable public address and HTTPS.
 
 Parameters:
   VpcId:
@@ -16,14 +16,19 @@ Resources:
   ApiSecurityGroup:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: Allow the Travelhues API on port 4000
+      GroupDescription: Travelhues API behind Caddy (HTTP for certificates, HTTPS for clients)
       VpcId: !Ref VpcId
       SecurityGroupIngress:
         - IpProtocol: tcp
-          FromPort: 4000
-          ToPort: 4000
+          FromPort: 80
+          ToPort: 80
           CidrIp: 0.0.0.0/0
-          Description: API
+          Description: HTTP (ACME challenge and redirect)
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS API
       Tags:
         - Key: Name
           Value: travelhues-api
@@ -49,6 +54,15 @@ Resources:
       Roles:
         - !Ref ApiRole
 
+  # Created first so the instance can build its own hostname (<ip>.sslip.io).
+  ApiAddress:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Name
+          Value: travelhues-api
+
   ApiInstance:
     Type: AWS::EC2::Instance
     Properties:
@@ -71,7 +85,7 @@ Resources:
         HttpTokens: required
         HttpEndpoint: enabled
       UserData:
-        Fn::Base64: |
+        Fn::Base64: !Sub |
           #!/bin/bash
           set -euo pipefail
           dnf install -y tar xz git
@@ -86,26 +100,51 @@ Resources:
           swapon /swapfile
           printf '/swapfile none swap sw 0 0\n' >> /etc/fstab
           pm2 startup systemd -u ec2-user --hp /home/ec2-user
+
+          # Caddy: automatic HTTPS for <elastic-ip>.sslip.io, proxying to the API on 4000.
+          curl -fsSL 'https://caddyserver.com/api/download?os=linux&arch=arm64' -o /usr/local/bin/caddy
+          chmod +x /usr/local/bin/caddy
+          useradd --system --home /var/lib/caddy --create-home --shell /usr/sbin/nologin caddy || true
+          mkdir -p /etc/caddy
+          cat > /etc/caddy/Caddyfile <<'CADDY'
+          ${ApiAddress}.sslip.io {
+            encode gzip
+            reverse_proxy 127.0.0.1:4000
+          }
+          CADDY
+          cat > /etc/systemd/system/caddy.service <<'UNIT'
+          [Unit]
+          Description=Caddy
+          After=network-online.target
+          Wants=network-online.target
+          [Service]
+          User=caddy
+          Group=caddy
+          ExecStart=/usr/local/bin/caddy run --config /etc/caddy/Caddyfile
+          Restart=on-failure
+          AmbientCapabilities=CAP_NET_BIND_SERVICE
+          [Install]
+          WantedBy=multi-user.target
+          UNIT
+          systemctl daemon-reload
+          systemctl enable --now caddy
       Tags:
         - Key: Name
           Value: travelhues-api
 
-  ApiAddress:
-    Type: AWS::EC2::EIP
+  ApiAddressAssociation:
+    Type: AWS::EC2::EIPAssociation
     Properties:
-      Domain: vpc
+      AllocationId: !GetAtt ApiAddress.AllocationId
       InstanceId: !Ref ApiInstance
-      Tags:
-        - Key: Name
-          Value: travelhues-api
 
 Outputs:
   PublicIp:
     Description: Stable address for the API
     Value: !Ref ApiAddress
   ApiUrl:
-    Description: Base URL for NEXT_PUBLIC_API_URL
-    Value: !Sub http://${ApiAddress}:4000
+    Description: Base URL for NEXT_PUBLIC_API_URL / API_BASE_URL
+    Value: !Sub https://${ApiAddress}.sslip.io
   InstanceId:
     Description: Use this with Session Manager
     Value: !Ref ApiInstance

@@ -4,7 +4,7 @@
  * inter-stop commutes, and reservation suggestions.
  *
  * Usage:
- *   API_BASE=http://65.2.235.120:4000 node scripts/enrich-seed-itineraries.mjs
+ *   API_BASE=http://13.235.93.245:4000 node scripts/enrich-seed-itineraries.mjs
  */
 const API_BASE = (process.env.API_BASE || 'http://127.0.0.1:4000').replace(/\/$/, '');
 
