@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { Itinerary, Reservation, Spot, Story } from '../content/content.types.js';
+import type { Block, Day, Itinerary, Reservation, Spot, Story } from '../content/content.types.js';
 import type { ReservationKind, TripReservation } from './trips.types.js';
 
 type Suggestion = Omit<TripReservation, 'id' | 'storySlug' | 'createdBy' | 'createdAt' | 'updatedAt'>;
@@ -33,10 +33,10 @@ export function cloneItinerary(
     }
   }
 
-  const days = itinerary.days.slice(0, options.days).map((day) => ({
+  const days: Day[] = itinerary.days.slice(0, options.days).map((day) => ({
     title: day.title,
     ...(day.brief?.trim() ? { brief: day.brief.trim() } : {}),
-    blocks: day.blocks.flatMap((block) => {
+    blocks: day.blocks.flatMap((block): Block[] => {
       if (block.kind === 'note') return [structuredClone(block)];
       const spotId = idMap.get(block.spotId);
       if (!spotId) return [];
