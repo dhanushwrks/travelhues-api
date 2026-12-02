@@ -50,7 +50,7 @@ export class PeopleService {
       hobbies: input.hobbies,
       countriesTraveled: input.countriesTraveled,
     };
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       if (handleTaken(draft, request.handle)) {
         throw new ConflictException('That handle is already in use');
       }
@@ -68,7 +68,7 @@ export class PeopleService {
   async setWaitlistStatus(id: string, body: unknown) {
     const status = readStatus(body);
     let updated: WaitlistRequest | undefined;
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const request = draft.waitlist.find((item) => item.id === id);
       if (!request) throw new NotFoundException('That request was not found');
       if (status === 'accepted' && handleTaken(draft, request.handle, undefined, id)) {
@@ -105,7 +105,7 @@ export class PeopleService {
       usedAt: null,
       waitlistId,
     };
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       if (waitlistId) {
         const request = draft.waitlist.find((item) => item.id === waitlistId);
         if (!request) throw new NotFoundException('That request was not found');
@@ -119,7 +119,7 @@ export class PeopleService {
   }
 
   async revokeInvite(token: string) {
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const invite = draft.invites.find((item) => item.token === token);
       if (!invite) throw new NotFoundException('That link was not found');
       if (invite.usedAt) throw new BadRequestException('That link has already been used');
@@ -154,7 +154,7 @@ export class PeopleService {
     this.requireOpenInvite(token);
     const avatarUrl = input.avatarDataUrl ? await this.saveImage(input.avatarDataUrl) : '';
     const coverUrl = input.coverDataUrl ? await this.saveImage(input.coverDataUrl) : '';
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const current = draft.invites.find((item) => item.token === token);
       if (!current || current.usedAt || Date.parse(current.expiresAt) <= Date.now()) {
         throw new GoneException('This link is no longer valid');
@@ -170,7 +170,7 @@ export class PeopleService {
       displayName: input.displayName,
       role: 'tcc',
     });
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const current = draft.invites.find((item) => item.token === token);
       if (!current || current.usedAt) throw new GoneException('This link is no longer valid');
       if (handleTaken(draft, input.username, undefined, current.waitlistId ?? undefined)) {
@@ -189,7 +189,7 @@ export class PeopleService {
 
   async ensureProfile(user: AuthUser) {
     if (this.store.getProfiles().some((item) => item.id === user.id)) return;
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       if (draft.profiles.some((item) => item.id === user.id)) return;
       const profile = blankProfile(user);
       if (handleTaken(draft, profile.username)) {
@@ -205,7 +205,7 @@ export class PeopleService {
     normalizeProfileInPlace(profile);
     const hasPassword = await this.resolveHasPassword(profile, user.id);
     if (hasPassword !== profile.hasPassword) {
-      await this.store.update((draft) => {
+      await this.store.updateCommunity((draft) => {
         const current = draft.profiles.find((item) => item.id === user.id);
         if (current) current.hasPassword = hasPassword;
       });
@@ -222,7 +222,7 @@ export class PeopleService {
         ? await this.saveVideo(patch.introVideoDataUrl)
         : undefined;
     let next: Profile | undefined;
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const profile = draft.profiles.find((item) => item.id === user.id);
       if (!profile) throw new NotFoundException('Profile was not found');
       normalizeProfileInPlace(profile);
@@ -297,7 +297,7 @@ export class PeopleService {
       await this.auth.checkPassword(user.email, input.currentPassword);
     }
     await this.auth.updatePassword(user.id, input.password);
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const current = draft.profiles.find((item) => item.id === user.id);
       if (!current) throw new NotFoundException('Profile was not found');
       current.hasPassword = true;
@@ -331,7 +331,7 @@ export class PeopleService {
   }
 
   async disableMe(user: AuthUser) {
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const profile = draft.profiles.find((item) => item.id === user.id);
       if (!profile) throw new NotFoundException('Profile was not found');
       if (profile.deletedAt) throw new ForbiddenException('This account has been deleted');
@@ -342,7 +342,7 @@ export class PeopleService {
 
   async deleteMe(user: AuthUser) {
     const deletedAt = new Date().toISOString();
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const profile = draft.profiles.find((item) => item.id === user.id);
       if (!profile) throw new NotFoundException('Profile was not found');
       profile.deletedAt = deletedAt;

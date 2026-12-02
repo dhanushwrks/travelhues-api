@@ -181,11 +181,12 @@ export class ContentController {
     @Query('kind') kind = '',
     @Query('country') country = '',
     @Query('spot') spot = '',
+    @Query('find') find = '',
     @Query('sort') sort = '',
     @Query('page') page = '',
     @Query('limit') limit = '',
   ) {
-    return this.content.search({ q, kind, country, spot, sort, page, limit });
+    return this.content.search({ q, kind, country, spot: spot || find, sort, page, limit });
   }
 
   @Get('stories')

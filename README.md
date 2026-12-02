@@ -38,6 +38,8 @@ Content and settings live in Supabase. Apply `supabase/migrations/20260928124017
 - Flight deals: `GET /flight-deals`, `GET /flight-deals/:id`, `POST /flight-deals/:id/events`, `GET /r/flight-deals/:id/book`
 - Admin flight deals: `GET|POST /admin/flight-deals`, `PATCH /admin/flight-deals/:id`, `POST /admin/flight-deals/import`, `GET /admin/flight-deals/analytics`
 - Apply `supabase/migrations/20261002140000_flight_deals.sql` for deals, events, `profiles.home_airport`, purchase attribution
+- Hues ads (one sponsored slide after every 3 hues): public `GET /ads/hues`; admin `GET|POST /admin/hue-ads`, `PATCH /admin/hue-ads/:id`, `POST /admin/hue-ads/:id/archive`. Stock-image ads are seeded on first start.
+- Apply `supabase/migrations/20261203150000_hue_ads.sql` for the `hue_ads` table
 - Trip collaboration (all need a signed-in user; roles are owner, editor, viewer, and an owner can add at most 2 travellers):
   - `GET /trips/:slug` (role, travellers, owner)
   - `POST /trips/:slug/members` (`{username, role}`), `PATCH|DELETE /trips/:slug/members/:userId` (a traveller may remove themselves; blocked while they appear in expenses)

@@ -80,21 +80,7 @@ export class GlimpsesService {
       throw new ForbiddenException('Travelers like shorts');
     }
     this.requireGlimpse(id);
-    let liked = false;
-    await this.store.update((draft) => {
-      const existing = draft.glimpseLikes.find(
-        (like) => like.glimpseId === id && like.userId === user.id,
-      );
-      if (existing) {
-        draft.glimpseLikes = draft.glimpseLikes.filter(
-          (like) => !(like.glimpseId === id && like.userId === user.id),
-        );
-        liked = false;
-        return;
-      }
-      draft.glimpseLikes.push({ glimpseId: id, userId: user.id });
-      liked = true;
-    });
+    const liked = await this.store.toggleGlimpseLike(id, user.id);
     const likes = this.store.getGlimpseLikes().filter((like) => like.glimpseId === id).length;
     return { liked, likes };
   }
@@ -123,9 +109,7 @@ export class GlimpsesService {
       body: text,
       createdAt: new Date().toISOString(),
     };
-    await this.store.update((draft) => {
-      draft.glimpseComments.push(comment);
-    });
+    await this.store.addGlimpseComment(comment);
     return comment;
   }
 

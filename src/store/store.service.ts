@@ -236,6 +236,102 @@ export class StoreService implements OnModuleInit {
     return run;
   }
 
+  async toggleContentMark(mark: ContentMark): Promise<void> {
+    await this.ready;
+    const run = this.queue.then(async () => {
+      const index = this.data.contentMarks.findIndex((item) => sameStoredMark(item, mark));
+      const removing = index >= 0;
+      if (removing) this.data.contentMarks.splice(index, 1);
+      else this.data.contentMarks.push(mark);
+      if (this.supabase) {
+        const table = this.supabase.from('content_marks');
+        const result = removing
+          ? await table
+              .delete()
+              .eq('user_id', mark.userId)
+              .eq('action', mark.action)
+              .eq('kind', mark.kind)
+              .eq('story_slug', mark.storySlug)
+              .eq('itinerary_slug', mark.itinerarySlug)
+              .eq('spot_id', mark.spotId)
+          : await table.insert({
+              user_id: mark.userId,
+              action: mark.action,
+              kind: mark.kind,
+              story_slug: mark.storySlug,
+              itinerary_slug: mark.itinerarySlug,
+              spot_id: mark.spotId,
+            });
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      if (!this.usesDatabase()) await this.persistFile();
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    await run;
+  }
+
+  async toggleGlimpseLike(glimpseId: string, userId: string): Promise<boolean> {
+    await this.ready;
+    const run = this.queue.then(async () => {
+      const existing = this.data.glimpseLikes.some(
+        (like) => like.glimpseId === glimpseId && like.userId === userId,
+      );
+      this.data.glimpseLikes = existing
+        ? this.data.glimpseLikes.filter(
+            (like) => !(like.glimpseId === glimpseId && like.userId === userId),
+          )
+        : [...this.data.glimpseLikes, { glimpseId, userId }];
+      if (this.supabase) {
+        const table = this.supabase.from('glimpse_likes');
+        const result = existing
+          ? await table.delete().eq('glimpse_id', glimpseId).eq('user_id', userId)
+          : await table.insert({ glimpse_id: glimpseId, user_id: userId });
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      if (!this.usesDatabase()) await this.persistFile();
+      return !existing;
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+
+  async addGlimpseComment(comment: GlimpseComment): Promise<void> {
+    await this.ready;
+    const run = this.queue.then(async () => {
+      this.data.glimpseComments.push(comment);
+      if (this.supabase) {
+        const result = await this.supabase.from('glimpse_comments').insert({
+          id: comment.id,
+          glimpse_id: comment.glimpseId,
+          user_id: comment.userId,
+          username: comment.username,
+          display_name: comment.displayName,
+          body: comment.body,
+          created_at: comment.createdAt,
+        });
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      if (!this.usesDatabase()) await this.persistFile();
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    await run;
+  }
+
   getCatalog(): SpotCatalogItem[] {
     return structuredClone(this.catalog);
   }
@@ -260,6 +356,29 @@ export class StoreService implements OnModuleInit {
     const run = this.queue.then(async () => {
       mutator(this.data);
       await this.persist();
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    await run;
+  }
+
+  /// Profile, waitlist, and invite edits. Does not rewrite stories, finds, or plans.
+  async updateCommunity(mutator: (draft: StoreFile) => void): Promise<void> {
+    await this.ready;
+    const before = new Map(this.data.profiles.map((profile) => [profile.id, JSON.stringify(profile)]));
+    const run = this.queue.then(async () => {
+      mutator(this.data);
+      if (this.usesDatabase()) {
+        for (const profile of this.data.profiles) {
+          if (before.get(profile.id) === JSON.stringify(profile)) continue;
+          await this.upsertProfile(profile);
+        }
+      } else {
+        await this.persistFile();
+      }
+      await this.persistPeopleFile();
     });
     this.queue = run.then(
       () => undefined,
@@ -677,6 +796,36 @@ export class StoreService implements OnModuleInit {
     }
   }
 
+  private async upsertProfile(profile: Profile) {
+    if (!this.supabase) return;
+    const result = await this.supabase.from('profiles').upsert({
+      id: profile.id,
+      role: profile.role,
+      email: profile.email,
+      username: profile.username,
+      display_name: profile.displayName,
+      headline: profile.headline,
+      bio: profile.bio,
+      date_of_birth: profile.dateOfBirth,
+      country: profile.country,
+      home_airport: profile.homeAirport.trim() ? profile.homeAirport.trim().toUpperCase() : null,
+      hobbies: profile.hobbies,
+      countries_traveled: profile.countriesTraveled,
+      socials: profile.socials,
+      avatar_url: profile.avatarUrl,
+      cover_url: profile.coverUrl,
+      intro_video_url: profile.introVideoUrl,
+      hidden: profile.hidden,
+      disabled: profile.disabled,
+      deleted_at: profile.deletedAt,
+      has_password: profile.hasPassword,
+      username_changed_at: profile.usernameChangedAt,
+    });
+    if (result.error && !isMissingSchema(result.error.message)) {
+      throw new Error(result.error.message);
+    }
+  }
+
   private async persistPeopleFile() {
     const path = this.peoplePath();
     await mkdir(dirname(path), { recursive: true });
@@ -699,7 +848,11 @@ export class StoreService implements OnModuleInit {
   private async persistDatabase() {
     if (!this.supabase) throw new Error('Supabase is not configured');
     await this.syncGlimpsesBeforeCommunitySave();
-    const result = await this.supabase.rpc('save_content', { payload: this.data });
+    let result = await this.supabase.rpc('save_content', { payload: this.data });
+    if (result.error?.message.includes('profiles_id_fkey')) {
+      await this.dropOrphanProfiles();
+      result = await this.supabase.rpc('save_content', { payload: this.data });
+    }
     if (result.error) throw new Error(result.error.message);
     await this.persistBrandLinks();
     await this.persistIntroVideos();
@@ -708,6 +861,34 @@ export class StoreService implements OnModuleInit {
     await this.persistItineraryBlockCommutes();
     await this.persistPurchaseFields();
     await this.persistHomeAirports();
+  }
+
+  private async runPool(tasks: Array<() => Promise<void>>, limit = 20) {
+    if (tasks.length === 0) return;
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < tasks.length) {
+        const task = tasks[cursor];
+        cursor += 1;
+        await task();
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, () => worker()));
+  }
+
+  /** Profiles whose auth user was deleted cannot be written, and one of them
+   * rolls back the whole content save. Keep only ids that still exist. */
+  private async dropOrphanProfiles() {
+    if (!this.supabase || this.data.profiles.length === 0) return;
+    const ids = new Set<string>();
+    for (let page = 1; page <= 20; page += 1) {
+      const listed = await this.supabase.auth.admin.listUsers({ page, perPage: 200 });
+      if (listed.error) return;
+      for (const user of listed.data.users) ids.add(user.id);
+      if (listed.data.users.length < 200) break;
+    }
+    const kept = this.data.profiles.filter((profile) => ids.has(profile.id));
+    if (kept.length !== this.data.profiles.length) this.data.profiles = kept;
   }
 
   private async syncGlimpsesBeforeCommunitySave() {
@@ -719,138 +900,167 @@ export class StoreService implements OnModuleInit {
 
   private async persistHomeAirports() {
     if (!this.supabase) return;
-    for (const profile of this.data.profiles) {
-      const code = profile.homeAirport?.trim().toUpperCase() ?? '';
-      const result = await this.supabase
-        .from('profiles')
-        .update({ home_airport: code || null })
-        .eq('id', profile.id);
-      if (result.error && !isMissingSchema(result.error.message)) {
-        throw new Error(result.error.message);
-      }
-    }
+    const supabase = this.supabase;
+    await this.runPool(
+      this.data.profiles.map((profile) => async () => {
+        const code = profile.homeAirport?.trim().toUpperCase() ?? '';
+        const result = await supabase
+          .from('profiles')
+          .update({ home_airport: code || null })
+          .eq('id', profile.id);
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }),
+    );
   }
 
   private async persistPurchaseFields() {
     if (!this.supabase) return;
+    const supabase = this.supabase;
+    const tasks: Array<() => Promise<void>> = [];
     for (const story of this.data.stories) {
       for (const spot of story.spots) {
-        const result = await this.supabase
-          .from('spots')
-          .update({
-            purchase_only: spot.purchaseOnly ?? false,
-            price_inr: spot.priceInr ?? 99,
-          })
-          .eq('story_slug', story.slug)
-          .eq('id', spot.id);
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
+        tasks.push(async () => {
+          const result = await supabase
+            .from('spots')
+            .update({
+              purchase_only: spot.purchaseOnly ?? false,
+              price_inr: spot.priceInr ?? 99,
+            })
+            .eq('story_slug', story.slug)
+            .eq('id', spot.id);
+          if (result.error && !isMissingSchema(result.error.message)) {
+            throw new Error(result.error.message);
+          }
+        });
       }
       for (const blog of story.blogs ?? []) {
-        const result = await this.supabase
-          .from('story_blogs')
-          .update({
-            purchase_only: blog.purchaseOnly ?? false,
-            price_inr: blog.priceInr ?? 99,
-          })
-          .eq('story_slug', story.slug)
-          .eq('slug', blog.slug);
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
+        tasks.push(async () => {
+          const result = await supabase
+            .from('story_blogs')
+            .update({
+              purchase_only: blog.purchaseOnly ?? false,
+              price_inr: blog.priceInr ?? 99,
+            })
+            .eq('story_slug', story.slug)
+            .eq('slug', blog.slug);
+          if (result.error && !isMissingSchema(result.error.message)) {
+            throw new Error(result.error.message);
+          }
+        });
       }
       for (const itinerary of story.itineraries) {
-        const result = await this.supabase
-          .from('itineraries')
-          .update({
-            purchase_only: itinerary.purchaseOnly ?? false,
-            price_inr: itinerary.priceInr ?? 99,
-          })
-          .eq('story_slug', story.slug)
-          .eq('slug', itinerary.slug);
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
+        tasks.push(async () => {
+          const result = await supabase
+            .from('itineraries')
+            .update({
+              purchase_only: itinerary.purchaseOnly ?? false,
+              price_inr: itinerary.priceInr ?? 99,
+            })
+            .eq('story_slug', story.slug)
+            .eq('slug', itinerary.slug);
+          if (result.error && !isMissingSchema(result.error.message)) {
+            throw new Error(result.error.message);
+          }
+        });
       }
     }
+    await this.runPool(tasks);
   }
 
   private async persistStoryArchived() {
     if (!this.supabase) return;
-    for (const story of this.data.stories) {
-      const result = await this.supabase
-        .from('stories')
-        .update({ archived: story.archived ?? false })
-        .eq('slug', story.slug);
-      if (result.error && !isMissingSchema(result.error.message)) {
-        throw new Error(result.error.message);
-      }
-    }
+    const supabase = this.supabase;
+    await this.runPool(
+      this.data.stories.map((story) => async () => {
+        const result = await supabase
+          .from('stories')
+          .update({ archived: story.archived ?? false })
+          .eq('slug', story.slug);
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }),
+    );
   }
 
   private async persistItineraryReservations() {
     if (!this.supabase) return;
+    const supabase = this.supabase;
+    const tasks: Array<() => Promise<void>> = [];
     for (const story of this.data.stories) {
       for (const itinerary of story.itineraries) {
-        const result = await this.supabase
-          .from('itineraries')
-          .update({ reservations: itinerary.reservations ?? [] })
-          .eq('story_slug', story.slug)
-          .eq('slug', itinerary.slug);
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
+        tasks.push(async () => {
+          const result = await supabase
+            .from('itineraries')
+            .update({ reservations: itinerary.reservations ?? [] })
+            .eq('story_slug', story.slug)
+            .eq('slug', itinerary.slug);
+          if (result.error && !isMissingSchema(result.error.message)) {
+            throw new Error(result.error.message);
+          }
+        });
       }
     }
+    await this.runPool(tasks);
   }
 
   private async persistItineraryBlockCommutes() {
     if (!this.supabase) return;
+    const supabase = this.supabase;
+    const tasks: Array<() => Promise<void>> = [];
     for (const story of this.data.stories) {
       for (const itinerary of story.itineraries) {
         for (let dayIndex = 0; dayIndex < itinerary.days.length; dayIndex += 1) {
           const day = itinerary.days[dayIndex];
-          const dayLookup = await this.supabase
-            .from('itinerary_days')
-            .select('id')
-            .eq('story_slug', story.slug)
-            .eq('itinerary_slug', itinerary.slug)
-            .eq('position', dayIndex)
-            .maybeSingle();
-          if (dayLookup.error && !isMissingSchema(dayLookup.error.message)) {
-            throw new Error(dayLookup.error.message);
-          }
-          const dayId = dayLookup.data?.id;
-          if (!dayId) continue;
-          for (let blockIndex = 0; blockIndex < day.blocks.length; blockIndex += 1) {
-            const block = day.blocks[blockIndex];
-            if (block.kind !== 'spot') continue;
-            const result = await this.supabase
-              .from('itinerary_blocks')
-              .update({ commute: block.commute ?? null })
-              .eq('day_id', dayId)
-              .eq('position', blockIndex);
-            if (result.error && !isMissingSchema(result.error.message)) {
-              throw new Error(result.error.message);
+          tasks.push(async () => {
+            const dayLookup = await supabase
+              .from('itinerary_days')
+              .select('id')
+              .eq('story_slug', story.slug)
+              .eq('itinerary_slug', itinerary.slug)
+              .eq('position', dayIndex)
+              .maybeSingle();
+            if (dayLookup.error && !isMissingSchema(dayLookup.error.message)) {
+              throw new Error(dayLookup.error.message);
             }
-          }
+            const dayId = dayLookup.data?.id;
+            if (!dayId) return;
+            await Promise.all(
+              day.blocks.map(async (block, blockIndex) => {
+                if (block.kind !== 'spot') return;
+                const result = await supabase
+                  .from('itinerary_blocks')
+                  .update({ commute: block.commute ?? null })
+                  .eq('day_id', dayId)
+                  .eq('position', blockIndex);
+                if (result.error && !isMissingSchema(result.error.message)) {
+                  throw new Error(result.error.message);
+                }
+              }),
+            );
+          });
         }
       }
     }
+    await this.runPool(tasks);
   }
 
   private async persistIntroVideos() {
     if (!this.supabase) return;
-    for (const profile of this.data.profiles) {
-      const result = await this.supabase
-        .from('profiles')
-        .update({ intro_video_url: profile.introVideoUrl ?? '' })
-        .eq('id', profile.id);
-      if (result.error && !isMissingSchema(result.error.message)) {
-        throw new Error(result.error.message);
-      }
-    }
+    const supabase = this.supabase;
+    await this.runPool(
+      this.data.profiles.map((profile) => async () => {
+        const result = await supabase
+          .from('profiles')
+          .update({ intro_video_url: profile.introVideoUrl ?? '' })
+          .eq('id', profile.id);
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }),
+    );
   }
 
   private async persistBrandLinks() {
@@ -1445,6 +1655,17 @@ function mapComment(row: CommentRow): GlimpseComment {
     body: row.body,
     createdAt: row.created_at,
   };
+}
+
+function sameStoredMark(left: ContentMark, right: ContentMark) {
+  return (
+    left.userId === right.userId &&
+    left.action === right.action &&
+    left.kind === right.kind &&
+    left.storySlug === right.storySlug &&
+    left.itinerarySlug === right.itinerarySlug &&
+    left.spotId === right.spotId
+  );
 }
 
 function mapMark(row: MarkRow): ContentMark {

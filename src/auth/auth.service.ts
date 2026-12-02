@@ -29,7 +29,7 @@ export class AuthService {
       displayName: input.displayName,
       role: 'traveler',
     });
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       if (draft.profiles.some((profile) => profile.id === session.user.id)) return;
       draft.profiles.push({
         id: session.user.id,
@@ -111,6 +111,7 @@ export class AuthService {
     await this.admit(user);
     return {
       accessToken: signedIn.data.session.access_token,
+      refreshToken: signedIn.data.session.refresh_token,
       user,
     };
   }
@@ -122,7 +123,7 @@ export class AuthService {
       throw new ForbiddenException('This account has been deleted');
     }
     if (!profile.disabled) return;
-    await this.store.update((draft) => {
+    await this.store.updateCommunity((draft) => {
       const current = draft.profiles.find((item) => item.id === user.id);
       if (current && !current.deletedAt) current.disabled = false;
     });

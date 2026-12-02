@@ -138,7 +138,7 @@ export function parseEventBody(body: unknown): {
     throw new BadRequestException('Event details are required');
   }
   const record = body as Record<string, unknown>;
-  const type = record.type;
+  const raw = record.type === 'book_click' ? 'affiliate_click' : record.type;
   const allowed: FlightDealEventType[] = [
     'impression',
     'affiliate_click',
@@ -147,9 +147,10 @@ export function parseEventBody(body: unknown): {
     'spot_open',
     'purchase',
   ];
-  if (typeof type !== 'string' || !allowed.includes(type as FlightDealEventType)) {
+  if (typeof raw !== 'string' || !allowed.includes(raw as FlightDealEventType)) {
     throw new BadRequestException('Event type is not valid');
   }
+  const type = raw;
   const metadata =
     record.metadata && typeof record.metadata === 'object' && !Array.isArray(record.metadata)
       ? (record.metadata as Record<string, unknown>)

@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthService } from './auth.service.js';
 import type { AuthUser } from './auth.user.js';
@@ -14,8 +14,12 @@ export class OptionalUserGuard implements CanActivate {
     const header = request.header('authorization') ?? '';
     const token = header.startsWith('Bearer ') ? header.slice(7) : '';
     if (!token) return true;
-    request.user = await this.auth.verify(token);
-    this.auth.assertActive(request.user);
+    try {
+      request.user = await this.auth.verify(token);
+      this.auth.assertActive(request.user);
+    } catch (error) {
+      if (!(error instanceof UnauthorizedException)) throw error;
+    }
     return true;
   }
 }

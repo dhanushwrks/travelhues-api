@@ -30,11 +30,7 @@ export class MarksService {
     }
     const mark = this.parse(user.id, body);
     this.requireTarget(mark);
-    await this.store.update((draft) => {
-      const index = draft.contentMarks.findIndex((item) => sameMark(item, mark));
-      if (index >= 0) draft.contentMarks.splice(index, 1);
-      else draft.contentMarks.push(mark);
-    });
+    await this.store.toggleContentMark(mark);
     const marks = this.liveMarks().filter((item) => sameTarget(item, mark));
     return {
       liked: marks.some((item) => item.userId === user.id && item.action === 'like'),
@@ -116,10 +112,6 @@ function sameTarget(item: ContentMark, mark: ContentMark) {
     item.itinerarySlug === mark.itinerarySlug &&
     item.spotId === mark.spotId
   );
-}
-
-function sameMark(item: ContentMark, mark: ContentMark) {
-  return item.userId === mark.userId && item.action === mark.action && sameTarget(item, mark);
 }
 
 function asRecord(value: unknown): Record<string, unknown> {

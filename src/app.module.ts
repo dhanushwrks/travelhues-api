@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ContentModule } from './content/content.module.js';
 import { GlimpsesModule } from './glimpses/glimpses.module.js';
+import { HueAdsModule } from './hue-ads/hue-ads.module.js';
 import { MarksModule } from './marks/marks.module.js';
 import { PeopleModule } from './people/people.module.js';
 import { PurchasesModule } from './purchases/purchases.module.js';
@@ -21,6 +22,7 @@ import { TripsModule } from './trips/trips.module.js';
     MarksModule,
     PurchasesModule,
     FlightDealsModule,
+    HueAdsModule,
     TripsModule,
   ],
   controllers: [AppController],

@@ -85,17 +85,20 @@ export class PeopleController {
 
   @Post('auth/session')
   async session(@Body() body: unknown) {
-    const token =
-      body && typeof body === 'object' && 'accessToken' in body
-        ? (body as { accessToken?: unknown }).accessToken
-        : undefined;
+    const record =
+      body && typeof body === 'object' ? (body as { accessToken?: unknown; refreshToken?: unknown }) : {};
+    const token = record.accessToken;
     if (typeof token !== 'string' || !token) {
       throw new UnauthorizedException('Sign in to continue');
     }
     const user = await this.auth.verify(token);
     await this.people.ensureProfile(user);
     await this.auth.admit(user);
-    return { accessToken: token, user };
+    return {
+      accessToken: token,
+      refreshToken: typeof record.refreshToken === 'string' ? record.refreshToken : '',
+      user,
+    };
   }
 
   @Get('me')
