@@ -38,6 +38,7 @@ Content and settings live in Supabase. Apply `supabase/migrations/20260928124017
 - Flight deals: `GET /flight-deals`, `GET /flight-deals/:id`, `POST /flight-deals/:id/events`, `GET /r/flight-deals/:id/book`
 - Admin flight deals: `GET|POST /admin/flight-deals`, `PATCH /admin/flight-deals/:id`, `POST /admin/flight-deals/import`, `GET /admin/flight-deals/analytics`
 - Apply `supabase/migrations/20261002140000_flight_deals.sql` for deals, events, `profiles.home_airport`, purchase attribution
+- Affiliate stays and activities (similar / nearby cards under spots): public `GET /listings/nearby?lat&lng&tags&radiusKm&limit`, `POST /listings/events`, `GET /r/listings/:id/book?spot&s` (302, logs a click, adds the tracking id); admin `GET|POST /admin/listings`, `PATCH /admin/listings/:id`, `POST /admin/listings/:id/archive`, `GET /admin/listings/analytics`. Starter listings seed as drafts.
 - Hues ads (one sponsored slide after every 3 hues): public `GET /ads/hues`; admin `GET|POST /admin/hue-ads`, `PATCH /admin/hue-ads/:id`, `POST /admin/hue-ads/:id/archive`. Stock-image ads are seeded on first start.
 - Apply `supabase/migrations/20261203150000_hue_ads.sql` for the `hue_ads` table
 - Trip collaboration (all need a signed-in user; roles are owner, editor, viewer, and an owner can add at most 2 travellers):

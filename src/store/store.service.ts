@@ -8,12 +8,14 @@ import type { ContentMark } from '../marks/marks.types.js';
 import type { ContentPurchase } from '../purchases/purchases.types.js';
 import type { FlightDeal, FlightDealEvent } from '../flight-deals/flight-deals.types.js';
 import type { HueAd } from '../hue-ads/hue-ads.types.js';
+import type { Listing, ListingEvent } from '../listings/listings.types.js';
 import type { CreatorInvite, Profile, WaitlistRequest } from '../people/people.types.js';
 import type { Settings } from './store.types.js';
 import { seedSpotCatalog, type SpotCatalogItem } from '../content/spot-catalog.js';
 import { seedFlightDeals } from './seed-flight-deals.js';
 import { seedGlimpses } from './seed-glimpses.js';
 import { seedHueAds } from './seed-hue-ads.js';
+import { seedListings } from './seed-listings.js';
 
 type StoreFile = {
   settings: Settings;
@@ -29,6 +31,9 @@ type StoreFile = {
   flightDeals: FlightDeal[];
   flightDealEvents: FlightDealEvent[];
   hueAds: HueAd[];
+  listings: Listing[];
+  /** File-store mode only; the database keeps events out of memory. */
+  listingEvents: ListingEvent[];
 };
 
 export const brandLinkDefaults = {
@@ -124,6 +129,88 @@ export class StoreService implements OnModuleInit {
 
   getHueAds(): HueAd[] {
     return structuredClone(this.data.hueAds);
+  }
+
+  getListings(): Listing[] {
+    return structuredClone(this.data.listings);
+  }
+
+  async upsertListing(listing: Listing): Promise<Listing> {
+    await this.ready;
+    const run = this.queue.then(async () => {
+      const index = this.data.listings.findIndex((item) => item.id === listing.id);
+      if (index >= 0) this.data.listings[index] = listing;
+      else this.data.listings.push(listing);
+      if (this.supabase) {
+        const result = await this.supabase.from('listings').upsert(mapListingRow(listing));
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      if (!this.usesDatabase()) await this.persistFile();
+      return listing;
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
+  }
+
+  async recordListingEvents(events: ListingEvent[]): Promise<void> {
+    if (!events.length) return;
+    await this.ready;
+    if (this.usesDatabase() && this.supabase) {
+      const result = await this.supabase.from('listing_events').insert(
+        events.map((event) => ({
+          id: event.id,
+          listing_id: event.listingId,
+          profile_id: event.profileId || null,
+          event_type: event.eventType,
+          spot_id: event.spotId,
+          surface: event.surface,
+          created_at: event.createdAt,
+        })),
+      );
+      if (result.error && !isMissingSchema(result.error.message)) {
+        throw new Error(result.error.message);
+      }
+      return;
+    }
+    const run = this.queue.then(async () => {
+      this.data.listingEvents.push(...events);
+      if (!this.usesDatabase()) await this.persistFile();
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    await run;
+  }
+
+  /** Impression and click totals per listing id. */
+  async getListingEventCounts(): Promise<Map<string, { impressions: number; clicks: number }>> {
+    await this.ready;
+    const counts = new Map<string, { impressions: number; clicks: number }>();
+    const add = (id: string, type: string, n: number) => {
+      const row = counts.get(id) ?? { impressions: 0, clicks: 0 };
+      if (type === 'impression') row.impressions += n;
+      if (type === 'click') row.clicks += n;
+      counts.set(id, row);
+    };
+    if (this.usesDatabase() && this.supabase) {
+      const result = await this.supabase.from('listing_event_counts').select('*');
+      if (result.error) {
+        if (isMissingSchema(result.error.message)) return counts;
+        throw new Error(result.error.message);
+      }
+      for (const row of result.data ?? []) {
+        add(String(row.listing_id), String(row.event_type), Number(row.total));
+      }
+      return counts;
+    }
+    for (const event of this.data.listingEvents) add(event.listingId, event.eventType, 1);
+    return counts;
   }
 
   async upsertHueAd(ad: HueAd): Promise<HueAd> {
@@ -427,6 +514,23 @@ export class StoreService implements OnModuleInit {
     await this.persistSeededFlightDeals(added);
   }
 
+  private async ensureDefaultListings() {
+    const known = new Set(this.data.listings.map((item) => item.externalId).filter(Boolean));
+    const added = seedListings().filter((item) => !known.has(item.externalId));
+    if (!added.length) return;
+    this.data.listings.push(...added);
+    if (this.supabase) {
+      for (const listing of added) {
+        const result = await this.supabase.from('listings').upsert(mapListingRow(listing));
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      return;
+    }
+    if (!this.usesDatabase()) await this.persistFile();
+  }
+
   private async ensureDefaultHueAds() {
     const known = new Set(this.data.hueAds.map((item) => item.externalId).filter(Boolean));
     const added = seedHueAds().filter((ad) => !known.has(ad.externalId));
@@ -520,6 +624,7 @@ export class StoreService implements OnModuleInit {
     }
     await this.ensureDefaultFlightDeals();
     await this.ensureDefaultHueAds();
+    await this.ensureDefaultListings();
     await this.ensureDefaultGlimpses();
   }
 
@@ -543,6 +648,8 @@ export class StoreService implements OnModuleInit {
         flightDeals: parsed.flightDeals ?? [],
         flightDealEvents: parsed.flightDealEvents ?? [],
         hueAds: parsed.hueAds ?? [],
+        listings: parsed.listings ?? [],
+        listingEvents: parsed.listingEvents ?? [],
       };
     } catch (error) {
       const code =
@@ -696,7 +803,7 @@ export class StoreService implements OnModuleInit {
     if ((profiles.data ?? []).length > 0) {
       this.data.profiles = (profiles.data ?? []).map((row) => mapProfile(row as ProfileRow));
     }
-    const [waitlist, invites, glimpses, likes, comments, marks, purchases, flightDeals, flightDealEvents, hueAds] =
+    const [waitlist, invites, glimpses, likes, comments, marks, purchases, flightDeals, flightDealEvents, hueAds, listings] =
       await Promise.all([
       this.supabase.from('waitlist').select('*'),
       this.supabase.from('creator_invites').select('*'),
@@ -708,6 +815,7 @@ export class StoreService implements OnModuleInit {
       this.supabase.from('flight_deals').select('*'),
       this.supabase.from('flight_deal_events').select('*'),
       this.supabase.from('hue_ads').select('*'),
+      this.supabase.from('listings').select('*'),
     ]);
     const requireTable = (result: { error: { message: string } | null }, label: string) => {
       if (!result.error) return;
@@ -757,6 +865,12 @@ export class StoreService implements OnModuleInit {
     }
     if (!hueAds.error) {
       this.data.hueAds = (hueAds.data ?? []).map((row) => mapHueAd(row as HueAdRow));
+    }
+    if (listings.error && !isMissingSchema(listings.error.message)) {
+      throw new Error(`listings: ${listings.error.message}`);
+    }
+    if (!listings.error) {
+      this.data.listings = (listings.data ?? []).map((row) => mapListing(row as ListingRow));
     }
     if (!flightDealEvents.error) {
       this.data.flightDealEvents = (flightDealEvents.data ?? []).map((row) =>
@@ -1201,6 +1315,8 @@ function blankStore(settings: Settings, stories: Story[]): StoreFile {
     flightDeals: [],
     flightDealEvents: [],
     hueAds: [],
+    listings: [],
+    listingEvents: [],
   };
 }
 
@@ -1549,6 +1665,85 @@ type HueAdRow = {
   created_at: string;
   updated_at: string;
 };
+
+type ListingRow = {
+  id: string;
+  kind: Listing['kind'];
+  title: string;
+  summary: string | null;
+  image_url: string | null;
+  partner_name: string | null;
+  city: string | null;
+  country: string | null;
+  lat: number;
+  lng: number;
+  price_inr: number | null;
+  price_unit: Listing['priceUnit'] | null;
+  rating: number | null;
+  review_count: number | null;
+  tags: string[] | null;
+  affiliate_url: string;
+  sub_id_param: string | null;
+  status: Listing['status'];
+  priority: number | null;
+  external_id: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+function mapListing(row: ListingRow): Listing {
+  return {
+    id: row.id,
+    kind: row.kind,
+    title: row.title,
+    summary: row.summary ?? '',
+    imageUrl: row.image_url ?? '',
+    partnerName: row.partner_name ?? 'Partner',
+    city: row.city ?? '',
+    country: row.country ?? '',
+    lat: Number(row.lat),
+    lng: Number(row.lng),
+    priceInr: row.price_inr ?? 0,
+    priceUnit: row.price_unit ?? 'night',
+    rating: Number(row.rating ?? 0),
+    reviewCount: row.review_count ?? 0,
+    tags: row.tags ?? [],
+    affiliateUrl: row.affiliate_url,
+    subIdParam: row.sub_id_param ?? 'sub_id',
+    status: row.status,
+    priority: row.priority ?? 0,
+    externalId: row.external_id ?? '',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function mapListingRow(listing: Listing) {
+  return {
+    id: listing.id,
+    kind: listing.kind,
+    title: listing.title,
+    summary: listing.summary,
+    image_url: listing.imageUrl,
+    partner_name: listing.partnerName,
+    city: listing.city,
+    country: listing.country,
+    lat: listing.lat,
+    lng: listing.lng,
+    price_inr: listing.priceInr,
+    price_unit: listing.priceUnit,
+    rating: listing.rating,
+    review_count: listing.reviewCount,
+    tags: listing.tags,
+    affiliate_url: listing.affiliateUrl,
+    sub_id_param: listing.subIdParam,
+    status: listing.status,
+    priority: listing.priority,
+    external_id: listing.externalId || null,
+    created_at: listing.createdAt,
+    updated_at: listing.updatedAt,
+  };
+}
 
 type DealEventRow = {
   id: string;
