@@ -57,6 +57,8 @@ create or replace view public.listing_event_counts as
 -- Written only by the API with the service key; no direct client access.
 alter table public.listings enable row level security;
 alter table public.listing_events enable row level security;
+revoke all on table public.listings from anon, authenticated;
+revoke all on table public.listing_events from anon, authenticated;
 revoke all on public.listing_event_counts from anon, authenticated;
 
 notify pgrst, 'reload schema';
