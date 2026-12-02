@@ -43,7 +43,7 @@ export class ContentController {
     @Param('slug') slug: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.updateStory(slug, body);
   }
 
@@ -54,7 +54,7 @@ export class ContentController {
     @Param('slug') slug: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.createSpot(slug, body);
   }
 
@@ -66,7 +66,7 @@ export class ContentController {
     @Param('spotId') spotId: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.updateSpot(slug, spotId, body);
   }
 
@@ -100,7 +100,7 @@ export class ContentController {
     @Param('slug') slug: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.createItinerary(slug, body);
   }
 
@@ -112,7 +112,7 @@ export class ContentController {
     @Param('itinerarySlug') itinerarySlug: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.updateItinerary(slug, itinerarySlug, body);
   }
 
@@ -135,7 +135,7 @@ export class ContentController {
     @Param('spotId') spotId: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.setSpotArchived(slug, spotId, archivedFlag(body));
   }
 
@@ -159,7 +159,7 @@ export class ContentController {
     @Param('itinerarySlug') itinerarySlug: string,
     @Body() body: unknown,
   ) {
-    this.admin.requireOwned(request.user, slug);
+    this.admin.requireEditable(request.user, slug);
     return this.admin.setItineraryArchived(slug, itinerarySlug, archivedFlag(body));
   }
 
@@ -197,7 +197,7 @@ export class ContentController {
   @Get('stories/:slug')
   @UseGuards(OptionalUserGuard)
   getStory(@Req() request: MaybeAuthedRequest, @Param('slug') slug: string) {
-    return this.content.getStory(slug, request.user?.id);
+    return this.content.getStory(slug, request.user);
   }
 
   @Get('stories/:slug/itineraries/:itinerarySlug')
@@ -207,7 +207,7 @@ export class ContentController {
     @Param('slug') slug: string,
     @Param('itinerarySlug') itinerarySlug: string,
   ) {
-    return this.content.getItinerary(slug, itinerarySlug, request.user?.id);
+    return this.content.getItinerary(slug, itinerarySlug, request.user);
   }
 
   @Get('destinations')

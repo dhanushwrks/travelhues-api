@@ -21,6 +21,7 @@ Listens on **port 4000** on all interfaces. Copy `.env.example` → `.env` (`ADM
 | People / creators | `src/people/` |
 | Auth | `src/auth/` |
 | Marks, purchases | `src/marks/`, `src/purchases/` |
+| Trip collaboration (travellers, reservations, expenses) | `src/trips/` (`TripsModule` HTTP; `TripAccessModule` shared roles) |
 
 Route list: repo `README.md`.
 

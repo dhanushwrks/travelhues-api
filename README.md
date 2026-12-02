@@ -38,3 +38,11 @@ Content and settings live in Supabase. Apply `supabase/migrations/20260928124017
 - Flight deals: `GET /flight-deals`, `GET /flight-deals/:id`, `POST /flight-deals/:id/events`, `GET /r/flight-deals/:id/book`
 - Admin flight deals: `GET|POST /admin/flight-deals`, `PATCH /admin/flight-deals/:id`, `POST /admin/flight-deals/import`, `GET /admin/flight-deals/analytics`
 - Apply `supabase/migrations/20261002140000_flight_deals.sql` for deals, events, `profiles.home_airport`, purchase attribution
+- Trip collaboration (all need a signed-in user; roles are owner, editor, viewer, and an owner can add at most 2 travellers):
+  - `GET /trips/:slug` (role, travellers, owner)
+  - `POST /trips/:slug/members` (`{username, role}`), `PATCH|DELETE /trips/:slug/members/:userId` (a traveller may remove themselves; blocked while they appear in expenses)
+  - `GET|POST /trips/:slug/reservations`, `PUT|DELETE /trips/:slug/reservations/:id`
+  - `POST /trips/:slug/reservations/:id/attachments` (`{fileName, dataUrl}`, 8 MB), `DELETE .../attachments/:attachmentId`, `GET /trips/:slug/attachments/:attachmentId/link` (returns a signed URL), `GET /trip-files/:id?exp&sig` (signed download)
+  - `GET|POST /trips/:slug/expenses`, `PUT|DELETE /trips/:slug/expenses/:id` (split modes `equal`, `quantity`, `percent`, `amount`; response carries balances and suggested transfers)
+  - `POST /trips/:slug/settlements`, `DELETE /trips/:slug/settlements/:id`
+- Apply `supabase/migrations/20261203120000_trip_collaboration.sql` for the `trip_*` tables. Without it the API falls back to a JSON file (`TRIPS_PATH`, default next to `STORE_PATH`). Optional env: `TRIP_FILES_DIR` (attachment folder, default next to `STORE_PATH`; keep it on persistent disk), `TRIP_FILE_SECRET` (signs download links; falls back to `SUPABASE_SECRET_KEY`, then `ADMIN_TOKEN`)

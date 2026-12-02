@@ -9,6 +9,7 @@ import { MarksModule } from './marks/marks.module.js';
 import { PeopleModule } from './people/people.module.js';
 import { PurchasesModule } from './purchases/purchases.module.js';
 import { FlightDealsModule } from './flight-deals/flight-deals.module.js';
+import { TripsModule } from './trips/trips.module.js';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { FlightDealsModule } from './flight-deals/flight-deals.module.js';
     MarksModule,
     PurchasesModule,
     FlightDealsModule,
+    TripsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

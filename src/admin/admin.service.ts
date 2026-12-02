@@ -19,13 +19,17 @@ import type {
 import type { SpotCatalogItem } from '../content/spot-catalog.js';
 import { isCountryCode } from '../people/countries.js';
 import { StoreService } from '../store/store.service.js';
+import { TripAccessService } from '../trips/trip-access.service.js';
 import type { Settings } from '../store/store.types.js';
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 @Injectable()
 export class AdminService {
-  constructor(private readonly store: StoreService) {}
+  constructor(
+    private readonly store: StoreService,
+    private readonly trips: TripAccessService,
+  ) {}
 
   settings() {
     return this.store.getSettings();
@@ -71,19 +75,42 @@ export class AdminService {
     return this.store.getStories();
   }
 
+  /** Stories the user owns, plus trips friends invited them to. */
   storiesFor(user: { id: string; username: string }) {
+    const invited = new Set(this.trips.invitedSlugs(user));
     return this.store
       .getStories()
-      .filter((story) => !story.deletedAt && this.owns(story, user));
+      .filter((story) => !story.deletedAt && (this.owns(story, user) || invited.has(story.slug)))
+      .map((story) => {
+        const collab = this.trips.collabSummary(story, user);
+        return collab ? { ...story, collab } : story;
+      });
   }
 
   requireOwned(user: { id: string; username: string }, slug: string) {
     const story = this.requireStory(slug);
     if (story.deletedAt) throw new NotFoundException('That story was not found');
     if (!this.owns(story, user)) {
-      throw new ForbiddenException('That story belongs to someone else');
+      throw new ForbiddenException(
+        this.trips.roleFor(story, user)
+          ? 'Only the trip owner can do that'
+          : 'That story belongs to someone else',
+      );
     }
     return story;
+  }
+
+  /** The owner, or an editor invited to the trip. Viewers are refused. */
+  requireEditable(user: { id: string; username: string }, slug: string) {
+    const story = this.requireStory(slug);
+    if (story.deletedAt) throw new NotFoundException('That story was not found');
+    const role = this.trips.roleFor(story, user);
+    if (role === 'owner' || role === 'editor') return story;
+    throw new ForbiddenException(
+      role === 'viewer'
+        ? 'You have view-only access to this trip'
+        : 'That story belongs to someone else',
+    );
   }
 
   story(slug: string) {

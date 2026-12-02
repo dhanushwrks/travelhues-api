@@ -7,11 +7,13 @@ import type { Glimpse, GlimpseComment, GlimpseLike } from '../glimpses/glimpses.
 import type { ContentMark } from '../marks/marks.types.js';
 import type { ContentPurchase } from '../purchases/purchases.types.js';
 import type { FlightDeal, FlightDealEvent } from '../flight-deals/flight-deals.types.js';
+import type { HueAd } from '../hue-ads/hue-ads.types.js';
 import type { CreatorInvite, Profile, WaitlistRequest } from '../people/people.types.js';
 import type { Settings } from './store.types.js';
 import { seedSpotCatalog, type SpotCatalogItem } from '../content/spot-catalog.js';
 import { seedFlightDeals } from './seed-flight-deals.js';
 import { seedGlimpses } from './seed-glimpses.js';
+import { seedHueAds } from './seed-hue-ads.js';
 
 type StoreFile = {
   settings: Settings;
@@ -26,6 +28,7 @@ type StoreFile = {
   contentPurchases: ContentPurchase[];
   flightDeals: FlightDeal[];
   flightDealEvents: FlightDealEvent[];
+  hueAds: HueAd[];
 };
 
 export const brandLinkDefaults = {
@@ -117,6 +120,32 @@ export class StoreService implements OnModuleInit {
 
   getFlightDealEvents(): FlightDealEvent[] {
     return structuredClone(this.data.flightDealEvents);
+  }
+
+  getHueAds(): HueAd[] {
+    return structuredClone(this.data.hueAds);
+  }
+
+  async upsertHueAd(ad: HueAd): Promise<HueAd> {
+    await this.ready;
+    const run = this.queue.then(async () => {
+      const index = this.data.hueAds.findIndex((item) => item.id === ad.id);
+      if (index >= 0) this.data.hueAds[index] = ad;
+      else this.data.hueAds.push(ad);
+      if (this.supabase) {
+        const result = await this.supabase.from('hue_ads').upsert(mapHueAdRow(ad));
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      if (!this.usesDatabase()) await this.persistFile();
+      return ad;
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    return run;
   }
 
   async upsertFlightDeal(deal: FlightDeal): Promise<FlightDeal> {
@@ -279,6 +308,23 @@ export class StoreService implements OnModuleInit {
     await this.persistSeededFlightDeals(added);
   }
 
+  private async ensureDefaultHueAds() {
+    const known = new Set(this.data.hueAds.map((item) => item.externalId).filter(Boolean));
+    const added = seedHueAds().filter((ad) => !known.has(ad.externalId));
+    if (!added.length) return;
+    this.data.hueAds.push(...added);
+    if (this.supabase) {
+      for (const ad of added) {
+        const result = await this.supabase.from('hue_ads').upsert(mapHueAdRow(ad));
+        if (result.error && !isMissingSchema(result.error.message)) {
+          throw new Error(result.error.message);
+        }
+      }
+      return;
+    }
+    if (!this.usesDatabase()) await this.persistFile();
+  }
+
   private async ensureDefaultGlimpses() {
     const desired = seedGlimpses(this.data.stories, this.data.profiles);
     if (!desired.length) return;
@@ -354,6 +400,7 @@ export class StoreService implements OnModuleInit {
       await this.loadFile();
     }
     await this.ensureDefaultFlightDeals();
+    await this.ensureDefaultHueAds();
     await this.ensureDefaultGlimpses();
   }
 
@@ -376,6 +423,7 @@ export class StoreService implements OnModuleInit {
         contentPurchases: parsed.contentPurchases ?? [],
         flightDeals: parsed.flightDeals ?? [],
         flightDealEvents: parsed.flightDealEvents ?? [],
+        hueAds: parsed.hueAds ?? [],
       };
     } catch (error) {
       const code =
@@ -529,7 +577,7 @@ export class StoreService implements OnModuleInit {
     if ((profiles.data ?? []).length > 0) {
       this.data.profiles = (profiles.data ?? []).map((row) => mapProfile(row as ProfileRow));
     }
-    const [waitlist, invites, glimpses, likes, comments, marks, purchases, flightDeals, flightDealEvents] =
+    const [waitlist, invites, glimpses, likes, comments, marks, purchases, flightDeals, flightDealEvents, hueAds] =
       await Promise.all([
       this.supabase.from('waitlist').select('*'),
       this.supabase.from('creator_invites').select('*'),
@@ -540,6 +588,7 @@ export class StoreService implements OnModuleInit {
       this.supabase.from('content_purchases').select('*'),
       this.supabase.from('flight_deals').select('*'),
       this.supabase.from('flight_deal_events').select('*'),
+      this.supabase.from('hue_ads').select('*'),
     ]);
     const requireTable = (result: { error: { message: string } | null }, label: string) => {
       if (!result.error) return;
@@ -583,6 +632,12 @@ export class StoreService implements OnModuleInit {
     }
     if (!flightDeals.error) {
       this.data.flightDeals = (flightDeals.data ?? []).map((row) => mapDeal(row as DealRow));
+    }
+    if (hueAds.error && !isMissingSchema(hueAds.error.message)) {
+      throw new Error(`hue_ads: ${hueAds.error.message}`);
+    }
+    if (!hueAds.error) {
+      this.data.hueAds = (hueAds.data ?? []).map((row) => mapHueAd(row as HueAdRow));
     }
     if (!flightDealEvents.error) {
       this.data.flightDealEvents = (flightDealEvents.data ?? []).map((row) =>
@@ -935,6 +990,7 @@ function blankStore(settings: Settings, stories: Story[]): StoreFile {
     contentPurchases: [],
     flightDeals: [],
     flightDealEvents: [],
+    hueAds: [],
   };
 }
 
@@ -1266,6 +1322,24 @@ type DealRow = {
   updated_at: string;
 };
 
+type HueAdRow = {
+  id: string;
+  partner_name: string;
+  partner_avatar_url: string | null;
+  category: string | null;
+  headline: string;
+  body: string | null;
+  image_url: string | null;
+  video_url: string | null;
+  cta_label: string | null;
+  cta_url: string;
+  status: HueAd['status'];
+  priority: number | null;
+  external_id: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 type DealEventRow = {
   id: string;
   deal_id: string;
@@ -1424,6 +1498,46 @@ function mapDeal(row: DealRow): FlightDeal {
     externalId: row.external_id ?? '',
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+  };
+}
+
+function mapHueAd(row: HueAdRow): HueAd {
+  return {
+    id: row.id,
+    partnerName: row.partner_name,
+    partnerAvatarUrl: row.partner_avatar_url ?? '',
+    category: row.category ?? 'Partner',
+    headline: row.headline,
+    body: row.body ?? '',
+    imageUrl: row.image_url ?? '',
+    videoUrl: row.video_url ?? '',
+    ctaLabel: row.cta_label ?? 'Learn more',
+    ctaUrl: row.cta_url,
+    status: row.status,
+    priority: row.priority ?? 0,
+    externalId: row.external_id ?? '',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function mapHueAdRow(ad: HueAd) {
+  return {
+    id: ad.id,
+    partner_name: ad.partnerName,
+    partner_avatar_url: ad.partnerAvatarUrl,
+    category: ad.category,
+    headline: ad.headline,
+    body: ad.body,
+    image_url: ad.imageUrl,
+    video_url: ad.videoUrl,
+    cta_label: ad.ctaLabel,
+    cta_url: ad.ctaUrl,
+    status: ad.status,
+    priority: ad.priority,
+    external_id: ad.externalId || null,
+    created_at: ad.createdAt,
+    updated_at: ad.updatedAt,
   };
 }
 

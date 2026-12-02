@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { StoreService } from '../store/store.service.js';
+import { TripAccessService } from '../trips/trip-access.service.js';
 import type { PublicSettings } from '../store/store.types.js';
 import type { CreatorProfile, ItineraryDetail, Story } from './content.types.js';
 import {
@@ -14,9 +15,14 @@ import { searchCatalog, type SearchPage } from './search.js';
 import { listCreatorsCatalog, type CreatorsPage } from './creators-list.js';
 import { highlightForStory } from './story-highlight.js';
 
+type Viewer = { id: string; username: string };
+
 @Injectable()
 export class ContentService {
-  constructor(private readonly store: StoreService) {}
+  constructor(
+    private readonly store: StoreService,
+    private readonly trips: TripAccessService,
+  ) {}
 
   getPublicSettings(): PublicSettings {
     const settings = this.store.getSettings();
@@ -30,8 +36,10 @@ export class ContentService {
     return this.publishedStories(viewerId);
   }
 
-  getStory(slug: string, viewerId?: string): Story {
-    const story = this.publishedStories(viewerId).find((item) => item.slug === slug);
+  getStory(slug: string, viewer?: Viewer): Story {
+    const story =
+      this.publishedStories(viewer?.id).find((item) => item.slug === slug) ??
+      this.tripForMember(slug, viewer);
     if (!story) {
       throw new NotFoundException(`Story ${slug} was not found`);
     }
@@ -39,13 +47,21 @@ export class ContentService {
     return { ...story, ...highlight };
   }
 
-  getItinerary(storySlug: string, itinerarySlug: string, viewerId?: string): ItineraryDetail {
-    const story = this.getStory(storySlug, viewerId);
+  getItinerary(storySlug: string, itinerarySlug: string, viewer?: Viewer): ItineraryDetail {
+    const story = this.getStory(storySlug, viewer);
     const itinerary = story.itineraries.find((item) => item.slug === itinerarySlug);
     if (!itinerary) {
       throw new NotFoundException(`Itinerary ${itinerarySlug} was not found on ${storySlug}`);
     }
     return { story, itinerary };
+  }
+
+  /** A personal trip is private, but the owner and the friends on it can open it. */
+  private tripForMember(slug: string, viewer?: Viewer): Story | undefined {
+    if (!viewer) return undefined;
+    const story = this.store.getStories().find((item) => item.slug === slug && !item.deletedAt);
+    if (!story || !this.trips.roleFor(story, viewer)) return undefined;
+    return publicStory(story, { viewerId: story.ownerId });
   }
 
   getCreator(username: string, viewerId?: string): CreatorProfile {
