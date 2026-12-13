@@ -4,6 +4,8 @@ export const socialPlatforms = [
   'facebook',
   'linkedin',
   'website',
+  'tiktok',
+  'x',
 ] as const;
 
 export type SocialPlatform = (typeof socialPlatforms)[number];

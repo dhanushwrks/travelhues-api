@@ -12,6 +12,7 @@ import {
 import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
+import { CommerceStore } from '../commerce/commerce.store.js';
 import { StoreService } from '../store/store.service.js';
 import {
   parseInviteAccount,
@@ -32,6 +33,7 @@ export class PeopleService {
   constructor(
     private readonly store: StoreService,
     private readonly auth: AuthService,
+    private readonly commerce: CommerceStore,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -132,8 +134,17 @@ export class PeopleService {
     const request = invite.waitlistId
       ? this.store.getWaitlist().find((item) => item.id === invite.waitlistId)
       : undefined;
+    const creator = this.commerce.find('prefills', (item) => item.token === token);
     return {
       expiresAt: invite.expiresAt,
+      /** Name, handle and one social link the admin entered with the invite. */
+      creator: creator
+        ? {
+            displayName: creator.displayName,
+            handle: creator.handle,
+            social: creator.socialUrl ? { platform: creator.platform, url: creator.socialUrl } : null,
+          }
+        : null,
       prefill: request
         ? {
             name: request.name,

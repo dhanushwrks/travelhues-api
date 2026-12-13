@@ -19,3 +19,12 @@ Added `listings` module: admin-curated stays and activities from the TravelHues 
 ## [2026-12-13] feature | Own hues and Google Maps proxy
 
 Added `GET /me/glimpses` (creator only) and the `maps` module: `GET /maps/places`, `GET /maps/places/:id` (signed in) and `POST /maps/route` (guests allowed), so the mobile app needs no unrestricted web-service key. Calls use `GOOGLE_MAPS_SERVER_KEY`; per-minute limits are held in memory, keyed by user or, for guests, by the address Caddy forwards. Deployed 2026-12-13.
+
+## [2026-12-13] feature | Creator commerce (v2.0)
+
+Added `commerce` module and migration `20261213120000_creator_commerce.sql` for the v2.0 creator app: creator services with admin-set price bands and a platform-fee setting (15% default), weekly availability with blocks and computed call slots, orders for content and services with mock payments, 100% refunds on creator decline / missed deadline / cancelled call, order messages, recorded payouts, storefront settings, affiliate kits with logged redirects and a per-trip packing list, and reel extraction jobs with worker routes. Existing purchases migrate into `orders`; paid content orders still write `content_purchases`. Invite preview gains the admin prefill (name, handle, one social link); `tiktok` and `x` social links allowed. JSON-file fallback via `COMMERCE_PATH`. Details: [concepts/creator-commerce.md](concepts/creator-commerce.md). Not deployed.
+
+
+## [2026-12-13] feature | Reel draft to story, storefront stats
+
+Added `POST /me/extractions/:id/story`: builds a story, spots and a `from-reels` itinerary from a reviewed `reel_extraction/1.1` draft (`src/commerce/draft-story.ts`), rolling the story back if a spot or itinerary fails. Storefront responses gain `stats {completedOrders, replyHours}`. Migration `20261213120000_creator_commerce.sql` applied to the travelhues Supabase project.

@@ -13,6 +13,7 @@
 | Page | Summary |
 |------|---------|
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Routes and module names |
+| [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs |
 
 ## Reference
 

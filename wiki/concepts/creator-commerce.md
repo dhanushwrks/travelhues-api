@@ -1,0 +1,112 @@
+---
+title: Creator commerce (v2.0)
+tags: [api, commerce, creators, payments, kits, extraction]
+sources: [../../../travelhues-v2-db-api-plan.md]
+updated: 2026-12-13
+---
+
+# Creator commerce (v2.0)
+
+`CommerceModule` (`src/commerce/`). Creators sell services, sell content, share affiliate kits and turn reels into itineraries. Migration: `supabase/migrations/20261213120000_creator_commerce.sql`. Without it (or without Supabase) data lives in `COMMERCE_PATH` (default `commerce.json` next to `STORE_PATH`).
+
+Money is integer **paise** in the database and **rupees** (`…Inr`) in JSON.
+
+## Decisions (13 Dec 2026)
+
+| Topic | Rule |
+|---|---|
+| Payments | **Mock** for now. `POST /payments/mock/:orderId/confirm` stands in for a gateway webhook. Off in production unless `MOCK_PAYMENTS=on`. A real gateway replaces only that step (`markPaid` / `markFailed`). |
+| Platform fee | One setting, `commerce_settings.platform_fee_bps` (default 1500 = 15%). Fixed on each order when it is created. Final number not decided yet. |
+| Price suggestions | Admin-set `price_bands` per service and follower band; `default` band is the fallback. Creators may charge anything. |
+| Kits | Creators paste **their own** affiliate links. TravelHues logs views/clicks; no commission split yet. |
+| Refunds | **100%** when the creator misses the deadline, declines, or cancels a call. Traveler cancellation after payment is not offered yet. |
+| Calls | Creator pastes a meeting link (Google Meet / Teams integration later). |
+
+## Services
+
+Kinds: `dm` (Priority DM), `call` (1:1 video call), `custom_plan` (personalised itinerary), `plan_review`. One row per creator per kind in `creator_services`.
+
+## Order lifecycle
+
+```
+pending_payment ──pay──▶ paid ──accept──▶ in_progress ──deliver──▶ delivered ──(traveler or 3 days)──▶ completed
+      │                   │                    │
+      │ 30 min            └──decline / missed deadline / creator cancels call──▶ refunded (100%)
+      ▼
+   expired (or cancelled by buyer before paying)
+```
+
+- **content**: paid → `completed` at once and written to `content_purchases`, so existing unlock logic keeps working.
+- **dm**: the creator's first message marks it `delivered`. Deadline = service `sla_hours` (default 24).
+- **custom_plan / plan_review**: `deliver` attaches `{storySlug, itinerarySlug}` (required for custom plans).
+- **call**: a `held` booking is made at checkout (30 min), `booked` on payment. Overlaps are refused (DB exclusion constraint + in-memory check). Completed automatically 24 h after the call ends.
+- `OrdersService.sweep()` runs every minute: expires holds, refunds missed deadlines, auto-completes.
+
+## Slots
+
+Weekly hours (`creator_availability.weekly`, `{mon: [{start, end}], …}` in the creator's timezone) minus `availability_blocks`, minus live bookings, capped by the call service's `max_per_day`. Slot length = call duration, step = length + `gap_min`. Slots start at least 2 hours from now and run `horizon_days` ahead (default 21).
+
+## Routes
+
+Public / traveler (signed in unless noted):
+
+| Route | Notes |
+|---|---|
+| `GET /commerce/settings` | Public. Fee percent and provider. |
+| `GET /creators/:username/storefront` | Public. Profile, shelves, stories with itinerary prices, enabled services, published kits, `stats {completedOrders, replyHours}` (median hours from payment to the creator's first message over 90 days; null under 3 orders). Owner also sees drafts and hidden shelves. |
+| `GET /creators/:username/slots?days=` | Public. Open call slots. |
+| `POST /orders` | `{kind:'content', ref:{storySlug,itemKind,itemId}}` or `{kind:'dm'|'call'|'custom_plan'|'plan_review', creator:'username', details}`. Returns `{order, checkout}`. |
+| `POST /payments/mock/:orderId/confirm` | `{outcome:'success'|'failure'}`. Failure keeps the order pending for retry. |
+| `GET /me/orders`, `GET /orders/:id` | Buyer or creator. |
+| `POST /orders/:id/cancel` | Buyer, before paying. |
+| `POST /orders/:id/complete` | Buyer, after delivery. |
+| `GET|POST /orders/:id/messages` | Buyer or creator, once paid. `{body, attachments:[{name,url}]}`. |
+| `GET /kits/:id` | Public. Logs a view. Items carry `buyPath`, never the raw link. |
+| `GET /r/kits/items/:id` | Public. 302 to the creator's affiliate link, logs a click. |
+| `GET|POST /trips/:slug/packing`, `POST /trips/:slug/packing/from-kit/:kitId`, `PATCH|DELETE /trips/:slug/packing/:id` | Trip members; viewers can only tick `have`. "Add all" skips books and items already added. |
+
+Details per kind: dm `{question, tripSlug?}`; call `{startsAt, topic?}` (`startsAt` must be one of the slots); custom_plan / plan_review `{tripSlug?, note?, brief:{destination, startDate, days, travellers, vibe[], budget, bookingHelp[]}}`.
+
+Creator studio (`/me/*`, role `tcc`):
+
+| Route | Notes |
+|---|---|
+| `GET|PATCH /me/creator/settings` | `livesIn` (ISO-2), `timezone`, `onboardingStep`, `coverPreset`, `status` (`live` needs one enabled service, or `paused`). |
+| `GET /me/creator/dashboard` | 7-day stats, needs-you orders, extraction drafts, setup checklist. |
+| `GET /me/services`, `PUT /me/services/:kind` | `{enabled, priceInr (≥49), durationMin (call), slaHours, maxPerDay (call), description}`. Each row includes `youGetInr` and `suggestion`. |
+| `GET /me/pricing/suggestions?kind=` | Suggested range for the creator's follower band. |
+| `GET|PUT /me/availability` | `{timezone, weekly, slotMin, gapMin, horizonDays, maxPerDay}`. Response includes `weeklyCallEstimate` and upcoming blocks. |
+| `POST /me/availability/blocks`, `DELETE /me/availability/blocks/:id` | `{startsAt, endsAt, reason}`; response lists clashing booked orders. |
+| `GET /me/slots` | The creator's own open slots. |
+| `PUT /me/storefront` | `{shelves:[{shelf, hidden, items:[{ref, pinned}]}], coverPreset}`. |
+| `GET /me/creator/orders?kind=&status=` | Comma-separated filters; sorted by due time. |
+| `POST /me/creator/orders/:id/accept|decline|deliver` | decline `{reason}` refunds 100%; deliver `{message?, itinerary?}`. |
+| `PUT /me/creator/orders/:id/meeting-link` | `{meetingUrl}` (https). |
+| `GET /me/creator/earnings` | available / pending / paid-out, last 7 days, by kind, payouts. |
+| `GET|POST /me/kits`, `GET|PATCH|DELETE /me/kits/:id`, `POST /me/kits/:id/publish` | Publish needs `{disclosureAccepted:true}` and one item. Delete archives. |
+| `POST /me/kits/:id/items`, `PATCH|DELETE /me/kits/:id/items/:itemId` | Paste `{url}`; title/image come from the page when not given; store name from the host. `position` reorders. |
+| `GET|POST /me/extractions`, `GET /me/extractions/:id`, `PATCH /me/extractions/:id/draft`, `POST /me/extractions/:id/published`, `DELETE /me/extractions/:id` | 1–5 Instagram/YouTube links; at most 3 running. Either `POST /me/extractions/:id/story` `{title?, slug?, placeIds?}` builds a new story, one spot per kept place with a resolved location (unknown categories fall back to `sightseeing`) and one `from-reels` itinerary from the draft's days, then marks the job published; or build the story yourself and mark it published with `{storySlug, itinerarySlug}`. |
+
+Admin token:
+
+| Route | Notes |
+|---|---|
+| `GET|PUT /admin/commerce/settings` | `{platformFeeBps}`. |
+| `GET|PUT /admin/price-bands` | Replace the list: `[{kind, followerBand, lowInr, highInr}]`. |
+| `PUT /admin/creators/:id/follower-band` | `{followerBand}`. |
+| `PUT /admin/invites/:token/prefill` | `{displayName, handle, platform, socialUrl}`. Shown as `creator` on `GET /invites/:token`. |
+| `POST /admin/payouts/run` | Records one payout per creator for completed, unpaid orders (nothing is sent while mocked). |
+| `POST /internal/extractions/claim`, `POST /internal/extractions/:id/report` | For the travelhues-extractor worker: claim the oldest queued job; report `{status:'running'|'needs_review'|'failed', progress, draft, error}`. |
+
+## Other changes
+
+- Social platforms now include `tiktok` and `x`.
+- `GET /invites/:token` adds `creator: {displayName, handle, social}` from the admin prefill.
+
+## Not done yet
+
+- Real payment gateway, payouts to bank accounts, GST invoices.
+- Traveler cancellation and reschedule rules.
+- The extractor worker calling `/internal/extractions/*` (the routes exist; `travelhues-extractor` still runs as a CLI).
+- Push notifications for new orders, replies and call reminders.
+- travelhues-admin screens for fee, price bands, prefill and payouts.

@@ -3,6 +3,7 @@ import { AdminModule } from './admin/admin.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CommerceModule } from './commerce/commerce.module.js';
 import { ContentModule } from './content/content.module.js';
 import { GlimpsesModule } from './glimpses/glimpses.module.js';
 import { HueAdsModule } from './hue-ads/hue-ads.module.js';
@@ -28,6 +29,7 @@ import { TripsModule } from './trips/trips.module.js';
     HueAdsModule,
     ListingsModule,
     TripsModule,
+    CommerceModule,
   ],
   controllers: [AppController],
   providers: [AppService],
