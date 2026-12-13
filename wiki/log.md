@@ -18,4 +18,4 @@ Added `listings` module: admin-curated stays and activities from the TravelHues 
 
 ## [2026-12-13] feature | Own hues and Google Maps proxy
 
-Added `GET /me/glimpses` (creator only) and the `maps` module: `GET /maps/places`, `GET /maps/places/:id` (signed in) and `POST /maps/route` (guests allowed), so the mobile app needs no unrestricted web-service key. Calls use `GOOGLE_MAPS_SERVER_KEY`; per-minute limits are held in memory, keyed by user or, for guests, by the address Caddy forwards. Not yet deployed.
+Added `GET /me/glimpses` (creator only) and the `maps` module: `GET /maps/places`, `GET /maps/places/:id` (signed in) and `POST /maps/route` (guests allowed), so the mobile app needs no unrestricted web-service key. Calls use `GOOGLE_MAPS_SERVER_KEY`; per-minute limits are held in memory, keyed by user or, for guests, by the address Caddy forwards. Deployed 2026-12-13.
