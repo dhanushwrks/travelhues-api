@@ -50,6 +50,15 @@ export class GlimpsesService {
     return rows.map((glimpse) => this.present(glimpse, viewerId));
   }
 
+  /** Every hue the creator posted, newest first. Not capped or hidden like the public feed. */
+  listMine(user: AuthUser) {
+    return this.store
+      .getGlimpses()
+      .filter((glimpse) => glimpse.creatorId === user.id && !glimpse.deletedAt)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((glimpse) => this.present(glimpse, user.id));
+  }
+
   async create(user: AuthUser, body: unknown) {
     if (user.role !== 'tcc') throw new ForbiddenException('Only a creator can add a short');
     const input = parseGlimpse(body);

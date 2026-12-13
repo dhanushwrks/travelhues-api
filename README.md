@@ -32,6 +32,11 @@ Content and settings live in Supabase. Apply `supabase/migrations/20260928124017
 - `GET /stories/:slug/itineraries/:itinerarySlug`
 - `GET /glimpses?country=&storySlug=&limit=` (optional filters; `streamUrl` for HLS hues)
 - `GET /creators/:username`
+- `GET /me/glimpses` (creator only: all your own hues, newest first)
+- Google Maps proxy, using `GOOGLE_MAPS_SERVER_KEY` (without it these answer 503):
+  - `GET /maps/places?input=&countries=TH,IN` (signed in; cities and regions, returns `[{id, name, detail}]`)
+  - `GET /maps/places/:id` (signed in; returns `{name, country, lat, lng}`)
+  - `POST /maps/route` with `{points: [{lat, lng}], mode}` (guests allowed; 2 to 27 points; `mode` is `walk`, `cycle`, `cab`, `public` or `self_drive`; returns `{path, durationSeconds, distanceM, legs}`, `path` empty when there is no route)
 - `GET /admin/settings` and `PUT /admin/settings`
 - `GET /admin/stories`, `POST /admin/stories`, `GET|PUT|DELETE /admin/stories/:slug`
 - Spot and itinerary writes live under `/admin/stories/:slug/spots` and `/admin/stories/:slug/itineraries`
