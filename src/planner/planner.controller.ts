@@ -1,4 +1,5 @@
-import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Put, Query, Req, Res, StreamableFile, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
 import { CreatorGuard } from './creator.guard.js';
@@ -45,6 +46,54 @@ export class PlannerController {
   @Get('planner/places')
   places(@Query('place') place = '', @Query('q') q = '') {
     return this.planner.places(place, q);
+  }
+
+  /** Visa and entry rules for a destination; the passport defaults to the signed-in traveler's country. */
+  @Get('planner/entry')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  entry(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '', @Query('passport') passport?: string) {
+    return this.planner.entry(destination.trim(), passport?.trim().slice(0, 2), request.user?.id);
+  }
+
+  /** Google places for a day of the plan, biased to that day's stop. */
+  @Get('plans/:id/places')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  planPlaces(@Req() request: AuthedRequest, @Param('id') id: string, @Query('day') day = '1', @Query('q') q = '') {
+    return this.planner.placeSearch(request.user, id, Number.parseInt(day, 10) || 1, q);
+  }
+
+  @Post('plans/:id/items/:itemId/files')
+  @UseGuards(UserGuard)
+  addFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Body() body: unknown) {
+    return this.planner.addFile(request.user, id, itemId, body);
+  }
+
+  @Delete('plans/:id/items/:itemId/files/:fileId')
+  @UseGuards(UserGuard)
+  removeFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Param('fileId') fileId: string) {
+    return this.planner.removeFile(request.user, id, itemId, fileId);
+  }
+
+  @Get('plans/:id/files/:fileId/link')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'no-store')
+  fileLink(@Req() request: AuthedRequest, @Param('id') id: string, @Param('fileId') fileId: string) {
+    return this.planner.fileLink(request.user, id, fileId);
+  }
+
+  /** Opened from the signed link above, so it needs no bearer token. */
+  @Get('plan-files/:id')
+  openFile(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
+    const file = this.planner.openFile(id, exp, sig);
+    response.set({
+      'Content-Type': file.mimeType,
+      'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
+      'Cache-Control': 'private, no-store',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    return new StreamableFile(file.stream);
   }
 
   @Get('me/plans')

@@ -10,6 +10,8 @@ import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-planner-')), 'store.json');
+process.env.TRIP_FILES_DIR = mkdtempSync(join(tmpdir(), 'th-plan-files-'));
+delete process.env.GOOGLE_MAPS_SERVER_KEY;
 delete process.env.SUPABASE_URL;
 delete process.env.SUPABASE_SECRET_KEY;
 
@@ -106,6 +108,70 @@ describe('trip planner over HTTP', () => {
 
     const list = await call('dev', 'GET', '/me/plans');
     expect(list.body).toHaveLength(1);
+  });
+
+  it('plans Thailand with entry rules, Google places and booking files', async () => {
+    const thai = { ...answers, destination: 'Thailand', startDate: '2027-03-10' };
+    const entry = await call('dev', 'GET', '/planner/entry?destination=Thailand');
+    expect(entry.body.passport).toBe('IN');
+    expect(entry.body.maxVisaFreeDays).toBe(30);
+    expect(entry.body.sources.some((s: any) => s.url.includes('tdac.immigration.go.th'))).toBe(true);
+    expect((await call('', 'GET', '/planner/entry?destination=Thailand&passport=GB')).body.specific).toBe(false);
+    expect((await call('', 'GET', '/planner/entry?destination=Kerala')).body.headline).toBe('No visa needed');
+
+    const created = await call('dev', 'POST', '/plans', { answers: thai, mode: 'ai' });
+    expect(created.status).toBe(201);
+    const plan = created.body;
+    expect(plan.entry.headline).toBe('No visa for up to 30 days');
+    const keys = plan.checks.map((c: any) => c.key);
+    expect(keys).toEqual(expect.arrayContaining(['visa', 'passport', 'tdac', 'funds', 'tickets']));
+    const tdac = plan.checks.find((c: any) => c.key === 'tdac');
+    expect(tdac.dueOn).toBe(plan.startDate);
+    expect(tdac.steps.length).toBeGreaterThan(2);
+
+    const ticked = await call('dev', 'PATCH', `/plans/${plan.id}/checks/tdac`, { done: true });
+    expect(ticked.body.checks.find((c: any) => c.key === 'tdac').done).toBe(true);
+    expect((await call('dev', 'PATCH', `/plans/${plan.id}/checks/nope`, { done: true })).status).toBe(404);
+
+    // Without a Google key the search falls back to the built-in list.
+    const search = await call('dev', 'GET', `/plans/${plan.id}/places?day=2&q=wat`);
+    expect(search.status).toBe(200);
+    expect(search.body.place).toBe('Bangkok');
+    expect(search.body.source).toBe('catalog');
+
+    const added = await call('dev', 'POST', `/plans/${plan.id}/items`, {
+      day: 2,
+      kind: 'Sight',
+      title: 'Wat Arun',
+      source: 'search',
+      place: { placeId: 'ChIJabc123', lat: 13.7437, lng: 100.4889, address: 'Bangkok Yai, Bangkok', mapsUrl: 'https://maps.google.com/?cid=1', photoName: 'bad photo' },
+    });
+    const watArun = added.body.days[1].items.find((i: any) => i.title === 'Wat Arun');
+    expect(watArun.place.lat).toBeCloseTo(13.7437);
+    expect(watArun.place.photoName).toBe('');
+
+    // Attach my own ticket to a free item: it becomes my booking.
+    const pdf = `data:application/pdf;base64,${Buffer.from('%PDF-1.4 ticket').toString('base64')}`;
+    expect((await call('dev', 'POST', `/plans/${plan.id}/items/${watArun.id}/files`, { fileName: 'fake.pdf', dataUrl: 'data:application/pdf;base64,aGVsbG8=' })).status).toBe(400);
+    const withFile = await call('dev', 'POST', `/plans/${plan.id}/items/${watArun.id}/files`, { fileName: 'wat-arun.pdf', dataUrl: pdf });
+    expect(withFile.status).toBe(201);
+    const item = withFile.body.days[1].items.find((i: any) => i.id === watArun.id);
+    expect(item.booking).toBe('attached');
+    expect(item.files).toHaveLength(1);
+    const noted = await call('dev', 'PATCH', `/plans/${plan.id}/items/${watArun.id}`, { confirmation: 'TKT-42', note: 'Gate 2' });
+    expect(noted.body.days[1].items.find((i: any) => i.id === watArun.id).note).toBe('Gate 2');
+
+    expect((await call('meera', 'GET', `/plans/${plan.id}/files/${item.files[0].id}/link`)).status).toBe(403);
+    const link = await call('dev', 'GET', `/plans/${plan.id}/files/${item.files[0].id}/link`);
+    const opened = await fetch(`${base}${link.body.url}`);
+    expect(opened.status).toBe(200);
+    expect(opened.headers.get('content-type')).toBe('application/pdf');
+    expect((await fetch(`${base}${link.body.url.replace(/sig=.*/, 'sig=x')}`)).status).toBe(404);
+
+    const removed = await call('dev', 'DELETE', `/plans/${plan.id}/items/${watArun.id}/files/${item.files[0].id}`);
+    expect(removed.body.days[1].items.find((i: any) => i.id === watArun.id).files).toHaveLength(0);
+    expect((await fetch(`${base}${link.body.url}`)).status).toBe(404);
+    expect((await call('dev', 'DELETE', `/plans/${plan.id}`)).status).toBe(200);
   });
 
   it('lets a creator build a trip that travelers unlock and plan from', async () => {

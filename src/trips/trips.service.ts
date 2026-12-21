@@ -1,3 +1,4 @@
+import { decodeUpload, maxUploadBytes } from '../http/uploads.js';
 import {
   createHmac,
   randomBytes,
@@ -45,22 +46,10 @@ import {
 
 type Actor = { id: string; username: string };
 
-export const maxAttachmentBytes = 8_000_000;
+export const maxAttachmentBytes = maxUploadBytes;
 const maxAttachmentsPerReservation = 8;
 const linkSeconds = 600;
 
-const attachmentTypes: Record<string, { ext: string; matches: (bytes: Buffer) => boolean }> = {
-  'application/pdf': { ext: 'pdf', matches: (b) => b.subarray(0, 4).toString('latin1') === '%PDF' },
-  'image/jpeg': { ext: 'jpg', matches: (b) => b[0] === 0xff && b[1] === 0xd8 },
-  'image/png': { ext: 'png', matches: (b) => b.subarray(1, 4).toString('latin1') === 'PNG' },
-  'image/webp': {
-    ext: 'webp',
-    matches: (b) =>
-      b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP',
-  },
-  'image/heic': { ext: 'heic', matches: (b) => b.subarray(4, 8).toString('latin1') === 'ftyp' },
-};
-attachmentTypes['image/heif'] = { ...attachmentTypes['image/heic'], ext: 'heif' };
 
 @Injectable()
 export class TripsService {
@@ -390,21 +379,8 @@ export class TripsService {
   private async writeAttachment(slug: string, reservationId: string, body: unknown, userId: string) {
     const input = record(body, 'Attachment');
     const id = randomUUID();
-    const matched = /^data:([a-z0-9.+/-]+);base64,([a-z0-9+/=\s]+)$/i.exec(
-      typeof input.dataUrl === 'string' ? input.dataUrl : '',
-    );
-    if (!matched) throw new BadRequestException('Attach a PDF or a picture');
-    const mimeType = matched[1].toLowerCase();
-    const kind = attachmentTypes[mimeType];
-    if (!kind) throw new BadRequestException('Files must be a PDF, JPEG, PNG, WebP, or HEIC');
-    const bytes = Buffer.from(matched[2], 'base64');
-    if (bytes.length === 0) throw new BadRequestException('That file is empty');
-    if (bytes.length > maxAttachmentBytes) {
-      throw new BadRequestException('Files must be under 8 MB');
-    }
-    if (!kind.matches(bytes)) {
-      throw new BadRequestException('That file does not look like a real ' + kind.ext.toUpperCase());
-    }
+    const { mimeType, ext, bytes } = decodeUpload(input.dataUrl);
+    const kind = { ext };
     const row: TripAttachment = {
       id,
       storySlug: slug,

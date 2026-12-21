@@ -121,6 +121,9 @@ export type BuildInput = {
   now?: string;
 };
 
+export type PlaceFields = Pick<PlanItem, 'placeId' | 'lat' | 'lng' | 'address' | 'mapsUrl' | 'photoName'>;
+export const noPlace: PlaceFields = { placeId: '', lat: null, lng: null, address: '', mapsUrl: '', photoName: '' };
+
 export type BuiltPlan = { plan: TripPlan; stops: PlanStop[]; items: PlanItem[]; checks: PlanCheck[] };
 
 function presetStops(destination: Destination, template?: TripTemplate | null) {
@@ -183,9 +186,13 @@ export function buildPlan(input: BuildInput): BuiltPlan {
 
   const days = daysFromStops(stops, startDate);
   const items: PlanItem[] = [];
-  const add = (day: number, item: Omit<PlanItem, 'id' | 'planId' | 'day' | 'position' | 'createdAt' | 'partner' | 'confirmation'> & Partial<Pick<PlanItem, 'partner'>>) => {
+  const add = (
+    day: number,
+    item: Omit<PlanItem, 'id' | 'planId' | 'day' | 'position' | 'createdAt' | 'partner' | 'confirmation' | keyof PlaceFields | 'note'> &
+      Partial<Pick<PlanItem, 'partner'>>,
+  ) => {
     const position = items.filter((row) => row.day === day).length;
-    items.push({ id: randomUUID(), planId, day, position, createdAt: now, partner: '', confirmation: '', ...item });
+    items.push({ id: randomUUID(), planId, day, position, createdAt: now, partner: '', confirmation: '', note: '', ...noPlace, ...item });
   };
   const flightState = input.flights ?? 'to_book';
   const attached = new Set(input.attachedStays ?? []);
@@ -268,19 +275,8 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     }
   }
 
-  const checks: PlanCheck[] = [
-    [`${name} visa and entry`, 'What Indian passports need, and by when', true],
-    ['Travel insurance', `Compare 3 partners for ${people}`, false],
-    ['Forex and SIM', 'Travel card and an eSIM', false],
-  ].map(([title, sub, urgent], position) => ({
-    id: randomUUID(),
-    planId,
-    position,
-    title: title as string,
-    sub: sub as string,
-    urgent: urgent as boolean,
-    done: false,
-  }));
+  // The before-you-go list is built from entry-rules.ts when the plan is read.
+  const checks: PlanCheck[] = [];
 
   return { plan, stops, items, checks };
 }

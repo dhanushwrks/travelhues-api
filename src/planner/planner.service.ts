@@ -1,12 +1,19 @@
 import { randomUUID } from 'node:crypto';
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { createReadStream, existsSync } from 'node:fs';
+import { mkdir, unlink, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { cleanFileName, decodeUpload, fileSignatureOk, filesDir, signFile } from '../http/uploads.js';
+import { RateLimit } from '../maps/rate-limit.js';
+import { PlacesSearch } from '../reels/places-search.js';
+import { destinationCountry, entryGuide, planChecks } from './entry-rules.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, dayLabel, daysFromStops, draftPreview } from './plan-builder.js';
 import { destinations, offersFor, quotesFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { parseAnswers, parseCreatePlan, parseItemPatch, parseNewItem, parseNights } from './planner.parse.js';
 import { PlannerStore } from './planner.store.js';
-import { rupeesOf, type PlanItem, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
+import { rupeesOf, type PlanFile, type PlanItem, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
 
 /** Unlocks, deposits and boosts are mock payments: off in production unless MOCK_PAYMENTS=on, as for commerce orders. */
 export function requireMockPayments() {
@@ -17,13 +24,33 @@ export function requireMockPayments() {
 
 type Actor = { id: string };
 
+const maxFilesPerItem = 8;
+const fileLinkSeconds = 600;
+
 /** Traveler side: catalog, trip templates, plans, days, bookings and checks. */
 @Injectable()
 export class PlannerService {
   constructor(
     private readonly planner: PlannerStore,
     private readonly store: StoreService,
+    private readonly google: PlacesSearch,
+    private readonly limit: RateLimit,
   ) {}
+
+  private readonly logger = new Logger(PlannerService.name);
+
+  /** Passport used for entry rules: the profile's country, Indian when unset (the app launches in India). */
+  private passportOf(userId?: string) {
+    const profile = userId ? this.store.getProfiles().find((row) => row.id === userId) : undefined;
+    return { passport: (profile?.country || 'IN').toUpperCase(), assumed: !profile?.country };
+  }
+
+  entry(destination: string, passport: string | undefined, userId?: string) {
+    const own = this.passportOf(userId);
+    const guide = entryGuide(destination, passport || own.passport);
+    if (!guide) throw new NotFoundException('We do not have entry rules for that place yet');
+    return { ...guide, passportAssumed: !passport && own.assumed };
+  }
 
   // ── Catalog ───────────────────────────────────────────────────────────────
 
@@ -168,7 +195,52 @@ export class PlannerService {
     return draftPreview(parseAnswers(record.answers), parseNights(record.nights));
   }
 
+  /**
+   * Google places for one day of a plan, biased to that day's stop. Falls
+   * back to the built-in list when Google is not set up or does not answer.
+   */
+  async placeSearch(user: Actor, id: string, dayNumber: number, q: string) {
+    const plan = this.own(user, id);
+    const query = q.trim().slice(0, 120);
+    const day = daysFromStops(this.stopsOf(id), plan.startDate).find((d) => d.n === dayNumber) ?? daysFromStops(this.stopsOf(id), plan.startDate)[0];
+    const place = day?.place ?? plan.destination;
+    const country = destinationCountry[plan.destination] ?? '';
+    if (!query) return { place, source: 'catalog', results: this.catalogPlaces(place, '') };
+    this.limit.take(`plan-places:${user.id}`, 60);
+    try {
+      const near = await this.google.center(place, country);
+      const found = await this.google.search(query, country, near, 8);
+      return {
+        place,
+        source: 'google',
+        results: found.map((row) => ({
+          placeId: row.googlePlaceId,
+          name: row.name,
+          address: row.address,
+          lat: row.lat,
+          lng: row.lng,
+          rating: row.rating,
+          ratingCount: row.ratingCount,
+          mapsUrl: row.mapsUrl,
+          photoName: row.photoName,
+          kind: kindFor(row.types),
+        })),
+      };
+    } catch (error) {
+      this.logger.warn(`Place search fell back to the built-in list: ${(error as Error).message}`);
+      return { place, source: 'catalog', results: this.catalogPlaces(place, query) };
+    }
+  }
+
+  private catalogPlaces(place: string, q: string) {
+    return this.places_(place, q).map((row) => ({ placeId: '', name: row.name, address: row.sub, lat: null, lng: null, rating: null, ratingCount: null, mapsUrl: '', photoName: '', kind: row.kind }));
+  }
+
   places(place: string, q: string) {
+    return this.places_(place, q);
+  }
+
+  private places_(place: string, q: string) {
     const query = q.trim().toLowerCase();
     return spotsFor(place).filter((row) => !query || row.name.toLowerCase().includes(query));
   }
@@ -294,10 +366,29 @@ export class PlannerService {
         last: day.last,
         items: items.filter((row) => row.day === day.n).map((row) => this.itemView(row)),
       })),
-      checks: this.planner
-        .filter('checks', (row) => row.planId === id)
-        .sort((a, b) => a.position - b.position)
-        .map((row) => ({ id: row.id, title: row.title, sub: row.sub, urgent: row.urgent, done: row.done })),
+      ...this.beforeYouGo(plan, stops.reduce((a, b) => a + b.nights, 0)),
+    };
+  }
+
+  private beforeYouGo(plan: TripPlan, nights: number) {
+    const { passport, assumed } = this.passportOf(plan.ownerId);
+    const guide = entryGuide(plan.destination, passport);
+    const done = new Set(this.planner.filter('checks', (row) => row.planId === plan.id && row.done && !!row.key).map((row) => row.key));
+    return {
+      entry: guide
+        ? {
+            country: guide.country,
+            countryName: guide.countryName,
+            passport: guide.passport,
+            passportAssumed: assumed,
+            headline: guide.headline,
+            summary: guide.summary,
+            specific: guide.specific,
+            checkedOn: guide.checkedOn,
+            sources: guide.sources,
+          }
+        : null,
+      checks: planChecks(guide, plan.startDate, nights, done),
     };
   }
 
@@ -314,11 +405,22 @@ export class PlannerService {
       partner: row.partner,
       confirmation: row.confirmation,
       source: row.source,
+      note: row.note ?? '',
+      place: row.placeId
+        ? { placeId: row.placeId, lat: row.lat, lng: row.lng, address: row.address, mapsUrl: row.mapsUrl, photoName: row.photoName }
+        : null,
+      files: this.planner
+        .filter('files', (file) => file.itemId === row.id)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+        .map(fileView),
     };
   }
 
   async remove(user: Actor, id: string) {
     this.own(user, id);
+    const files = this.planner.filter('files', (row) => row.planId === id);
+    await this.planner.remove('files', (row) => row.planId === id);
+    await Promise.all(files.map((row) => this.deleteFile(row)));
     await this.planner.remove('items', (row) => row.planId === id);
     await this.planner.remove('stops', (row) => row.planId === id);
     await this.planner.remove('checks', (row) => row.planId === id);
@@ -384,6 +486,13 @@ export class PlannerService {
       confirmation: '',
       source: input.source,
       ref: '',
+      placeId: input.placeId,
+      lat: input.lat,
+      lng: input.lng,
+      address: input.address,
+      mapsUrl: input.mapsUrl,
+      photoName: input.photoName,
+      note: '',
       createdAt: new Date().toISOString(),
     });
     return this.view(user, id);
@@ -399,7 +508,8 @@ export class PlannerService {
     const plan = this.own(user, id);
     const row = this.item(id, itemId);
     const patch = parseItemPatch(body);
-    if (patch.booking && row.booking === 'none') throw new BadRequestException('There is nothing to book for this item');
+    // Anything can carry the traveler's own booking; partner bookings need a price.
+    if (patch.booking && patch.booking !== 'attached' && row.booking === 'none') throw new BadRequestException('There is nothing to book for this item');
     if (patch.day !== undefined) {
       const days = daysFromStops(this.stopsOf(id), plan.startDate).length;
       if (patch.day > days) throw new BadRequestException(`This trip has ${days} days`);
@@ -411,6 +521,7 @@ export class PlannerService {
       booking: patch.booking ?? row.booking,
       partner: patch.partner ?? row.partner,
       confirmation: patch.confirmation ?? row.confirmation,
+      note: patch.note ?? row.note ?? '',
     };
     await this.planner.put('items', next);
     // Outbound and home flights are one ticket: booking one books both.
@@ -425,6 +536,9 @@ export class PlannerService {
     this.own(user, id);
     const row = this.item(id, itemId);
     if (row.ref) throw new BadRequestException('Change stays and flights from the stays step instead');
+    const files = this.planner.filter('files', (file) => file.itemId === itemId);
+    await this.planner.remove('files', (file) => file.itemId === itemId);
+    await Promise.all(files.map((file) => this.deleteFile(file)));
     await this.planner.remove('items', (item) => item.id === itemId);
     return this.view(user, id);
   }
@@ -463,13 +577,109 @@ export class PlannerService {
     };
   }
 
-  async setCheck(user: Actor, id: string, checkId: string, body: unknown) {
-    this.own(user, id);
-    const row = this.planner.find('checks', (item) => item.planId === id && item.id === checkId);
-    if (!row) throw new NotFoundException('That check was not found');
+  /** Ticks a before-you-go rule (by key, e.g. `tdac`). */
+  async setCheck(user: Actor, id: string, key: string, body: unknown) {
+    const plan = this.own(user, id);
     const done = (body as { done?: unknown } | null)?.done;
     if (typeof done !== 'boolean') throw new BadRequestException('Done must be true or false');
-    await this.planner.put('checks', { ...row, done });
+    const guide = entryGuide(plan.destination, this.passportOf(plan.ownerId).passport);
+    const rule = guide?.rules.find((row) => row.key === key);
+    if (!rule) throw new NotFoundException('That check was not found');
+    const row = this.planner.find('checks', (item) => item.planId === id && item.key === key);
+    await this.planner.put('checks', {
+      id: row?.id ?? randomUUID(),
+      planId: id,
+      key,
+      position: guide!.rules.indexOf(rule),
+      title: rule.title,
+      sub: rule.sub,
+      urgent: rule.urgent,
+      done,
+    });
     return this.view(user, id);
   }
+
+  // ── Booking files ─────────────────────────────────────────────────────────
+
+  async addFile(user: Actor, id: string, itemId: string, body: unknown) {
+    this.own(user, id);
+    const item = this.item(id, itemId);
+    const input = (body ?? {}) as { fileName?: unknown; dataUrl?: unknown };
+    if (this.planner.filter('files', (row) => row.itemId === itemId).length >= maxFilesPerItem) {
+      throw new ConflictException(`Up to ${maxFilesPerItem} files per booking`);
+    }
+    const { mimeType, ext, bytes } = decodeUpload(input.dataUrl);
+    const fileId = randomUUID();
+    const row: PlanFile = {
+      id: fileId,
+      planId: id,
+      itemId,
+      fileName: cleanFileName(typeof input.fileName === 'string' ? input.fileName : '', ext),
+      mimeType,
+      sizeBytes: bytes.length,
+      storageName: `${fileId}.${ext}`,
+      uploadedBy: user.id,
+      createdAt: new Date().toISOString(),
+    };
+    const path = this.filePath(row);
+    await mkdir(join(filesDir(), 'plans'), { recursive: true });
+    await writeFile(path, bytes);
+    try {
+      await this.planner.put('files', row);
+      // A file on an item means the traveler holds the booking.
+      if (item.booking === 'none' || item.booking === 'to_book') await this.planner.put('items', { ...item, booking: 'attached' });
+    } catch (error) {
+      await this.deleteFile(row);
+      throw error;
+    }
+    return this.view(user, id);
+  }
+
+  async removeFile(user: Actor, id: string, itemId: string, fileId: string) {
+    this.own(user, id);
+    const row = this.planner.find('files', (file) => file.id === fileId && file.planId === id && file.itemId === itemId);
+    if (!row) throw new NotFoundException('That file was not found');
+    await this.planner.remove('files', (file) => file.id === fileId);
+    await this.deleteFile(row);
+    return this.view(user, id);
+  }
+
+  /** A short-lived link, so the phone can open the file in a viewer without a token. */
+  fileLink(user: Actor, id: string, fileId: string) {
+    this.own(user, id);
+    const row = this.planner.find('files', (file) => file.id === fileId && file.planId === id);
+    if (!row) throw new NotFoundException('That file was not found');
+    const expires = Math.floor(Date.now() / 1000) + fileLinkSeconds;
+    return { url: `/plan-files/${row.id}?exp=${expires}&sig=${signFile(`plan:${row.id}`, expires)}`, expiresAt: new Date(expires * 1000).toISOString() };
+  }
+
+  openFile(fileId: string, exp: string, sig: string) {
+    const row = this.planner.find('files', (file) => file.id === fileId);
+    if (!row || !fileSignatureOk(`plan:${fileId}`, exp, sig)) throw new NotFoundException('That link has expired');
+    const path = this.filePath(row);
+    if (!existsSync(path)) throw new NotFoundException('That file was not found');
+    return { stream: createReadStream(path), mimeType: row.mimeType, fileName: row.fileName };
+  }
+
+  private filePath(row: PlanFile) {
+    return join(filesDir(), 'plans', row.storageName);
+  }
+
+  private async deleteFile(row: PlanFile) {
+    await unlink(this.filePath(row)).catch(() => undefined);
+  }
+}
+
+function fileView(row: PlanFile) {
+  return { id: row.id, fileName: row.fileName, mimeType: row.mimeType, sizeBytes: row.sizeBytes, createdAt: row.createdAt };
+}
+
+/** Maps Google place types to the planner's kinds. */
+function kindFor(types: string[]): PlanItem['kind'] {
+  const has = (...names: string[]) => names.some((name) => types.includes(name));
+  if (has('lodging', 'hotel', 'resort_hotel', 'hostel', 'guest_house')) return 'Stay';
+  if (has('restaurant', 'cafe', 'bar', 'food', 'bakery', 'meal_takeaway', 'night_club')) return 'Food';
+  if (has('airport', 'train_station', 'transit_station', 'bus_station', 'ferry_terminal')) return 'Commute';
+  if (has('spa', 'amusement_park', 'aquarium', 'zoo', 'gym', 'travel_agency')) return 'Activity';
+  return 'Sight';
 }

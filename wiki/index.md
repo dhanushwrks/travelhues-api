@@ -15,6 +15,7 @@
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Routes and module names |
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved from reels: Supadata transcript → Gemini day-wise places → Google Places, saved per user by country |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs |
+| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination and passport (Thailand for Indian passports), the before-you-go list |
 | [concepts/trip-planner.md](concepts/trip-planner.md) | Five-question trip plans (creator / AI / self), bookable items with sample partner offers, creator studio: templates, group trips, products, brand offers, storefront layout |
 
 ## Reference

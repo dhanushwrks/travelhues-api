@@ -128,12 +128,36 @@ export type PlanItem = {
   confirmation: string;
   source: 'plan' | 'search' | 'reel' | 'partner' | 'note' | 'ai' | 'template';
   ref: string;
+  /** Google place, when the item came from a place search. */
+  placeId: string;
+  lat: number | null;
+  lng: number | null;
+  address: string;
+  mapsUrl: string;
+  photoName: string;
+  /** The traveler's own booking notes (seat, room, pickup time). */
+  note: string;
+  createdAt: string;
+};
+
+/** A ticket, voucher or confirmation attached to a plan item. Stored under TRIP_FILES_DIR/plans. */
+export type PlanFile = {
+  id: string;
+  planId: string;
+  itemId: string;
+  fileName: string;
+  mimeType: string;
+  sizeBytes: number;
+  storageName: string;
+  uploadedBy: string;
   createdAt: string;
 };
 
 export type PlanCheck = {
   id: string;
   planId: string;
+  /** Rule key from entry-rules.ts; the list itself is built from the rules. */
+  key: string;
   position: number;
   title: string;
   sub: string;
@@ -216,6 +240,7 @@ export type PlannerData = {
   stops: PlanStop[];
   items: PlanItem[];
   checks: PlanCheck[];
+  files: PlanFile[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];

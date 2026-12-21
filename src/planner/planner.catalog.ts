@@ -22,6 +22,12 @@ const stop = (place: string, nights: number, stay: string, nightly: number): Des
 
 export const destinations: Destination[] = [
   {
+    name: 'Thailand',
+    cover: 'bangkok',
+    airports: ['BKK', 'KBV'],
+    stops: [stop('Bangkok', 2, 'Riverside hotel', 4900), stop('Krabi', 3, 'Ao Nang beach stay', 5200), stop('Phi Phi', 2, 'Phi Phi bungalow', 5600)],
+  },
+  {
     name: 'Vietnam',
     cover: 'halong',
     airports: ['HAN', 'DAD'],
@@ -38,12 +44,6 @@ export const destinations: Destination[] = [
     cover: 'bali',
     airports: ['DPS', 'DPS'],
     stops: [stop('Ubud', 3, 'Jungle villa', 4200), stop('Sidemen', 2, 'Rice field cottage', 3100), stop('Amed', 2, 'Beach bungalow', 2600)],
-  },
-  {
-    name: 'Thailand',
-    cover: 'bangkok',
-    airports: ['BKK', 'KBV'],
-    stops: [stop('Bangkok', 2, 'Riverside hotel', 4900), stop('Krabi', 3, 'Ao Nang beach stay', 5200), stop('Phi Phi', 2, 'Phi Phi bungalow', 5600)],
   },
   {
     name: 'Andaman',
@@ -79,15 +79,21 @@ export function destinationFor(name: string): Destination {
 
 /** Sample places per stop: [name, sub, kind]. Real search goes through /maps. */
 const spots: Record<string, [string, string, ItemKind][]> = {
-  Krabi: [['Tiger Cave Temple', 'Temple, 1,260 steps · ★ 4.7', 'Sight'], ['Ao Nang night market', 'Street food · ★ 4.5', 'Food'], ['Emerald Pool and hot springs', 'Nature · ★ 4.6', 'Sight'], ['Railay viewpoint', 'Short climb · ★ 4.8', 'Sight']],
-  Bangkok: [['Wat Pho and the reclining Buddha', 'Temple · ★ 4.8', 'Sight'], ['Chinatown street food', 'Food street · ★ 4.7', 'Food'], ['Chao Phraya river boat', 'Boat · ★ 4.6', 'Sight'], ['Rooftop at sunset', 'Bar · ★ 4.5', 'Food']],
-  'Phi Phi': [['Phi Phi viewpoint', 'Hike, 30 min · ★ 4.7', 'Sight'], ['Loh Dalum beach', 'Beach · ★ 4.6', 'Sight'], ['Seafood on the pier', 'Food · ★ 4.4', 'Food'], ['Long Beach snorkel', 'Beach · ★ 4.6', 'Sight']],
-  Seoul: [['Gyeongbokgung palace', 'Palace · ★ 4.7', 'Sight'], ['Gwangjang Market', 'Street food · ★ 4.6', 'Food'], ['Bukchon Hanok Village', 'Old lanes · ★ 4.5', 'Sight'], ['Ikseon-dong tea house', 'Tea · ★ 4.6', 'Food']],
-  Gyeongju: [['Daereungwon tombs', 'History · ★ 4.6', 'Sight'], ['Bomun Lake blossoms', 'Walk · ★ 4.7', 'Sight'], ['Hwangnidan-gil cafés', 'Cafés · ★ 4.5', 'Food'], ['Donggung Palace at night', 'Palace · ★ 4.7', 'Sight']],
-  Busan: [['Gamcheon Culture Village', 'Hillside lanes · ★ 4.5', 'Sight'], ['Jagalchi Fish Market', 'Seafood · ★ 4.5', 'Food'], ['Gwangalli beach at night', 'Beach · ★ 4.7', 'Sight'], ['Haeundae Blueline Park', 'Coast · ★ 4.6', 'Sight']],
-  Hanoi: [['Hoan Kiem lake at dawn', 'Walk · ★ 4.7', 'Sight'], ['Old quarter food walk', 'Street food · ★ 4.8', 'Food'], ['Temple of Literature', 'History · ★ 4.6', 'Sight'], ['Egg coffee café', 'Coffee · ★ 4.6', 'Food']],
-  'Ha Long Bay': [['Sung Sot cave', 'Cave · ★ 4.6', 'Sight'], ['Kayak at Luon cave', 'Kayak · ★ 4.7', 'Sight'], ['Ti Top island view', 'Climb · ★ 4.5', 'Sight'], ['Sunset on the deck', 'Cruise · ★ 4.8', 'Food']],
-  'Hoi An': [['Ancient town lantern walk', 'Walk · ★ 4.8', 'Sight'], ['Banh mi at the market', 'Street food · ★ 4.7', 'Food'], ['An Bang beach', 'Beach · ★ 4.5', 'Sight'], ['Basket boat in the coconut forest', 'Boat · ★ 4.6', 'Sight']],
+  'Chiang Mai': [['Wat Phra That Doi Suthep', 'Temple on the mountain', 'Sight'], ['Sunday Walking Street', 'Night market, Sundays', 'Food'], ['Wat Chedi Luang', 'Old city temple', 'Sight'], ['Khao soi lunch in Nimman', 'Northern curry noodles', 'Food']],
+  Pai: [['Pai Canyon at sunset', 'Short walk on the ridges', 'Sight'], ['Pai walking street', 'Night market', 'Food'], ['Mo Paeng waterfall', 'Waterfall', 'Sight'], ['Land Split farm stall', 'Farm snacks', 'Food']],
+  Phuket: [['Phuket old town', 'Sino-Portuguese shophouses', 'Sight'], ['Big Buddha', 'Hilltop viewpoint', 'Sight'], ['Kata Noi beach', 'Beach', 'Sight'], ['Sunday Lard Yai market', 'Night market, Sundays', 'Food']],
+  'Koh Samui': [['Big Buddha temple', 'Temple', 'Sight'], ['Fisherman\'s Village Friday market', 'Night market, Fridays', 'Food'], ['Lamai beach', 'Beach', 'Sight'], ['Ang Thong marine park', 'Day trip by boat', 'Sight']],
+  'Koh Lanta': [['Lanta old town', 'Stilt houses on the water', 'Sight'], ['Long Beach sunset', 'Beach', 'Sight'], ['Mu Ko Lanta national park', 'Lighthouse walk', 'Sight'], ['Seafood in Saladan', 'Seafood', 'Food']],
+  Ayutthaya: [['Wat Mahathat', 'Buddha head in the tree roots', 'Sight'], ['Wat Chaiwatthanaram', 'Riverside ruins', 'Sight'], ['Boat noodles by the river', 'Noodles', 'Food'], ['Ayutthaya night market', 'Night market', 'Food']],
+  Krabi: [['Tiger Cave Temple', 'Temple, 1,260 steps', 'Sight'], ['Ao Nang night market', 'Street food', 'Food'], ['Emerald Pool and hot springs', 'Nature', 'Sight'], ['Railay viewpoint', 'Short climb', 'Sight']],
+  Bangkok: [['Wat Pho and the reclining Buddha', 'Temple', 'Sight'], ['Chinatown street food', 'Food street', 'Food'], ['Chao Phraya river boat', 'Boat', 'Sight'], ['Rooftop at sunset', 'Bar', 'Food']],
+  'Phi Phi': [['Phi Phi viewpoint', 'Hike, 30 min', 'Sight'], ['Loh Dalum beach', 'Beach', 'Sight'], ['Seafood on the pier', 'Food', 'Food'], ['Long Beach snorkel', 'Beach', 'Sight']],
+  Seoul: [['Gyeongbokgung palace', 'Palace', 'Sight'], ['Gwangjang Market', 'Street food', 'Food'], ['Bukchon Hanok Village', 'Old lanes', 'Sight'], ['Ikseon-dong tea house', 'Tea', 'Food']],
+  Gyeongju: [['Daereungwon tombs', 'History', 'Sight'], ['Bomun Lake blossoms', 'Walk', 'Sight'], ['Hwangnidan-gil cafés', 'Cafés', 'Food'], ['Donggung Palace at night', 'Palace', 'Sight']],
+  Busan: [['Gamcheon Culture Village', 'Hillside lanes', 'Sight'], ['Jagalchi Fish Market', 'Seafood', 'Food'], ['Gwangalli beach at night', 'Beach', 'Sight'], ['Haeundae Blueline Park', 'Coast', 'Sight']],
+  Hanoi: [['Hoan Kiem lake at dawn', 'Walk', 'Sight'], ['Old quarter food walk', 'Street food', 'Food'], ['Temple of Literature', 'History', 'Sight'], ['Egg coffee café', 'Coffee', 'Food']],
+  'Ha Long Bay': [['Sung Sot cave', 'Cave', 'Sight'], ['Kayak at Luon cave', 'Kayak', 'Sight'], ['Ti Top island view', 'Climb', 'Sight'], ['Sunset on the deck', 'Cruise', 'Food']],
+  'Hoi An': [['Ancient town lantern walk', 'Walk', 'Sight'], ['Banh mi at the market', 'Street food', 'Food'], ['An Bang beach', 'Beach', 'Sight'], ['Basket boat in the coconut forest', 'Boat', 'Sight']],
 };
 
 const activities: Record<string, string> = {
@@ -95,6 +101,12 @@ const activities: Record<string, string> = {
   Gyeongju: 'Bulguksa and Seokguram half day',
   Busan: 'Haeundae yacht at sunset',
   Krabi: 'Hong islands by speedboat',
+  'Chiang Mai': 'Ethical elephant sanctuary half day',
+  Pai: 'Pai Canyon and hot springs loop',
+  Phuket: 'Phang Nga Bay by longtail',
+  'Koh Samui': 'Ang Thong marine park boat trip',
+  'Koh Lanta': 'Four islands snorkel trip',
+  Ayutthaya: 'Ruins by bicycle',
   Bangkok: 'Floating market morning trip',
   'Phi Phi': 'Bamboo island snorkel trip',
   Hanoi: 'Ninh Binh day trip',
@@ -104,10 +116,10 @@ const activities: Record<string, string> = {
 
 export function spotsFor(place: string): { name: string; sub: string; kind: ItemKind }[] {
   const list = spots[place] ?? [
-    [`${place} old town walk`, 'Walk · ★ 4.6', 'Sight'],
-    [`Local food street in ${place}`, 'Street food · ★ 4.7', 'Food'],
-    [`${place} viewpoint at sunset`, 'Viewpoint · ★ 4.8', 'Sight'],
-    [`${place} morning market`, 'Market · ★ 4.5', 'Food'],
+    [`${place} old town walk`, 'Walk', 'Sight'],
+    [`Local food street in ${place}`, 'Street food', 'Food'],
+    [`${place} viewpoint at sunset`, 'Viewpoint', 'Sight'],
+    [`${place} morning market`, 'Market', 'Food'],
   ];
   return list.map(([name, sub, kind]) => ({ name, sub, kind }));
 }
@@ -187,7 +199,7 @@ function system(
   places: string[],
   cover: string,
   mood: TripTemplate['mood'],
-  saves: number,
+  _sampleSaves: number,
   dayPlan: TemplateDay[],
 ): TripTemplate {
   return {
@@ -211,7 +223,8 @@ function system(
     views: 0,
     buyers: 0,
     rating: null,
-    saves,
+    // Only real saves are shown.
+    saves: 0,
     createdAt: epoch,
     updatedAt: epoch,
   };

@@ -97,6 +97,29 @@ export function parseNewItem(value: unknown) {
     pricePaise: body.price === undefined ? 0 : rupees(body.price, 'Price', 50_00_000),
     partner: text(body.partner, 'Partner', 80),
     source: body.source === undefined ? 'search' : oneOf(body.source, ['search', 'reel', 'partner', 'note', 'ai'] as const, 'Source'),
+    ...parsePlace(body.place),
+  };
+}
+
+/** A Google place picked in the app; only the owner sees it, but keep links and ids well formed. */
+function parsePlace(value: unknown) {
+  if (value === undefined || value === null) return { placeId: '', lat: null, lng: null, address: '', mapsUrl: '', photoName: '' };
+  const body = obj(value, 'Place');
+  const placeId = text(body.placeId, 'Place id', 300, { required: true });
+  if (!/^[A-Za-z0-9_-]+$/.test(placeId)) throw new BadRequestException('That place id is not valid');
+  const coord = (raw: unknown, label: string, limit: number) => {
+    if (typeof raw !== 'number' || !Number.isFinite(raw) || Math.abs(raw) > limit) throw new BadRequestException(`${label} is not valid`);
+    return raw;
+  };
+  const mapsUrl = text(body.mapsUrl, 'Maps link', 400);
+  const photoName = text(body.photoName, 'Photo', 400);
+  return {
+    placeId,
+    lat: coord(body.lat, 'Latitude', 90),
+    lng: coord(body.lng, 'Longitude', 180),
+    address: text(body.address, 'Address', 300),
+    mapsUrl: /^https:\/\/(maps\.google\.com|www\.google\.com\/maps|maps\.app\.goo\.gl)\//.test(mapsUrl) ? mapsUrl : '',
+    photoName: /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(photoName) ? photoName : '',
   };
 }
 
@@ -108,6 +131,7 @@ export function parseItemPatch(value: unknown) {
     booking: body.booking === undefined ? undefined : oneOf(body.booking, ['to_book', 'booked', 'attached'] as const, 'Booking'),
     partner: body.partner === undefined ? undefined : text(body.partner, 'Partner', 80),
     confirmation: body.confirmation === undefined ? undefined : text(body.confirmation, 'Confirmation', 120),
+    note: body.note === undefined ? undefined : text(body.note, 'Note', 500),
   };
 }
 

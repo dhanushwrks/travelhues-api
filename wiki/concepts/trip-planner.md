@@ -19,9 +19,11 @@ A traveler answers five questions (place, month and length, who and how many, bu
 | `ai` | `POST /planner/drafts` preview from the destination catalog, with nights per stop adjustable. Rule-based, not a model call. |
 | `self` | Flights (attached / to book / skip), then stays per stop (booked by the traveler or partner deals), then days. |
 
+Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`, `photo_name`) and the traveler's own `note`; files are indexed in `trip_plan_files` and stored on disk under `TRIP_FILES_DIR/plans` (migration `20261222120000_planner_places_files.sql`). The before-you-go list is built from [entry-rules.md](entry-rules.md).
+
 A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
 
-Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sample data** (responses carry `sample: true`); booking only records the state and partner name, it does not call a partner.
+Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sample data** (no invented ratings or save counts) (responses carry `sample: true`); booking only records the state and partner name, it does not call a partner.
 
 ### Routes
 
@@ -32,7 +34,11 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `GET /planner/templates/:id` | optional | Detail; days after `freeDays` locked until unlocked |
 | `POST /planner/templates/:id/unlock` | user | Mock unlock |
 | `POST /planner/drafts` | guest | AI-mode preview |
-| `GET /planner/places?place&q` | guest | Places to add |
+| `GET /planner/places?place&q` | guest | Built-in places (fallback list) |
+| `GET /plans/:id/places?day&q` | user | Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
+| `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
+| `GET /plans/:id/files/:fileId/link`, `GET /plan-files/:id?exp&sig` | user / signed | 10-minute signed link to open a file |
+| `GET /planner/entry` | optional | Visa and entry rules, see [entry-rules.md](entry-rules.md) |
 | `GET /me/plans`, `POST /plans`, `GET/DELETE /plans/:id` | user | Plans |
 | `PATCH /plans/:id/stops/:stopId` | user | Nights |
 | `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
@@ -43,6 +49,10 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `GET /group-trips/:slug`, `POST /group-trips/:slug/join` | guest / user | Group trip and mock deposit |
 
 The detail response for a template spreads the card and then sets `days` to the day list, so clients count days from that list.
+
+## Thailand launch seed
+
+`scripts/seed-thailand-creators.mjs` (run on the API box with `node --env-file=.env`, then `pm2 reload`) creates the test creators `ploy-suwan` and `rohan-iyer` (`@seed.travelhues.app`, random unsaved passwords; not real people) and upserts five free, live Thailand trips with stable ids for them and `arun-patel`. Trips are free because paid unlocks need `MOCK_PAYMENTS=on` until real payments exist.
 
 ## Creator studio
 
