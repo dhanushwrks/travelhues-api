@@ -5,7 +5,7 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, daysFromStops } from './plan-builder.js';
 import { activityFor, destinationFor, destinations } from './planner.catalog.js';
 import { parseGroupTrip, parseLayout, parseProduct, parseProductPatch, parseTemplate, parseTemplatePatch } from './planner.parse.js';
-import { PlannerService } from './planner.service.js';
+import { PlannerService, requireMockPayments } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import {
   rupeesOf,
@@ -344,6 +344,7 @@ export class StudioService {
     const payInFull = record.payInFull === true;
     const existing = this.planner.find('signups', (s) => s.groupTripId === row.id && s.userId === user.id && s.status !== 'cancelled');
     if (existing) throw new BadRequestException('You already have a seat on this trip');
+    requireMockPayments();
     const now = new Date().toISOString();
     const amount = payInFull ? row.pricePaise * seats : Math.round((row.pricePaise * row.depositPct) / 100) * seats;
     await this.planner.put(
@@ -415,6 +416,7 @@ export class StudioService {
     const row = this.planner.find('products', (item) => item.id === id);
     if (!row || row.creatorId !== user.id) throw new NotFoundException('That product was not found');
     const patch = parseProductPatch(body);
+    if (patch.boost) requireMockPayments();
     const until = new Date(Date.now() + boostDays * 86_400_000).toISOString();
     await this.planner.put('products', {
       ...row,

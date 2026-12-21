@@ -136,6 +136,12 @@ describe('trip planner over HTTP', () => {
     expect(locked.body.days[1].locked).toBe(true);
     expect((await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: built.body.id })).status).toBe(403);
 
+    // Mock payments stay off in production unless switched on.
+    const env = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    expect((await call('dev', 'POST', `/planner/templates/${built.body.id}/unlock`)).status).toBe(403);
+    process.env.NODE_ENV = env;
+
     const open = await call('dev', 'POST', `/planner/templates/${built.body.id}/unlock`);
     expect(open.body.unlocked).toBe(true);
     const plan = await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: built.body.id });

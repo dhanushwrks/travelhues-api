@@ -8,6 +8,13 @@ import { parseAnswers, parseCreatePlan, parseItemPatch, parseNewItem, parseNight
 import { PlannerStore } from './planner.store.js';
 import { rupeesOf, type PlanItem, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
 
+/** Unlocks, deposits and boosts are mock payments: off in production unless MOCK_PAYMENTS=on, as for commerce orders. */
+export function requireMockPayments() {
+  if (process.env.NODE_ENV === 'production' && process.env.MOCK_PAYMENTS !== 'on') {
+    throw new ForbiddenException('Mock payments are switched off');
+  }
+}
+
 type Actor = { id: string };
 
 /** Traveler side: catalog, trip templates, plans, days, bookings and checks. */
@@ -143,6 +150,7 @@ export class PlannerService {
     const template = this.template(id);
     if (template.status !== 'live') throw new NotFoundException('That trip was not found');
     if (this.unlocked(template, user.id)) return this.templateDetail(id, user.id);
+    if (template.pricePaise > 0) requireMockPayments();
     await this.planner.put('unlocks', {
       id: randomUUID(),
       templateId: template.id,
