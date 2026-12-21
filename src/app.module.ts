@@ -11,6 +11,7 @@ import { ListingsModule } from './listings/listings.module.js';
 import { MapsModule } from './maps/maps.module.js';
 import { MarksModule } from './marks/marks.module.js';
 import { PeopleModule } from './people/people.module.js';
+import { ReelsModule } from './reels/reels.module.js';
 import { PurchasesModule } from './purchases/purchases.module.js';
 import { FlightDealsModule } from './flight-deals/flight-deals.module.js';
 import { TripsModule } from './trips/trips.module.js';
@@ -30,6 +31,7 @@ import { TripsModule } from './trips/trips.module.js';
     ListingsModule,
     TripsModule,
     CommerceModule,
+    ReelsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

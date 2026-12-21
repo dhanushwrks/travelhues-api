@@ -1,0 +1,51 @@
+---
+title: Saved from reels (reel → places)
+tags: [api, reels, supadata, gemini, google-places, saved]
+sources: [../../../travelhues-wallet-and-reels-plan.md]
+updated: 2026-12-14
+---
+
+# Saved from reels
+
+`ReelsModule` (`src/reels/`). Any signed-in user pastes a reel link. The API reads it, finds the places day by day and pins them on Google Maps. The user reviews the places and saves them; they show in **Saved → From reels**, grouped by country. This replaces the Python `travelhues-extractor` worker for this use.
+
+Migration: `supabase/migrations/20261214120000_reel_places.sql`. Without it the data lives in `REELS_PATH` (default `reels.json` next to `STORE_PATH`). This store is separate from commerce, so a missing reels migration does not affect commerce.
+
+## Pipeline (one job per reel URL, shared by every user)
+
+| Status | Step | Service |
+|---|---|---|
+| `reading` | Caption, author, thumbnail, duration; then the transcript with `mode=auto` (own captions, else AI). A 202 job id is polled (up to 3 min). A 206 means no transcript, so the caption alone is used. | Supadata `GET /v1/metadata`, `GET /v1/transcript`, `GET /v1/transcript/{jobId}` |
+| `finding` | Country (ISO-2), destination, and days → places (name, category, area, quote, second in the reel, tip). JSON-schema output. The caption and transcript are passed as data, not instructions. | Gemini `generateContent` (`GEMINI_MODEL`, default `gemini-flash-latest`; 2.5 Flash is closed to new keys) |
+| `pinning` | Geocode the destination once. Text-search each place with `regionCode` and a 50 km bias, top 3. Auto-pick the top result when its name shares at least 60% of the words and it is in the same country; otherwise the user chooses. | Google Places (New) `places:searchText` with `GOOGLE_MAPS_SERVER_KEY` |
+| `ready` / `failed` | Waiting saved reels move to `review` or `failed`. | |
+
+- The analysis is cached per normalized URL (`reel_sources.url_key`, e.g. `instagram:C9abc`) for 30 days. A second user saving the same reel costs nothing.
+- Runs in the API process, 3 at a time. Unfinished jobs resume on restart.
+- Retryable errors (Supadata 429/5xx, Gemini 429/5xx) retry up to 3 times with growing waits. Private, missing or empty reels fail at once with a clear message.
+- `reel_sources.cost` records Supadata credits (estimated), Gemini tokens and Places calls.
+
+## Routes (signed in)
+
+| Route | Notes |
+|---|---|
+| `POST /me/reels` | `{url}`: Instagram reel/post, YouTube (Shorts), TikTok, X. Returns the saved reel with `status` (`processing` / `review` / `saved` / `failed`) and `progress {stage, percent}`. Re-adding a reel returns the existing one. Limit: 10 new reels a day (creators 30) and 3 processing at once. 503 when Supadata or Gemini keys are missing. |
+| `GET /me/reels`, `GET /me/reels/:id` | The detail adds `summary`, `caption`, and `days[].places[]` with `key`, `name`, `category`, `area`, `quote`, `atSecond`, `tip`, `match`, `options[]` (`placeId`, `name`, `address`, `city`, `country`, `lat`, `lng`, `rating`, `ratingCount`, `mapsUrl`, `photoPath`), `needsChoice`, `notFound`. |
+| `POST /me/reels/:id/save` | `{places:[{key, placeId|null}]}`; with no body, saves every auto-picked match. `placeId` must be the match or one of the options. Places already saved are skipped (one per Google place per user). |
+| `DELETE /me/reels/:id` | Removes the reel and the places saved from it. |
+| `GET /me/saved/countries` | `[{country, places, reels}]` for the country chips. |
+| `GET /me/saved/reels?country=TH` | Saved reels with `days[].places[]`. |
+| `GET /me/saved/places?country=TH` | Flat list, for the map. |
+| `PATCH /me/saved/places/:id` | `{note}`. `DELETE` removes one place. |
+| `GET /places/photo?name=places/…/photos/…&w=800` | Public. 302 to the Google photo, without exposing the key. |
+
+## Env
+
+`SUPADATA_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` (optional), `GOOGLE_MAPS_SERVER_KEY` (needs Places API (New) text search and photos).
+
+## Not done yet
+
+- Creator Extract still uses `extraction_jobs` and the worker routes. It should take its draft from `reel_sources` instead.
+- Adding saved places to a trip (`POST /trips/:slug/places/from-saved`).
+- Admin view of daily spend from `reel_sources.cost`.
+- Google sometimes returns the local name (e.g. "Wat Tham Suea" for "Tiger Cave Temple"). Those reach the user as a choice instead of an auto-pick.

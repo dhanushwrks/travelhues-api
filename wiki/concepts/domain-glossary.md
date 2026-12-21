@@ -19,6 +19,7 @@ HTTP-facing names and modules. UI copy may differ; **travelhues-app** `src/lib/t
 | **Order** | Anything paid: content unlocks and services; `orders`, with mock `payments` for now |
 | **Affiliate kit** | A creator's list of items with their own affiliate links; `affiliate_kits`, `kit_items`; buy taps go through `GET /r/kits/items/:id` |
 | **Extraction job** | Reel → itinerary draft from travelhues-extractor; `extraction_jobs` |
+| **Saved reel / saved place** | A reel a user saved and the Google places picked from it; `saved_reels`, `saved_places`, shared analysis in `reel_sources`. See [reel-places.md](reel-places.md) |
 | **Admin token** | Bearer auth on `/admin/*` routes |
 
 Expand with per-module pages under `wiki/modules/`.
