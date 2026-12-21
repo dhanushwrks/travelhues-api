@@ -32,3 +32,8 @@ Added `POST /me/extractions/:id/story`: builds a story, spots and a `from-reels`
 ## [2026-12-14] feature | Saved from reels
 
 Added `reels` module and migration `20261214120000_reel_places.sql`. A signed-in user posts a reel link; the API reads it with Supadata (metadata + transcript, polling async jobs), asks Gemini for day-wise places as forced JSON, pins each with Google Places text search (auto-pick on a clear name match in the same country, otherwise the user chooses), and saves the chosen places per user, grouped by country for Saved → From reels. Analyses are cached per reel URL for 30 days and shared across users. In-process queue (3 at a time) with retries and resume on restart; JSON fallback via `REELS_PATH`. Photo proxy at `GET /places/photo`. Details: [concepts/reel-places.md](concepts/reel-places.md). Not deployed. Migration applied to the travelhues Supabase project on 2026-12-13 via MCP (recorded as `reel_places`).
+
+
+## [2026-12-21] feature | Trip planner and creator studio
+
+Added `planner` module and migration `20261221120000_trip_planner.sql` (trip templates and unlocks, trip plans with stops / items / checks, group trips and sign-ups, creator products, brand offers, storefront layouts) for the round 5 and 6 app design. Traveler routes under `/planner/*`, `/plans/*`, `/me/plans`, `/group-trips/*`, `/creators/:username/page`; creator routes under `/me/studio/*`. Partner offers, quotes, brand offers, unlocks, deposits and boosts are mock or sample data. JSON fallback via `PLANNER_PATH`. Details: [concepts/trip-planner.md](concepts/trip-planner.md). Migration applied to the travelhues Supabase project on 2026-12-21 through the SQL Editor (not recorded in its migration history). Not deployed.

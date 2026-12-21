@@ -1,0 +1,467 @@
+import { randomUUID } from 'node:crypto';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import type { Profile } from '../people/people.types.js';
+import { StoreService } from '../store/store.service.js';
+import { addDays, buildPlan, dayLabel, daysFromStops, draftPreview } from './plan-builder.js';
+import { destinations, offersFor, quotesFor, spotsFor, systemTemplates } from './planner.catalog.js';
+import { parseAnswers, parseCreatePlan, parseItemPatch, parseNewItem, parseNights } from './planner.parse.js';
+import { PlannerStore } from './planner.store.js';
+import { rupeesOf, type PlanItem, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
+
+type Actor = { id: string };
+
+/** Traveler side: catalog, trip templates, plans, days, bookings and checks. */
+@Injectable()
+export class PlannerService {
+  constructor(
+    private readonly planner: PlannerStore,
+    private readonly store: StoreService,
+  ) {}
+
+  // ── Catalog ───────────────────────────────────────────────────────────────
+
+  destinationsView() {
+    return destinations.map((item) => ({
+      name: item.name,
+      cover: item.cover,
+      airports: item.airports,
+      stops: item.stops.map((st) => ({ place: st.place, nights: st.nights, stay: st.stay, nightly: st.nightly })),
+      sub: item.stops.map((st) => st.place).join(', '),
+    }));
+  }
+
+  private profiles() {
+    return new Map(this.store.getProfiles().map((profile) => [profile.id, profile]));
+  }
+
+  liveTemplates(): TripTemplate[] {
+    const profiles = this.profiles();
+    const creatorRows = this.planner.filter('templates', (row) => {
+      if (row.status !== 'live' || !row.creatorId) return false;
+      const owner = profiles.get(row.creatorId);
+      return !!owner && !owner.disabled && !owner.deletedAt;
+    });
+    return [...creatorRows, ...systemTemplates];
+  }
+
+  template(id: string): TripTemplate {
+    const found = systemTemplates.find((row) => row.id === id || row.slug === id) ?? this.planner.find('templates', (row) => row.id === id || row.slug === id);
+    if (!found || found.status === 'archived') throw new NotFoundException('That trip was not found');
+    return found;
+  }
+
+  private creatorCard(profile: Profile | undefined) {
+    if (!profile) return null;
+    return {
+      id: profile.id,
+      username: profile.username,
+      displayName: profile.displayName,
+      avatarUrl: profile.avatarUrl ?? '',
+      headline: (profile as { headline?: string }).headline ?? '',
+    };
+  }
+
+  unlocked(template: TripTemplate, userId?: string) {
+    if (template.pricePaise === 0) return true;
+    if (!userId) return false;
+    if (template.creatorId === userId) return true;
+    return !!this.planner.find('unlocks', (row) => row.templateId === template.id && row.userId === userId);
+  }
+
+  cardView(template: TripTemplate, profiles = this.profiles()) {
+    const creator = template.creatorId ? this.creatorCard(profiles.get(template.creatorId)) : null;
+    const days = template.dayPlan.length || template.stops.reduce((a, b) => a + b.nights, 0) + 1;
+    return {
+      id: template.id,
+      slug: template.slug,
+      title: template.title,
+      country: template.country,
+      places: template.places,
+      cover: template.cover,
+      mood: template.mood,
+      days,
+      price: rupeesOf(template.pricePaise),
+      source: creator ? 'creator' : 'travelhues',
+      creator,
+      rating: template.rating,
+      buyers: template.buyers,
+      saves: template.saves,
+      status: template.status,
+    };
+  }
+
+  catalog(query: { country?: string; source?: string; mood?: string; q?: string }) {
+    const profiles = this.profiles();
+    const country = (query.country ?? '').trim().toLowerCase();
+    const q = (query.q ?? '').trim().toLowerCase();
+    return this.liveTemplates()
+      .filter((row) => !country || row.country.toLowerCase() === country)
+      .filter((row) => !query.source || query.source === 'All' || (query.source === 'Creators' ? !!row.creatorId : !row.creatorId))
+      .filter((row) => !query.mood || query.mood === 'All' || row.mood === query.mood)
+      .filter((row) => {
+        if (!q) return true;
+        const owner = row.creatorId ? profiles.get(row.creatorId)?.displayName ?? '' : 'TravelHues';
+        return `${row.title} ${row.country} ${row.places.join(' ')} ${owner}`.toLowerCase().includes(q);
+      })
+      .map((row) => this.cardView(row, profiles));
+  }
+
+  templateDetail(id: string, viewerId?: string) {
+    const template = this.template(id);
+    if (template.status !== 'live' && template.creatorId !== viewerId) throw new NotFoundException('That trip was not found');
+    const open = this.unlocked(template, viewerId);
+    const free = Math.max(1, template.freeDays);
+    const outline =
+      template.dayPlan.length > 0
+        ? template.dayPlan
+        : daysFromStops(template.stops.map((st) => ({ place: st.place, nights: st.nights, stayName: st.stayName })), '2027-01-01').map((d) => ({
+            title: d.last ? 'Fly home' : d.place,
+            sub: d.last ? 'Morning checkout' : `Stay: ${d.stay}`,
+            place: d.place,
+            stay: d.stay,
+            items: [],
+          }));
+    return {
+      ...this.cardView(template),
+      freeDays: template.freeDays,
+      unlocked: open,
+      stops: template.stops.map((st) => ({ place: st.place, nights: st.nights, stayName: st.stayName })),
+      days: outline.map((day, i) => {
+        const locked = !open && i >= free;
+        return locked
+          ? { n: i + 1, title: 'Unlocks with the plan', sub: 'Stays, timings and tips', locked: true, items: [] }
+          : { n: i + 1, title: day.title || day.place, sub: day.sub || (day.stay ? `Stay: ${day.stay}` : ''), locked: false, items: day.items };
+      }),
+      perks: template.creatorId
+        ? ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'One free question to the creator, then paid calls and DMs', 'Updates when the creator revisits']
+        : ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'Visa and packing checklist for your passport'],
+    };
+  }
+
+  /** Mock payment: unlocks a paid creator trip. Real payments go through orders. */
+  async unlock(user: Actor, id: string) {
+    const template = this.template(id);
+    if (template.status !== 'live') throw new NotFoundException('That trip was not found');
+    if (this.unlocked(template, user.id)) return this.templateDetail(id, user.id);
+    await this.planner.put('unlocks', {
+      id: randomUUID(),
+      templateId: template.id,
+      userId: user.id,
+      pricePaise: template.pricePaise,
+      provider: 'mock',
+      createdAt: new Date().toISOString(),
+    });
+    await this.planner.put('templates', { ...template, buyers: template.buyers + 1, updatedAt: new Date().toISOString() });
+    return this.templateDetail(id, user.id);
+  }
+
+  draft(body: unknown) {
+    const record = (body ?? {}) as Record<string, unknown>;
+    return draftPreview(parseAnswers(record.answers), parseNights(record.nights));
+  }
+
+  places(place: string, q: string) {
+    const query = q.trim().toLowerCase();
+    return spotsFor(place).filter((row) => !query || row.name.toLowerCase().includes(query));
+  }
+
+  // ── Plans ─────────────────────────────────────────────────────────────────
+
+  private own(user: Actor, id: string): TripPlan {
+    const plan = this.planner.find('plans', (row) => row.id === id);
+    if (!plan) throw new NotFoundException('That trip was not found');
+    if (plan.ownerId !== user.id) throw new ForbiddenException('That trip belongs to someone else');
+    return plan;
+  }
+
+  async create(user: Actor, body: unknown) {
+    const input = parseCreatePlan(body);
+    let template: TripTemplate | null = null;
+    if (input.mode === 'creator') {
+      if (!input.templateId) throw new BadRequestException('Pick a trip to start from');
+      template = this.template(input.templateId);
+      if (!this.unlocked(template, user.id)) throw new ForbiddenException('Unlock this trip first');
+    }
+    const profile = this.store.getProfiles().find((row) => row.id === user.id) as (Profile & { homeAirport?: string }) | undefined;
+    const built = buildPlan({
+      ownerId: user.id,
+      answers: input.answers,
+      mode: input.mode,
+      template,
+      nights: input.nights,
+      flights: input.flights,
+      attachedStays: input.attachedStays,
+      homeAirport: profile?.homeAirport || 'BLR',
+    });
+    await this.planner.put('plans', built.plan);
+    await this.planner.put('stops', built.stops);
+    await this.planner.put('items', built.items);
+    await this.planner.put('checks', built.checks);
+    return this.view(user, built.plan.id);
+  }
+
+  list(user: Actor) {
+    return this.planner
+      .filter('plans', (row) => row.ownerId === user.id)
+      .sort((a, b) => a.startDate.localeCompare(b.startDate))
+      .map((plan) => this.summary(plan));
+  }
+
+  private stopsOf(planId: string) {
+    return this.planner.filter('stops', (row) => row.planId === planId).sort((a, b) => a.position - b.position);
+  }
+
+  private itemsOf(planId: string) {
+    return this.planner.filter('items', (row) => row.planId === planId).sort((a, b) => a.day - b.day || a.position - b.position);
+  }
+
+  private bookingStats(items: PlanItem[]) {
+    const bookable = items.filter((row) => row.booking !== 'none');
+    const done = bookable.filter((row) => row.booking === 'booked' || row.booking === 'attached');
+    const spent = done.reduce((a, row) => a + row.pricePaise, 0);
+    const pct = bookable.length ? Math.round((done.length / bookable.length) * 100) : 0;
+    return {
+      total: bookable.length,
+      done: done.length,
+      spent: rupeesOf(spent),
+      pct,
+      text: bookable.length === 0 ? 'Nothing to book yet' : done.length === bookable.length ? 'Everything is booked' : `${done.length} of ${bookable.length} booked`,
+    };
+  }
+
+  private summary(plan: TripPlan) {
+    const stops = this.stopsOf(plan.id);
+    const nights = stops.reduce((a, b) => a + b.nights, 0);
+    const end = addDays(plan.startDate, nights);
+    const today = new Date().toISOString().slice(0, 10);
+    const daysToGo = Math.round((Date.parse(`${plan.startDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
+    return {
+      id: plan.id,
+      title: plan.title,
+      destination: plan.destination,
+      cover: plan.cover,
+      mode: plan.mode,
+      startDate: plan.startDate,
+      endDate: end,
+      nights,
+      travellers: plan.travellers,
+      who: plan.who,
+      places: [...new Set(stops.map((row) => row.place))],
+      dateRange: `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
+      daysToGo,
+      bookings: this.bookingStats(this.itemsOf(plan.id)),
+    };
+  }
+
+  view(user: Actor, id: string) {
+    const plan = this.own(user, id);
+    const stops = this.stopsOf(id);
+    const items = this.itemsOf(id);
+    const days = daysFromStops(stops, plan.startDate);
+    return {
+      ...this.summary(plan),
+      answers: {
+        destination: plan.destination,
+        month: plan.month,
+        lengthLabel: plan.lengthLabel,
+        who: plan.who,
+        travellers: plan.travellers,
+        budget: plan.budget,
+        pace: plan.pace,
+        interests: plan.interests,
+      },
+      templateId: plan.templateId,
+      stops: stops.map((st) => {
+        const stay = items.find((row) => row.ref === `stay-${st.position}`);
+        return { id: st.id, position: st.position, place: st.place, nights: st.nights, stayName: st.stayName, nightly: rupeesOf(st.nightlyPaise), booking: stay?.booking ?? 'to_book', itemId: stay?.id ?? null };
+      }),
+      days: days.map((day) => ({
+        n: day.n,
+        date: day.date,
+        dow: day.dow,
+        num: day.num,
+        label: day.label,
+        place: day.place,
+        stay: day.stay,
+        last: day.last,
+        items: items.filter((row) => row.day === day.n).map((row) => this.itemView(row)),
+      })),
+      checks: this.planner
+        .filter('checks', (row) => row.planId === id)
+        .sort((a, b) => a.position - b.position)
+        .map((row) => ({ id: row.id, title: row.title, sub: row.sub, urgent: row.urgent, done: row.done })),
+    };
+  }
+
+  private itemView(row: PlanItem) {
+    return {
+      id: row.id,
+      day: row.day,
+      time: row.time,
+      kind: row.kind,
+      title: row.title,
+      sub: row.sub,
+      price: rupeesOf(row.pricePaise),
+      booking: row.booking,
+      partner: row.partner,
+      confirmation: row.confirmation,
+      source: row.source,
+    };
+  }
+
+  async remove(user: Actor, id: string) {
+    this.own(user, id);
+    await this.planner.remove('items', (row) => row.planId === id);
+    await this.planner.remove('stops', (row) => row.planId === id);
+    await this.planner.remove('checks', (row) => row.planId === id);
+    await this.planner.remove('plans', (row) => row.id === id);
+    return { ok: true };
+  }
+
+  /**
+   * Changes the nights at one stop. Stays, moves and the flight home follow
+   * their stop; other items keep their day, clamped to the new last day.
+   */
+  async setNights(user: Actor, id: string, stopId: string, body: unknown) {
+    const plan = this.own(user, id);
+    const record = (body ?? {}) as { nights?: unknown };
+    const nights = parseNights([record.nights])?.[0];
+    if (!nights) throw new BadRequestException('Nights at a stop must be a whole number from 1 to 30');
+    const stops = this.stopsOf(id).map((st) => (st.id === stopId ? { ...st, nights } : st));
+    const changed = stops.find((st) => st.id === stopId);
+    if (!changed) throw new NotFoundException('That stop was not found');
+    const days = daysFromStops(stops, plan.startDate);
+    const firstDayOf = (position: number) => days.find((d) => d.stopIndex === position && !d.last)?.n ?? 1;
+    const lastDay = days.length;
+    const items = this.itemsOf(id).map((row): PlanItem => {
+      if (row.ref.startsWith('stay-') || row.ref.startsWith('move-')) {
+        const position = Number(row.ref.split('-')[1]);
+        const st = stops[position];
+        const next = { ...row, day: firstDayOf(position) };
+        if (row.ref.startsWith('stay-') && st) {
+          next.title = `${st.stayName}, ${st.nights} ${st.nights > 1 ? 'nights' : 'night'}`;
+          next.pricePaise = st.nightlyPaise * st.nights;
+        }
+        return next;
+      }
+      if (row.ref === 'flight-home') return { ...row, day: lastDay };
+      return { ...row, day: Math.min(row.day, lastDay) };
+    });
+    await this.planner.put('stops', changed);
+    await this.planner.put('items', items);
+    await this.planner.put('plans', { ...plan, updatedAt: new Date().toISOString() });
+    return this.view(user, id);
+  }
+
+  async addItem(user: Actor, id: string, body: unknown) {
+    const plan = this.own(user, id);
+    const input = parseNewItem(body);
+    const days = daysFromStops(this.stopsOf(id), plan.startDate);
+    if (input.day > days.length) throw new BadRequestException(`This trip has ${days.length} days`);
+    const existing = this.itemsOf(id).filter((row) => row.day === input.day);
+    if (existing.some((row) => row.title === input.title)) throw new BadRequestException('That is already on this day');
+    const bookable = input.pricePaise > 0 && input.kind !== 'Note';
+    await this.planner.put('items', {
+      id: randomUUID(),
+      planId: id,
+      day: input.day,
+      position: existing.length,
+      time: input.time,
+      kind: input.kind,
+      title: input.title,
+      sub: input.sub,
+      pricePaise: input.pricePaise,
+      booking: bookable ? 'to_book' : 'none',
+      partner: input.partner,
+      confirmation: '',
+      source: input.source,
+      ref: '',
+      createdAt: new Date().toISOString(),
+    });
+    return this.view(user, id);
+  }
+
+  private item(planId: string, itemId: string) {
+    const row = this.planner.find('items', (item) => item.planId === planId && item.id === itemId);
+    if (!row) throw new NotFoundException('That item was not found');
+    return row;
+  }
+
+  async patchItem(user: Actor, id: string, itemId: string, body: unknown) {
+    const plan = this.own(user, id);
+    const row = this.item(id, itemId);
+    const patch = parseItemPatch(body);
+    if (patch.booking && row.booking === 'none') throw new BadRequestException('There is nothing to book for this item');
+    if (patch.day !== undefined) {
+      const days = daysFromStops(this.stopsOf(id), plan.startDate).length;
+      if (patch.day > days) throw new BadRequestException(`This trip has ${days} days`);
+    }
+    const next: PlanItem = {
+      ...row,
+      day: patch.day ?? row.day,
+      time: patch.time ?? row.time,
+      booking: patch.booking ?? row.booking,
+      partner: patch.partner ?? row.partner,
+      confirmation: patch.confirmation ?? row.confirmation,
+    };
+    await this.planner.put('items', next);
+    // Outbound and home flights are one ticket: booking one books both.
+    if (patch.booking && row.ref.startsWith('flight-')) {
+      const pair = this.planner.find('items', (item) => item.planId === id && item.ref.startsWith('flight-') && item.id !== row.id);
+      if (pair) await this.planner.put('items', { ...pair, booking: patch.booking, partner: next.partner, confirmation: next.confirmation });
+    }
+    return this.view(user, id);
+  }
+
+  async removeItem(user: Actor, id: string, itemId: string) {
+    this.own(user, id);
+    const row = this.item(id, itemId);
+    if (row.ref) throw new BadRequestException('Change stays and flights from the stays step instead');
+    await this.planner.remove('items', (item) => item.id === itemId);
+    return this.view(user, id);
+  }
+
+  quotes(user: Actor, id: string, itemId: string) {
+    this.own(user, id);
+    const row = this.item(id, itemId);
+    if (row.booking === 'none') throw new BadRequestException('There is nothing to book for this item');
+    return { item: this.itemView(row), quotes: quotesFor(row.kind, row.pricePaise), sample: true };
+  }
+
+  dayOffers(user: Actor, id: string, dayNumber: number) {
+    const plan = this.own(user, id);
+    const stops: PlanStop[] = this.stopsOf(id);
+    const day = daysFromStops(stops, plan.startDate).find((d) => d.n === dayNumber);
+    if (!day) throw new NotFoundException('That day was not found');
+    const offers = offersFor(day.place, day.last ? '' : day.stay, plan.travellers).map((row) => ({
+      id: row.id,
+      tab: row.tab,
+      kind: row.kind,
+      title: row.title,
+      sub: row.partner ? `${row.partner} · ${row.sub}` : row.sub,
+      partner: row.partner,
+      saving: row.saving,
+      price: rupeesOf(row.pricePaise),
+    }));
+    const picks = ['act-a', 'food-a', 'go-b', 'stay-c'].map((key) => offers.find((row) => row.id.endsWith(key))!).filter(Boolean);
+    return {
+      place: day.place,
+      stay: day.stay,
+      picksTitle: `Near ${day.last ? day.place : day.stay.split(',')[0]}`,
+      picks,
+      offers,
+      places: spotsFor(day.place),
+      sample: true,
+    };
+  }
+
+  async setCheck(user: Actor, id: string, checkId: string, body: unknown) {
+    this.own(user, id);
+    const row = this.planner.find('checks', (item) => item.planId === id && item.id === checkId);
+    if (!row) throw new NotFoundException('That check was not found');
+    const done = (body as { done?: unknown } | null)?.done;
+    if (typeof done !== 'boolean') throw new BadRequestException('Done must be true or false');
+    await this.planner.put('checks', { ...row, done });
+    return this.view(user, id);
+  }
+}

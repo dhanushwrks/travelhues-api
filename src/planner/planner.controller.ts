@@ -1,0 +1,254 @@
+import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
+import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
+import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
+import { CreatorGuard } from './creator.guard.js';
+import { PlannerService } from './planner.service.js';
+import { StudioService } from './studio.service.js';
+
+/** Traveler planner and public creator trip routes. */
+@Controller()
+export class PlannerController {
+  constructor(
+    private readonly planner: PlannerService,
+    private readonly studio: StudioService,
+  ) {}
+
+  @Get('planner/destinations')
+  destinations() {
+    return this.planner.destinationsView();
+  }
+
+  @Get('planner/catalog')
+  @Header('Cache-Control', 'no-store')
+  catalog(@Query('country') country?: string, @Query('source') source?: string, @Query('mood') mood?: string, @Query('q') q?: string) {
+    return this.planner.catalog({ country, source, mood, q });
+  }
+
+  @Get('planner/templates/:id')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  template(@Param('id') id: string, @Req() request: MaybeAuthedRequest) {
+    return this.planner.templateDetail(id, request.user?.id);
+  }
+
+  @Post('planner/templates/:id/unlock')
+  @UseGuards(UserGuard)
+  unlock(@Param('id') id: string, @Req() request: AuthedRequest) {
+    return this.planner.unlock(request.user, id);
+  }
+
+  @Post('planner/drafts')
+  draft(@Body() body: unknown) {
+    return this.planner.draft(body);
+  }
+
+  @Get('planner/places')
+  places(@Query('place') place = '', @Query('q') q = '') {
+    return this.planner.places(place, q);
+  }
+
+  @Get('me/plans')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  myPlans(@Req() request: AuthedRequest) {
+    return this.planner.list(request.user);
+  }
+
+  @Post('plans')
+  @UseGuards(UserGuard)
+  create(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.planner.create(request.user, body);
+  }
+
+  @Get('plans/:id')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  plan(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.planner.view(request.user, id);
+  }
+
+  @Delete('plans/:id')
+  @UseGuards(UserGuard)
+  remove(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.planner.remove(request.user, id);
+  }
+
+  @Patch('plans/:id/stops/:stopId')
+  @UseGuards(UserGuard)
+  nights(@Req() request: AuthedRequest, @Param('id') id: string, @Param('stopId') stopId: string, @Body() body: unknown) {
+    return this.planner.setNights(request.user, id, stopId, body);
+  }
+
+  @Post('plans/:id/items')
+  @UseGuards(UserGuard)
+  addItem(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.addItem(request.user, id, body);
+  }
+
+  @Patch('plans/:id/items/:itemId')
+  @UseGuards(UserGuard)
+  patchItem(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Body() body: unknown) {
+    return this.planner.patchItem(request.user, id, itemId, body);
+  }
+
+  @Delete('plans/:id/items/:itemId')
+  @UseGuards(UserGuard)
+  removeItem(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string) {
+    return this.planner.removeItem(request.user, id, itemId);
+  }
+
+  @Get('plans/:id/items/:itemId/quotes')
+  @UseGuards(UserGuard)
+  quotes(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string) {
+    return this.planner.quotes(request.user, id, itemId);
+  }
+
+  @Get('plans/:id/days/:day/offers')
+  @UseGuards(UserGuard)
+  offers(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string) {
+    return this.planner.dayOffers(request.user, id, Number(day));
+  }
+
+  @Patch('plans/:id/checks/:checkId')
+  @UseGuards(UserGuard)
+  check(@Req() request: AuthedRequest, @Param('id') id: string, @Param('checkId') checkId: string, @Body() body: unknown) {
+    return this.planner.setCheck(request.user, id, checkId, body);
+  }
+
+  // Public creator pages
+  @Get('creators/:username/page')
+  @Header('Cache-Control', 'no-store')
+  creatorPage(@Param('username') username: string) {
+    return this.studio.publicStorefront(username);
+  }
+
+  @Get('group-trips/:slug')
+  @Header('Cache-Control', 'no-store')
+  group(@Param('slug') slug: string) {
+    return this.studio.publicGroup(slug);
+  }
+
+  @Post('group-trips/:slug/join')
+  @UseGuards(UserGuard)
+  join(@Req() request: AuthedRequest, @Param('slug') slug: string, @Body() body: unknown) {
+    return this.studio.join(request.user, slug, body);
+  }
+}
+
+/** Creator studio: build, host, sell and see what needs you. */
+@Controller('me/studio')
+@UseGuards(UserGuard, CreatorGuard)
+export class StudioController {
+  constructor(private readonly studio: StudioService) {}
+
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  summary(@Req() request: AuthedRequest) {
+    return this.studio.summary(request.user);
+  }
+
+  @Get('earnings')
+  earnings(@Req() request: AuthedRequest) {
+    return this.studio.earnings(request.user);
+  }
+
+  @Get('builder/presets')
+  presets() {
+    return this.studio.builderPresets();
+  }
+
+  @Get('builder/presets/:name')
+  preset(@Param('name') name: string) {
+    return this.studio.builderPreset(name);
+  }
+
+  @Get('builder/catalog')
+  builderCatalog(@Query('place') place = '') {
+    return this.studio.builderCatalog(place);
+  }
+
+  @Get('trips')
+  trips(@Req() request: AuthedRequest) {
+    return this.studio.myTemplates(request.user);
+  }
+
+  @Post('trips')
+  createTrip(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.createTemplate(request.user, body);
+  }
+
+  @Get('trips/:id')
+  trip(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.studio.myTemplate(request.user, id);
+  }
+
+  @Patch('trips/:id')
+  patchTrip(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.studio.patchTemplate(request.user, id, body);
+  }
+
+  @Get('groups')
+  groups(@Req() request: AuthedRequest) {
+    return this.studio.myGroups(request.user);
+  }
+
+  @Post('groups')
+  createGroup(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.createGroup(request.user, body);
+  }
+
+  @Get('groups/:id')
+  group(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.studio.myGroup(request.user, id);
+  }
+
+  @Patch('groups/:id')
+  patchGroup(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.studio.patchGroup(request.user, id, body);
+  }
+
+  @Get('products')
+  products(@Req() request: AuthedRequest) {
+    return this.studio.myProducts(request.user);
+  }
+
+  @Post('products')
+  addProduct(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.addProduct(request.user, body);
+  }
+
+  @Patch('products/:id')
+  patchProduct(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.studio.patchProduct(request.user, id, body);
+  }
+
+  @Delete('products/:id')
+  removeProduct(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.studio.removeProduct(request.user, id);
+  }
+
+  @Get('offers')
+  offers(@Req() request: AuthedRequest) {
+    return this.studio.myOffers(request.user);
+  }
+
+  @Post('offers/:id/accept')
+  accept(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.studio.decideOffer(request.user, id, true);
+  }
+
+  @Post('offers/:id/decline')
+  decline(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.studio.decideOffer(request.user, id, false);
+  }
+
+  @Get('storefront')
+  layout(@Req() request: AuthedRequest) {
+    return this.studio.layoutOf(request.user.id);
+  }
+
+  @Put('storefront')
+  saveLayout(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.saveLayout(request.user, body);
+  }
+}

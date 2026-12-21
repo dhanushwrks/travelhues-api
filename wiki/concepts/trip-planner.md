@@ -1,0 +1,71 @@
+---
+title: Trip planner and creator studio
+tags: [api, planner, studio]
+sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
+updated: 2026-12-21
+---
+
+# Trip planner and creator studio
+
+Module: `src/planner/` (`PlannerModule`). Migration: `supabase/migrations/20261221120000_trip_planner.sql`. JSON fallback via `PLANNER_PATH` (defaults to `planner.json` next to `STORE_PATH`). Money is integer paise in rows and rupees in JSON.
+
+## Traveler side
+
+A traveler answers five questions (place, month and length, who and how many, budget / pace / interests, how to plan) and gets a **plan** (`trip_plans`) in one of three modes:
+
+| Mode | Source |
+|------|--------|
+| `creator` | A **trip template** (`trip_templates`). Paid creator templates must be unlocked first (`template_unlocks`, mock payment). |
+| `ai` | `POST /planner/drafts` preview from the destination catalog, with nights per stop adjustable. Rule-based, not a model call. |
+| `self` | Flights (attached / to book / skip), then stays per stop (booked by the traveler or partner deals), then days. |
+
+A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
+
+Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sample data** (responses carry `sample: true`); booking only records the state and partner name, it does not call a partner.
+
+### Routes
+
+| Route | Auth | Purpose |
+|-------|------|---------|
+| `GET /planner/destinations` | guest | Destination presets with stops and airports |
+| `GET /planner/catalog?country&source&mood&q` | guest | Template cards; `source` All / TravelHues / Creators |
+| `GET /planner/templates/:id` | optional | Detail; days after `freeDays` locked until unlocked |
+| `POST /planner/templates/:id/unlock` | user | Mock unlock |
+| `POST /planner/drafts` | guest | AI-mode preview |
+| `GET /planner/places?place&q` | guest | Places to add |
+| `GET /me/plans`, `POST /plans`, `GET/DELETE /plans/:id` | user | Plans |
+| `PATCH /plans/:id/stops/:stopId` | user | Nights |
+| `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
+| `GET /plans/:id/items/:itemId/quotes` | user | Three partner quotes |
+| `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
+| `PATCH /plans/:id/checks/:checkId` | user | Before-you-go list |
+| `GET /creators/:username/page` | guest | Public storefront in the creator's section order |
+| `GET /group-trips/:slug`, `POST /group-trips/:slug/join` | guest / user | Group trip and mock deposit |
+
+The detail response for a template spreads the card and then sets `days` to the day list, so clients count days from that list.
+
+## Creator studio
+
+`/me/studio/*`, behind `UserGuard` + `CreatorGuard` (role `tcc`).
+
+| Route | Purpose |
+|-------|---------|
+| `GET /me/studio` | Stats, earnings and "needs you" to-dos (DMs, calls, custom plans from commerce orders; brand offers; group trips; drafts) |
+| `GET /me/studio/earnings` | Rows by source: unlocks (80% to creator), calls, DMs, custom plans, group trips (less 8% fee); booking and product commissions read 0 until partner reports exist |
+| `GET /me/studio/builder/presets[/:name]`, `GET /me/studio/builder/catalog?place` | Build-a-trip presets (stay options A / B / own affiliate link) and day catalog |
+| `GET/POST /me/studio/trips`, `GET/PATCH /me/studio/trips/:id` | Templates: create, price, free days, publish / draft / archive |
+| `GET/POST /me/studio/groups`, `GET/PATCH /me/studio/groups/:id` | Group trips (`group_trips`, `group_trip_signups`): seats, price, deposit %, inclusions, cancellation policy |
+| `GET/POST /me/studio/products`, `PATCH/DELETE /me/studio/products/:id` | Linked products (`creator_products`), listed / hidden, 7-day boost (mock) |
+| `GET /me/studio/offers`, `POST /me/studio/offers/:id/accept\|decline` | Brand offers (`brand_offers`); two sample offers are seeded on first visit |
+| `GET/PUT /me/studio/storefront` | Section order, hidden sections, featured trip, reel → trip links (`storefront_layouts`) |
+
+All new tables have RLS on with no policies; only the API's service key reads them.
+
+## Tests
+
+`src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings).
+
+## Related
+
+- [creator-commerce.md](creator-commerce.md) — orders behind calls, DMs and custom plans
+- Mobile screens: `travelhues-mapp/wiki/concepts/planner-screens.md`

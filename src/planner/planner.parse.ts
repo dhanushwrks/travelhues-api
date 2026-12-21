@@ -1,0 +1,251 @@
+import { BadRequestException } from '@nestjs/common';
+import { bool, int, obj, oneOf, rupees, text } from '../commerce/commerce.parse.js';
+import { lengths } from './plan-builder.js';
+import {
+  budgets,
+  cancellations,
+  itemKinds,
+  moods,
+  paces,
+  planModes,
+  productCategories,
+  storefrontSections,
+  templateItemKinds,
+  whos,
+  type Answers,
+  type ItemKind,
+  type StorefrontSection,
+  type TemplateDay,
+  type TemplateStop,
+} from './planner.types.js';
+
+function list(value: unknown, label: string, max: number, itemMax = 120): string[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) throw new BadRequestException(`${label} must be a list`);
+  if (value.length > max) throw new BadRequestException(`${label} can have at most ${max} entries`);
+  return value.map((item) => text(item, label, itemMax, { required: true }));
+}
+
+function date(value: unknown, label: string, options: { required?: boolean } = {}) {
+  if ((value === undefined || value === null || value === '') && !options.required) return '';
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(value))) {
+    throw new BadRequestException(`${label} must be a date like 2027-03-06`);
+  }
+  return value;
+}
+
+function httpUrl(value: unknown, label: string, options: { required?: boolean } = {}) {
+  const raw = text(value, label, 2000, options);
+  if (!raw) return '';
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('protocol');
+    return url.toString();
+  } catch {
+    throw new BadRequestException(`${label} must be a web link`);
+  }
+}
+
+export function parseAnswers(value: unknown): Answers {
+  const body = obj(value, 'Trip answers');
+  const destination = text(body.destination, 'Place', 80, { required: true });
+  const lengthLabel = body.lengthLabel === undefined ? '5 to 7 days' : oneOf(body.lengthLabel, Object.keys(lengths), 'Trip length');
+  return {
+    destination,
+    month: text(body.month, 'Month', 20),
+    startDate: date(body.startDate, 'Start date'),
+    lengthLabel,
+    who: body.who === undefined ? 'Couple' : oneOf(body.who, whos, 'Who is going'),
+    travellers: body.travellers === undefined ? 2 : int(body.travellers, 'Travellers', 1, 12),
+    budget: body.budget === undefined ? 'Comfort' : oneOf(body.budget, budgets, 'Budget'),
+    pace: body.pace === undefined ? 'Balanced' : oneOf(body.pace, paces, 'Pace'),
+    interests: list(body.interests, 'Interests', 12, 40),
+  };
+}
+
+export function parseNights(value: unknown) {
+  if (value === undefined || value === null) return undefined;
+  if (!Array.isArray(value) || value.length > 12) throw new BadRequestException('Nights must be a list of up to 12 numbers');
+  return value.map((n) => int(n, 'Nights at a stop', 1, 30));
+}
+
+export function parseCreatePlan(value: unknown) {
+  const body = obj(value, 'Trip');
+  const attached = body.attachedStays;
+  if (attached !== undefined && (!Array.isArray(attached) || attached.some((n) => !Number.isInteger(n) || n < 0 || n > 11))) {
+    throw new BadRequestException('Attached stays must be stop positions');
+  }
+  return {
+    answers: parseAnswers(body.answers),
+    mode: oneOf(body.mode, planModes, 'How to plan'),
+    templateId: body.templateId === undefined || body.templateId === null ? null : text(body.templateId, 'Trip', 64, { required: true }),
+    nights: parseNights(body.nights),
+    flights:
+      body.flights === undefined ? undefined : oneOf(body.flights, ['attached', 'booked', 'to_book', 'skip'] as const, 'Flights'),
+    attachedStays: (attached as number[] | undefined) ?? [],
+  };
+}
+
+export function parseNewItem(value: unknown) {
+  const body = obj(value, 'Item');
+  return {
+    day: int(body.day, 'Day', 1, 60),
+    kind: oneOf(body.kind, itemKinds, 'Kind') as ItemKind,
+    title: text(body.title, 'Title', 160, { required: true }),
+    sub: text(body.sub, 'Details', 240),
+    time: text(body.time, 'Time', 10),
+    pricePaise: body.price === undefined ? 0 : rupees(body.price, 'Price', 50_00_000),
+    partner: text(body.partner, 'Partner', 80),
+    source: body.source === undefined ? 'search' : oneOf(body.source, ['search', 'reel', 'partner', 'note', 'ai'] as const, 'Source'),
+  };
+}
+
+export function parseItemPatch(value: unknown) {
+  const body = obj(value, 'Changes');
+  return {
+    day: body.day === undefined ? undefined : int(body.day, 'Day', 1, 60),
+    time: body.time === undefined ? undefined : text(body.time, 'Time', 10),
+    booking: body.booking === undefined ? undefined : oneOf(body.booking, ['to_book', 'booked', 'attached'] as const, 'Booking'),
+    partner: body.partner === undefined ? undefined : text(body.partner, 'Partner', 80),
+    confirmation: body.confirmation === undefined ? undefined : text(body.confirmation, 'Confirmation', 120),
+  };
+}
+
+function parseStops(value: unknown): TemplateStop[] {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 12) throw new BadRequestException('Add 1 to 12 stops');
+  return value.map((raw, i) => {
+    const row = obj(raw, `Stop ${i + 1}`);
+    const stayPick = oneOf(row.stayPick ?? 'a', ['a', 'b', 'own'] as const, 'Stay choice');
+    const affiliateUrl = httpUrl(row.affiliateUrl, 'Affiliate link', { required: stayPick === 'own' });
+    return {
+      place: text(row.place, 'Place', 80, { required: true }),
+      nights: int(row.nights, 'Nights', 0, 30),
+      stayName: text(row.stayName, 'Stay', 120),
+      stayPick,
+      affiliateUrl,
+      nightlyPaise: row.nightly === undefined ? 0 : rupees(row.nightly, 'Nightly price', 5_00_000),
+    };
+  });
+}
+
+function parseDays(value: unknown): TemplateDay[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value) || value.length > 60) throw new BadRequestException('Days must be a list of up to 60');
+  return value.map((raw, i) => {
+    const row = obj(raw, `Day ${i + 1}`);
+    const items = Array.isArray(row.items) ? row.items : [];
+    if (items.length > 30) throw new BadRequestException(`Day ${i + 1} can have at most 30 items`);
+    return {
+      title: text(row.title, 'Day title', 120),
+      sub: text(row.sub, 'Day details', 240),
+      place: text(row.place, 'Place', 80),
+      stay: text(row.stay, 'Stay', 120),
+      items: items.map((item) => {
+        const it = obj(item, 'Item');
+        return {
+          name: text(it.name, 'Item', 160, { required: true }),
+          sub: text(it.sub, 'Item details', 240),
+          kind: oneOf(it.kind, templateItemKinds, 'Item kind'),
+        };
+      }),
+    };
+  });
+}
+
+export function parseTemplate(value: unknown) {
+  const body = obj(value, 'Trip');
+  const stops = parseStops(body.stops).filter((item) => item.nights > 0);
+  if (stops.length === 0) throw new BadRequestException('Give at least one stop a night');
+  return {
+    title: text(body.title, 'Trip name', 120, { required: true }),
+    country: text(body.country, 'Place', 80, { required: true }),
+    cover: text(body.cover, 'Cover', 2000),
+    mood: body.mood === undefined ? '' : oneOf(body.mood, moods, 'Mood'),
+    who: text(body.who, 'Who it is for', 40),
+    styles: list(body.styles, 'Style', 8, 30),
+    pricePaise: body.price === undefined ? 0 : rupees(body.price, 'Price', 50_000),
+    freeDays: body.freeDays === undefined ? 2 : int(body.freeDays, 'Free days', 0, 30),
+    stops,
+    dayPlan: parseDays(body.days),
+    reels: list(body.reels, 'Reels', 20, 200),
+    addOns: list(body.addOns, 'Add-ons', 4, 20),
+    status: body.status === undefined ? ('live' as const) : oneOf(body.status, ['draft', 'live'] as const, 'Status'),
+  };
+}
+
+export function parseTemplatePatch(value: unknown) {
+  const body = obj(value, 'Changes');
+  return {
+    title: body.title === undefined ? undefined : text(body.title, 'Trip name', 120, { required: true }),
+    pricePaise: body.price === undefined ? undefined : rupees(body.price, 'Price', 50_000),
+    freeDays: body.freeDays === undefined ? undefined : int(body.freeDays, 'Free days', 0, 30),
+    status: body.status === undefined ? undefined : oneOf(body.status, ['draft', 'live', 'archived'] as const, 'Status'),
+    reels: body.reels === undefined ? undefined : list(body.reels, 'Reels', 20, 200),
+  };
+}
+
+export function parseGroupTrip(value: unknown, partial = false) {
+  const body = obj(value, 'Group trip');
+  const need = (key: string) => !partial || body[key] !== undefined;
+  const startsOn = need('startsOn') ? date(body.startsOn, 'Start date', { required: true }) : undefined;
+  const endsOn = need('endsOn') ? date(body.endsOn, 'End date', { required: true }) : undefined;
+  if (startsOn && endsOn && endsOn < startsOn) throw new BadRequestException('The trip has to end after it starts');
+  return {
+    templateId: body.templateId === undefined ? undefined : body.templateId === null ? null : text(body.templateId, 'Trip', 64),
+    title: need('title') ? text(body.title, 'Name', 120, { required: true }) : undefined,
+    startsOn,
+    endsOn,
+    seats: need('seats') ? int(body.seats, 'Seats', 2, 60) : undefined,
+    pricePaise: need('price') ? rupees(body.price, 'Price a person', 10_00_000) : undefined,
+    depositPct: body.depositPct === undefined ? (partial ? undefined : 30) : int(body.depositPct, 'Deposit', 0, 100),
+    included: body.included === undefined ? undefined : list(body.included, 'Included', 20),
+    excluded: body.excluded === undefined ? undefined : list(body.excluded, 'Not included', 20),
+    needs: body.needs === undefined ? undefined : list(body.needs, 'Travellers need', 20),
+    cancellation: body.cancellation === undefined ? undefined : oneOf(body.cancellation, cancellations, 'Cancellation'),
+    status: body.status === undefined ? undefined : oneOf(body.status, ['open', 'closed', 'cancelled'] as const, 'Status'),
+  };
+}
+
+export function parseProduct(value: unknown) {
+  const body = obj(value, 'Product');
+  return {
+    url: httpUrl(body.url, 'Link', { required: true }),
+    title: text(body.title, 'Name', 120),
+    category: oneOf(body.category ?? 'Gear', productCategories, 'Category'),
+    partner: text(body.partner, 'Partner', 80),
+    commissionBps: body.commissionPct === undefined ? 0 : Math.round(int(body.commissionPct, 'Commission', 0, 50) * 100),
+    templateIds: list(body.templateIds, 'Trips', 20, 64),
+  };
+}
+
+export function parseProductPatch(value: unknown) {
+  const body = obj(value, 'Changes');
+  return {
+    listed: body.listed === undefined ? undefined : bool(body.listed, 'Listed'),
+    boost: body.boost === undefined ? undefined : bool(body.boost, 'Boost'),
+  };
+}
+
+export function parseLayout(value: unknown) {
+  const body = obj(value, 'Storefront');
+  const sections = (body.sections === undefined ? [...storefrontSections] : list(body.sections, 'Sections', 6, 10)) as string[];
+  for (const key of sections) oneOf(key, storefrontSections, 'Section');
+  if (new Set(sections).size !== sections.length || sections.length !== storefrontSections.length) {
+    throw new BadRequestException('List every section once');
+  }
+  const hidden = list(body.hidden, 'Hidden', 6, 10);
+  for (const key of hidden) oneOf(key, storefrontSections, 'Section');
+  const links = body.reelLinks === undefined ? {} : obj(body.reelLinks, 'Reel links');
+  const reelLinks: Record<string, string> = {};
+  for (const [reel, template] of Object.entries(links)) {
+    if (template === null) continue;
+    reelLinks[text(reel, 'Reel', 200, { required: true })] = text(template, 'Trip', 64, { required: true });
+  }
+  return {
+    sections: sections as StorefrontSection[],
+    hidden: hidden as StorefrontSection[],
+    featuredTemplateId:
+      body.featuredTemplateId === undefined || body.featuredTemplateId === null ? null : text(body.featuredTemplateId, 'Featured trip', 64),
+    reelLinks,
+  };
+}

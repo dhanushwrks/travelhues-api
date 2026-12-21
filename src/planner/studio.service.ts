@@ -1,0 +1,559 @@
+import { randomUUID } from 'node:crypto';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { CommerceStore } from '../commerce/commerce.store.js';
+import { StoreService } from '../store/store.service.js';
+import { addDays, daysFromStops } from './plan-builder.js';
+import { activityFor, destinationFor, destinations } from './planner.catalog.js';
+import { parseGroupTrip, parseLayout, parseProduct, parseProductPatch, parseTemplate, parseTemplatePatch } from './planner.parse.js';
+import { PlannerService } from './planner.service.js';
+import { PlannerStore } from './planner.store.js';
+import {
+  rupeesOf,
+  storefrontSections,
+  type BrandOffer,
+  type GroupTrip,
+  type StorefrontLayout,
+  type TemplateDay,
+  type TripTemplate,
+} from './planner.types.js';
+
+type Actor = { id: string; username: string; displayName: string };
+
+/** Commission shares shown to creators when they pick a partner stay. */
+const stayShare = { a: 5, b: 6 } as const;
+const boostDays = 7;
+const groupFeeBps = 800;
+
+function slugify(value: string) {
+  return (
+    value
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48) || 'trip'
+  );
+}
+
+/** Creator side: build trips, group trips, marketplace, storefront, earnings. */
+@Injectable()
+export class StudioService {
+  constructor(
+    private readonly planner: PlannerStore,
+    private readonly commerce: CommerceStore,
+    private readonly store: StoreService,
+    private readonly traveler: PlannerService,
+  ) {}
+
+  // ── Builder presets ───────────────────────────────────────────────────────
+
+  /** Stops with two partner stays each, for "Build it yourself". */
+  builderPresets() {
+    return destinations
+      .filter((item) => item.name !== 'Korea')
+      .map((item) => ({
+        name: item.name,
+        cover: item.cover,
+        sub: item.stops.map((st) => st.place).join(', '),
+        stops: item.stops.map((st) => this.stopOptions(st.place, st.nights, st.stay, st.nightly)),
+      }));
+  }
+
+  builderPreset(name: string) {
+    const known = this.builderPresets().find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
+    if (known) return known;
+    const fallback = destinationFor(name);
+    return {
+      name: fallback.name,
+      cover: fallback.cover,
+      sub: 'Your stops',
+      stops: fallback.stops.map((st) => this.stopOptions(st.place, st.nights, st.stay, st.nightly)),
+    };
+  }
+
+  private stopOptions(place: string, nights: number, stay: string, nightly: number) {
+    const budget = Math.max(900, Math.round((nightly * 0.45) / 100) * 100);
+    return {
+      place,
+      nights,
+      options: [
+        { pick: 'a', name: stay, partner: 'Stay partner A', nightly, share: stayShare.a },
+        { pick: 'b', name: `${place} homestay`, partner: 'Stay partner B', nightly: budget, share: stayShare.b },
+        { pick: 'own', name: 'My own affiliate link', partner: '', nightly: 0, share: null },
+      ],
+    };
+  }
+
+  /** What a creator can add to a day, by tab. Sample partner rates. */
+  builderCatalog(place: string) {
+    const p = place.trim() || 'this place';
+    const row = (name: string, sub: string, kind: string) => ({ name, sub, kind });
+    return {
+      Places: [row(`${p} old town walk`, 'Free · about 2 hours', 'Place'), row(`${p} viewpoint at sunset`, 'Free · near your stay', 'Place'), row(`${p} morning market`, 'Free · go before 9 AM', 'Place'), row(`${p} museum`, '₹400 entry', 'Place')],
+      Food: [row(`Street food lane in ${p}`, 'Your pick · about ₹600 for two', 'Food'), row(`Best breakfast cafe in ${p}`, 'Your pick · about ₹500 for two', 'Food'), row(`${p} food tour`, 'Activity partner A · ₹2,400 · you earn 8%', 'Food')],
+      Activities: [row(`${p} cooking class`, 'Activity partner A · ₹1,800 · you earn 8%', 'Activity'), row(activityFor(p), 'Activity partner B · ₹3,200 · you earn 7%', 'Activity'), row(`Bike or kayak hire in ${p}`, 'Activity partner A · ₹900 · you earn 8%', 'Activity')],
+      'Things to buy': [
+        row('Universal travel adapter', 'Gear partner A · ₹899 · you earn 6%', 'Buy'),
+        row('Reef-safe sunscreen SPF 50', 'Brand partner A · ₹549 · you earn 10%', 'Buy'),
+        row('eSIM, 10 GB for 15 days', 'Data partner A · ₹1,299 · you earn 12%', 'Buy'),
+        row('Light rain jacket', 'Gear partner B · ₹2,499 · you earn 5%', 'Buy'),
+        row('Electrolyte sachets, pack of 10', 'Brand partner B · ₹299 · you earn 10%', 'Buy'),
+      ],
+      sample: true,
+    };
+  }
+
+  // ── Trip templates ────────────────────────────────────────────────────────
+
+  private own(user: Actor, id: string) {
+    const row = this.planner.find('templates', (item) => item.id === id);
+    if (!row || row.status === 'archived') throw new NotFoundException('That trip was not found');
+    if (row.creatorId !== user.id) throw new ForbiddenException('That trip belongs to someone else');
+    return row;
+  }
+
+  private uniqueSlug(base: string, table: 'templates' | 'groups') {
+    let slug = slugify(base);
+    let n = 2;
+    const taken = (value: string) => (table === 'templates' ? this.planner.find('templates', (row) => row.slug === value) : this.planner.find('groups', (row) => row.slug === value));
+    while (taken(slug)) slug = `${slugify(base)}-${n++}`;
+    return slug;
+  }
+
+  templateView(row: TripTemplate) {
+    const unlocks = this.planner.filter('unlocks', (item) => item.templateId === row.id);
+    const items = row.dayPlan.flatMap((day) => day.items);
+    const reels = this.layoutOf(row.creatorId ?? '').reelLinks;
+    return {
+      ...this.traveler.cardView(row),
+      freeDays: row.freeDays,
+      views: row.views,
+      unlocks: unlocks.length,
+      planSales: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)),
+      link: `travelhues.app/${this.store.getProfiles().find((p) => p.id === row.creatorId)?.username ?? 'creator'}/${row.slug}`,
+      stops: row.stops,
+      days: row.dayPlan,
+      reels: row.reels,
+      reelsOpening: Object.values(reels).filter((id) => id === row.id).length,
+      tally: {
+        staysLinked: row.stops.length,
+        ownLinks: row.stops.filter((st) => st.stayPick === 'own').length,
+        bookable: items.filter((it) => it.kind === 'Activity' || (it.kind === 'Food' && it.sub.includes('partner'))).length,
+        toBuy: items.filter((it) => it.kind === 'Buy').length,
+      },
+    };
+  }
+
+  myTemplates(user: Actor) {
+    return this.planner
+      .filter('templates', (row) => row.creatorId === user.id && row.status !== 'archived')
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .map((row) => this.templateView(row));
+  }
+
+  myTemplate(user: Actor, id: string) {
+    return this.templateView(this.own(user, id));
+  }
+
+  async createTemplate(user: Actor, body: unknown) {
+    const input = parseTemplate(body);
+    const now = new Date().toISOString();
+    const days: TemplateDay[] =
+      input.dayPlan.length > 0
+        ? input.dayPlan
+        : daysFromStops(input.stops, '2027-01-01')
+            .filter((d) => !d.last)
+            .map((d) => ({ title: d.place, sub: '', place: d.place, stay: d.stay, items: [] }));
+    const nights = input.stops.reduce((a, b) => a + b.nights, 0);
+    if (days.length > nights + 1) throw new BadRequestException('There are more days than nights allow');
+    const preset = destinations.find((d) => d.name.toLowerCase() === input.country.toLowerCase());
+    const row: TripTemplate = {
+      id: randomUUID(),
+      creatorId: user.id,
+      slug: this.uniqueSlug(input.title, 'templates'),
+      title: input.title,
+      country: input.country,
+      places: [...new Set(input.stops.map((st) => st.place))],
+      cover: input.cover || preset?.cover || 'dunes',
+      mood: input.mood,
+      who: input.who,
+      styles: input.styles,
+      pricePaise: input.pricePaise,
+      freeDays: input.freeDays,
+      stops: input.stops,
+      dayPlan: days,
+      reels: input.reels,
+      addOns: input.addOns,
+      status: input.status,
+      views: 0,
+      buyers: 0,
+      rating: null,
+      saves: 0,
+      createdAt: now,
+      updatedAt: now,
+    };
+    await this.planner.put('templates', row);
+    return this.templateView(row);
+  }
+
+  async patchTemplate(user: Actor, id: string, body: unknown) {
+    const row = this.own(user, id);
+    const patch = parseTemplatePatch(body);
+    const next: TripTemplate = {
+      ...row,
+      title: patch.title ?? row.title,
+      pricePaise: patch.pricePaise ?? row.pricePaise,
+      freeDays: patch.freeDays ?? row.freeDays,
+      status: patch.status ?? row.status,
+      reels: patch.reels ?? row.reels,
+      updatedAt: new Date().toISOString(),
+    };
+    await this.planner.put('templates', next);
+    return this.templateView(next);
+  }
+
+  // ── Group trips ───────────────────────────────────────────────────────────
+
+  private groupView(row: GroupTrip, withPeople: boolean) {
+    const signups = this.planner.filter('signups', (s) => s.groupTripId === row.id && s.status !== 'cancelled');
+    const filled = signups.reduce((a, s) => a + s.seats, 0);
+    const owner = this.store.getProfiles().find((p) => p.id === row.creatorId);
+    const balanceDue = addDays(row.startsOn, -30);
+    return {
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      cover: row.cover,
+      templateId: row.templateId,
+      startsOn: row.startsOn,
+      endsOn: row.endsOn,
+      seats: row.seats,
+      filled,
+      price: rupeesOf(row.pricePaise),
+      depositPct: row.depositPct,
+      deposit: rupeesOf(Math.round((row.pricePaise * row.depositPct) / 100)),
+      balanceDueOn: balanceDue,
+      included: row.included,
+      excluded: row.excluded,
+      needs: row.needs,
+      cancellation: row.cancellation,
+      status: filled >= row.seats && row.status === 'open' ? 'full' : row.status,
+      host: owner ? { username: owner.username, displayName: owner.displayName, avatarUrl: owner.avatarUrl ?? '' } : null,
+      link: `travelhues.app/${owner?.username ?? 'creator'}/${row.slug}`,
+      ...(withPeople
+        ? {
+            collected: rupeesOf(signups.reduce((a, s) => a + s.paidPaise, 0)),
+            balancesDue: signups.filter((s) => s.status === 'deposit').length,
+            people: signups.map((s) => ({ id: s.id, name: s.name, seats: s.seats, status: s.status, paid: rupeesOf(s.paidPaise) })),
+          }
+        : {}),
+    };
+  }
+
+  myGroups(user: Actor) {
+    return this.planner
+      .filter('groups', (row) => row.creatorId === user.id && row.status !== 'cancelled')
+      .sort((a, b) => a.startsOn.localeCompare(b.startsOn))
+      .map((row) => this.groupView(row, true));
+  }
+
+  private ownGroup(user: Actor, id: string) {
+    const row = this.planner.find('groups', (item) => item.id === id);
+    if (!row) throw new NotFoundException('That group trip was not found');
+    if (row.creatorId !== user.id) throw new ForbiddenException('That group trip belongs to someone else');
+    return row;
+  }
+
+  myGroup(user: Actor, id: string) {
+    return this.groupView(this.ownGroup(user, id), true);
+  }
+
+  async createGroup(user: Actor, body: unknown) {
+    const input = parseGroupTrip(body);
+    let cover = 'dunes';
+    if (input.templateId) {
+      const template = this.own(user, input.templateId);
+      if (template.status !== 'live') throw new BadRequestException('Publish the trip before hosting it as a group trip');
+      cover = template.cover;
+    }
+    const now = new Date().toISOString();
+    const row: GroupTrip = {
+      id: randomUUID(),
+      creatorId: user.id,
+      templateId: input.templateId ?? null,
+      slug: this.uniqueSlug(input.title!, 'groups'),
+      title: input.title!,
+      cover,
+      startsOn: input.startsOn!,
+      endsOn: input.endsOn!,
+      seats: input.seats!,
+      pricePaise: input.pricePaise!,
+      depositPct: input.depositPct ?? 30,
+      included: input.included ?? [],
+      excluded: input.excluded ?? [],
+      needs: input.needs ?? [],
+      cancellation: input.cancellation ?? 'Moderate',
+      status: 'open',
+      createdAt: now,
+      updatedAt: now,
+    };
+    if (row.pricePaise <= 0) throw new BadRequestException('Set a price a person');
+    await this.planner.put('groups', row);
+    return this.groupView(row, true);
+  }
+
+  async patchGroup(user: Actor, id: string, body: unknown) {
+    const row = this.ownGroup(user, id);
+    const patch = parseGroupTrip(body, true);
+    const filled = this.planner.filter('signups', (s) => s.groupTripId === id && s.status !== 'cancelled').reduce((a, s) => a + s.seats, 0);
+    if (patch.seats !== undefined && patch.seats < filled) throw new BadRequestException(`${filled} seats are already taken`);
+    const next: GroupTrip = {
+      ...row,
+      title: patch.title ?? row.title,
+      startsOn: patch.startsOn ?? row.startsOn,
+      endsOn: patch.endsOn ?? row.endsOn,
+      seats: patch.seats ?? row.seats,
+      pricePaise: patch.pricePaise ?? row.pricePaise,
+      depositPct: patch.depositPct ?? row.depositPct,
+      included: patch.included ?? row.included,
+      excluded: patch.excluded ?? row.excluded,
+      needs: patch.needs ?? row.needs,
+      cancellation: patch.cancellation ?? row.cancellation,
+      status: patch.status ?? row.status,
+      updatedAt: new Date().toISOString(),
+    };
+    if (next.endsOn < next.startsOn) throw new BadRequestException('The trip has to end after it starts');
+    await this.planner.put('groups', next);
+    return this.groupView(next, true);
+  }
+
+  publicGroup(slug: string) {
+    const row = this.planner.find('groups', (item) => item.slug === slug && item.status !== 'cancelled');
+    if (!row) throw new NotFoundException('That group trip was not found');
+    return this.groupView(row, false);
+  }
+
+  /** Mock deposit: holds seats on a group trip. */
+  async join(user: Actor, slug: string, body: unknown) {
+    const row = this.planner.find('groups', (item) => item.slug === slug && item.status === 'open');
+    if (!row) throw new NotFoundException('That group trip is not taking sign-ups');
+    if (row.creatorId === user.id) throw new BadRequestException('You are hosting this trip');
+    const record = (body ?? {}) as { seats?: unknown; payInFull?: unknown };
+    const seats = record.seats === undefined ? 1 : Number(record.seats);
+    if (!Number.isInteger(seats) || seats < 1 || seats > 10) throw new BadRequestException('Seats must be from 1 to 10');
+    const payInFull = record.payInFull === true;
+    const existing = this.planner.find('signups', (s) => s.groupTripId === row.id && s.userId === user.id && s.status !== 'cancelled');
+    if (existing) throw new BadRequestException('You already have a seat on this trip');
+    const now = new Date().toISOString();
+    const amount = payInFull ? row.pricePaise * seats : Math.round((row.pricePaise * row.depositPct) / 100) * seats;
+    await this.planner.put(
+      'signups',
+      {
+        id: randomUUID(),
+        groupTripId: row.id,
+        userId: user.id,
+        name: user.displayName || user.username,
+        seats,
+        status: payInFull ? 'paid' : 'deposit',
+        paidPaise: amount,
+        createdAt: now,
+      },
+      () => {
+        const filled = this.planner.filter('signups', (s) => s.groupTripId === row.id && s.status !== 'cancelled').reduce((a, s) => a + s.seats, 0);
+        if (filled + seats > row.seats) throw new BadRequestException(`Only ${row.seats - filled} seats are left`);
+      },
+    );
+    return this.groupView(row, false);
+  }
+
+  // ── Marketplace ───────────────────────────────────────────────────────────
+
+  myProducts(user: Actor) {
+    const now = Date.now();
+    return this.planner
+      .filter('products', (row) => row.creatorId === user.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((row) => ({
+        id: row.id,
+        title: row.title,
+        category: row.category,
+        partner: row.partner,
+        url: row.url,
+        commissionPct: row.commissionBps / 100,
+        listed: row.listed,
+        boosted: !!row.boostedUntil && Date.parse(row.boostedUntil) > now,
+        boostedUntil: row.boostedUntil,
+        clicks: row.clicks,
+        sales: row.sales,
+        templateIds: row.templateIds,
+      }));
+  }
+
+  async addProduct(user: Actor, body: unknown) {
+    const input = parseProduct(body);
+    for (const id of input.templateIds) this.own(user, id);
+    const host = new URL(input.url).hostname.replace(/^www\./, '');
+    await this.planner.put('products', {
+      id: randomUUID(),
+      creatorId: user.id,
+      title: input.title || `Your linked product, ${input.category.toLowerCase()}`,
+      category: input.category,
+      partner: input.partner || host,
+      url: input.url,
+      commissionBps: input.commissionBps,
+      listed: true,
+      boostedUntil: null,
+      clicks: 0,
+      sales: 0,
+      templateIds: input.templateIds,
+      createdAt: new Date().toISOString(),
+    });
+    return this.myProducts(user);
+  }
+
+  async patchProduct(user: Actor, id: string, body: unknown) {
+    const row = this.planner.find('products', (item) => item.id === id);
+    if (!row || row.creatorId !== user.id) throw new NotFoundException('That product was not found');
+    const patch = parseProductPatch(body);
+    const until = new Date(Date.now() + boostDays * 86_400_000).toISOString();
+    await this.planner.put('products', {
+      ...row,
+      listed: patch.listed ?? row.listed,
+      boostedUntil: patch.boost === undefined ? row.boostedUntil : patch.boost ? until : null,
+    });
+    return this.myProducts(user);
+  }
+
+  async removeProduct(user: Actor, id: string) {
+    const row = this.planner.find('products', (item) => item.id === id);
+    if (!row || row.creatorId !== user.id) throw new NotFoundException('That product was not found');
+    await this.planner.remove('products', (item) => item.id === id);
+    return this.myProducts(user);
+  }
+
+  /**
+   * Brand offers. There is no brand portal yet, so a creator's first visit
+   * seeds two sample offers (marked sample) to try the accept flow.
+   */
+  async myOffers(user: Actor) {
+    let rows = this.planner.filter('offers', (row) => row.creatorId === user.id);
+    if (rows.length === 0) {
+      const now = new Date().toISOString();
+      const seed: BrandOffer[] = [
+        { id: randomUUID(), creatorId: user.id, brand: 'Brand partner A · sunscreen', title: '₹8,000 for one reel and the sunscreen on 2 trips', terms: 'Post by 15 Jan · they see the reel before it goes up', status: 'pending', createdAt: now, decidedAt: null },
+        { id: randomUUID(), creatorId: user.id, brand: 'Data partner A · eSIM', title: '14% on every eSIM for 60 days, up from 12%', terms: 'No posting needed', status: 'pending', createdAt: now, decidedAt: null },
+      ];
+      await this.planner.put('offers', seed);
+      rows = seed;
+    }
+    return rows.map((row) => ({ id: row.id, brand: row.brand, title: row.title, terms: row.terms, status: row.status, sample: true }));
+  }
+
+  async decideOffer(user: Actor, id: string, accept: boolean) {
+    const row = this.planner.find('offers', (item) => item.id === id);
+    if (!row || row.creatorId !== user.id) throw new NotFoundException('That offer was not found');
+    if (row.status !== 'pending') throw new BadRequestException('You already answered this offer');
+    await this.planner.put('offers', { ...row, status: accept ? 'accepted' : 'declined', decidedAt: new Date().toISOString() });
+    return this.myOffers(user);
+  }
+
+  // ── Storefront ────────────────────────────────────────────────────────────
+
+  layoutOf(creatorId: string): StorefrontLayout {
+    return (
+      this.planner.find('layouts', (row) => row.creatorId === creatorId) ?? {
+        creatorId,
+        sections: [...storefrontSections],
+        hidden: [],
+        featuredTemplateId: null,
+        reelLinks: {},
+        updatedAt: new Date(0).toISOString(),
+      }
+    );
+  }
+
+  async saveLayout(user: Actor, body: unknown) {
+    const input = parseLayout(body);
+    if (input.featuredTemplateId) this.own(user, input.featuredTemplateId);
+    for (const id of Object.values(input.reelLinks)) this.own(user, id);
+    const row: StorefrontLayout = { creatorId: user.id, ...input, updatedAt: new Date().toISOString() };
+    await this.planner.put('layouts', row);
+    return row;
+  }
+
+  /** The creator page as travelers see it, in the creator's order. */
+  publicStorefront(username: string) {
+    const owner = this.store.getProfiles().find((p) => p.username === username && !p.deletedAt && !p.disabled);
+    if (!owner || owner.role !== 'tcc') throw new NotFoundException('That creator was not found');
+    const layout = this.layoutOf(owner.id);
+    const trips = this.planner.filter('templates', (row) => row.creatorId === owner.id && row.status === 'live').map((row) => this.traveler.cardView(row));
+    const featured = trips.find((t) => t.id === layout.featuredTemplateId) ?? trips[0] ?? null;
+    const groups = this.planner
+      .filter('groups', (row) => row.creatorId === owner.id && row.status === 'open' && row.startsOn >= new Date().toISOString().slice(0, 10))
+      .map((row) => this.groupView(row, false));
+    const gear = this.planner
+      .filter('products', (row) => row.creatorId === owner.id && row.listed)
+      .map((row) => ({ id: row.id, title: row.title, category: row.category, partner: row.partner }));
+    return {
+      creator: { username: owner.username, displayName: owner.displayName, avatarUrl: owner.avatarUrl ?? '' },
+      sections: layout.sections.filter((key) => !layout.hidden.includes(key)),
+      featured,
+      trips,
+      groups,
+      gear,
+      reelLinks: layout.reelLinks,
+    };
+  }
+
+  // ── Home and earnings ─────────────────────────────────────────────────────
+
+  summary(user: Actor) {
+    const orders = this.commerce.filter('orders', (row) => row.creatorId === user.id);
+    const open = (kind: string) => orders.filter((row) => row.kind === kind && (row.status === 'paid' || row.status === 'in_progress')).length;
+    const templates = this.planner.filter('templates', (row) => row.creatorId === user.id && row.status !== 'archived');
+    const offers = this.planner.filter('offers', (row) => row.creatorId === user.id && row.status === 'pending');
+    const groups = this.myGroups(user).filter((g) => g.status === 'open' || g.status === 'full');
+    const todos: { mark: string; title: string; sub: string; go: string; ref?: string }[] = [];
+    if (open('dm')) todos.push({ mark: 'DM', title: `${open('dm')} priority DMs`, sub: 'Reply before the deadline or the buyer is refunded', go: 'inbox:DMs' });
+    if (open('call')) todos.push({ mark: 'CALL', title: `${open('call')} calls booked`, sub: 'See times in your inbox', go: 'inbox:Calls' });
+    if (open('custom_plan')) todos.push({ mark: 'PLAN', title: `${open('custom_plan')} custom itinerary requests`, sub: 'Answer within 2 days', go: 'inbox:Requests' });
+    if (offers.length) todos.push({ mark: 'DEAL', title: `${offers.length} brand offers`, sub: offers[0].brand, go: 'shop:Marketplace' });
+    for (const g of groups) {
+      const left = g.seats - g.filled;
+      todos.push({ mark: 'GROUP', title: `${g.title}: ${left > 0 ? `${left} seats left` : 'full'}`, sub: g.balancesDue ? `${g.balancesDue} balances due ${g.balanceDueOn}` : g.link, go: 'group', ref: g.id });
+    }
+    for (const t of templates.filter((row) => row.status === 'draft')) {
+      todos.push({ mark: 'DRAFT', title: `${t.title} is a draft`, sub: 'Price it and publish', go: 'trip', ref: t.id });
+    }
+    return {
+      stats: {
+        views: templates.reduce((a, t) => a + t.views, 0),
+        unlocks: this.planner.filter('unlocks', (u) => templates.some((t) => t.id === u.templateId)).length,
+        trips: templates.length,
+      },
+      earnings: this.earnings(user),
+      todos,
+    };
+  }
+
+  earnings(user: Actor) {
+    const templates = new Set(this.planner.filter('templates', (row) => row.creatorId === user.id).map((row) => row.id));
+    const unlocks = this.planner.filter('unlocks', (u) => templates.has(u.templateId));
+    const orders = this.commerce.filter('orders', (row) => row.creatorId === user.id && ['paid', 'in_progress', 'delivered', 'completed'].includes(row.status));
+    const net = (kind: string) => orders.filter((row) => row.kind === kind).reduce((a, row) => a + row.amountPaise - row.feePaise, 0);
+    const count = (kind: string) => orders.filter((row) => row.kind === kind).length;
+    const groups = new Set(this.planner.filter('groups', (row) => row.creatorId === user.id).map((row) => row.id));
+    const groupPaid = this.planner.filter('signups', (s) => groups.has(s.groupTripId) && s.status !== 'cancelled').reduce((a, s) => a + s.paidPaise, 0);
+    const products = this.planner.filter('products', (row) => row.creatorId === user.id);
+    const rows = [
+      { key: 'unlocks', label: 'Trip unlocks', sub: `${unlocks.length} plans sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)) },
+      { key: 'bookings', label: 'Booking commissions', sub: 'Stays, ferries, activities', amount: 0 },
+      { key: 'calls', label: '1:1 calls', sub: `${count('call')} calls`, amount: rupeesOf(net('call')) },
+      { key: 'dms', label: 'Priority DMs', sub: `${count('dm')} answered`, amount: rupeesOf(net('dm')) },
+      { key: 'custom', label: 'Custom itineraries', sub: `${count('custom_plan')} plans`, amount: rupeesOf(net('custom_plan')) },
+      { key: 'products', label: 'Product sales', sub: `${products.reduce((a, p) => a + p.sales, 0)} products sold`, amount: 0 },
+      { key: 'groups', label: 'Group trips', sub: `Collected ${rupeesOf(groupPaid).toLocaleString('en-IN')}`, amount: rupeesOf(Math.round(groupPaid * (1 - groupFeeBps / 10_000))) },
+    ];
+    return { total: rows.reduce((a, r) => a + r.amount, 0), rows, note: 'Booking commissions and product sales arrive when partner reports are connected.' };
+  }
+}
