@@ -6,6 +6,7 @@ import { clientAddress } from '../maps/rate-limit.js';
 import { CreatorGuard } from './creator.guard.js';
 import { PlannerService } from './planner.service.js';
 import { StudioService } from './studio.service.js';
+import { TripAssistantService } from './trip-assistant.service.js';
 
 /** Who to count requests for: the person, or the address for guests. */
 function caller(request: MaybeAuthedRequest) {
@@ -18,7 +19,107 @@ export class PlannerController {
   constructor(
     private readonly planner: PlannerService,
     private readonly studio: StudioService,
+    private readonly assistant: TripAssistantService,
   ) {}
+
+  /** Fills in the trip questions from one sentence. */
+  @Post('planner/wish')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  wish(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.assistant.wish(body, caller(request));
+  }
+
+  // The assistant inside a trip: ask, apply what it proposes, take it back.
+  @Post('plans/:id/ask')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  ask(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.assistant.ask(request.user, id, body);
+  }
+
+  @Post('plans/:id/changes')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  apply(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.assistant.apply(request.user, id, body);
+  }
+
+  @Post('plans/:id/undo')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  undo(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.assistant.undo(request.user, id, body);
+  }
+
+  /** Reads any confirmation: what was booked and which day it belongs on. Nothing is stored. */
+  @Post('plans/:id/read-bookings')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  readBookings(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.assistant.readBookings(request.user, id, body);
+  }
+
+  @Post('plans/:id/bookings')
+  @UseGuards(UserGuard)
+  saveBookings(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.assistant.saveBookings(request.user, id, body);
+  }
+
+  @Put('plans/:id/days/:day/order')
+  @UseGuards(UserGuard)
+  order(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string, @Body() body: unknown) {
+    return this.planner.setOrder(request.user, id, Number(day), body);
+  }
+
+  // Planning together.
+  @Put('plans/:id/invite')
+  @UseGuards(UserGuard)
+  setInvite(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.setInvite(request.user, id, body);
+  }
+
+  @Patch('plans/:id/people/:userId')
+  @UseGuards(UserGuard)
+  setMember(@Req() request: AuthedRequest, @Param('id') id: string, @Param('userId') userId: string, @Body() body: unknown) {
+    return this.planner.setMember(request.user, id, userId, body);
+  }
+
+  @Delete('plans/:id/people/:userId')
+  @UseGuards(UserGuard)
+  removeMember(@Req() request: AuthedRequest, @Param('id') id: string, @Param('userId') userId: string) {
+    return this.planner.removeMember(request.user, id, userId);
+  }
+
+  @Get('plan-invites/:code')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  invite(@Req() request: MaybeAuthedRequest, @Param('code') code: string) {
+    return this.planner.invite(code, caller(request), request.user?.id);
+  }
+
+  @Post('plan-invites/:code/join')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  joinPlan(@Req() request: AuthedRequest, @Param('code') code: string) {
+    return this.planner.join(request.user, code);
+  }
+
+  /** What an invite link opens in a browser. */
+  @Get('trip/:code')
+  tripPage(@Req() request: MaybeAuthedRequest, @Param('code') code: string, @Res() response: Response) {
+    const page = this.planner.publicPage(code, clientAddress(request));
+    response
+      .status(page.found ? 200 : 404)
+      .set({
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'private, no-store',
+        'Referrer-Policy': 'no-referrer',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      })
+      .send(page.html);
+  }
 
   @Get('planner/destinations')
   destinations() {
@@ -184,7 +285,7 @@ export class PlannerController {
   @UseGuards(UserGuard)
   @Header('Cache-Control', 'private, no-store')
   plan(@Req() request: AuthedRequest, @Param('id') id: string) {
-    return this.planner.view(request.user, id);
+    return this.planner.open(request.user, id);
   }
 
   @Delete('plans/:id')

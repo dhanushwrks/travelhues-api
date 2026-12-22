@@ -189,6 +189,8 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     templateId: template?.id ?? null,
     homeAirport: input.homeAirport || 'BLR',
     storySlug: null,
+    inviteCode: '',
+    inviteRole: 'editor',
     createdAt: now,
     updatedAt: now,
   };
@@ -210,7 +212,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     const id = randomUUID();
     if (key) keys[key] = id;
     const position = items.filter((row) => row.day === item.day).length;
-    items.push({ partner: '', confirmation: '', note: '', ref: '', source: 'plan', details: {}, ...noPlace, ...item, id, planId, position, createdAt: now });
+    items.push({ partner: '', confirmation: '', note: '', ref: '', source: 'plan', details: {}, ...noPlace, ...item, id, planId, position, addedBy: input.ownerId, createdAt: now });
   };
 
   if (template) {

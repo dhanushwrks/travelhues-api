@@ -111,8 +111,21 @@ export type TripPlan = {
   templateId: string | null;
   homeAirport: string;
   storySlug: string | null;
+  /** Empty: the trip is not shared. */
+  inviteCode: string;
+  /** What people who join with the code may do. */
+  inviteRole: PlanMember['role'];
   createdAt: string;
   updatedAt: string;
+};
+
+/** A travel partner on someone else's plan. `viewer` never sees booking codes, notes or tickets. */
+export type PlanMember = {
+  id: string;
+  planId: string;
+  userId: string;
+  role: 'editor' | 'viewer';
+  createdAt: string;
 };
 
 export type PlanStop = {
@@ -150,6 +163,8 @@ export type PlanItem = {
   /** The traveler's own booking notes (seat, room, pickup time). */
   note: string;
   details: ItemDetails;
+  /** Who put it on the plan. */
+  addedBy: string | null;
   createdAt: string;
 };
 
@@ -264,6 +279,7 @@ export type PlannerData = {
   templates: TripTemplate[];
   unlocks: TemplateUnlock[];
   plans: TripPlan[];
+  members: PlanMember[];
   stops: PlanStop[];
   items: PlanItem[];
   checks: PlanCheck[];
