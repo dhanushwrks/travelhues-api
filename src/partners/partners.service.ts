@@ -24,7 +24,8 @@ export class PartnersService {
   async open(input: unknown, who: string, userId?: string, count = true) {
     this.limit.take(`partner:${who}`, 40, undefined, 'That is a lot of links in a minute. Try again shortly.');
     const wanted = parseOpen(input);
-    const ref = `th_${randomBytes(10).toString('hex')}`;
+    // Letters and numbers only: Viator accepts nothing else but dashes.
+    const ref = `th${randomBytes(10).toString('hex')}`;
     const url = partnerUrl(wanted.partner, wanted.search, ref);
     if (!url) throw new BadRequestException(`${partnerName(wanted.partner)} has no page for that`);
     const affiliate = earns(wanted.partner);

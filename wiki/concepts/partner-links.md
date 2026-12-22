@@ -32,7 +32,7 @@ Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores 
 
 ## Data
 
-`partner_clicks` (partner, trip, creator, screen, a random `ref`) and `partner_commissions` (amount in the smallest unit, `pending` / `confirmed` / `cancelled`). The partner sees only `ref`. A trip is saved on the click only when it belongs to the person who tapped; the creator is the one whose template the trip came from. A click that cannot be saved is logged, and the page opens anyway.
+`partner_clicks` (partner, trip, creator, screen, a random `ref`) and `partner_commissions` (amount in the smallest unit, `pending` / `confirmed` / `cancelled`). The partner sees only `ref`: `th` and 20 letters and digits, because Viator refuses anything but letters, numbers and dashes. A trip is saved on the click only when it belongs to the person who tapped; the creator is the one whose template the trip came from. A click that cannot be saved is logged, and the page opens anyway.
 
 Both tables have row level security on and no policies: only the API reads them. Migration `20261225120000_partner_links.sql`. Without Supabase they live in `partners.json` next to `STORE_PATH`.
 
