@@ -367,4 +367,4 @@ export const systemTemplates: TripTemplate[] = [
   ])),
 ];
 
-export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'macao'];
+export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns'];

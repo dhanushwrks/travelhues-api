@@ -86,6 +86,42 @@ The before-you-go list carries `partners` on the eSIM, money and insurance lines
 
 `trip-budget.ts`: rupees for one person for a day, sharing a room, at Budget, Comfort and Luxury: stay, food, getting around and tickets, without flights and visas. **Our own rough guide**, set on 2026-12-22 by comparing published daily averages (budgetyourtrip.com, travel guides and operators), which differ by up to two times from each other. The app must say it is a rough guide. The least certain are Macao and the Budget and Luxury figures of Bhutan, Mauritius and Fiji. The money line of a trip uses half of it (`dailySpending`).
 
+### Seasons on Home
+
+`seasons.ts`: reasons to go now, such as cherry blossoms or Songkran. `GET /planner/seasons` gives those a traveler can still plan for, starting 21 to 160 days from today, at most eight, best known first: title, when it happens, picture, suggested start and end, and `from`, the Budget total of `tripBudget` for one person without flights. It is our rough guide, never a quoted price. A season already running starts 21 days out. Festivals on a lunar calendar are listed year by year, only once a date is published, and say it can move: **add the next year when it is out** (Paro Tshechu, Onam, Loy Krathong).
+
+Read on 22 December 2026:
+
+| Season | Source |
+|---|---|
+| Japan blossoms | [The Star, 2027 forecast](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/17/cherry-blossoms-expected-to-bloom-earlier-across-japan-in-2027-tokyo-to-kick-off-season-on-march-19) |
+| Songkran | [Office Holidays](https://www.officeholidays.com/holidays/thailand/songkran-festival) |
+| Paro Tshechu, tentative | [Little Bhutan](https://littlebhutan.com/travel-guide/paro-tshechu/) |
+| Rhododendrons | [Hop Nepal](https://www.hopnepal.com/blog/best-rhododendron-treks-nepal-spring-blooms) |
+| Seoul blossoms | [Klook](https://www.klook.com/blog/best-time-to-visit-seoul) |
+| Tulips | [Kazakhstan.travel](https://kazakhstan.travel/en/publications/18/when-and-where-to-enjoy-the-blossoming-of-tulips-in-kazakhstan) |
+| Onam | [Drik Panchang](https://www.drikpanchang.com/festivals/onam/onam-thiruvonam-date.html?year=2027) |
+| Loy Krathong, provisional | [Thai Holiday Guide](https://www.thaiholidayguide.com/events-calendar/) |
+| Kyoto maples | [Japan Specialist](https://japanspecialist.com/w/the-official-japan-autumn-leaves-forecast) |
+| Nepal, clear months | [Rough Guides](https://www.roughguides.com/nepal/when-to-go/november/) |
+| Bali | [Lonely Planet](https://www.lonelyplanet.com/articles/best-time-to-visit-bali) |
+| Andaman | [PADI](https://www.padi.com/diving-in/india/havelock-island-swaraj-dweep/) |
+| El Nido | [Girl on a Zebra](https://girlonazebra.com/the-best-time-to-visit-el-nido/) |
+
+The Korean autumn dates are our own estimate, without a source yet.
+
+### Trip videos
+
+`trip-videos.service.ts`, table `trip_videos` (migration `20261229120000_trip_videos.sql`). A creator's short video that always opens one of their trips. Three sources:
+
+- **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `GET /media/:name` answers byte ranges, which iPhones need.
+- **youtube**: kept only when YouTube's oEmbed says it is public and may be embedded.
+- **instagram**: link only. Instagram does not let other apps autoplay reels, so the app shows a picture that opens Instagram.
+
+Home gets ten at most: promoted first, then creators take turns, newest first. A video shows while its trip is live and it is not hidden. Plays and opens count once a day for each person, never the creator's own, and only the creator and TravelHues see them. Thirty videos per creator. Rows and files go with the video, the trip or the account.
+
+`scripts/seed-trip-videos.mjs` adds five clips, drawn by us, to the test creators' trips. They are marked `sample` and the app labels them. `--remove` takes them away.
+
 ### Packing list
 
 `packing.ts` (ideas worked out from country, days, month and children), `packing.service.ts`, table `trip_packing_items` (migration `20261228120000_packing_lists.sql`). Each person on a trip has a list of their own; nobody else sees it, viewers included can keep one. Up to 150 things, no two alike. Removed with the trip, with the account, and when someone leaves the trip.
@@ -95,6 +131,13 @@ The before-you-go list carries `partners` on the eSIM, money and insurance lines
 | Route | Auth | Purpose |
 |-------|------|---------|
 | `GET /planner/destinations` | guest | Destination presets with stops and airports, `budget` (what a trip costs) and `visaFree` (for Indian passports, or null) |
+| `GET /planner/seasons` | anyone | Season cards for Home |
+| `GET /planner/videos` | anyone | Trip videos for Home |
+| `POST /planner/videos/:id/seen` | anyone | `{what: 'play' or 'open'}` |
+| `GET`, `POST /me/studio/videos` | creator | Own videos with counts; `{tripId, url, caption?, poster?}` adds an upload or a public link |
+| `POST /me/studio/videos/file` | creator | The video's bytes as the body; answers `{url}` |
+| `PATCH`, `DELETE /me/studio/videos/:id` | creator | `{tripId?, caption?}` |
+| `GET /admin/trip-videos`, `PATCH .../:id` | admin | `{hidden?, promoted?}` |
 | `GET`, `POST /plans/:id/packing` | anyone on the trip | Their own packing list, ideas for this trip and lists of earlier trips; `{items: [{title, group, packed?}]}` adds |
 | `POST /plans/:id/packing/copy`, `POST .../unpack` | anyone on the trip | `{from}` another trip's list of theirs; untick everything |
 | `PATCH`, `DELETE /plans/:id/packing/:itemId` | anyone on the trip | `{title?, group?, packed?}` |
@@ -168,7 +211,9 @@ All new tables have RLS on with no policies; only the API's service key reads th
 
 `src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (flexible and dated plans, drafts, booking reader, self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
 
-`src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
+A new trip's cover is the drawing of the place with the most nights (`src/planner/trip-art.ts`, public `trip-art` bucket). Other places keep the destination's bundled drawing, and a creator trip keeps its own cover. Saved trips are not changed.
+
+`src/planner/trip-art.spec.ts` covers the picture choice; `src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
 
 ## Related
 

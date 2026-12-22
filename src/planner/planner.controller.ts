@@ -10,6 +10,9 @@ import { StudioService } from './studio.service.js';
 import { PackingService } from './packing.service.js';
 import { TravelersService } from './travelers.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripVideosService } from './trip-videos.service.js';
+import { seasonCards } from './seasons.js';
+import { AdminGuard } from '../admin/admin.guard.js';
 
 /** Who to count requests for: the person, or the address for guests. */
 function caller(request: MaybeAuthedRequest) {
@@ -24,7 +27,29 @@ export class PlannerController {
     private readonly studio: StudioService,
     private readonly assistant: TripAssistantService,
     private readonly allowance: AiAllowance,
+    private readonly videos: TripVideosService,
   ) {}
+
+  /** Reasons to go now, for Home. */
+  @Get('planner/seasons')
+  @Header('Cache-Control', 'public, max-age=600')
+  seasons() {
+    return seasonCards();
+  }
+
+  /** Creators' short videos for Home. Each opens a trip. */
+  @Get('planner/videos')
+  @Header('Cache-Control', 'public, max-age=60')
+  homeVideos() {
+    return this.videos.home();
+  }
+
+  @Post('planner/videos/:id/seen')
+  @HttpCode(204)
+  @UseGuards(OptionalUserGuard)
+  async videoSeen(@Req() request: MaybeAuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    await this.videos.seen(caller(request), id, body);
+  }
 
   /** How many AI requests are left today. */
   @Get('planner/ai-allowance')
@@ -652,5 +677,57 @@ export class StudioController {
   @Put('storefront')
   saveLayout(@Req() request: AuthedRequest, @Body() body: unknown) {
     return this.studio.saveLayout(request.user, body);
+  }
+}
+
+/** A creator's short videos. */
+@Controller('me/studio/videos')
+@UseGuards(UserGuard, CreatorGuard)
+export class StudioVideosController {
+  constructor(private readonly videos: TripVideosService) {}
+
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  mine(@Req() request: AuthedRequest) {
+    return this.videos.mine(request.user);
+  }
+
+  @Post()
+  add(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.videos.add(request.user, body);
+  }
+
+  /** The file itself as the request body, `Content-Type: video/mp4`. */
+  @Post('file')
+  upload(@Req() request: AuthedRequest) {
+    return this.videos.upload(request.user, request);
+  }
+
+  @Patch(':id')
+  edit(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.videos.edit(request.user, id, body);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  async remove(@Req() request: AuthedRequest, @Param('id') id: string) {
+    await this.videos.remove(request.user, id);
+  }
+}
+
+@Controller('admin/trip-videos')
+@UseGuards(AdminGuard)
+export class TripVideosAdminController {
+  constructor(private readonly videos: TripVideosService) {}
+
+  @Get()
+  all() {
+    return this.videos.all();
+  }
+
+  /** `{hidden}` takes one off Home, `{promoted}` puts it first. */
+  @Patch(':id')
+  moderate(@Param('id') id: string, @Body() body: unknown) {
+    return this.videos.moderate(id, body);
   }
 }

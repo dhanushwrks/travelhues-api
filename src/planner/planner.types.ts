@@ -56,7 +56,7 @@ export type TripTemplate = {
   title: string;
   country: string;
   places: string[];
-  /** A stock cover key (see stock.ts) or a URL. */
+  /** A drawing bundled in the app (its key) or a URL, such as one from trip-art.ts. */
   cover: string;
   mood: (typeof moods)[number];
   who: string;
@@ -244,6 +244,26 @@ export type Traveler = {
 };
 
 /** One thing one person packs for a trip. */
+/** A short video a creator put on one of their trips. */
+export type TripVideo = {
+  id: string;
+  creatorId: string;
+  templateId: string;
+  source: 'upload' | 'youtube' | 'instagram';
+  /** `/media/...` for an upload, otherwise the public page. */
+  url: string;
+  poster: string;
+  caption: string;
+  /** Made by us to show how it looks. */
+  sample: boolean;
+  /** Taken off by TravelHues. */
+  hidden: boolean;
+  promoted: boolean;
+  plays: number;
+  opens: number;
+  createdAt: string;
+};
+
 export type PackingItem = PackingLine & {
   id: string;
   planId: string;
@@ -333,6 +353,7 @@ export type PlannerData = {
   links: PlanLink[];
   travelers: Traveler[];
   packing: PackingItem[];
+  videos: TripVideo[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];
