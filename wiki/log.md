@@ -93,3 +93,7 @@ New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILI
 ## [2026-12-22] feature | Place details, daily AI allowance, creator referrals
 
 `POST /planner/place`, `POST /planner/place-guide`, `POST /plans/:id/items/:itemId/guide`, `GET /planner/ai-allowance`: [concepts/trip-planner.md](concepts/trip-planner.md). `/me/referrals` and `/admin/referrals`, with migration `20261226120000_creator_referrals.sql`: [concepts/creator-commerce.md](concepts/creator-commerce.md).
+
+## [2026-12-22] feature | Place drawings on new trips
+
+New trips and drafts use the `trip-art` bucket for 16 places. No migration. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

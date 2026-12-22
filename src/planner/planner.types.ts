@@ -55,7 +55,7 @@ export type TripTemplate = {
   title: string;
   country: string;
   places: string[];
-  /** A stock cover key (see stock.ts) or a URL. */
+  /** A drawing bundled in the app (its key) or a URL, such as one from trip-art.ts. */
   cover: string;
   mood: (typeof moods)[number];
   who: string;

@@ -153,7 +153,9 @@ All new tables have RLS on with no policies; only the API's service key reads th
 
 `src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (flexible and dated plans, drafts, booking reader, self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
 
-`src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
+A new trip's cover is the drawing of the place with the most nights (`src/planner/trip-art.ts`, public `trip-art` bucket). Other places keep the destination's bundled drawing, and a creator trip keeps its own cover. Saved trips are not changed.
+
+`src/planner/trip-art.spec.ts` covers the picture choice; `src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
 
 ## Related
 
