@@ -57,8 +57,6 @@ type Partner = {
   verticals: Vertical[];
   /** The partner's page for a search, or '' when it has none for it. */
   page: (search: Search) => string;
-  /** Shown only once its link is set: there is nothing useful to open before that. */
-  needsLink?: boolean;
 };
 
 export const disclosure = 'Travelhues may earn a commission when you book through partner links, at no extra cost to you.';
@@ -89,12 +87,19 @@ const guidePages: Record<string, string> = {
   osaka: 'osaka-l1204',
   ubud: 'ubud-l32246',
   bali: 'bali-l347',
+  yogyakarta: 'yogyakarta-l349',
+  'gili trawangan': 'gili-trawangan-l88769',
+  'labuan bajo': 'labuan-bajo-l106237',
+  indonesia: 'indonesia-l169044',
+  'kuala lumpur': 'kuala-lumpur-l171',
+  penang: 'penang-l32562',
+  malaysia: 'malaysia-l169045',
 };
 
 /** Trip.com's number for a place, read from its own hotel pages. It finds nothing by name, so other places have no link. */
-const tripCities: Record<string, number> = { bangkok: 359, 'chiang mai': 623, phuket: 725, krabi: 1405, 'phi phi': 1228, 'koh samui': 1229, 'koh phangan': 36057, hanoi: 286 };
+const tripCities: Record<string, number> = { bangkok: 359, 'chiang mai': 623, phuket: 725, krabi: 1405, 'phi phi': 1228, 'koh samui': 1229, 'koh phangan': 36057, hanoi: 286, 'kuala lumpur': 315, langkawi: 1225, yogyakarta: 741 };
 
-const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 'vietnam-esim', japan: 'japan-esim', bali: 'indonesia-esim', korea: 'south-korea-esim' };
+const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 'vietnam-esim', japan: 'japan-esim', bali: 'indonesia-esim', indonesia: 'indonesia-esim', malaysia: 'malaysia-esim', korea: 'south-korea-esim' };
 
 const key = (value = '') => value.trim().toLowerCase();
 const compact = (date: string) => date.slice(2).replaceAll('-', '');
@@ -195,21 +200,21 @@ export const partners: Record<PartnerKey, Partner> = {
     page: (s) => (esimPages[key(s.destination)] ? `https://www.airalo.com/${esimPages[key(s.destination)]}` : ''),
   },
   bookmyforex: { name: 'BookMyForex', env: 'BOOKMYFOREX', verticals: ['forex'], page: () => 'https://www.bookmyforex.com/forex/buy' },
-  // Not chosen yet. Set INSURANCE_NAME with the link and it appears.
-  insurance: { name: 'Travel insurance', env: 'INSURANCE', verticals: ['insurance'], page: () => '', needsLink: true },
+  // An ordinary page where people compare plans, until we have a partner. INSURANCE_AFFILIATE_LINK and INSURANCE_NAME replace it.
+  insurance: { name: 'Policybazaar', env: 'INSURANCE', verticals: ['insurance'], page: () => 'https://www.policybazaar.com/travel-insurance/' },
 };
 
 const setting = (name: string) => (process.env[name] ?? '').trim();
 
-export const partnerName = (id: PartnerKey) => (id === 'insurance' && setting('INSURANCE_NAME')) || partners[id].name;
+export const partnerName = (id: PartnerKey) => (id === 'insurance' && (setting('INSURANCE_NAME') || (setting('INSURANCE_AFFILIATE_LINK') && 'Travel insurance'))) || partners[id].name;
 
 type Tracking = { kind: 'link' | 'params'; value: string } | null;
 
 /** How we earn on this partner, or null when nothing (usable) is set. */
 function trackingOf(id: PartnerKey): Tracking {
-  const { env, needsLink } = partners[id];
+  const { env } = partners[id];
   const link = setting(`${env}_AFFILIATE_LINK`);
-  if (link.startsWith('https://') && URL.canParse(link) && (link.includes('{url}') || needsLink || id === 'bookmyforex')) return { kind: 'link', value: link };
+  if (link.startsWith('https://') && URL.canParse(link) && (link.includes('{url}') || id === 'insurance' || id === 'bookmyforex')) return { kind: 'link', value: link };
   const params = setting(`${env}_AFFILIATE_PARAMS`).replace(/^[?&]/, '');
   if (params.includes('=')) return { kind: 'params', value: params };
   if (id === 'getyourguide' && setting('GETYOURGUIDE_PARTNER_ID')) {

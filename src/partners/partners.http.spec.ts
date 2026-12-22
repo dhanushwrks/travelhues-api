@@ -96,7 +96,7 @@ describe('partner links over HTTP', () => {
     const checks = Object.fromEntries(plan.checks.map((check: any) => [check.key, check]));
     expect(checks.esim.partners[0]).toMatchObject({ partner: 'Airalo', affiliate: false });
     expect(checks['money-sim']).toMatchObject({ partners: [{ partner: 'BookMyForex' }], spending: { perDay: 4000, days: 7, people: 2 } });
-    expect(checks.insurance.partners).toEqual([]);
+    expect(checks.insurance).toMatchObject({ partners: [{ partner: 'Policybazaar', affiliate: false }], partnersTitle: 'Get it now' });
 
     const options = (await call('POST', '/planner/flight-options', { answers, from: 'BLR' })).body;
     expect(options).toMatchObject({ to: 'KBV', options: [] });

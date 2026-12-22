@@ -9,16 +9,19 @@ import { GeminiClient } from '../reels/gemini.client.js';
 import { PlacesSearch } from '../reels/places-search.js';
 import { AiAllowance } from './ai-allowance.js';
 import { CreatorGuard } from './creator.guard.js';
-import { PlannerController, StudioController } from './planner.controller.js';
+import { PlannerController, PackingController, StudioController, StudioVideosController, TravelersController, TripVideosAdminController } from './planner.controller.js';
 import { PlannerService } from './planner.service.js';
+import { PackingService } from './packing.service.js';
 import { PlannerCoreModule } from './planner-core.module.js';
 import { StudioService } from './studio.service.js';
+import { TravelersService } from './travelers.service.js';
 import { TripAi } from './trip-ai.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
 
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule],
-  controllers: [PlannerController, StudioController],
-  providers: [PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance],
+  controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController],
+  providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, TripVideosService, YoutubeCheck],
 })
 export class PlannerModule {}

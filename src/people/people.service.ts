@@ -9,10 +9,13 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { mediaDir } from '../http/uploads.js';
+import { forgetVideos } from '../planner/trip-video-files.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { PlannerStore } from '../planner/planner.store.js';
 import { StoreService } from '../store/store.service.js';
 import {
   parseInviteAccount,
@@ -34,6 +37,7 @@ export class PeopleService {
     private readonly store: StoreService,
     private readonly auth: AuthService,
     private readonly commerce: CommerceStore,
+    private readonly planner: PlannerStore,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -372,6 +376,10 @@ export class PeopleService {
         }
       }
     });
+    // Names and passport dates of the people they travel with are not kept.
+    await this.planner.remove('travelers', (row) => row.ownerId === user.id);
+    await this.planner.remove('packing', (row) => row.ownerId === user.id);
+    await forgetVideos(this.planner, (row) => row.creatorId === user.id);
   }
 
   publicProfile(username: string, viewer?: AuthUser | null) {
@@ -517,7 +525,7 @@ export class PeopleService {
     }
     const ext = matched[1].toLowerCase() === 'jpeg' ? 'jpg' : matched[1].toLowerCase();
     const name = `${randomBytes(8).toString('hex')}.${ext}`;
-    const directory = join(process.cwd(), 'data', 'media');
+    const directory = mediaDir();
     await mkdir(directory, { recursive: true });
     await writeFile(join(directory, name), bytes);
     return `/media/${name}`;
@@ -533,7 +541,7 @@ export class PeopleService {
     const kind = matched[1].toLowerCase();
     const ext = kind === 'quicktime' ? 'mov' : kind;
     const name = `${randomBytes(8).toString('hex')}.${ext}`;
-    const directory = join(process.cwd(), 'data', 'media');
+    const directory = mediaDir();
     await mkdir(directory, { recursive: true });
     await writeFile(join(directory, name), bytes);
     return `/media/${name}`;

@@ -15,9 +15,9 @@
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Routes and module names |
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved from reels: Supadata transcript → Gemini day-wise places → Google Places, saved per user by country |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs, creator referrals |
-| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination and passport (Thailand for Indian passports), the before-you-go list |
+| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination and passport (Thailand, Indonesia, Malaysia and eight visa-free countries for Indian passports), the before-you-go list with files, choices and travellers' passport dates |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |
-| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, sharing with partners, trip assistant with undo, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
+| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
 
 ## Reference
 

@@ -33,7 +33,7 @@ Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`,
 
 Every stop in a plan response has `lat` / `lng`, so the app's map always has somewhere to open. Known areas have fixed positions in `planner.areas.ts`; places the traveler typed are looked up on Google when the plan is created, opened or its route changes, and remembered in memory (null when Google has no confident match). AI and creator-template places are also looked up when a plan is saved, up to 20 per plan.
 
-A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
+A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, passports, flights, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
 
 ### Planning together
 
@@ -80,13 +80,67 @@ The guide is saved in `plan_items.details.guide` when a Sight, Activity or Food 
 - **Klook** and **Viator** open their search with the place and a few key words. Whole titles find nothing on Klook, so the words are cut down (`searches` holds the ones that needed picking by hand).
 - **GetYourGuide** opens the place's own page, or the country's.
 
-The before-you-go list carries `partners` on the eSIM, money and insurance lines, and `spending` on the money line: our rough amount a day by budget, days and people, which the traveler can change.
+The before-you-go list carries `partners` on the eSIM, money and insurance lines, and `spending` on the money line: our rough amount a day by country, budget, days and people, which the traveler can change.
+
+### What a trip costs
+
+`trip-budget.ts`: rupees for one person for a day, sharing a room, at Budget, Comfort and Luxury: stay, food, getting around and tickets, without flights and visas. **Our own rough guide**, set on 2026-12-22 by comparing published daily averages (budgetyourtrip.com, travel guides and operators), which differ by up to two times from each other. The app must say it is a rough guide. The least certain are Macao and the Budget and Luxury figures of Bhutan, Mauritius and Fiji. The money line of a trip uses half of it (`dailySpending`).
+
+### Seasons on Home
+
+`seasons.ts`: reasons to go now, such as cherry blossoms or Songkran. `GET /planner/seasons` gives those a traveler can still plan for, starting 21 to 160 days from today, at most eight, best known first: title, when it happens, picture, suggested start and end, and `from`, the Budget total of `tripBudget` for one person without flights. It is our rough guide, never a quoted price. A season already running starts 21 days out. Festivals on a lunar calendar are listed year by year, only once a date is published, and say it can move: **add the next year when it is out** (Paro Tshechu, Onam, Loy Krathong).
+
+Read on 22 December 2026:
+
+| Season | Source |
+|---|---|
+| Japan blossoms | [The Star, 2027 forecast](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/17/cherry-blossoms-expected-to-bloom-earlier-across-japan-in-2027-tokyo-to-kick-off-season-on-march-19) |
+| Songkran | [Office Holidays](https://www.officeholidays.com/holidays/thailand/songkran-festival) |
+| Paro Tshechu, tentative | [Little Bhutan](https://littlebhutan.com/travel-guide/paro-tshechu/) |
+| Rhododendrons | [Hop Nepal](https://www.hopnepal.com/blog/best-rhododendron-treks-nepal-spring-blooms) |
+| Seoul blossoms | [Klook](https://www.klook.com/blog/best-time-to-visit-seoul) |
+| Tulips | [Kazakhstan.travel](https://kazakhstan.travel/en/publications/18/when-and-where-to-enjoy-the-blossoming-of-tulips-in-kazakhstan) |
+| Onam | [Drik Panchang](https://www.drikpanchang.com/festivals/onam/onam-thiruvonam-date.html?year=2027) |
+| Loy Krathong, provisional | [Thai Holiday Guide](https://www.thaiholidayguide.com/events-calendar/) |
+| Kyoto maples | [Japan Specialist](https://japanspecialist.com/w/the-official-japan-autumn-leaves-forecast) |
+| Nepal, clear months | [Rough Guides](https://www.roughguides.com/nepal/when-to-go/november/) |
+| Bali | [Lonely Planet](https://www.lonelyplanet.com/articles/best-time-to-visit-bali) |
+| Andaman | [PADI](https://www.padi.com/diving-in/india/havelock-island-swaraj-dweep/) |
+| El Nido | [Girl on a Zebra](https://girlonazebra.com/the-best-time-to-visit-el-nido/) |
+
+The Korean autumn dates are our own estimate, without a source yet.
+
+### Trip videos
+
+`trip-videos.service.ts`, table `trip_videos` (migration `20261229120000_trip_videos.sql`). A creator's short video that always opens one of their trips. Three sources:
+
+- **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `GET /media/:name` answers byte ranges, which iPhones need.
+- **youtube**: kept only when YouTube's oEmbed says it is public and may be embedded.
+- **instagram**: link only. Instagram does not let other apps autoplay reels, so the app shows a picture that opens Instagram.
+
+Home gets ten at most: promoted first, then creators take turns, newest first. A video shows while its trip is live and it is not hidden. Plays and opens count once a day for each person, never the creator's own, and only the creator and TravelHues see them. Thirty videos per creator. Rows and files go with the video, the trip or the account.
+
+`scripts/seed-trip-videos.mjs` adds five clips, drawn by us, to the test creators' trips. They are marked `sample` and the app labels them. `--remove` takes them away.
+
+### Packing list
+
+`packing.ts` (ideas worked out from country, days, month and children), `packing.service.ts`, table `trip_packing_items` (migration `20261228120000_packing_lists.sql`). Each person on a trip has a list of their own; nobody else sees it, viewers included can keep one. Up to 150 things, no two alike. Removed with the trip, with the account, and when someone leaves the trip.
 
 ### Routes
 
 | Route | Auth | Purpose |
 |-------|------|---------|
-| `GET /planner/destinations` | guest | Destination presets with stops and airports |
+| `GET /planner/destinations` | guest | Destination presets with stops and airports, `budget` (what a trip costs) and `visaFree` (for Indian passports, or null) |
+| `GET /planner/seasons` | anyone | Season cards for Home |
+| `GET /planner/videos` | anyone | Trip videos for Home |
+| `POST /planner/videos/:id/seen` | anyone | `{what: 'play' or 'open'}` |
+| `GET`, `POST /me/studio/videos` | creator | Own videos with counts; `{tripId, url, caption?, poster?}` adds an upload or a public link |
+| `POST /me/studio/videos/file` | creator | The video's bytes as the body; answers `{url}` |
+| `PATCH`, `DELETE /me/studio/videos/:id` | creator | `{tripId?, caption?}` |
+| `GET /admin/trip-videos`, `PATCH .../:id` | admin | `{hidden?, promoted?}` |
+| `GET`, `POST /plans/:id/packing` | anyone on the trip | Their own packing list, ideas for this trip and lists of earlier trips; `{items: [{title, group, packed?}]}` adds |
+| `POST /plans/:id/packing/copy`, `POST .../unpack` | anyone on the trip | `{from}` another trip's list of theirs; untick everything |
+| `PATCH`, `DELETE /plans/:id/packing/:itemId` | anyone on the trip | `{title?, group?, packed?}` |
 | `GET /planner/catalog?country&source&mood&q` | guest | Template cards; `source` All / TravelHues / Creators |
 | `GET /planner/templates/:id` | optional | Detail; days after `freeDays` locked until unlocked |
 | `POST /planner/templates/:id/unlock` | user | Mock unlock |
@@ -119,7 +173,7 @@ The before-you-go list carries `partners` on the eSIM, money and insurance lines
 | `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
 | `GET /plans/:id/items/:itemId/quotes` | user | Always empty; kept for older apps |
 | `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
-| `PATCH /plans/:id/checks/:checkId` | user | Before-you-go list |
+| `PATCH /plans/:id/checks/:key`, `.../files`, `.../links`, `PUT /plans/:id/travelers` | user | Before-you-go list: [entry-rules.md](entry-rules.md) |
 | `GET /creators/:username/page` | guest | Public storefront in the creator's section order |
 | `GET /group-trips/:slug`, `POST /group-trips/:slug/join` | guest / user | Group trip and mock deposit |
 
@@ -128,6 +182,10 @@ The detail response for a template spreads the card and then sets `days` to the 
 ## Thailand launch seed
 
 `scripts/seed-thailand-creators.mjs` (run on the API box with `node --env-file=.env`, then `pm2 reload`) creates the test creators `ploy-suwan` and `rohan-iyer` (`@seed.travelhues.app`, random unsaved passwords; not real people) and upserts five free, live Thailand trips with stable ids for them and `arun-patel`. Trips are free because paid unlocks need `MOCK_PAYMENTS=on` until real payments exist.
+
+## Countries
+
+Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working.
 
 ## Creator studio
 

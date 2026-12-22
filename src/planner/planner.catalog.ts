@@ -17,6 +17,8 @@ export type Destination = {
   cover: string;
   airports: [string, string];
   stops: DestinationStop[];
+  /** Still works for trips that have it and for people who type it; not offered next to its country. */
+  within?: string;
 };
 
 const stop = (place: string, nights: number, stay: string, nightly: number): DestinationStop => ({ place, nights, stay, nightly });
@@ -27,6 +29,18 @@ export const destinations: Destination[] = [
     cover: 'bangkok',
     airports: ['BKK', 'KBV'],
     stops: [stop('Bangkok', 2, 'Riverside hotel', 4900), stop('Krabi', 3, 'Ao Nang beach stay', 5200), stop('Phi Phi', 2, 'Phi Phi bungalow', 5600)],
+  },
+  {
+    name: 'Indonesia',
+    cover: 'bali',
+    airports: ['DPS', 'DPS'],
+    stops: [stop('Ubud', 3, 'Jungle villa', 4200), stop('Gili Trawangan', 2, 'Beach bungalow', 3200), stop('Seminyak', 2, 'Hotel near the beach', 4500)],
+  },
+  {
+    name: 'Malaysia',
+    cover: 'malaysia',
+    airports: ['KUL', 'KUL'],
+    stops: [stop('Kuala Lumpur', 3, 'Hotel near KLCC', 4200), stop('Penang', 2, 'George Town heritage stay', 3400), stop('Langkawi', 3, 'Beach resort', 5200)],
   },
   {
     name: 'Vietnam',
@@ -42,6 +56,7 @@ export const destinations: Destination[] = [
   },
   {
     name: 'Bali',
+    within: 'Indonesia',
     cover: 'bali',
     airports: ['DPS', 'DPS'],
     stops: [stop('Ubud', 3, 'Jungle villa', 4200), stop('Sidemen', 2, 'Rice field cottage', 3100), stop('Amed', 2, 'Beach bungalow', 2600)],
@@ -64,6 +79,54 @@ export const destinations: Destination[] = [
     airports: ['ICN', 'ICN'],
     stops: [stop('Seoul', 3, 'Hotel near Myeongdong', 5800), stop('Busan', 2, 'Hotel near Haeundae', 5800), stop('Seoul', 1, 'Hotel near Seoul Station', 5800)],
   },
+  {
+    name: 'Nepal',
+    cover: 'nepal',
+    airports: ['KTM', 'KTM'],
+    stops: [stop('Kathmandu', 2, 'Hotel in Thamel', 3000), stop('Pokhara', 3, 'Lakeside hotel', 2800), stop('Chitwan', 2, 'Jungle lodge', 3400)],
+  },
+  {
+    name: 'Bhutan',
+    cover: 'bhutan',
+    airports: ['PBH', 'PBH'],
+    stops: [stop('Thimphu', 2, 'Hotel near the clock tower', 5200), stop('Punakha', 2, 'River valley stay', 5600), stop('Paro', 2, 'Farmhouse stay', 5400)],
+  },
+  {
+    name: 'Maldives',
+    cover: 'lagoon',
+    airports: ['MLE', 'MLE'],
+    stops: [stop('Maafushi', 2, 'Guesthouse near the beach', 6500), stop('Dhigurah', 3, 'Beach hotel', 9500)],
+  },
+  {
+    name: 'Mauritius',
+    cover: 'mauritius',
+    airports: ['MRU', 'MRU'],
+    stops: [stop('Grand Baie', 3, 'Hotel near the bay', 7000), stop('Belle Mare', 2, 'Beach resort', 8500), stop('Flic en Flac', 2, 'Beach apartment', 6500)],
+  },
+  {
+    name: 'Philippines',
+    cover: 'krabi',
+    airports: ['CEB', 'MNL'],
+    stops: [stop('Cebu', 1, 'City hotel', 4200), stop('Bohol', 3, 'Panglao beach stay', 4800), stop('El Nido', 3, 'Beachfront inn', 5500)],
+  },
+  {
+    name: 'Kazakhstan',
+    cover: 'kazakhstan',
+    airports: ['ALA', 'ALA'],
+    stops: [stop('Almaty', 3, 'City centre hotel', 5500), stop('Saty', 1, 'Village guesthouse', 3500), stop('Almaty', 1, 'City centre hotel', 5500)],
+  },
+  {
+    name: 'Fiji',
+    cover: 'mauritius',
+    airports: ['NAN', 'NAN'],
+    stops: [stop('Nadi', 1, 'Hotel near the airport', 6500), stop('Mamanuca Islands', 4, 'Island resort', 14000), stop('Coral Coast', 2, 'Beach resort', 9500)],
+  },
+  {
+    name: 'Macao',
+    cover: 'macao',
+    airports: ['MFM', 'MFM'],
+    stops: [stop('Macao Peninsula', 2, 'Old town hotel', 8500), stop('Taipa', 1, 'Hotel near the village', 9500)],
+  },
 ];
 
 export function destinationFor(name: string): Destination {
@@ -78,8 +141,31 @@ export function destinationFor(name: string): Destination {
   };
 }
 
+/** The country a destination like Bali is in, or ''. */
+export const partOf = (name: string) => destinations.find((item) => item.name.toLowerCase() === name.trim().toLowerCase())?.within ?? '';
+
 /** Sample places per stop: [name, sub, kind]. Real search goes through /maps. */
 const spots: Record<string, [string, string, ItemKind][]> = {
+  Kathmandu: [['Boudhanath stupa', 'Best at dusk, when people walk around it', 'Sight'], ['Pashupatinath temple', 'Hindu temple on the river', 'Sight'], ['Patan Durbar Square', 'Old palace square', 'Sight'], ['Momos in Thamel', 'Dumplings', 'Food']],
+  Pokhara: [['Phewa lake by rowing boat', 'Mountain views on a clear morning', 'Sight'], ['Sarangkot sunrise', 'Annapurna views', 'Sight'], ['World Peace Pagoda', 'Walk up or take a taxi', 'Sight'], ['Lakeside dinner', 'Cafés along the water', 'Food']],
+  Paro: [['Tiger\'s Nest monastery', 'Steep walk, start early', 'Sight'], ['Rinpung Dzong', 'Fortress monastery', 'Sight'], ['Kyichu Lhakhang', 'One of the oldest temples', 'Sight'], ['Ema datshi lunch', 'Chilli and cheese', 'Food']],
+  Almaty: [['Medeu and Shymbulak cable car', 'Mountains above the city', 'Sight'], ['Kok Tobe hill', 'City views', 'Sight'], ['Green Bazaar', 'Dried fruit, cheese, snacks', 'Food'], ['Panfilov Park and Ascension Cathedral', 'Wooden cathedral', 'Sight']],
+  Ubud: [['Tegallalang rice terraces', 'Go early, before the crowds', 'Sight'], ['Sacred Monkey Forest', 'Forest temples and monkeys', 'Sight'], ['Campuhan ridge walk', 'Easy walk, best at sunrise', 'Sight'], ['Babi guling or nasi campur lunch', 'Balinese plates', 'Food']],
+  Seminyak: [['Petitenget temple', 'Sea temple by the beach', 'Sight'], ['Seminyak beach at sunset', 'Beach', 'Sight'], ['Jalan Kayu Aya cafés', 'Cafés and shops', 'Food'], ['Beach club afternoon', 'Pool and music', 'Food']],
+  Canggu: [['Tanah Lot temple at sunset', 'Temple on a sea rock', 'Sight'], ['Echo Beach', 'Surf beach', 'Sight'], ['Batu Bolong cafés', 'Brunch and coffee', 'Food'], ['Canggu rice field shortcut', 'Short ride', 'Sight']],
+  Uluwatu: [['Uluwatu temple', 'Cliff temple; watch your sunglasses, the monkeys take them', 'Sight'], ['Padang Padang beach', 'Small beach below the cliffs', 'Sight'], ['Jimbaran seafood dinner', 'Grilled fish on the sand', 'Food'], ['Melasti beach', 'White sand, clear water', 'Sight']],
+  'Nusa Penida': [['Kelingking beach viewpoint', 'The famous cliff', 'Sight'], ['Broken Beach and Angel\'s Billabong', 'Rock arch and tide pool', 'Sight'], ['Crystal Bay', 'Snorkelling and sunset', 'Sight'], ['Diamond Beach', 'Steps down a white cliff', 'Sight']],
+  Yogyakarta: [['Borobudur temple', 'Book the climb-up ticket ahead', 'Sight'], ['Prambanan temple', 'Hindu temples, lovely at sunset', 'Sight'], ['Taman Sari water castle', 'Royal bathing pools', 'Sight'], ['Gudeg on Jalan Wijilan', 'Sweet jackfruit stew', 'Food']],
+  Jakarta: [['Kota Tua old town', 'Dutch-era square', 'Sight'], ['National Monument, Monas', 'City landmark', 'Sight'], ['Istiqlal Mosque', 'Dress to cover arms and legs', 'Sight'], ['Jalan Sabang street food', 'Satay and fried rice', 'Food']],
+  'Gili Trawangan': [['Snorkel with turtles', 'From the beach on the east side', 'Sight'], ['Sunset Point swing', 'Sunset', 'Sight'], ['Night market', 'Grilled seafood', 'Food'], ['Cycle around the island', 'About an hour, no cars', 'Sight']],
+  'Labuan Bajo': [['Padar island viewpoint', 'Short climb, part of most boat trips', 'Sight'], ['Pink Beach', 'Snorkelling', 'Sight'], ['Rangko cave', 'Swim in a salt-water cave', 'Sight'], ['Kampung Ujung seafood market', 'Grilled fish by the harbour', 'Food']],
+  'Kuala Lumpur': [['Petronas Twin Towers', 'Book the skybridge ahead', 'Sight'], ['Batu Caves', '272 steps; cover your knees', 'Sight'], ['Jalan Alor food street', 'Street food at night', 'Food'], ['Merdeka Square and Central Market', 'Old centre walk', 'Sight']],
+  Penang: [['George Town street art walk', 'Murals and clan houses', 'Sight'], ['Penang Hill', 'Funicular to the top', 'Sight'], ['Kek Lok Si temple', 'Hillside temple', 'Sight'], ['Gurney Drive hawker centre', 'Char kway teow and laksa', 'Food']],
+  Langkawi: [['Langkawi SkyCab and Sky Bridge', 'Cable car; closes in bad weather', 'Sight'], ['Pantai Cenang', 'Main beach', 'Sight'], ['Kilim Geoforest Park', 'Mangroves and caves by boat', 'Sight'], ['Langkawi night market', 'A different town each evening', 'Food']],
+  Malacca: [['Jonker Street night market', 'Friday to Sunday evenings', 'Food'], ['Dutch Square and Christ Church', 'Red buildings', 'Sight'], ['A Famosa and St Paul\'s Hill', 'Fort gate and ruins', 'Sight'], ['Melaka river cruise', 'Murals, best at night', 'Sight']],
+  'Genting Highlands': [['Genting SkyWorlds', 'Outdoor theme park', 'Sight'], ['Awana SkyWay', 'Cable car', 'Sight'], ['Chin Swee Caves temple', 'Temple with a view; the cable car stops here', 'Sight'], ['First World Plaza food', 'Indoor food court', 'Food']],
+  'Cameron Highlands': [['BOH tea estate', 'Tea hills and a café', 'Sight'], ['Mossy Forest', 'Boardwalk in the clouds', 'Sight'], ['Strawberry farm', 'Pick your own', 'Sight'], ['Steamboat dinner in Brinchang', 'Hot pot', 'Food']],
+  'Kota Kinabalu': [['Tunku Abdul Rahman marine park', 'Islands 20 minutes away', 'Sight'], ['Kinabalu Park', 'Forest walks below the mountain', 'Sight'], ['Tanjung Aru beach at sunset', 'Sunset', 'Sight'], ['Filipino market seafood', 'Grilled fish by the water', 'Food']],
   'Chiang Mai': [['Wat Phra That Doi Suthep', 'Temple on the mountain', 'Sight'], ['Sunday Walking Street', 'Night market, Sundays', 'Food'], ['Wat Chedi Luang', 'Old city temple', 'Sight'], ['Khao soi lunch in Nimman', 'Northern curry noodles', 'Food']],
   Pai: [['Pai Canyon at sunset', 'Short walk on the ridges', 'Sight'], ['Pai walking street', 'Night market', 'Food'], ['Mo Paeng waterfall', 'Waterfall', 'Sight'], ['Land Split farm stall', 'Farm snacks', 'Food']],
   Phuket: [['Phuket old town', 'Sino-Portuguese shophouses', 'Sight'], ['Big Buddha', 'Hilltop viewpoint', 'Sight'], ['Kata Noi beach', 'Beach', 'Sight'], ['Sunday Lard Yai market', 'Night market, Sundays', 'Food']],
@@ -98,6 +184,38 @@ const spots: Record<string, [string, string, ItemKind][]> = {
 };
 
 const activities: Record<string, string> = {
+  Kathmandu: 'Kathmandu temples and old squares tour',
+  Pokhara: 'Tandem paragliding from Sarangkot',
+  Chitwan: 'Chitwan jungle safari by jeep',
+  Paro: "Tiger's Nest day walk with a guide",
+  Maafushi: 'Snorkel trip with a sandbank stop',
+  Dhigurah: 'Whale shark snorkel trip',
+  'Grand Baie': 'Catamaran day trip to the northern islands',
+  Bohol: 'Chocolate Hills day tour',
+  'El Nido': 'El Nido lagoons boat trip',
+  Almaty: 'Charyn Canyon day trip',
+  'Mamanuca Islands': 'Island hopping day cruise',
+  'Macao Peninsula': 'Macao old town walking tour',
+  Ubud: 'Rice terraces and waterfalls day trip',
+  Canggu: 'Beginner surf lesson',
+  Uluwatu: 'Uluwatu temple and Kecak fire dance',
+  'Nusa Penida': 'Nusa Penida west coast day trip',
+  Amed: 'Snorkel trip to the Tulamben shipwreck',
+  Yogyakarta: 'Borobudur and Prambanan day tour',
+  'Mount Bromo': 'Mount Bromo sunrise by jeep',
+  Jakarta: 'Jakarta old town walking tour',
+  'Gili Trawangan': 'Three Gilis snorkel trip with turtles',
+  'Labuan Bajo': 'Komodo island boat trip',
+  'Kuala Lumpur': 'Batu Caves half-day tour',
+  'Genting Highlands': 'Genting SkyWay cable car and theme park',
+  Malacca: 'Malacca heritage day tour',
+  Penang: 'George Town street food tour',
+  Langkawi: 'Langkawi mangrove boat tour',
+  'Cameron Highlands': 'Mossy Forest and tea estate tour',
+  'Johor Bahru': 'Legoland Malaysia day ticket',
+  'Kota Kinabalu': 'Island hopping and snorkel trip',
+  Kuching: 'Semenggoh orangutan half day',
+
   Seoul: 'Han river evening cruise',
   Gyeongju: 'Bulguksa and Seokguram half day',
   Busan: 'Haeundae yacht at sunset',
@@ -214,6 +332,27 @@ export const systemTemplates: TripTemplate[] = [
     ['Free day in Hanoi', 'Temple of Literature and the lake'],
     ['Fly home', 'Morning checkout'],
   ])),
+  system('7b1c1b1e-0005-4c0a-9a00-000000000005', 'Kuala Lumpur, Penang and Langkawi', 'Malaysia', ['Kuala Lumpur', 'Penang', 'Langkawi'], 'malaysia', 'Food', 0, days([
+    ['Land in Kuala Lumpur', 'KLCC park and the towers lit up'],
+    ['Batu Caves and the old centre', 'Caves early, Central Market later'],
+    ['A day in Malacca', 'Red square, river and Nyonya lunch'],
+    ['Fly to Penang', 'George Town murals and hawker dinner'],
+    ['Penang Hill and Kek Lok Si', 'Funicular early, laksa for lunch'],
+    ['Fly to Langkawi', 'Pantai Cenang at sunset'],
+    ['Mangroves by boat', 'Kilim Geoforest, then the beach'],
+    ['Cable car and Sky Bridge', 'Go when it opens, before the clouds'],
+    ['Fly home', 'Through Kuala Lumpur'],
+  ])),
+  system('7b1c1b1e-0006-4c0a-9a00-000000000006', 'Ubud, the Gilis and Seminyak', 'Indonesia', ['Ubud', 'Gili Trawangan', 'Seminyak'], 'bali', 'Beaches', 0, days([
+    ['Land in Bali', 'Drive to Ubud, easy dinner'],
+    ['Rice terraces and temples', 'Tegallalang early, Monkey Forest later'],
+    ['Waterfalls near Ubud', 'Tibumana and Tukad Cepung'],
+    ['Fast boat to Gili Trawangan', 'From Padang Bai, sunset on the west side'],
+    ['Snorkel with turtles', 'Three Gilis by boat'],
+    ['Back to Bali', 'Boat, then Seminyak'],
+    ['Uluwatu at sunset', 'Cliff temple and the Kecak dance'],
+    ['Fly home', 'Beach breakfast first'],
+  ])),
   system('7b1c1b1e-0003-4c0a-9a00-000000000003', 'Jaisalmer dunes long weekend', 'Rajasthan', ['Jaisalmer', 'Sam dunes'], 'dunes', 'Culture', 960, days([
     ['Arrive in Jaisalmer', 'The fort at golden hour'],
     ['Sam dunes', 'Camel ride and a desert camp night'],
@@ -228,4 +367,4 @@ export const systemTemplates: TripTemplate[] = [
   ])),
 ];
 
-export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea'];
+export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns'];
