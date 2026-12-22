@@ -60,6 +60,14 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sample data** (no invented ratings or save counts) (responses carry `sample: true`); booking only records the state and partner name, it does not call a partner.
 
+### Where to book an activity
+
+`activity-partners.ts` gives every open Activity, Sight and bookable Food item a `bookAt` list of `{partner, note, url, affiliate}`: Klook and GetYourGuide. It is left out once the item is booked or has a ticket. Day offers and `GET /planner/activities` carry it too.
+
+- **Klook** opens its search with the place and a few key words. Whole titles find nothing there, so the words are cut down (`searches` holds the ones that needed picking by hand).
+- **GetYourGuide** opens the place's own page. Its open search ignored the words when checked on 2026-12-22, so the page id is what counts (`guidePages`). A place without a page falls back to the country's.
+- **Affiliate ids** are server settings. `KLOOK_AFFILIATE_LINK` is a link from the Klook partner account with `{url}` where the target goes; `GETYOURGUIDE_PARTNER_ID` is added as `partner_id`. Without them the links work but earn nothing, and `affiliate` is false; the app shows a commission note only when it is true.
+
 ### Routes
 
 | Route | Auth | Purpose |
@@ -81,6 +89,7 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
 | `GET /plans/:id/files/:fileId/link`, `GET /plan-files/:id?exp&sig` | user / signed | 10-minute signed link to open a file |
 | `GET /planner/entry` | optional | Visa and entry rules, see [entry-rules.md](entry-rules.md) |
+| `GET /planner/activities?destination` | guest | Things to do in a country, each with `bookAt` |
 | `POST /planner/wish` | guest | A sentence about the trip → answers |
 | `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
 | `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |

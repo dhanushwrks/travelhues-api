@@ -421,4 +421,21 @@ describe('trip planner over HTTP', () => {
       delete process.env.GOOGLE_MAPS_SERVER_KEY;
     }
   });
+
+  it('shows where to book an activity until it is booked', async () => {
+    const made = await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'] } });
+    const id = made.body.id;
+    const added = await call('dev', 'POST', `/plans/${id}/items`, { day: 1, kind: 'Activity', title: 'Floating market morning trip', price: 4900, source: 'partner' });
+    const find = (body: any) => body.days.flatMap((day: any) => day.items).find((row: any) => row.title === 'Floating market morning trip');
+    const item = find(added.body);
+    expect(item.bookAt.map((row: any) => row.partner)).toEqual(['Klook', 'GetYourGuide']);
+    expect(item.bookAt[1].url).toContain('/bangkok-l169/');
+    const booked = await call('dev', 'PATCH', `/plans/${id}/items/${item.id}`, { booking: 'attached', confirmation: 'KLK1' });
+    expect(find(booked.body).bookAt).toBeUndefined();
+    const offers = await call('dev', 'GET', `/plans/${id}/days/1/offers`);
+    expect(offers.body.offers.find((row: any) => row.kind === 'Activity').bookAt).toHaveLength(2);
+    const things = await call('', 'GET', '/planner/activities?destination=Thailand');
+    expect(things.body.items[0]).toMatchObject({ place: 'Bangkok', title: 'Floating market morning trip' });
+    expect(things.body.items.every((row: any) => row.bookAt.length === 2)).toBe(true);
+  });
 });

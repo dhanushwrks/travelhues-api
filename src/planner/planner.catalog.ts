@@ -1,3 +1,4 @@
+import { areasFor } from './planner.areas.js';
 import type { ItemKind, TemplateDay, TripTemplate } from './planner.types.js';
 
 /**
@@ -128,6 +129,11 @@ export function activityFor(place: string) {
   return activities[place] ?? `${place} guided day tour`;
 }
 
+/** One suggestion for each place of a country that has one. */
+export function activitiesIn(destination: string) {
+  return areasFor(destination).filter((row) => activities[row.name]).map((row) => ({ place: row.name, title: activities[row.name] }));
+}
+
 export type PartnerOffer = {
   id: string;
   kind: ItemKind;
@@ -158,10 +164,10 @@ export function offersFor(place: string, stay: string, travellers: number): Part
     offer('stay-a', 'Stays', 'Stay', `Boutique hotel in ${place}`, 'Stay partner A', '₹3,400 a night', '18% below usual', 3400),
     offer('stay-b', 'Stays', 'Stay', 'Homestay with breakfast', 'Stay partner B', '₹2,100 a night · free cancellation', 'Free cancellation', 2100),
     offer('stay-c', 'Stays', 'Stay', `View room, ${place}`, 'Stay partner C', '₹5,800 a night', 'Member price', 5800),
-    offer('act-a', 'Activities', 'Activity', activityFor(place), 'Activity partner A', `Pick-up from ${stayShort}`, '12% less than at the counter', 2450 * n),
-    offer('act-b', 'Activities', 'Activity', 'Half-day kayak or cycle', 'Activity partner B', 'Small group', 'Small group', 1800 * n),
-    offer('act-c', 'Activities', 'Activity', 'Cooking class with a market visit', 'Activity partner A', '3 hours', 'Dinner included', 2600 * n),
-    offer('food-a', 'Food', 'Food', `${place} street food tasting`, 'Food tour partner B', '3 hours', 'Member price', 1600 * n),
+    offer('act-a', 'Activities', 'Activity', activityFor(place), '', 'Half or full day', '', 2450 * n),
+    offer('act-b', 'Activities', 'Activity', 'Half-day kayak or cycle', '', 'Half day', '', 1800 * n),
+    offer('act-c', 'Activities', 'Activity', 'Cooking class with a market visit', '', '3 hours', '', 2600 * n),
+    offer('food-a', 'Food', 'Food', `${place} street food tasting`, '', '3 hours', '', 1600 * n),
     offer('food-b', 'Food', 'Food', 'Dinner at a local favourite', 'Table booking', 'Free to book', 'Free', 0),
     offer('food-c', 'Food', 'Food', 'Breakfast café near your stay', '', `6 min walk from ${stayShort}`, 'Pay there', 0),
     offer('go-a', 'Commute', 'Commute', 'Airport transfer to your stay', 'Transfer partner A', 'Fixed price', 'Fixed price, no haggling', 1200),

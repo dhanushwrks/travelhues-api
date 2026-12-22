@@ -11,7 +11,8 @@ import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { activityFor, destinations, offersFor, quotesFor, spotsFor, systemTemplates } from './planner.catalog.js';
+import { activityLinks, bookedWithPartners } from './activity-partners.js';
+import { activitiesIn, activityFor, destinations, offersFor, quotesFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
 import { confidentMatch } from '../reels/places-search.js';
 import { flightOptions, stayOptions } from './travel-options.js';
@@ -541,6 +542,7 @@ export class PlannerService {
     const names = new Map(share.people.map((row) => [row.id, row.you ? 'You' : row.name.split(' ')[0]]));
     const shown = (row: PlanItem) => ({
       ...this.itemView(row),
+      ...this.bookAt(row, days.find((day) => day.n === row.day)?.place ?? '', plan.destination),
       ...(share.role === 'viewer' ? { confirmation: '', note: '', files: [] } : {}),
       addedBy: share.people.length > 1 && row.addedBy ? (names.get(row.addedBy) ?? '') : '',
     });
@@ -620,6 +622,18 @@ export class PlannerService {
     };
   }
 
+  /** Klook and GetYourGuide, for what is not booked yet. */
+  private bookAt(row: PlanItem, place: string, destination: string) {
+    const open = row.booking === 'none' || row.booking === 'to_book';
+    return open && bookedWithPartners(row.kind, row.booking) ? { bookAt: activityLinks(row.title, place, destination) } : {};
+  }
+
+  /** Things to do in a country, with where to book them. For Home, before there is a trip. */
+  thingsToDo(destination: string) {
+    const name = destination.trim() || 'Thailand';
+    return { destination: name, items: activitiesIn(name).map((row) => ({ ...row, bookAt: activityLinks(row.title, row.place, name) })) };
+  }
+
   private itemView(row: PlanItem) {
     return {
       id: row.id,
@@ -627,7 +641,8 @@ export class PlannerService {
       time: row.time,
       kind: row.kind,
       title: row.title,
-      sub: row.sub,
+      // Saved before Klook and GetYourGuide were linked, with a made-up partner name.
+      sub: row.sub.replace(/^(Activity|Food tour) partner [A-C] · /, ''),
       price: rupeesOf(row.pricePaise),
       booking: row.booking,
       partner: row.partner,
@@ -928,6 +943,7 @@ export class PlannerService {
       partner: row.partner,
       saving: row.saving,
       price: rupeesOf(row.pricePaise),
+      ...(row.tab === 'Activities' || row.id.endsWith('food-a') ? { bookAt: activityLinks(row.title, day.place, plan.destination) } : {}),
     }));
     const picks = ['act-a', 'food-a', 'go-b', 'stay-c'].map((key) => offers.find((row) => row.id.endsWith(key))!).filter(Boolean);
     return {
