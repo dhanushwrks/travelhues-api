@@ -60,6 +60,19 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 All links are explained in [partner-links.md](partner-links.md).
 
+### About a place
+
+Two halves that are never mixed (`src/planner/place-details.ts`):
+
+- **Google's**, `POST /planner/place` `{ placeId?, name, place, destination, kind }` → `{ google }`: rating, week of hours, phone, website, up to 6 photos and 5 reviews with their authors, in Google's order. Read live and never stored: Google's terms let us keep the place id only. Reviews make it the dearest Place Details tier (Enterprise + Atmosphere), so it is only called when a place is opened. `google: null` when Google does not answer.
+- **Ours**, `POST /planner/place-guide` → `{ guide }`: what it is, what to expect, usual crowds, best time, time needed, tips. Written by the AI from its own knowledge; nothing from Google is given to it. Google has no crowd data, so `crowd` is an estimate and is labelled so. Empty when the AI does not know the place.
+
+The guide is saved in `plan_items.details.guide` when a Sight, Activity or Food item is added (after the answer is sent), and `POST /plans/:id/items/:itemId/guide` fills it in for older items. Written once per place and shared between plans. A new title drops it.
+
+### AI requests in a day
+
+`src/planner/ai-allowance.ts`. `AI_DAILY_LIMIT` (40) for members, `AI_GUEST_DAILY_LIMIT` (15) by address; place guides are counted apart (`AI_DAILY_GUIDES` 60, `AI_GUEST_DAILY_GUIDES` 20). A day ends at midnight in India. Only answers count, not failures. Used up: 429 with words for the traveler; a new trip still gets our own draft. `GET /planner/ai-allowance` → `{ limit, used, left, resetsAt }`. Kept in `ai-usage.json` next to `STORE_PATH`, guests hashed: right for one API process, not for several. The limits per minute still apply, and reels keep their own.
+
 ### Where to book an activity
 
 `activity-partners.ts` gives every open Activity, Sight and bookable Food item a `bookAt` list for Klook, GetYourGuide and Viator; open flights and stays get theirs from `travel-options.ts`. It is left out once the item is booked.
