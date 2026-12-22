@@ -71,6 +71,7 @@ describe('partner links over HTTP', () => {
     expect(flight.body).toMatchObject({ url: 'https://www.aviasales.com/search/BLR0903KBV15032', affiliate: false, disclosure: '' });
 
     const tour = await call('POST', '/bookings/redirect', { partner: 'getyourguide', place: 'Krabi', surface: 'item', tripId: plan.id }, { 'x-user': dev });
+    expect(tour.body.clickId).toMatch(/^th[a-z0-9]{20}$/);
     expect(tour.body.url).toBe(`https://www.getyourguide.com/krabi-l2174/?partner_id=GYG1&cmp=${tour.body.clickId}`);
     expect(tour.body.disclosure).toContain('commission');
     expect(tour.body.url).not.toContain(dev);

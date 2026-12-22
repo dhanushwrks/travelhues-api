@@ -73,3 +73,7 @@ Open activities, sights and bookable food in a plan, and activity offers, now ca
 ## [2026-12-22] feature | One counted way out to partners
 
 New `partners` module: every booking tap goes through `POST /bookings/redirect` (app) or `GET /r/go/:partner` (website), is counted with a random number, and commissions are imported in the admin desk. Links in plans carry `go` instead of `url`. Sample fares, stays, quotes, listings, deals and ads are gone or hidden. Migration `20261225120000_partner_links.sql`. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
+
+## [2026-12-22] fix | Click numbers without an underscore
+
+Viator accepts only letters, numbers and dashes in its campaign value, so `ref` is now `th` plus 20 letters and digits. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.

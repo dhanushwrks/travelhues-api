@@ -35,6 +35,19 @@ describe('partner links', () => {
     expect(partnerUrl('klook', { words: 'Krabi' }, 'c')).toContain('https://www.klook.com/');
   });
 
+  it('builds the tracking links our partner accounts give', () => {
+    vi.stubEnv('KLOOK_AFFILIATE_LINK', 'https://affiliate.klook.com/redirect?aid=11&aff_adid=22&k_site={url}');
+    vi.stubEnv('VIATOR_AFFILIATE_PARAMS', 'pid=P00&mcid=33&medium=link&campaign={click}');
+    vi.stubEnv('SKYSCANNER_AFFILIATE_LINK', 'https://sky.test/c/1/2/3?subId1={click}&u={url}');
+    const target = (link: string, name: string) => new URL(new URL(link).searchParams.get(name)!);
+    expect(target(partnerUrl('klook', { words: 'Krabi kayak' }, 'th1'), 'k_site').href).toBe('https://www.klook.com/en-IN/search/result/?query=Krabi%20kayak');
+    expect(Object.fromEntries(new URL(partnerUrl('viator', { words: 'Krabi kayak' }, 'th1')).searchParams)).toEqual({ text: 'Krabi kayak', pid: 'P00', mcid: '33', medium: 'link', campaign: 'th1' });
+    const sky = partnerUrl('skyscanner', { from: 'BLR', to: 'BKK', start: '2027-03-06', end: '2027-03-11', adults: 2 }, 'th1');
+    expect(new URL(sky).searchParams.get('subId1')).toBe('th1');
+    expect(target(sky, 'u').pathname).toBe('/transport/flights/blr/bkk/270306/270311/');
+    expect(target(sky, 'u').searchParams.get('adultsv2')).toBe('2');
+  });
+
   it('hides insurance until there is a partner', () => {
     expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })).toEqual([]);
     vi.stubEnv('INSURANCE_AFFILIATE_LINK', 'https://cover.test/plans?ref={click}');
