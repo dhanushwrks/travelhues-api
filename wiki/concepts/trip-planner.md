@@ -56,7 +56,7 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 ### Finding flights and stays
 
-`travel-options.ts` returns links only, with the route, dates and people filled in: Aviasales and Skyscanner for flights, Booking.com for stays. There are no fares or room prices; `options` stays in the answer, empty, for app versions that still read it. `ideasFor(place)` in `planner.catalog.ts` gives activity and food ideas without prices, and `GET /plans/:id/items/:itemId/quotes` answers an empty list for the same old apps.
+`travel-options.ts` returns links only, with the route, dates and people filled in: Aviasales, Skyscanner and Trip.com for flights, Booking.com and Trip.com for stays. There are no fares or room prices; `options` stays in the answer, empty, for app versions that still read it. `ideasFor(place)` in `planner.catalog.ts` gives activity and food ideas without prices, and `GET /plans/:id/items/:itemId/quotes` answers an empty list for the same old apps.
 
 All links are explained in [partner-links.md](partner-links.md).
 

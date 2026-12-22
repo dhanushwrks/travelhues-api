@@ -48,6 +48,17 @@ describe('partner links', () => {
     expect(target(sky, 'u').searchParams.get('adultsv2')).toBe('2');
   });
 
+  it('opens Trip.com only where it can fill in the search', () => {
+    vi.stubEnv('TRIPCOM_AFFILIATE_PARAMS', 'Allianceid=1&SID=2&trip_sub1={click}');
+    const flight = new URL(partnerUrl('tripcom', { from: 'BLR', to: 'BKK', start: '2027-03-06', end: '2027-03-11', adults: 2, children: 1, business: true }, 'th1'));
+    expect(flight.pathname).toBe('/flights/showfarefirst');
+    expect(Object.fromEntries(flight.searchParams)).toMatchObject({ dcity: 'blr', acity: 'bkk', ddate: '2027-03-06', rdate: '2027-03-11', triptype: 'rt', class: 'c', quantity: '2', childqty: '1', trip_sub1: 'th1' });
+    const stay = new URL(partnerUrl('tripcom', { place: 'Phi Phi', start: '2027-03-06', end: '2027-03-08', adults: 4 }, 'th1'));
+    expect(Object.fromEntries(stay.searchParams)).toMatchObject({ city: '1228', checkin: '2027-03-06', checkout: '2027-03-08', adult: '4', crn: '2', SID: '2' });
+    expect(partnerUrl('tripcom', { place: 'Pai', start: '2027-03-06', end: '2027-03-08' }, 'th1')).toBe('');
+    expect(partnerUrl('tripcom', { from: 'BLR', to: 'BKK', month: '2027-03' }, 'th1')).toBe('');
+  });
+
   it('hides insurance until there is a partner', () => {
     expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })).toEqual([]);
     vi.stubEnv('INSURANCE_AFFILIATE_LINK', 'https://cover.test/plans?ref={click}');

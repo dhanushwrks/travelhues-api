@@ -159,7 +159,7 @@ describe('trip planner over HTTP', () => {
     const change = await call('', 'POST', '/planner/drafts', { answers: when, change: 'More food', previous: [{ place: 'Phuket', items: [] }] });
     expect(change.status).toBe(503);
     expect((await call('', 'POST', '/planner/flight-options', { answers: when, from: 'BOM' })).body).toMatchObject({ from: 'BOM', to: 'HKT', options: [] });
-    expect((await call('', 'POST', '/planner/stay-options', { answers: when, place: 'Phuket', checkIn: '2027-03-06', nights: 3 })).body.links).toHaveLength(1);
+    expect((await call('', 'POST', '/planner/stay-options', { answers: when, place: 'Phuket', checkIn: '2027-03-06', nights: 3 })).body.links).toHaveLength(2);
     expect((await call('', 'GET', '/planner/search?destination=Thailand&place=Phuket&q=old')).body.source).toBe('catalog');
     expect((await call('', 'POST', '/planner/read-booking', { kind: 'flight', text: 'PNR: AB12CD' })).status).toBe(403);
     expect((await call('dev', 'POST', '/planner/read-booking', { kind: 'flight', text: 'PNR: AB12CD' })).body).toMatchObject({ source: 'text', booking: { reference: 'AB12CD' } });

@@ -16,11 +16,16 @@ const people = (answers: Answers) => ({ adults: answers.adults, children: answer
 
 export function flightLinks(search: Search): PartnerLink[] {
   const route = search.from && search.to ? `${search.from} to ${search.to}` : 'Search any route';
-  return [...partnerLink('aviasales', 'flight', `${route}, many booking sites compared`, search), ...partnerLink('skyscanner', 'flight', `${route}, airlines and agents`, search)];
+  return [
+    ...partnerLink('aviasales', 'flight', `${route}, many booking sites compared`, search),
+    ...partnerLink('skyscanner', 'flight', `${route}, airlines and agents`, search),
+    ...partnerLink('tripcom', 'flight', `${route}, prices in rupees`, search),
+  ];
 }
 
 export function stayLinks(search: Search): PartnerLink[] {
-  return partnerLink('booking', 'stay', `Hotels, apartments and hostels in ${search.place || search.destination}`, search);
+  const where = search.place || search.destination;
+  return [...partnerLink('booking', 'stay', `Hotels, apartments and hostels in ${where}`, search), ...partnerLink('tripcom', 'stay', `Hotels and resorts in ${where}`, search)];
 }
 
 export function flightOptions(answers: Answers, from: string) {

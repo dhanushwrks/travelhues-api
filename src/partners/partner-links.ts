@@ -16,7 +16,7 @@
 export const verticals = ['flight', 'stay', 'activity', 'esim', 'forex', 'insurance'] as const;
 export type Vertical = (typeof verticals)[number];
 
-export const partnerKeys = ['aviasales', 'skyscanner', 'booking', 'klook', 'getyourguide', 'viator', 'airalo', 'bookmyforex', 'insurance'] as const;
+export const partnerKeys = ['aviasales', 'skyscanner', 'booking', 'tripcom', 'klook', 'getyourguide', 'viator', 'airalo', 'bookmyforex', 'insurance'] as const;
 export type PartnerKey = (typeof partnerKeys)[number];
 
 /** What to look for. The app sends it back as it got it; the API builds the address. */
@@ -87,6 +87,9 @@ const guidePages: Record<string, string> = {
   bali: 'bali-l347',
 };
 
+/** Trip.com's number for a place, read from its own hotel pages. It finds nothing by name, so other places have no link. */
+const tripCities: Record<string, number> = { bangkok: 359, 'chiang mai': 623, phuket: 725, krabi: 1405, 'phi phi': 1228, 'koh samui': 1229, 'koh phangan': 36057, hanoi: 286 };
+
 const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 'vietnam-esim', japan: 'japan-esim', bali: 'indonesia-esim', korea: 'south-korea-esim' };
 
 const key = (value = '') => value.trim().toLowerCase();
@@ -133,6 +136,22 @@ function booking(search: Search) {
   return `https://www.booking.com/searchresults.html?${params}`;
 }
 
+function tripcom(search: Search) {
+  const { from, to, place, start, end, adults = 1, children = 0, infants = 0 } = search;
+  const site = { locale: 'en-IN', curr: 'INR' };
+  // Both searches need dates.
+  if (from && to && start) {
+    const params = new URLSearchParams({ dcity: from.toLowerCase(), acity: to.toLowerCase(), ddate: start, ...(end ? { rdate: end } : {}), triptype: end ? 'rt' : 'ow', class: search.business ? 'c' : 'y', quantity: String(adults) });
+    if (children) params.set('childqty', String(children));
+    if (infants) params.set('babyqty', String(infants));
+    return `https://in.trip.com/flights/showfarefirst?${params}&${new URLSearchParams(site)}`;
+  }
+  const city = tripCities[key(place)];
+  if (!city || !start || !end) return '';
+  const params = new URLSearchParams({ city: String(city), checkin: start, checkout: end, adult: String(adults), children: String(children + infants), crn: String(Math.max(1, Math.ceil((adults + children) / 3))), ...site });
+  return `https://in.trip.com/hotels/list?${params}`;
+}
+
 export const partners: Record<PartnerKey, Partner> = {
   aviasales: {
     name: 'Aviasales',
@@ -146,6 +165,7 @@ export const partners: Record<PartnerKey, Partner> = {
   },
   skyscanner: { name: 'Skyscanner', env: 'SKYSCANNER', verticals: ['flight'], page: skyscanner },
   booking: { name: 'Booking.com', env: 'BOOKING', verticals: ['stay'], page: booking },
+  tripcom: { name: 'Trip.com', env: 'TRIPCOM', verticals: ['flight', 'stay'], page: tripcom },
   klook: {
     name: 'Klook',
     env: 'KLOOK',

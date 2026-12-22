@@ -12,11 +12,11 @@ The API builds every partner address. Apps and pages never hold one: they get a 
 
 ## Partners
 
-`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (hidden until it has a link and a name).
+`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Trip.com (flights and stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (hidden until it has a link and a name).
 
 A partner without settings opens as a plain link and does not earn. With `<NAME>_AFFILIATE_LINK` or `<NAME>_AFFILIATE_PARAMS` it does. See `.env.example`. We use the exact link the partner account gives, because the tag names could not all be confirmed from public pages.
 
-Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores the words, so its place pages are used. Agoda dropped the place from the link, so it is left out until there is an account link.
+Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores the words, so its place pages are used. Trip.com finds no hotels by name, so `tripCities` holds its number for each place; places without one, and trips without dates, have no Trip.com link. Agoda dropped the place from the link, so it is left out until there is an account link.
 
 ## Routes
 

@@ -116,7 +116,7 @@ describe('plan builder', () => {
     const fixed = { ...answers, destination: 'Thailand', areas: ['Bangkok', 'Phuket'], dateMode: 'specific' as const, infants: 1, travellers: 3 };
     const flights = flightOptions(fixed, 'DEL');
     expect(flights).toMatchObject({ to: 'BKK', back: 'HKT', options: [] });
-    expect(flights.links.map((row) => row.partner)).toEqual(['Aviasales', 'Skyscanner']);
+    expect(flights.links.map((row) => row.partner)).toEqual(['Aviasales', 'Skyscanner', 'Trip.com']);
     expect(flights.links[0].go).toMatchObject({ from: 'DEL', to: 'BKK', start: '2027-03-06', end: '2027-03-12', infants: 1 });
     const open = flightOptions({ ...answers, destination: 'Thailand' }, 'DEL').links[0].go;
     expect(open).toMatchObject({ month: '2027-03' });

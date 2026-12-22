@@ -77,3 +77,7 @@ New `partners` module: every booking tap goes through `POST /bookings/redirect` 
 ## [2026-12-22] fix | Click numbers without an underscore
 
 Viator accepts only letters, numbers and dashes in its campaign value, so `ref` is now `th` plus 20 letters and digits. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
+
+## [2026-12-22] feature | Trip.com for flights and stays
+
+New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILIATE_PARAMS`. No migration. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
