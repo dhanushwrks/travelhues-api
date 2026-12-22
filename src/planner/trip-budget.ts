@@ -31,11 +31,21 @@ const aDay: Record<string, [number, number, number]> = {
   Macao: [6500, 13000, 30000],
 };
 
+/** What an admin changed, by country. Filled by ControlsService. */
+let changed: Record<string, [number, number, number]> = {};
+export function setTripCosts(next: Record<string, [number, number, number]>) {
+  changed = next;
+}
+
+/** Our figures before any change. */
+export const baseCosts = (name: string) => aDay[name] ?? null;
+const ratesFor = (name: string): [number, number, number] | undefined => changed[name] ?? aDay[name];
+
 const rounded = (value: number, to: number) => Math.round(value / to) * to;
 
 /** For the usual length of a trip there; null where we hold no figures. */
 export function tripBudget(name: string) {
-  const rates = aDay[name];
+  const rates = ratesFor(name);
   const preset = destinations.find((row) => row.name === name);
   if (!rates || !preset) return null;
   const days = preset.stops.reduce((sum, st) => sum + st.nights, 0) + 1;
@@ -47,6 +57,6 @@ export function tripBudget(name: string) {
 
 /** The part of a day that is not the stay: about half. For the money line of a trip. */
 export function dailySpending(destination: string, level: Level) {
-  const rates = aDay[destination] ?? aDay[partOf(destination)] ?? [4000, 8000, 18000];
+  const rates = ratesFor(destination) ?? ratesFor(partOf(destination)) ?? [4000, 8000, 18000];
   return rounded(rates[levels.indexOf(level)] / 2, 500);
 }

@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module.js';
 import { CommerceCoreModule } from '../commerce/commerce-core.module.js';
+import { ControlsModule } from '../controls/controls.module.js';
 import { DealsModule } from '../partners/deals.module.js';
 import { StoreModule } from '../store/store.module.js';
 import { GoogleMapsClient } from '../maps/google-maps.client.js';
@@ -20,8 +21,9 @@ import { TripAssistantService } from './trip-assistant.service.js';
 import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
 
 @Module({
-  imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule],
+  imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule, ControlsModule],
   controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController, TripReviewsAdminController],
   providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, TripVideosService, YoutubeCheck],
+  exports: [AiAllowance],
 })
 export class PlannerModule {}

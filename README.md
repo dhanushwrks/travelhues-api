@@ -19,7 +19,7 @@ The API listens on port 4000, on every network interface.
 
 The box is one `t4g.micro` in `ap-south-1`, defined in `infra/ec2.yaml`. `scripts/ec2-bootstrap.sh` installs Node 22 and PM2. `scripts/deploy.sh` builds and reloads the process. Do not commit `.env`.
 
-Copy `.env.example` to `.env` and set `ADMIN_TOKEN` plus the Supabase URL and keys before starting. Admin routes expect `Authorization: Bearer <token>`.
+Copy `.env.example` to `.env` and set `ADMIN_TOKEN` plus the Supabase URL and keys before starting. For the admin site also set `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (from `node scripts/admin-password.mjs`). `POST /admin/login` gives a pass for 12 hours; admin routes expect it, or `ADMIN_TOKEN` from a script, as `Authorization: Bearer <token>`.
 
 Content and settings live in Supabase. Apply `supabase/migrations/20260928124017_content_schema.sql` in the SQL editor before the first start. The first start seeds the Thailand story. A `STORE_PATH` override keeps tests on a local JSON file.
 

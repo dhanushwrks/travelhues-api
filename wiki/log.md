@@ -114,6 +114,14 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 
 `PUT /plans/:id/days/:day/order` takes an item from another day. Travelers review creators' trips they planned with; trip cards and `GET /creators` carry real trip counts and averages. Uploaded trip videos start from their first bytes and move to the public `trip-videos` bucket. A shared reel is always kept, even when its places cannot be read. Migration `20261231120000_reviews_and_video_storage.sql`, to apply before deploying; then run `scripts/seed-trip-videos.mjs` to move the samples. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/reel-places.md](concepts/reel-places.md).
 
+## [2026-12-22] feature | Admin desk
+
+`/admin/desk`: accounts, creator content, trip costs, visa rule dates, AI limits, payouts owed and a history: [concepts/admin-desk.md](concepts/admin-desk.md). Migration `20261230120000_admin_controls.sql`, to apply before deploying. Not deployed.
+
+## [2026-12-23] feature | Admin sign-in with email and password
+
+`POST /admin/login` with `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (made by `scripts/admin-password.mjs`): `src/admin/admin-session.ts`. `ADMIN_TOKEN` still works for scripts. Set both on the server before deploying the admin site. Not deployed.
+
 ## [2026-12-23] feature | Me page
 
 `GET /me/bought-trips` lists the trips a traveler bought from creators. `PATCH /me` accepts an empty `bio`; creators still need one. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
