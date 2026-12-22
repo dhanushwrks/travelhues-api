@@ -150,6 +150,20 @@ describe('trip planner over HTTP', () => {
     expect(watArun.place.lat).toBeCloseTo(13.7437);
     expect(watArun.place.photoName).toBe('');
 
+    // Google's photo names have no fixed length; a long one must not block the add.
+    const longPhoto = `places/ChIJlong/photos/${'A'.repeat(700)}`;
+    const popular = await call('dev', 'POST', `/plans/${plan.id}/items`, {
+      day: 2,
+      kind: 'Sight',
+      title: 'Popular place',
+      source: 'search',
+      place: { placeId: 'ChIJlong', lat: 13.7, lng: 100.5, address: 'Bangkok', mapsUrl: `https://maps.google.com/?${'q'.repeat(3000)}`, photoName: longPhoto },
+    });
+    expect(popular.status).toBe(201);
+    const popularItem = popular.body.days[1].items.find((i: any) => i.title === 'Popular place');
+    expect(popularItem.place.photoName).toBe(longPhoto);
+    expect(popularItem.place.mapsUrl).toBe('');
+
     // Attach my own ticket to a free item: it becomes my booking.
     const pdf = `data:application/pdf;base64,${Buffer.from('%PDF-1.4 ticket').toString('base64')}`;
     expect((await call('dev', 'POST', `/plans/${plan.id}/items/${watArun.id}/files`, { fileName: 'fake.pdf', dataUrl: 'data:application/pdf;base64,aGVsbG8=' })).status).toBe(400);

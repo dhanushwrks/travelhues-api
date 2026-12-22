@@ -255,9 +255,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
         add(day.n, { time: '', kind: 'Note', title: templateDay.title, sub: templateDay.sub, pricePaise: 0, booking: 'none', source: 'template', ref: '' });
       }
     } else if (mode !== 'self' && !day.last) {
-      const sp = spotsFor(day.place);
-      const a = sp[(day.n * 2) % sp.length];
-      const b = sp[(day.n * 2 + 1) % sp.length];
+      const [a, b] = daySpots(day.place, day.n);
       if (!first) add(day.n, { time: '10:00', kind: a.kind, title: a.name, sub: a.sub, pricePaise: 0, booking: 'none', source: 'ai', ref: '' });
       add(day.n, { time: '18:00', kind: b.kind, title: b.name, sub: b.sub, pricePaise: 0, booking: 'none', source: 'ai', ref: '' });
     }
@@ -281,6 +279,12 @@ export function buildPlan(input: BuildInput): BuiltPlan {
   return { plan, stops, items, checks };
 }
 
+/** The day's main plan and its evening. The preview and the saved plan both use this, so they always match. */
+function daySpots(place: string, day: number) {
+  const spots = spotsFor(place);
+  return [spots[(day * 2) % spots.length], spots[(day * 2 + 1) % spots.length]] as const;
+}
+
 /** The AI draft preview: one line per day, before anything is saved. */
 export function draftPreview(answers: Answers, nightsOverride?: number[]) {
   const destination = destinationFor(answers.destination);
@@ -302,12 +306,12 @@ export function draftPreview(answers: Answers, nightsOverride?: number[]) {
     airports: destination.airports,
     cover: destination.cover,
     days: days.map((day, i) => {
-      const sp = spotsFor(day.place);
+      const [a, b] = daySpots(day.place, day.n);
       const what = day.last
         ? `Fly home from ${destination.airports[1]}`
         : i === 0
-          ? `Land, check in, then ${sp[1].name.toLowerCase()}`
-          : `${sp[(i * 2) % sp.length].name}, then ${sp[(i * 2 + 1) % sp.length].name.toLowerCase()}`;
+          ? `Land, check in, then ${b.name}`
+          : `${a.name}, then ${b.name}`;
       return { n: day.n, dow: day.dow, num: day.num, label: day.label, place: day.place, what, stay: day.last ? 'Flight home' : `Stay: ${day.stay}` };
     }),
   };

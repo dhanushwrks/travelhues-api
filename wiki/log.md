@@ -41,3 +41,7 @@ Added `planner` module and migration `20261221120000_trip_planner.sql` (trip tem
 ## [2026-12-21] feature | Thailand-first traveler flow
 
 Planner plans now use Google Places for day items (`GET /plans/:id/places`, biased to the day's stop, built-in fallback), keep tickets and vouchers per item (`trip_plan_files`, signed links) and booking notes, and build the before-you-go list from `src/planner/entry-rules.ts` (Thailand for Indian passports: 30-day visa exemption from 15 September 2026, TDAC, proof of funds; checked 2026-12-21). `GET /planner/entry` serves the rules. Upload checks moved to `src/http/uploads.ts` (shared with trip reservations). Thailand is first among destinations; Chiang Mai, Pai, Phuket, Koh Samui, Koh Lanta and Ayutthaya added to the built-in places; invented ratings and save counts removed. Migration `20261222120000_planner_places_files.sql`. Seed `scripts/seed-thailand-creators.mjs`. Details: [concepts/entry-rules.md](concepts/entry-rules.md), [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-22] fix | Google places with long photo names; draft matches the saved plan
+
+Found testing on a phone. `POST /plans/:id/items` refused places whose Google photo name passed 400 characters; the photo and maps link are now optional extras that are dropped when malformed or over 2,000 characters. The AI draft preview and the saved plan pick day spots through one helper, so they match.

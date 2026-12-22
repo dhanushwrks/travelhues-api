@@ -59,6 +59,17 @@ describe('plan builder', () => {
     expect(built.items.some((i) => i.source === 'ai')).toBe(true);
   });
 
+  it('saves the same day plans the draft showed', () => {
+    const thai = { ...answers, destination: 'Thailand' };
+    const draft = draftPreview(thai);
+    const { items } = buildPlan({ ownerId: 'u1', answers: thai, mode: 'ai' });
+    for (const day of draft.days.slice(0, -1)) {
+      const titles = items.filter((row) => row.day === day.n && row.source === 'ai').map((row) => row.title);
+      expect(titles.length).toBeGreaterThan(0);
+      for (const title of titles) expect(day.what).toContain(title);
+    }
+  });
+
   it('previews an AI draft without saving', () => {
     const draft = draftPreview(answers);
     expect(draft.headline).toMatch(/^6 nights in Vietnam/);

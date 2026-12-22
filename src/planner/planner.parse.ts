@@ -111,8 +111,11 @@ function parsePlace(value: unknown) {
     if (typeof raw !== 'number' || !Number.isFinite(raw) || Math.abs(raw) > limit) throw new BadRequestException(`${label} is not valid`);
     return raw;
   };
-  const mapsUrl = text(body.mapsUrl, 'Maps link', 400);
-  const photoName = text(body.photoName, 'Photo', 400);
+  // The link and photo are extras, and Google sets no length for photo names
+  // (popular places go past 400). Drop one that looks wrong; never refuse the place.
+  const extra = (raw: unknown) => (typeof raw === 'string' && raw.length <= 2000 ? raw.trim() : '');
+  const mapsUrl = extra(body.mapsUrl);
+  const photoName = extra(body.photoName);
   return {
     placeId,
     lat: coord(body.lat, 'Latitude', 90),
