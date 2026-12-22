@@ -1,0 +1,41 @@
+# Partner links
+
+How a tap on a booking button becomes a page at a partner, a click we can count, and later a commission. Code: `src/partners/`.
+
+## The rule
+
+The API builds every partner address. Apps and pages never hold one: they get a link with a `go` object, and send `go` back when it is tapped. There is one way out, so a partner can change without a new app.
+
+- Nothing opens without a tap.
+- `disclosure` is shown next to every link with `affiliate: true`.
+- No partner prices, ratings or reviews are copied.
+
+## Partners
+
+`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (hidden until it has a link and a name).
+
+A partner without settings opens as a plain link and does not earn. With `<NAME>_AFFILIATE_LINK` or `<NAME>_AFFILIATE_PARAMS` it does. See `.env.example`. We use the exact link the partner account gives, because the tag names could not all be confirmed from public pages.
+
+Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores the words, so its place pages are used. Agoda dropped the place from the link, so it is left out until there is an account link.
+
+## Routes
+
+| Route | Who | What |
+|-------|-----|------|
+| `POST /bookings/redirect` | guest | `{...go, surface, tripId?, itemId?}` → `{url, clickId, partner, affiliate, disclosure}`. 40 a minute per person |
+| `GET /r/go/:partner` | guest | The same for website links: `words`, `place`, `destination`, `surface`. Answers 302. Robots are not counted |
+| `GET /admin/partners?days=30` | admin | Clicks by partner and screen, commissions by currency, which partners are connected |
+| `GET /admin/partners/commissions` | admin | The latest 200 |
+| `POST /admin/partners/commissions` | admin | `{partner, rows}`, up to 1,000 rows. Good rows are saved, the others come back with a reason. The same booking again is an update |
+
+`surface` names the screen: `find-flights`, `find-stay`, `add-to-day`, `item`, `bookings`, `before-you-go`, `home`, `guide:<slug>`.
+
+## Data
+
+`partner_clicks` (partner, trip, creator, screen, a random `ref`) and `partner_commissions` (amount in the smallest unit, `pending` / `confirmed` / `cancelled`). The partner sees only `ref`. A trip is saved on the click only when it belongs to the person who tapped; the creator is the one whose template the trip came from. A click that cannot be saved is logged, and the page opens anyway.
+
+Both tables have row level security on and no policies: only the API reads them. Migration `20261225120000_partner_links.sql`. Without Supabase they live in `partners.json` next to `STORE_PATH`.
+
+## Made-up offers
+
+Listings, flight deals and hue ads whose links go to example.com are samples. The API hides them (`isSampleLink`), no longer seeds them, and the migration archives them. Nothing is deleted.

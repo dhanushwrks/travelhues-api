@@ -126,6 +126,12 @@ export class PlannerController {
     return this.planner.destinationsView();
   }
 
+  /** Things to do in a country, each with its Klook and GetYourGuide links. */
+  @Get('planner/activities')
+  activities(@Query('destination') destination = '') {
+    return this.planner.thingsToDo(String(destination).slice(0, 60));
+  }
+
   @Get('planner/catalog')
   @Header('Cache-Control', 'no-store')
   catalog(@Query('country') country?: string, @Query('source') source?: string, @Query('mood') mood?: string, @Query('q') q?: string) {

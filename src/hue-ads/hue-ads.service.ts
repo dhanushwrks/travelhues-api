@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { isSampleLink } from '../partners/partner-links.js';
 import { StoreService } from '../store/store.service.js';
 import { assertHueAdPublishable, parseHueAdBody } from './hue-ads.parse.js';
 import type { HueAd, PublicHueAd } from './hue-ads.types.js';
@@ -9,7 +10,7 @@ export class HueAdsService {
   constructor(private readonly store: StoreService) {}
 
   listPublic(): PublicHueAd[] {
-    return this.sorted(this.store.getHueAds().filter((ad) => ad.status === 'published')).map(
+    return this.sorted(this.store.getHueAds().filter((ad) => ad.status === 'published' && !isSampleLink(ad.ctaUrl))).map(
       presentPublic,
     );
   }

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.user.js';
+import { isSampleLink } from '../partners/partner-links.js';
 import { StoreService } from '../store/store.service.js';
 import { rankNearby } from './listings.geo.js';
 import { parseEventBody, parseListingBody, shortText, type NearbyQuery } from './listings.parse.js';
@@ -16,7 +17,7 @@ export class ListingsService {
   constructor(private readonly store: StoreService) {}
 
   nearby(query: NearbyQuery): NearbyListings {
-    const published = this.store.getListings().filter((item) => item.status === 'published');
+    const published = this.store.getListings().filter((item) => item.status === 'published' && !isSampleLink(item.affiliateUrl));
     const origin = { lat: query.lat, lng: query.lng, tags: query.tags };
     const pick = (kind: Listing['kind']) =>
       rankNearby(
@@ -48,16 +49,17 @@ export class ListingsService {
     return { ok: true };
   }
 
-  /** Logs the click and returns the partner link tagged with our sub id. */
+  /** Logs the click and returns the partner link tagged with the click's own number, never the traveler's id. */
   bookRedirect(id: string, user: AuthUser | undefined, spotId?: string, surface?: string) {
     const listing = this.store.getListings().find((item) => item.id === id);
-    if (!listing || listing.status === 'archived') {
+    if (!listing || listing.status === 'archived' || isSampleLink(listing.affiliateUrl)) {
       throw new NotFoundException('That listing was not found');
     }
+    const clickId = randomUUID();
     void this.store
       .recordListingEvents([
         {
-          id: randomUUID(),
+          id: clickId,
           listingId: id,
           profileId: user?.id ?? '',
           eventType: 'click',
@@ -67,7 +69,7 @@ export class ListingsService {
         },
       ])
       .catch(() => undefined);
-    return withSubId(listing, user?.id);
+    return withSubId(listing, clickId);
   }
 
   adminList(query: { kind?: string; status?: string }) {
@@ -161,12 +163,9 @@ export class ListingsService {
   }
 }
 
-export function withSubId(listing: Pick<Listing, 'id' | 'affiliateUrl' | 'subIdParam'>, userId?: string) {
+export function withSubId(listing: Pick<Listing, 'affiliateUrl' | 'subIdParam'>, clickId: string) {
   const url = new URL(listing.affiliateUrl);
-  url.searchParams.set(
-    listing.subIdParam || 'sub_id',
-    userId ? `th_l_${listing.id}_u_${userId}` : `th_l_${listing.id}_anon`,
-  );
+  url.searchParams.set(listing.subIdParam || 'sub_id', `th_l_${clickId.replaceAll('-', '')}`);
   return url.toString();
 }
 

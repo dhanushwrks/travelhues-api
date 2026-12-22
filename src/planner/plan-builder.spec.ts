@@ -112,17 +112,16 @@ describe('plan builder', () => {
     expect(() => readTrip(null, answers)).toThrow();
   });
 
-  it('links sample fares and stays to the partner search with the real dates', () => {
+  it('hands the route, dates and people to the booking partners', () => {
     const fixed = { ...answers, destination: 'Thailand', areas: ['Bangkok', 'Phuket'], dateMode: 'specific' as const, infants: 1, travellers: 3 };
     const flights = flightOptions(fixed, 'DEL');
-    expect(flights).toMatchObject({ sample: true, to: 'BKK', back: 'HKT' });
-    expect(flights.url).toContain('/flights/del/bkk/270306/270312/');
-    expect(flights.options).toHaveLength(3);
-    const open = flightOptions({ ...answers, destination: 'Thailand' }, 'DEL').url;
-    expect(open).toContain('oym=2703');
-    const stays = stayOptions('Phuket', fixed, '2027-03-09', 3);
-    expect(stays.options[0].url).toContain('checkin=2027-03-09&checkout=2027-03-12');
-    expect(stays.options[0].total).toBe(stays.options[0].nightly * 3);
+    expect(flights).toMatchObject({ to: 'BKK', back: 'HKT', options: [] });
+    expect(flights.links.map((row) => row.partner)).toEqual(['Aviasales', 'Skyscanner']);
+    expect(flights.links[0].go).toMatchObject({ from: 'DEL', to: 'BKK', start: '2027-03-06', end: '2027-03-12', infants: 1 });
+    const open = flightOptions({ ...answers, destination: 'Thailand' }, 'DEL').links[0].go;
+    expect(open).toMatchObject({ month: '2027-03' });
+    expect(open.start).toBeUndefined();
+    expect(stayOptions('Phuket', fixed, '2027-03-09', 3).links[0].go).toMatchObject({ partner: 'booking', place: 'Phuket', start: '2027-03-09', end: '2027-03-12' });
   });
 
   it('knows common routes and estimates short hops', () => {
@@ -142,10 +141,5 @@ describe('plan builder', () => {
     const leg = { from: 'BLR', to: 'BKK', date: '2027-03-06', depart: '6:20', arrive: '11:40' };
     expect(readLeg({ ...leg, carrier: '6E', number: '1055' })).toMatchObject({ carrier: '', number: '6E 1055', depart: '06:20' });
     expect(readLeg({ ...leg, carrier: 'IndiGo', number: '6E 1055' })).toMatchObject({ carrier: 'IndiGo', number: '6E 1055' });
-  });
-
-  it('shows sample arrivals in local time', () => {
-    const best = flightOptions({ ...answers, destination: 'Thailand', areas: ['Bangkok'] }, 'BLR').options[0];
-    expect([best.outDepart, best.outArrive, best.homeDepart, best.homeArrive]).toEqual(['06:30', '12:00', '16:00', '18:30']);
   });
 });

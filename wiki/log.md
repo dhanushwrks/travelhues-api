@@ -65,3 +65,11 @@ Plans can be shared by invite link or code with editors and viewers, with a publ
 ## [2026-12-22] fix | Assistant counts items waiting to be booked
 
 Asked "What is still to book?", the assistant named only missing flights, because items marked `to_book` were not in what it was told. They are now, with or without the AI. No schema or route change. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-22] feature | Klook and GetYourGuide on activities
+
+Open activities, sights and bookable food in a plan, and activity offers, now carry `bookAt` links to Klook and GetYourGuide. New `GET /planner/activities?destination=`. Made-up partner names and savings are gone from activity offers. Optional settings `KLOOK_AFFILIATE_LINK` and `GETYOURGUIDE_PARTNER_ID`. No migration. Details: [concepts/trip-planner.md](concepts/trip-planner.md). Not deployed.
+
+## [2026-12-22] feature | One counted way out to partners
+
+New `partners` module: every booking tap goes through `POST /bookings/redirect` (app) or `GET /r/go/:partner` (website), is counted with a random number, and commissions are imported in the admin desk. Links in plans carry `go` instead of `url`. Sample fares, stays, quotes, listings, deals and ads are gone or hidden. Migration `20261225120000_partner_links.sql`. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.

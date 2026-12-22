@@ -1,0 +1,91 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { earns, isSampleLink, partnerKeys, partnerLink, partners, partnerUrl, verticals } from './partner-links.js';
+import { parseCommission, parseOpen } from './partners.parse.js';
+
+afterEach(() => vi.unstubAllEnvs());
+
+const flight = { from: 'BLR', to: 'BKK', start: '2027-03-09', end: '2027-03-15', adults: 2, destination: 'Thailand' };
+
+describe('partner links', () => {
+  it('fills in the search on each partner page', () => {
+    expect(partnerUrl('aviasales', flight, 'c')).toBe('https://www.aviasales.com/search/BLR0903BKK15032');
+    expect(partnerUrl('aviasales', { ...flight, infants: 1 }, 'c')).toBe('https://www.aviasales.com/search/BLR0903BKK1503201');
+    expect(partnerUrl('aviasales', { ...flight, end: undefined }, 'c')).toBe('https://www.aviasales.com/search/BLR0903BKK2');
+    expect(partnerUrl('aviasales', { from: 'BLR', to: 'BKK', adults: 2, month: '2027-03' }, 'c')).toBe('https://www.aviasales.com/?params=BLRBKK2');
+    expect(partnerUrl('skyscanner', flight, 'c')).toContain('/flights/blr/bkk/270309/270315/?adultsv2=2');
+    expect(partnerUrl('skyscanner', { from: 'BLR', to: 'BKK', month: '2027-03' }, 'c')).toContain('oym=2703&iym=2703');
+    expect(partnerUrl('booking', { place: 'Krabi', destination: 'Thailand', start: '2027-03-09', end: '2027-03-12', adults: 4 }, 'c')).toBe(
+      'https://www.booking.com/searchresults.html?ss=Krabi+Thailand&group_adults=4&group_children=0&no_rooms=2&checkin=2027-03-09&checkout=2027-03-12',
+    );
+    expect(partnerUrl('airalo', { destination: 'Bali' }, 'c')).toBe('https://www.airalo.com/indonesia-esim');
+    expect(partnerUrl('airalo', { destination: 'Kerala' }, 'c')).toBe('');
+  });
+
+  it('earns only when a usable link or tag is set, and then carries the click', () => {
+    expect(partnerKeys.filter(earns)).toEqual([]);
+    vi.stubEnv('AVIASALES_AFFILIATE_LINK', 'https://tp.test/r?marker=1.{click}&u={url}');
+    expect(partnerUrl('aviasales', flight, 'th_1')).toBe('https://tp.test/r?marker=1.th_1&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FBLR0903BKK15032');
+    vi.stubEnv('VIATOR_AFFILIATE_PARAMS', '?pid=P1&campaign={click}');
+    expect(partnerUrl('viator', { words: 'Krabi kayak' }, 'th_2')).toBe('https://www.viator.com/searchResults/all?text=Krabi%20kayak&pid=P1&campaign=th_2');
+    vi.stubEnv('GETYOURGUIDE_PARTNER_ID', 'ABC');
+    expect(partnerUrl('getyourguide', { place: 'Krabi' }, 'th_3')).toBe('https://www.getyourguide.com/krabi-l2174/?partner_id=ABC&cmp=th_3');
+    // No place for our page: nothing is earned, so the plain page opens and nothing is claimed.
+    vi.stubEnv('KLOOK_AFFILIATE_LINK', 'https://klook.test/home');
+    expect(earns('klook')).toBe(false);
+    expect(partnerUrl('klook', { words: 'Krabi' }, 'c')).toContain('https://www.klook.com/');
+  });
+
+  it('hides insurance until there is a partner', () => {
+    expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })).toEqual([]);
+    vi.stubEnv('INSURANCE_AFFILIATE_LINK', 'https://cover.test/plans?ref={click}');
+    vi.stubEnv('INSURANCE_NAME', 'Cover Co');
+    expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })[0]).toMatchObject({ partner: 'Cover Co', affiliate: true });
+    expect(partnerUrl('insurance', {}, 'th_4')).toBe('https://cover.test/plans?ref=th_4');
+  });
+
+  it('sends back only what the search needs, and reads it as sent', () => {
+    const [link] = partnerLink('booking', 'stay', 'Hotels', { place: 'Krabi', destination: 'Thailand', adults: 2, children: 0, start: '' });
+    expect(link.go).toEqual({ partner: 'booking', vertical: 'stay', place: 'Krabi', destination: 'Thailand', adults: 2 });
+    expect(partnerUrl('booking', parseOpen(link.go).search, 'c')).toBe(partnerUrl('booking', { place: 'Krabi', destination: 'Thailand', adults: 2 }, 'c'));
+  });
+
+  it('knows the made-up offers', () => {
+    expect(isSampleLink('https://example.com/book/x')).toBe(true);
+    expect(isSampleLink('https://www.example.com/')).toBe(true);
+    expect(isSampleLink('https://notexample.com/')).toBe(false);
+    expect(isSampleLink('https://www.klook.com/?u=example.com')).toBe(false);
+  });
+
+  it('sells each kind of thing somewhere', () => {
+    for (const vertical of verticals) expect(Object.values(partners).some((row) => row.verticals.includes(vertical))).toBe(true);
+  });
+});
+
+describe('what people send', () => {
+  it('refuses unknown partners and drops odd searches', () => {
+    expect(() => parseOpen({ partner: 'https://evil.test' })).toThrow('not one we work with');
+    expect(() => parseOpen({ partner: 'toString' })).toThrow('not one we work with');
+    expect(() => parseOpen({ partner: 'klook', vertical: 'flight' })).toThrow('does not sell that');
+    expect(parseOpen({ partner: 'aviasales', from: 'blr', to: '../x', start: '2027-02-31', end: '2027-03-01', adults: '99', tripId: 'x' })).toMatchObject({
+      vertical: 'flight',
+      search: { from: 'BLR', to: undefined, start: undefined, end: undefined, adults: 12 },
+      planId: null,
+      surface: 'unknown',
+    });
+  });
+
+  it('reads one row of a partner report', () => {
+    expect(parseCommission({ bookingRef: 4821, clickRef: 'th_1', status: 'Confirmed', amount: '125.50', currency: 'inr', bookedOn: '2027-03-09' })).toEqual({
+      bookingRef: '4821',
+      clickRef: 'th_1',
+      status: 'confirmed',
+      amountMinor: 12550,
+      currency: 'INR',
+      bookedOn: '2027-03-09',
+    });
+    expect(parseCommission({ bookingRef: 'A', status: 'pending', amount: 500, currency: 'JPY' }).amountMinor).toBe(500);
+    for (const bad of [{ amount: '' }, { amount: 'ten' }, { amount: -1 }, { status: 'paid' }, { currency: '₹' }, { bookedOn: '09/03/2027' }, { bookingRef: '' }]) {
+      expect(() => parseCommission({ bookingRef: 'A', status: 'pending', amount: 1, currency: 'INR', ...bad })).toThrow();
+    }
+  });
+});

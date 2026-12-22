@@ -158,8 +158,8 @@ describe('trip planner over HTTP', () => {
     // A change needs the AI: say so instead of returning a different draft.
     const change = await call('', 'POST', '/planner/drafts', { answers: when, change: 'More food', previous: [{ place: 'Phuket', items: [] }] });
     expect(change.status).toBe(503);
-    expect((await call('', 'POST', '/planner/flight-options', { answers: when, from: 'BOM' })).body).toMatchObject({ sample: true, from: 'BOM', to: 'HKT' });
-    expect((await call('', 'POST', '/planner/stay-options', { answers: when, place: 'Phuket', checkIn: '2027-03-06', nights: 3 })).body.options).toHaveLength(3);
+    expect((await call('', 'POST', '/planner/flight-options', { answers: when, from: 'BOM' })).body).toMatchObject({ from: 'BOM', to: 'HKT', options: [] });
+    expect((await call('', 'POST', '/planner/stay-options', { answers: when, place: 'Phuket', checkIn: '2027-03-06', nights: 3 })).body.links).toHaveLength(1);
     expect((await call('', 'GET', '/planner/search?destination=Thailand&place=Phuket&q=old')).body.source).toBe('catalog');
     expect((await call('', 'POST', '/planner/read-booking', { kind: 'flight', text: 'PNR: AB12CD' })).status).toBe(403);
     expect((await call('dev', 'POST', '/planner/read-booking', { kind: 'flight', text: 'PNR: AB12CD' })).body).toMatchObject({ source: 'text', booking: { reference: 'AB12CD' } });
@@ -420,5 +420,23 @@ describe('trip planner over HTTP', () => {
       search.mockRestore();
       delete process.env.GOOGLE_MAPS_SERVER_KEY;
     }
+  });
+
+  it('shows where to book an activity until it is booked', async () => {
+    const made = await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'] } });
+    const id = made.body.id;
+    const added = await call('dev', 'POST', `/plans/${id}/items`, { day: 1, kind: 'Activity', title: 'Floating market morning trip', price: 4900, source: 'partner' });
+    const find = (body: any) => body.days.flatMap((day: any) => day.items).find((row: any) => row.title === 'Floating market morning trip');
+    const item = find(added.body);
+    expect(item.bookAt.map((row: any) => row.partner)).toEqual(['Klook', 'GetYourGuide', 'Viator']);
+    expect(item.bookAt[0]).toMatchObject({ affiliate: false, go: { partner: 'klook', words: 'Bangkok floating market' } });
+    const booked = await call('dev', 'PATCH', `/plans/${id}/items/${item.id}`, { booking: 'attached', confirmation: 'KLK1' });
+    expect(find(booked.body).bookAt).toBeUndefined();
+    const offers = await call('dev', 'GET', `/plans/${id}/days/1/offers`);
+    expect(offers.body.offers.find((row: any) => row.kind === 'Activity').bookAt).toHaveLength(3);
+    expect(offers.body.offers.every((row: any) => row.price === 0)).toBe(true);
+    const things = await call('', 'GET', '/planner/activities?destination=Thailand');
+    expect(things.body.items[0]).toMatchObject({ place: 'Bangkok', title: 'Floating market morning trip' });
+    expect(things.body.items.every((row: any) => row.bookAt.length === 3)).toBe(true);
   });
 });
