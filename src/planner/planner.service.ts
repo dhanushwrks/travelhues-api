@@ -15,7 +15,7 @@ import { activityLinks, bookedWithPartners, searchWords } from './activity-partn
 import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
 import { activitiesIn, activityFor, destinations, ideasFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
-import { confidentMatch } from '../reels/places-search.js';
+import { confidentMatch, officialName } from '../reels/places-search.js';
 import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi } from './trip-ai.js';
 import { AiAllowance } from './ai-allowance.js';
@@ -370,8 +370,9 @@ export class PlannerService {
       let id = ask.placeId;
       if (!id) {
         const country = destinationCountry[ask.destination] ?? '';
-        const [match] = await this.google.search([ask.name, ask.place || ask.destination].filter(Boolean).join(', '), country, null, 1);
-        if (match && confidentMatch(ask.name, match, country)) id = match.googlePlaceId;
+        const name = officialName(ask.name);
+        const [match] = await this.google.search([name, ask.place || ask.destination].filter(Boolean).join(', '), country, null, 1);
+        if (match && confidentMatch(name, match, country)) id = match.googlePlaceId;
       }
       return { google: id ? toGooglePlace(await this.google.details(id, placeFields)) : null };
     } catch (error) {
@@ -544,8 +545,8 @@ export class PlannerService {
       wanted.map(async (row) => {
         const place = days.find((day) => day.n === row.day)?.place ?? answers.destination;
         try {
-          const [match] = await this.google.search(`${row.title}, ${place}`, country, null, 1);
-          if (match && confidentMatch(row.title, match, country)) {
+          const [match] = await this.google.search(`${officialName(row.title)}, ${place}`, country, null, 1);
+          if (match && confidentMatch(officialName(row.title), match, country)) {
             found.set(row, { placeId: match.googlePlaceId, lat: match.lat, lng: match.lng, address: match.address, mapsUrl: match.mapsUrl, photoName: match.photoName });
           }
         } catch {

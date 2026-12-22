@@ -102,6 +102,12 @@ function toMatch(value: unknown): PlaceMatch | null {
   };
 }
 
+/** Places everyone calls one thing and Google lists under another. */
+const officialNames: [RegExp, string][] = [[/\bwat pho\b/i, 'Wat Phra Chetuphon']];
+
+/** The name to look a place up by, and to check the answer against. */
+export const officialName = (name: string) => officialNames.find(([said]) => said.test(name))?.[1] ?? name;
+
 /** True when Google's top result is clearly the place the reel meant. */
 export function confidentMatch(mentioned: string, match: PlaceMatch, country: string) {
   if (country && match.country && match.country !== country) return false;

@@ -7,7 +7,7 @@ import { AppModule } from '../app.module.js';
 import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { normalize } from './gemini.client.js';
-import { confidentMatch } from './places-search.js';
+import { confidentMatch, officialName } from './places-search.js';
 import { normalizeReelUrl, ReelsService } from './reels.service.js';
 import { SupadataClient } from './supadata.client.js';
 
@@ -184,6 +184,9 @@ describe('saved from reels', () => {
     expect(confidentMatch('Tiger Cave Temple', match, 'TH')).toBe(true);
     expect(confidentMatch('Jungle Cafe', { name: 'Ao Nang Jungle Bar', country: 'TH' } as never, 'TH')).toBe(false);
     expect(confidentMatch('Tiger Cave Temple', match, 'VN')).toBe(false);
+    const pho = { name: 'Wat Phra Chetuphon Wimon Mangkhalaram Rajwaramahawihan', country: 'TH' } as never;
+    expect(confidentMatch(officialName('Wat Pho and the reclining Buddha'), pho, 'TH')).toBe(true);
+    expect(officialName('Wat Phoem')).toBe('Wat Phoem');
     const cleaned = normalize({ country: 'th', days: [{ day: 0, places: [{ name: 'X', category: 'nonsense' }, { name: '' }] }] });
     expect(cleaned).toMatchObject({ country: 'TH', days: [{ day: 1, places: [{ name: 'X', category: 'sightseeing' }] }] });
   });
