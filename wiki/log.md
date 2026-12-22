@@ -109,3 +109,11 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 ## [2026-12-22] feature | Season cards and trip videos
 
 `GET /planner/seasons` for Home's "Plan your trip to…" cards. Trip videos: creators upload one or paste a YouTube or Instagram link under `/me/studio/videos`, Home reads `/planner/videos`, admins promote or hide under `/admin/trip-videos`. Migration `20261229120000_trip_videos.sql`, to apply before deploying. `GET /media/:name` answers byte ranges. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-22] feature | Admin desk
+
+`/admin/desk`: accounts, creator content, trip costs, visa rule dates, AI limits, payouts owed and a history: [concepts/admin-desk.md](concepts/admin-desk.md). Migration `20261230120000_admin_controls.sql`, to apply before deploying. Not deployed.
+
+## [2026-12-23] feature | Admin sign-in with email and password
+
+`POST /admin/login` with `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (made by `scripts/admin-password.mjs`): `src/admin/admin-session.ts`. `ADMIN_TOKEN` still works for scripts. Set both on the server before deploying the admin site. Not deployed.

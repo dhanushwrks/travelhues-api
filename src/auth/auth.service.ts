@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from 'jose';
+import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { usernamePattern, type AccountRole, type AuthUser } from './auth.user.js';
 
@@ -15,7 +16,10 @@ import { usernamePattern, type AccountRole, type AuthUser } from './auth.user.js
 export class AuthService {
   private jwks: ReturnType<typeof createRemoteJWKSet> | null = null;
 
-  constructor(private readonly store: StoreService) {}
+  constructor(
+    private readonly store: StoreService,
+    private readonly controls: ControlsService,
+  ) {}
 
   async signup(body: unknown) {
     const input = parseSignup(body);
@@ -116,7 +120,13 @@ export class AuthService {
     };
   }
 
+  /** Set by an admin. Signing in again does not lift it, unlike an account someone switched off themselves. */
+  private assertNotSuspended(user: AuthUser) {
+    if (this.controls.suspension(user.id)) throw new UnauthorizedException('This account is suspended. Write to Travelhues to ask about it.');
+  }
+
   async admit(user: AuthUser) {
+    this.assertNotSuspended(user);
     const profile = this.store.getProfiles().find((item) => item.id === user.id);
     if (!profile) return;
     if (profile.deletedAt) {
@@ -130,6 +140,7 @@ export class AuthService {
   }
 
   assertActive(user: AuthUser) {
+    this.assertNotSuspended(user);
     const profile = this.store.getProfiles().find((item) => item.id === user.id);
     if (!profile) return;
     if (profile.deletedAt) throw new UnauthorizedException('This account has been deleted');

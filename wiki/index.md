@@ -14,6 +14,7 @@
 |------|---------|
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Routes and module names |
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved from reels: Supadata transcript → Gemini day-wise places → Google Places, saved per user by country |
+| [concepts/admin-desk.md](concepts/admin-desk.md) | What admins see and set: accounts, creator content, trip costs, AI limits, history |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs, creator referrals |
 | [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination and passport (Thailand, Indonesia, Malaysia and eight visa-free countries for Indian passports), the before-you-go list with files, choices and travellers' passport dates |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |

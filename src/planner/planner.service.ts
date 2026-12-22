@@ -9,6 +9,7 @@ import { PlacesSearch } from '../reels/places-search.js';
 import { maxTravelers, parseCheck, parseSavedLink, passportLines, passportSummary } from './before-you-go.js';
 import { destinationCountry, entryGuide, passportNeededUntil, planChecks, type EntryRule } from './entry-rules.js';
 import type { Profile } from '../people/people.types.js';
+import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
@@ -57,6 +58,7 @@ export class PlannerService {
     private readonly ai: TripAi,
     private readonly viator: ViatorDeals,
     private readonly allowance: AiAllowance,
+    private readonly controls: ControlsService,
   ) {}
 
   private readonly logger = new Logger(PlannerService.name);
@@ -97,11 +99,13 @@ export class PlannerService {
   liveTemplates(): TripTemplate[] {
     const profiles = this.profiles();
     const creatorRows = this.planner.filter('templates', (row) => {
-      if (row.status !== 'live' || !row.creatorId) return false;
+      if (row.status !== 'live' || !row.creatorId || this.controls.takenDown('trips', row.id)) return false;
       const owner = profiles.get(row.creatorId);
       return !!owner && !owner.disabled && !owner.deletedAt;
     });
-    return [...creatorRows, ...systemTemplates];
+    const { featured } = this.controls.all;
+    const place = (id: string) => (featured.includes(id) ? featured.indexOf(id) : featured.length);
+    return [...creatorRows.sort((a, b) => place(a.id) - place(b.id)), ...systemTemplates];
   }
 
   template(id: string): TripTemplate {
@@ -123,7 +127,8 @@ export class PlannerService {
 
   /** Drafts are private: only the creator, or a traveler it was made for, can open one. */
   private requireVisible(template: TripTemplate, userId?: string) {
-    if (template.status === 'live' || (userId && template.creatorId === userId)) return;
+    const open = template.status === 'live' && !this.controls.takenDown('trips', template.id);
+    if (open || (userId && template.creatorId === userId)) return;
     const given = userId && this.planner.find('unlocks', (row) => row.templateId === template.id && row.userId === userId);
     if (!given) throw new NotFoundException('That trip was not found');
   }
@@ -208,7 +213,7 @@ export class PlannerService {
   /** Mock payment: unlocks a paid creator trip. Real payments go through orders. */
   async unlock(user: Actor, id: string) {
     const template = this.template(id);
-    if (template.status !== 'live') throw new NotFoundException('That trip was not found');
+    if (template.status !== 'live' || this.controls.takenDown('trips', template.id)) throw new NotFoundException('That trip was not found');
     if (this.unlocked(template, user.id)) return this.templateDetail(id, user.id);
     if (template.pricePaise > 0) requireMockPayments();
     await this.planner.put('unlocks', {
