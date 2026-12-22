@@ -351,29 +351,6 @@ export class PeopleService {
     return { disabled: true };
   }
 
-  async deleteMe(user: AuthUser) {
-    const deletedAt = new Date().toISOString();
-    await this.store.updateCommunity((draft) => {
-      const profile = draft.profiles.find((item) => item.id === user.id);
-      if (!profile) throw new NotFoundException('Profile was not found');
-      profile.deletedAt = deletedAt;
-      profile.disabled = false;
-      for (const story of draft.stories) {
-        const owned = story.ownerId === user.id || story.creator.username === profile.username;
-        if (!owned) continue;
-        story.deletedAt = deletedAt;
-        for (const spot of story.spots) spot.deletedAt = deletedAt;
-        for (const blog of story.blogs ?? []) blog.deletedAt = deletedAt;
-        for (const plan of story.itineraries) plan.deletedAt = deletedAt;
-      }
-      for (const glimpse of draft.glimpses) {
-        if (glimpse.creatorId === user.id || glimpse.username === profile.username) {
-          glimpse.deletedAt = deletedAt;
-        }
-      }
-    });
-  }
-
   publicProfile(username: string, viewer?: AuthUser | null) {
     const profile = this.store.getProfiles().find((item) => item.username === username);
     if (profile) {

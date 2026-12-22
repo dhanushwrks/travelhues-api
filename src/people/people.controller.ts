@@ -132,13 +132,6 @@ export class PeopleController {
     return this.people.disableMe(request.user);
   }
 
-  @Delete('me')
-  @HttpCode(204)
-  @UseGuards(UserGuard)
-  async remove(@Req() request: AuthedRequest) {
-    await this.people.deleteMe(request.user);
-  }
-
   @Get('profiles/:username')
   @UseGuards(OptionalUserGuard)
   profile(@Param('username') username: string, @Req() request: MaybeAuthedRequest) {

@@ -191,9 +191,14 @@ export class AuthService {
     return identities.map((item) => item.provider).filter(Boolean);
   }
 
+  /**
+   * Ends the sign-in: sessions, password and Google link go, and the email is
+   * free again. The bare id stays (soft delete), because removing it would
+   * cascade into `profiles`, which order records point at.
+   */
   async deleteAccount(id: string) {
     const admin = this.adminClient();
-    const removed = await admin.auth.admin.deleteUser(id);
+    const removed = await admin.auth.admin.deleteUser(id, true);
     if (removed.error) throw new BadRequestException(removed.error.message);
   }
 

@@ -85,3 +85,7 @@ New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILI
 ## [2026-12-22] feature | Cards for nearby stays and things to do
 
 `POST /planner/nearby`: real places around what is on screen, each with its partner links. `PlaceMatch` gains `photoBy` and `photoByUrl`. No migration. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
+
+## [2026-12-22] feature | Delete account really deletes
+
+`DELETE /me` used to mark the profile as deleted and kept everything, and the email could not be used again. It now removes the person's data, files and sign-in, and refuses while a paid order or group trip is unfinished. No migration. Details: [concepts/account-deletion.md](concepts/account-deletion.md). Not deployed.

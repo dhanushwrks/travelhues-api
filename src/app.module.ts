@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AccountModule } from './account/account.module.js';
 import { AdminModule } from './admin/admin.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -36,6 +37,7 @@ import { PlannerModule } from './planner/planner.module.js';
     ReelsModule,
     PlannerModule,
     PartnersModule,
+    AccountModule,
   ],
   controllers: [AppController],
   providers: [AppService],

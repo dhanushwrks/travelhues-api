@@ -11,5 +11,6 @@ import { PartnersStore } from './partners.store.js';
   imports: [AuthModule, AdminModule, PlannerCoreModule],
   controllers: [PartnersController, PartnersAdminController],
   providers: [PartnersService, PartnersStore, RateLimit],
+  exports: [PartnersStore],
 })
 export class PartnersModule {}
