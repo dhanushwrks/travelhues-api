@@ -188,6 +188,14 @@ export class PlannerController {
     return this.planner.nearby(body, caller(request));
   }
 
+  /** Tours with today's prices for what is on screen. */
+  @Post('planner/deals')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  deals(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.deals(body, caller(request));
+  }
+
   @Get('planner/search')
   @UseGuards(OptionalUserGuard)
   search(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '', @Query('place') place = '', @Query('q') q = '') {

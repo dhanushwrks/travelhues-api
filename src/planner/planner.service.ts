@@ -11,14 +11,15 @@ import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { activityLinks, bookedWithPartners } from './activity-partners.js';
+import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
 import { activitiesIn, activityFor, destinations, ideasFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
 import { confidentMatch } from '../reels/places-search.js';
 import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi } from './trip-ai.js';
-import { partnerLink, type PartnerLink } from '../partners/partner-links.js';
+import { partnerLink, partnerName, type PartnerLink } from '../partners/partner-links.js';
+import { ViatorDeals } from '../partners/viator.js';
 import { requireMockPayments } from '../commerce/payments.js';
 import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTripPage, type PlanRole } from './plan-share.js';
 import { PlannerStore } from './planner.store.js';
@@ -44,6 +45,7 @@ export class PlannerService {
     private readonly google: PlacesSearch,
     private readonly limit: RateLimit,
     private readonly ai: TripAi,
+    private readonly viator: ViatorDeals,
   ) {}
 
   private readonly logger = new Logger(PlannerService.name);
@@ -328,6 +330,25 @@ export class PlannerService {
     if (ask.want === 'stay') return { place: ask.place, source: 'none', similar: false, items: [] };
     const own = ideasFor(ask.place).filter((row) => row.tab === 'Activities' && row.title !== ask.name);
     return { place: ask.place, source: 'ours', similar: false, items: own.map((row) => ideaCard(row.title, ask)) };
+  }
+
+  /** Priced tours from Viator for what is on screen, or none: we never make up a price. */
+  async deals(body: unknown, who: string) {
+    const ask = parseNearby(body);
+    if (!ask.place) throw new BadRequestException('Pick a place first');
+    this.limit.take(`deals:${who}`, 60);
+    const none = { place: ask.place, partner: '', affiliate: false, items: [] };
+    if (!this.viator.on) return none;
+    // Beside a stay, tours of the town. Beside an activity, that one and others like it.
+    const words = ask.want === 'do' && ask.name ? searchWords(ask.name, ask.place) : [ask.place, ask.place === ask.destination ? '' : ask.destination].filter(Boolean).join(' ');
+    try {
+      let found = await this.viator.search(words, ask.search);
+      if (!found.length && ask.search.start) found = await this.viator.search(words);
+      return { place: ask.place, partner: partnerName('viator'), affiliate: found.some((deal) => deal.earns), items: found.map(({ earns: _earns, ...deal }) => ({ ...deal, go: { partner: 'viator', vertical: 'activity', product: deal.product, words, place: ask.place, destination: ask.destination } })) };
+    } catch (error) {
+      this.logger.warn(`No deals from Viator: ${(error as Error).message}`);
+      return none;
+    }
   }
 
   private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number) {

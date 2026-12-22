@@ -85,3 +85,7 @@ New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILI
 ## [2026-12-22] feature | Cards for nearby stays and things to do
 
 `POST /planner/nearby`: real places around what is on screen, each with its partner links. `PlaceMatch` gains `photoBy` and `photoByUrl`. No migration. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
+
+## [2026-12-22] feature | Tours with prices
+
+`POST /planner/deals` (Viator, needs `VIATOR_API_KEY`) and `GET /partners/price-card/:tour` (GetYourGuide's own card). Partner links gain `card`, and a link can name one Viator tour (`product`). No migration. Checked on a phone against a local server; Viator only with made-up answers. The click numbers, Trip.com and nearby cards above were deployed on 2026-12-22; this is not deployed. Details: [concepts/partner-links.md](concepts/partner-links.md).
