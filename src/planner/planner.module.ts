@@ -12,10 +12,11 @@ import { PlannerService } from './planner.service.js';
 import { PlannerCoreModule } from './planner-core.module.js';
 import { StudioService } from './studio.service.js';
 import { TripAi } from './trip-ai.js';
+import { TripAssistantService } from './trip-assistant.service.js';
 
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule],
   controllers: [PlannerController, StudioController],
-  providers: [PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi],
+  providers: [PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService],
 })
 export class PlannerModule {}

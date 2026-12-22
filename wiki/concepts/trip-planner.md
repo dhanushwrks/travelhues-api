@@ -17,7 +17,7 @@ A traveler answers a few questions (place, areas, dates, who, budget / pace / in
 |------|--------|
 | `creator` | A **trip template** (`trip_templates`). Paid creator templates must be unlocked first (`template_unlocks`, mock payment). |
 | `ai` | The answers plus the traveler's own words (`brief`) go to the trip agent (`trip-ai.ts`, Gemini). `POST /planner/drafts` returns the draft; the same route takes `{current, change}` to edit it. Without the agent it returns the built-in draft with `source: catalog`; a `change` then answers 503. |
-| `self` | Flights and stays (booked, to book or skipped), then empty days to fill. |
+| `self` | Empty days to fill. Bookings are added later in the trip (older app versions still send flights and stays here). |
 
 ### Answers
 
@@ -31,7 +31,24 @@ Plans hold only what the traveler or the agent added; nothing is invented. The v
 
 Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`, `photo_name`) and the traveler's own `note`; files are indexed in `trip_plan_files` and stored on disk under `TRIP_FILES_DIR/plans` (migration `20261222120000_planner_places_files.sql`). The before-you-go list is built from [entry-rules.md](entry-rules.md).
 
+Every stop in a plan response has `lat` / `lng`, so the app's map always has somewhere to open. Known areas have fixed positions in `planner.areas.ts`; places the traveler typed are looked up on Google when the plan is created, opened or its route changes, and remembered in memory (null when Google has no confident match). AI and creator-template places are also looked up when a plan is saved, up to 20 per plan.
+
 A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
+
+### Planning together
+
+A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or `viewer`; migration `20261224120000_plan_sharing.sql`). The owner turns an invite on (`invite_code`, 8 letters without look-alikes, and the role new people get); turning it off ends the link but keeps the people. Every plan response carries `share`: `role`, `people` and, for those who may see it, `invite`.
+
+- **Editors** do everything except delete the trip, manage people or handle the invite.
+- **Viewers** read the days. Codes, notes and tickets are left out of their response, and changes answer 403.
+- `GET /trip/:code` is a public page for phones without the app: title, dates, days and place names only. Flights, stays, codes, notes and tickets are never on it. It sends `noindex`.
+- `trip_plan_items.added_by` says who added an item; the app shows it on shared trips.
+
+### Assistant in a trip
+
+`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
+
+`POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen.
 
 ### Trip agent
 
@@ -64,6 +81,14 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
 | `GET /plans/:id/files/:fileId/link`, `GET /plan-files/:id?exp&sig` | user / signed | 10-minute signed link to open a file |
 | `GET /planner/entry` | optional | Visa and entry rules, see [entry-rules.md](entry-rules.md) |
+| `POST /planner/wish` | guest | A sentence about the trip → answers |
+| `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
+| `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |
+| `PUT /plans/:id/days/:day/order` | user | Order of a day's items |
+| `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
+| `PATCH/DELETE /plans/:id/people/:userId` | owner (or yourself, to leave) | Change a partner's role, remove, leave |
+| `GET /plan-invites/:code`, `POST /plan-invites/:code/join` | guest / user | Look at an invite, join |
+| `GET /trip/:code` | public | Invite page |
 | `GET /me/plans`, `POST /plans`, `GET/DELETE /plans/:id` | user | Plans |
 | `PATCH /plans/:id/stops/:stopId` | user | Nights |
 | `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
@@ -102,6 +127,8 @@ All new tables have RLS on with no policies; only the API's service key reads th
 ## Tests
 
 `src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (flexible and dated plans, drafts, booking reader, self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
+
+`src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
 
 ## Related
 

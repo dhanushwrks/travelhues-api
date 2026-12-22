@@ -10,6 +10,7 @@ const tables: Record<PlannerKind, { table: string; key: string }> = {
   templates: { table: 'trip_templates', key: 'id' },
   unlocks: { table: 'template_unlocks', key: 'id' },
   plans: { table: 'trip_plans', key: 'id' },
+  members: { table: 'trip_plan_members', key: 'id' },
   stops: { table: 'trip_plan_stops', key: 'id' },
   items: { table: 'trip_plan_items', key: 'id' },
   checks: { table: 'trip_plan_checks', key: 'id' },
@@ -26,6 +27,7 @@ function blank(): PlannerData {
     templates: [],
     unlocks: [],
     plans: [],
+    members: [],
     stops: [],
     items: [],
     checks: [],
@@ -141,7 +143,7 @@ export class PlannerStore implements OnModuleInit {
         if (result.error) {
           if (/does not exist|schema cache/.test(result.error.message)) {
             console.error(
-              `Supabase is connected, but public.${table} does not exist yet. Apply supabase/migrations/20261221120000_trip_planner.sql and 20261222120000_planner_places_files.sql, then restart the API. The trip planner uses a local JSON file until then.`,
+              `Supabase is connected, but public.${table} does not exist yet. Apply the planner migrations in supabase/migrations (20261221120000 to 20261224120000), then restart the API. The trip planner uses a local JSON file until then.`,
             );
             return false;
           }

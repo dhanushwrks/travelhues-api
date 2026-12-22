@@ -8,6 +8,7 @@ import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { parseInviteAccount } from '../people/people.parse.js';
 import type { Profile } from '../people/people.types.js';
+import { PlacesSearch } from '../reels/places-search.js';
 import { StoreService } from '../store/store.service.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-planner-')), 'store.json');
@@ -393,5 +394,31 @@ describe('trip planner over HTTP', () => {
     // Pausing takes the services off the page.
     await call('nila', 'PATCH', '/me/creator/settings', { status: 'paused' });
     expect((await call('', 'GET', '/creators/nila/page')).body.services).toEqual([]);
+  });
+
+  it('puts every place of a trip on the map, looking up typed ones once', async () => {
+    const google = app.get(PlacesSearch);
+    const seen: string[] = [];
+    const search = vi.spyOn(google, 'search').mockImplementation(async (query) => {
+      seen.push(query);
+      if (query.startsWith('Nowhere')) return [];
+      const name = query.split(',')[0];
+      return [{ googlePlaceId: `g-${name}`, name, address: '', lat: 38.7, lng: -9.1, country: '', mapsUrl: '', photoName: '' }] as never;
+    });
+    process.env.GOOGLE_MAPS_SERVER_KEY = 'test-maps';
+    try {
+      const flexible = { dateMode: 'flexible', days: 6, month: 'Mar 2027', who: 'Solo', adults: 1, children: 0, infants: 0, budget: 'Comfort', pace: 'Balanced', interests: [], brief: '' };
+      const known = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...flexible, destination: 'Thailand', areas: ['Bangkok', 'Krabi'] }, route: [{ place: 'Bangkok', nights: 2 }, { place: 'Krabi', nights: 3 }], items: [] })).body;
+      expect(known.stops.map((st: any) => [st.lat, st.lng])).toEqual([[13.7563, 100.5018], [8.04, 98.82]]);
+      expect(seen).toEqual([]);
+
+      const typed = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...flexible, destination: 'Portugal', areas: ['Lisbon', 'Nowhere'] }, route: [{ place: 'Lisbon', nights: 2 }, { place: 'Nowhere', nights: 3 }], items: [] })).body;
+      expect(typed.stops.map((st: any) => [st.place, st.lat, st.lng])).toEqual([['Lisbon', 38.7, -9.1], ['Nowhere', null, null]]);
+      expect((await call('dev', 'GET', `/plans/${typed.id}`)).body.stops[0]).toMatchObject({ lat: 38.7, lng: -9.1 });
+      expect(seen).toEqual(['Lisbon, Portugal', 'Nowhere, Portugal']);
+    } finally {
+      search.mockRestore();
+      delete process.env.GOOGLE_MAPS_SERVER_KEY;
+    }
   });
 });

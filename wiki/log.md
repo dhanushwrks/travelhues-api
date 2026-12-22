@@ -53,3 +53,11 @@ Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username
 ## [2026-12-22] feature | Easier trip planning
 
 Answers now hold specific or flexible dates, areas, adults / children / infants, Luxury (was Splurge) and the traveler's own description. New trip agent (`trip-ai.ts`) writes and edits itineraries, suggests ideas for a day and reads booking confirmations, with a built-in fallback. New routes for areas, sample flights and stays with Skyscanner / Booking.com links, booking reader, search before a plan exists, day ideas, commutes, route and dates. Plans no longer start with invented stays or flights. `GeminiClient.generate` added with a backup model. Migration `20261223120000_easy_trip_planning.sql` (applied to the travelhues Supabase project on 2026-12-22 via MCP). The box needs `GEMINI_API_KEY`. Details: [concepts/trip-planner.md](concepts/trip-planner.md). Not deployed.
+
+## [2026-12-22] fix | Plan map always opens on a real place
+
+Plans whose items had no Google place showed a drawn map in the app. Stops now return `lat` / `lng` (fixed for the 50 known areas, looked up and remembered for typed places) and creator-template places are pinned when a plan is saved. No schema change. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-22] feature | One trip for bookings, partners and the assistant
+
+Plans can be shared by invite link or code with editors and viewers, with a public page that leaves out bookings. New trip assistant proposes changes the traveler ticks and can undo; the booking reader takes several bookings from one message and files each on its day; a sentence fills the start screen. Migration `20261224120000_plan_sharing.sql` (applied to the travelhues Supabase project on 2026-12-22 via MCP, as `plan_sharing`). Details: [concepts/trip-planner.md](concepts/trip-planner.md).
