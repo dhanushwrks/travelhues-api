@@ -39,3 +39,13 @@ Both tables have row level security on and no policies: only the API reads them.
 ## Made-up offers
 
 Listings, flight deals and hue ads whose links go to example.com are samples. The API hides them (`isSampleLink`), no longer seeds them, and the migration archives them. Nothing is deleted.
+
+## Cards for nearby places
+
+`POST /planner/nearby` (guests too) answers `{ place, source, similar, items }` for `{ want: 'stay' | 'do', destination, place, name?, placeId?, lat?, lng?, start?, end?, adults?, children?, infants? }`. Code: `src/planner/nearby.ts`.
+
+- Places come from Google Nearby Search by popularity, rated 4 or more by at least 20 people, up to 8, without the one on screen. Within 4 km of a stay, 12 km of an activity, or 15 km of a town centre.
+- A name that says hostel, resort or guest house looks for the same kind first (`similar: true`), then any stay.
+- Each has `bookAt`: Booking.com searched for the hotel's name, Trip.com for its town, or the activity partners.
+- No prices. `source` is `google`, `ours` (our own ideas, when Google does not answer) or `none`.
+- Cost: one Google call (Enterprise, because of ratings) for a spot and a kind of place, kept 24 hours in memory and shared by everyone. Photos are separate calls. 60 requests a minute per person.

@@ -18,6 +18,9 @@ export type PlaceMatch = {
   ratingCount: number | null;
   mapsUrl: string;
   photoName: string;
+  /** Who took the photo. Google asks for the name beside it. */
+  photoBy?: string;
+  photoByUrl?: string;
   types: string[];
 };
 

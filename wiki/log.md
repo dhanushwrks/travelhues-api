@@ -81,3 +81,7 @@ Viator accepts only letters, numbers and dashes in its campaign value, so `ref` 
 ## [2026-12-22] feature | Trip.com for flights and stays
 
 New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILIATE_PARAMS`. No migration. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
+
+## [2026-12-22] feature | Cards for nearby stays and things to do
+
+`POST /planner/nearby`: real places around what is on screen, each with its partner links. `PlaceMatch` gains `photoBy` and `photoByUrl`. No migration. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.

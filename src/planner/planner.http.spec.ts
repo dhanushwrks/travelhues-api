@@ -422,6 +422,43 @@ describe('trip planner over HTTP', () => {
     }
   });
 
+  it('shows stays and things to do around what is on screen', async () => {
+    const google = app.get(PlacesSearch);
+    const asked: { types: string[]; radius: number }[] = [];
+    const place = (id: string, name: string, rating = 4.5, ratingCount = 900) => ({ googlePlaceId: id, name, address: 'Ao Nang', city: '', country: 'TH', lat: 8.03, lng: 98.83, rating, ratingCount, mapsUrl: 'https://maps.google.com/x', photoName: 'places/a/photos/b', photoBy: 'Somchai', types: [] });
+    const nearby = vi.spyOn(google, 'nearby').mockImplementation(async (types, _center, radius) => {
+      asked.push({ types, radius });
+      if (types.includes('hostel')) return [place('h1', 'Only One Hostel')];
+      return [place('me', 'Slumber Hostel'), place('s1', 'Centara Ao Nang'), place('s2', 'Tiny Rooms', 4.9, 3), place('s3', 'Sad Hotel', 2.1), place('s4', 'Railay Princess')];
+    });
+    try {
+      const looking = { destination: 'Thailand', place: 'Krabi', name: 'Slumber Hostel', placeId: 'me', lat: 8.04, lng: 98.82, start: '2027-03-06', end: '2027-03-08', adults: 2 };
+      const stays = (await call('', 'POST', '/planner/nearby', { ...looking, want: 'stay' })).body;
+      // One hostel is not a choice, so it shows other stays and does not call them similar.
+      expect(asked.map((row) => row.types[0])).toEqual(['hostel', 'lodging']);
+      expect(stays).toMatchObject({ source: 'google', similar: false });
+      expect(stays.items.map((row: any) => row.name)).toEqual(['Centara Ao Nang', 'Railay Princess']);
+      expect(stays.items[0]).toMatchObject({ rating: 4.5, photoBy: 'Somchai', bookAt: [{ partner: 'Booking.com', go: { words: 'Centara Ao Nang', place: 'Krabi', start: '2027-03-06', end: '2027-03-08', adults: 2 } }, { partner: 'Trip.com' }] });
+      expect(stays.items[0].distanceM).toBeGreaterThan(1000);
+      expect(stays.items[0].distanceM).toBeLessThan(2000);
+      expect(stays.items[0].price).toBeUndefined();
+      const link = await call('', 'POST', '/bookings/redirect', { ...stays.items[0].bookAt[0].go, surface: 'nearby-stay' });
+      expect(new URL(link.body.url).searchParams.get('ss')).toBe('Centara Ao Nang Krabi Thailand');
+
+      const town = (await call('', 'POST', '/planner/nearby', { destination: 'Thailand', place: 'Krabi', want: 'do' })).body;
+      expect(town.items[0]).toMatchObject({ distanceM: null, bookAt: [{ partner: 'Klook' }, { partner: 'GetYourGuide' }, { partner: 'Viator' }] });
+
+      nearby.mockRejectedValue(new Error('down'));
+      expect((await call('', 'POST', '/planner/nearby', { ...looking, want: 'stay' })).body.items).toEqual([]);
+      const ours = (await call('', 'POST', '/planner/nearby', { ...looking, want: 'do' })).body;
+      expect(ours.source).toBe('ours');
+      expect(ours.items.length).toBeGreaterThan(1);
+      expect((await call('', 'POST', '/planner/nearby', {})).status).toBe(400);
+    } finally {
+      nearby.mockRestore();
+    }
+  });
+
   it('shows where to book an activity until it is booked', async () => {
     const made = await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'] } });
     const id = made.body.id;
