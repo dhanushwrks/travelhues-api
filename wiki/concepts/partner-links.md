@@ -8,7 +8,7 @@ The API builds every partner address. Apps and pages never hold one: they get a 
 
 - Nothing opens without a tap.
 - `disclosure` is shown next to every link with `affiliate: true`.
-- No partner prices, ratings or reviews are copied.
+- A partner's price is shown only when it comes from that partner, fresh, through a way it offers: Viator's API or GetYourGuide's own card. Never typed in, scraped or guessed.
 
 ## Partners
 
@@ -35,6 +35,19 @@ Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores 
 `partner_clicks` (partner, trip, creator, screen, a random `ref`) and `partner_commissions` (amount in the smallest unit, `pending` / `confirmed` / `cancelled`). The partner sees only `ref`: `th` and 20 letters and digits, because Viator refuses anything but letters, numbers and dashes. A trip is saved on the click only when it belongs to the person who tapped; the creator is the one whose template the trip came from. A click that cannot be saved is logged, and the page opens anyway.
 
 Both tables have row level security on and no policies: only the API reads them. Migration `20261225120000_partner_links.sql`. Without Supabase they live in `partners.json` next to `STORE_PATH`.
+
+## Tours with prices
+
+`POST /planner/deals` (guests too) takes the same body as `/planner/nearby` and answers `{ place, partner, affiliate, items }`. Each item has `title, photo, price, priceBefore, currency, rating, ratingCount, duration, go`. Code: `src/partners/viator.ts`.
+
+- Needs `VIATOR_API_KEY`, the live one; without it `items` is empty. The sandbox key gives test data only, from the address in `VIATOR_API_BASE`.
+- Uses `/search/freetext`, open to basic affiliates, in INR and for the trip's dates, then without dates when nothing is free. Kept 15 minutes. After a 429 nobody asks again until Viator allows it.
+- `price` is "from, for one person". `priceBefore` is null unless it is higher. A tour without a price, a name or a viator.com page is left out.
+- `go.product` is the tour's code. The click route finds its page again and adds our click as `campaign`. If that fails, a Viator search opens.
+
+`GET /partners/price-card/:tour` is a small page with GetYourGuide's official availability widget: photo, live price, dates. Only for the nine Thailand suggestions in `src/partners/price-card.ts`, checked by hand on 2026-12-22, and only with `GETYOURGUIDE_PARTNER_ID`. Their GetYourGuide link carries it as `card`. GetYourGuide's list widget hides prices, so it is not used.
+
+Stays have no prices: Booking.com's API needs a managed partner contract, and Stay22 had paused new sign-ups on 2026-10-16.
 
 ## Made-up offers
 

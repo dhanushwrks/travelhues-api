@@ -36,6 +36,8 @@ export type Search = {
   children?: number;
   infants?: number;
   business?: boolean;
+  /** One tour on Viator, by its product code. */
+  product?: string;
 };
 
 export type PartnerLink = {
@@ -45,6 +47,8 @@ export type PartnerLink = {
   affiliate: boolean;
   /** Posted back to /bookings/redirect when tapped. */
   go: { partner: PartnerKey; vertical: Vertical } & Search;
+  /** A page of ours with the partner's own live price for this. */
+  card?: string;
 };
 
 type Partner = {
@@ -213,6 +217,9 @@ function trackingOf(id: PartnerKey): Tracking {
   }
   return null;
 }
+
+/** Whether an address the partner gave us already carries our account. */
+export const carriesAccount = (url: string) => URL.canParse(url) && new URL(url).searchParams.has('pid');
 
 export const earns = (id: PartnerKey) => trackingOf(id) !== null;
 

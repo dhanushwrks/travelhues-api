@@ -112,3 +112,9 @@ Admin token:
 - The extractor worker calling `/internal/extractions/*` (the routes exist; `travelhues-extractor` still runs as a CLI).
 - Push notifications for new orders, replies and call reminders.
 - travelhues-admin screens for fee, price bands, prefill and payouts.
+
+## Referring a creator
+
+`src/referrals`. A signed-in traveler names a creator with a public profile link (never an email or phone number): `GET` and `POST /me/referrals` `{ name, platform, link, note }`, at most 10 a day, one per creator and traveler. Table `creator_referrals` (`20261226120000_creator_referrals.sql`, RLS on, no policies); until it exists the routes answer 503.
+
+`stage` is `sent`, `contacted`, `applied`, `joined` or `closed`. An admin sets contacted and closed (`GET /admin/referrals`, `POST /admin/referrals/:id/status`). Applied and joined are read from the waitlist and the creators' profiles by comparing `linkKey`, so they need the same profile link. No reward is promised anywhere.

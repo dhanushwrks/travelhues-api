@@ -11,14 +11,17 @@ import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { activityLinks, bookedWithPartners } from './activity-partners.js';
+import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
 import { activitiesIn, activityFor, destinations, ideasFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
-import { confidentMatch } from '../reels/places-search.js';
+import { confidentMatch, officialName } from '../reels/places-search.js';
 import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi } from './trip-ai.js';
-import { partnerLink, type PartnerLink } from '../partners/partner-links.js';
+import { AiAllowance } from './ai-allowance.js';
+import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
+import { partnerLink, partnerName, type PartnerLink } from '../partners/partner-links.js';
+import { ViatorDeals } from '../partners/viator.js';
 import { requireMockPayments } from '../commerce/payments.js';
 import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTripPage, type PlanRole } from './plan-share.js';
 import { PlannerStore } from './planner.store.js';
@@ -32,6 +35,9 @@ const fileLinkSeconds = 600;
 const dailySpending: Record<Answers['budget'], number> = { Budget: 2000, Comfort: 4000, Luxury: 9000 };
 /** Google lookups when a drafted plan is saved, so its places land on the map. */
 const maxPinned = 20;
+/** Nothing to show for a place the AI does not know. */
+const shown = (guide: PlaceGuide | null) => (guide?.about ? guide : null);
+
 const transport = new Set(['Flight', 'Train', 'Ferry', 'Commute']);
 const slowDown = 'That is a lot of requests. Try again in a minute.';
 
@@ -44,6 +50,8 @@ export class PlannerService {
     private readonly google: PlacesSearch,
     private readonly limit: RateLimit,
     private readonly ai: TripAi,
+    private readonly viator: ViatorDeals,
+    private readonly allowance: AiAllowance,
   ) {}
 
   private readonly logger = new Logger(PlannerService.name);
@@ -222,7 +230,7 @@ export class PlannerService {
     if (!this.ai.configured()) return { destination: name, areas: [] };
     this.limit.take(`ai-areas:${who}`, 8, undefined, slowDown);
     try {
-      const found = await this.ai.areas(name);
+      const found = await this.allowance.use(who, () => this.ai.areas(name));
       if (this.foundAreas.size > 500) this.foundAreas.clear();
       this.foundAreas.set(key, found);
       return { destination: name, areas: found };
@@ -240,8 +248,10 @@ export class PlannerService {
     const input = parseDraftRequest(body);
     if (this.ai.configured()) {
       this.limit.take(`ai-draft:${who}`, 5, undefined, slowDown);
+      // A new trip falls back to our own draft. A change cannot, so say why.
+      if (input.change) await this.allowance.check(who);
       try {
-        const trip = await this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined);
+        const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined));
         return draftView(input.answers, trip.route, 'ai', trip.summary, trip.days);
       } catch (error) {
         this.ai.warn('The itinerary', error);
@@ -258,8 +268,9 @@ export class PlannerService {
     const file = input.dataUrl ? decodeUpload(input.dataUrl) : undefined;
     if (this.ai.configured()) {
       this.limit.take(`ai-booking:${user.id}`, 8, undefined, slowDown);
+      await this.allowance.check(user.id);
       try {
-        return { kind: input.kind, source: 'ai', booking: await this.ai.booking(input.kind, input.email, file) };
+        return { kind: input.kind, source: 'ai', booking: await this.allowance.use(user.id, () => this.ai.booking(input.kind, input.email, file)) };
       } catch (error) {
         this.ai.warn('Reading a booking', error);
       }
@@ -328,6 +339,104 @@ export class PlannerService {
     if (ask.want === 'stay') return { place: ask.place, source: 'none', similar: false, items: [] };
     const own = ideasFor(ask.place).filter((row) => row.tab === 'Activities' && row.title !== ask.name);
     return { place: ask.place, source: 'ours', similar: false, items: own.map((row) => ideaCard(row.title, ask)) };
+  }
+
+  /** Priced tours from Viator for what is on screen, or none: we never make up a price. */
+  async deals(body: unknown, who: string) {
+    const ask = parseNearby(body);
+    if (!ask.place) throw new BadRequestException('Pick a place first');
+    this.limit.take(`deals:${who}`, 60);
+    const none = { place: ask.place, partner: '', affiliate: false, items: [] };
+    if (!this.viator.on) return none;
+    // Beside a stay, tours of the town. Beside an activity, that one and others like it.
+    const words = ask.want === 'do' && ask.name ? searchWords(ask.name, ask.place) : [ask.place, ask.place === ask.destination ? '' : ask.destination].filter(Boolean).join(' ');
+    try {
+      let found = await this.viator.search(words, ask.search);
+      if (!found.length && ask.search.start) found = await this.viator.search(words);
+      return { place: ask.place, partner: partnerName('viator'), affiliate: found.some((deal) => deal.earns), items: found.map(({ earns: _earns, ...deal }) => ({ ...deal, go: { partner: 'viator', vertical: 'activity', product: deal.product, words, place: ask.place, destination: ask.destination } })) };
+    } catch (error) {
+      this.logger.warn(`No deals from Viator: ${(error as Error).message}`);
+      return none;
+    }
+  }
+
+  // ── About a place ─────────────────────────────────────────────────────────
+
+  /** Rating, hours, photos and reviews from Google, read now and not kept. */
+  async placeDetails(body: unknown, who: string) {
+    const ask = parsePlaceAsk(body);
+    this.limit.take(`place:${who}`, 40);
+    try {
+      let id = ask.placeId;
+      if (!id) {
+        const country = destinationCountry[ask.destination] ?? '';
+        const name = officialName(ask.name);
+        const [match] = await this.google.search([name, ask.place || ask.destination].filter(Boolean).join(', '), country, null, 1);
+        if (match && confidentMatch(name, match, country)) id = match.googlePlaceId;
+      }
+      return { google: id ? toGooglePlace(await this.google.details(id, placeFields)) : null };
+    } catch (error) {
+      this.logger.warn(`No place details from Google: ${(error as Error).message}`);
+      return { google: null };
+    }
+  }
+
+  /** What to expect there, before it is on a plan. */
+  async placeGuide(body: unknown, who: string) {
+    const ask = parsePlaceAsk(body);
+    if (!guideKinds.has(ask.kind)) return { guide: null };
+    return { guide: shown(await this.guideFor(ask, who)) };
+  }
+
+  /** The same for something on the plan, saved with it the first time it is opened. */
+  async itemGuide(user: Actor, id: string, itemId: string) {
+    this.plan(user, id, 'view');
+    const row = this.item(id, itemId);
+    if (!row.details?.guide && guideKinds.has(row.kind)) await this.saveGuide(row, await this.guideFor(this.askOf(row), user.id));
+    return this.view(user, id);
+  }
+
+  private askOf(row: PlanItem): PlaceAsk {
+    const plan = this.planner.find('plans', (item) => item.id === row.planId)!;
+    const place = this.daysOf(plan).find((day) => day.n === row.day)?.place ?? '';
+    return { placeId: row.placeId, name: row.title, place, destination: plan.destination, kind: row.kind };
+  }
+
+  private async saveGuide(row: PlanItem, guide: PlaceGuide | null) {
+    // Read again: they may have changed or removed it while the AI was writing.
+    const now = this.planner.find('items', (item) => item.id === row.id);
+    if (guide && now && now.title === row.title) await this.planner.put('items', { ...now, details: { ...now.details, guide } });
+  }
+
+  private readonly guides = new Map<string, Promise<PlaceGuide>>();
+  private readonly guideKey = (ask: PlaceAsk) => ask.placeId || `${ask.name}|${ask.place || ask.destination}`.toLowerCase();
+
+  /** Written once for everyone: from memory, from another plan with the same place, or by the AI now. */
+  private knownGuide(ask: PlaceAsk) {
+    const saved = ask.placeId ? this.planner.find('items', (row) => row.placeId === ask.placeId && !!row.details?.guide) : undefined;
+    return saved?.details.guide ?? null;
+  }
+
+  private async guideFor(ask: PlaceAsk, who: string): Promise<PlaceGuide | null> {
+    const known = this.knownGuide(ask);
+    if (known) return known;
+    const key = this.guideKey(ask);
+    const writing = this.guides.get(key);
+    if (writing) return writing.catch(() => null);
+    if (!this.ai.configured()) return null;
+    await this.allowance.check(who, 'guide');
+    const meanwhile = this.guides.get(key);
+    if (meanwhile) return meanwhile.catch(() => null);
+    const next = this.allowance.use(who, () => this.ai.guide(ask.name, ask.kind, ask.place, ask.destination), 'guide');
+    if (this.guides.size > 2000) this.guides.clear();
+    this.guides.set(key, next);
+    try {
+      return await next;
+    } catch (error) {
+      this.guides.delete(key);
+      this.ai.warn('The place guide', error);
+      return null;
+    }
   }
 
   private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number) {
@@ -436,8 +545,8 @@ export class PlannerService {
       wanted.map(async (row) => {
         const place = days.find((day) => day.n === row.day)?.place ?? answers.destination;
         try {
-          const [match] = await this.google.search(`${row.title}, ${place}`, country, null, 1);
-          if (match && confidentMatch(row.title, match, country)) {
+          const [match] = await this.google.search(`${officialName(row.title)}, ${place}`, country, null, 1);
+          if (match && confidentMatch(officialName(row.title), match, country)) {
             found.set(row, { placeId: match.googlePlaceId, lat: match.lat, lng: match.lng, address: match.address, mapsUrl: match.mapsUrl, photoName: match.photoName });
           }
         } catch {
@@ -847,6 +956,12 @@ export class PlannerService {
       createdAt: new Date().toISOString(),
     };
     await this.planner.put('items', input.time ? this.byTime(existing, row) : row);
+    // What to expect there is saved too. Nobody waits for the AI: it fills in behind.
+    if (guideKinds.has(row.kind)) {
+      const known = this.knownGuide(this.askOf(row));
+      if (known) await this.saveGuide(row, known);
+      else void this.guideFor(this.askOf(row), user.id).then((guide) => this.saveGuide(row, guide)).catch((error: Error) => this.logger.warn(`No guide saved: ${error.message}`));
+    }
     return this.view(user, id);
   }
 
@@ -910,7 +1025,7 @@ export class PlannerService {
       confirmation: patch.confirmation ?? row.confirmation,
       note: patch.note ?? row.note ?? '',
       title: patch.title ?? row.title,
-      details: patch.details ? { ...row.details, ...patch.details } : (row.details ?? {}),
+      details: { ...row.details, ...patch.details, ...(patch.title && patch.title !== row.title ? { guide: undefined } : {}) },
     };
     const moved = next.day !== row.day || next.time !== row.time;
     await this.planner.put('items', moved ? this.byTime(this.itemsOf(id).filter((item) => item.day === next.day), next) : next);
@@ -958,7 +1073,7 @@ export class PlannerService {
     if (this.ai.configured()) {
       this.limit.take(`ai-ideas:${user.id}`, 10, undefined, slowDown);
       try {
-        return { source: 'ai', place: day.place, ideas: await this.ai.ideas(this.answersOf(plan), { n: day.n, label: day.label, place: day.place, items: today }, elsewhere, ask) };
+        return { source: 'ai', place: day.place, ideas: await this.allowance.use(user.id, () => this.ai.ideas(this.answersOf(plan), { n: day.n, label: day.label, place: day.place, items: today }, elsewhere, ask)) };
       } catch (error) {
         this.ai.warn('Day ideas', error);
       }

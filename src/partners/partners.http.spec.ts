@@ -1,13 +1,14 @@
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import type { ExecutionContext, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { AppModule } from '../app.module.js';
 import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { ViatorDeals } from './viator.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-partners-')), 'store.json');
 process.env.ADMIN_TOKEN = 'desk-token-for-tests';
@@ -50,6 +51,38 @@ describe('partner links over HTTP', () => {
   afterAll(async () => {
     await app.close();
     delete process.env.GETYOURGUIDE_PARTNER_ID;
+  });
+
+  it('shows priced tours and opens the one that was tapped', async () => {
+    expect((await call('POST', '/planner/deals', { want: 'do', destination: 'Thailand', place: 'Krabi' })).body).toMatchObject({ affiliate: false, items: [] });
+    const viator = app.get(ViatorDeals, { strict: false });
+    const deal = { product: 'A1', title: 'Hong Islands', photo: '', price: 2100, priceBefore: null, currency: 'INR', rating: null, ratingCount: 0, duration: '', earns: true };
+    vi.spyOn(viator, 'on', 'get').mockReturnValue(true);
+    const search = vi.spyOn(viator, 'search').mockResolvedValue([deal]);
+    const link = vi.spyOn(viator, 'linkFor').mockImplementation(async (product, click) => `https://www.viator.com/tours/K/H/d1-${product}?pid=P1&campaign=${click}`);
+    try {
+      const found = (await call('POST', '/planner/deals', { want: 'do', destination: 'Thailand', place: 'Krabi', name: 'Hong islands by speedboat', start: '2027-03-06', end: '2027-03-08' })).body;
+      expect(search).toHaveBeenCalledWith('Krabi Hong islands speedboat', expect.objectContaining({ start: '2027-03-06' }));
+      expect(found).toMatchObject({ partner: 'Viator', affiliate: true, items: [{ price: 2100, go: { partner: 'viator', product: 'A1' } }] });
+      expect(found.items[0].earns).toBeUndefined();
+      const opened = (await call('POST', '/bookings/redirect', { ...found.items[0].go, surface: 'deal' })).body;
+      expect(opened).toMatchObject({ url: `https://www.viator.com/tours/K/H/d1-A1?pid=P1&campaign=${opened.clickId}`, affiliate: true });
+      // The tour is gone or Viator is down: a search still opens.
+      link.mockRejectedValue(new Error('down'));
+      expect((await call('POST', '/bookings/redirect', { ...found.items[0].go, surface: 'deal' })).body).toMatchObject({ url: expect.stringContaining('/searchResults/all?text=Krabi'), affiliate: false });
+      // Beside a stay it is the town that is searched, not the hotel.
+      await call('POST', '/planner/deals', { want: 'stay', destination: 'Thailand', place: 'Krabi', name: 'Centara' });
+      expect(search).toHaveBeenLastCalledWith('Krabi Thailand', expect.anything());
+      search.mockRejectedValue(new Error('down'));
+      expect((await call('POST', '/planner/deals', { want: 'do', destination: 'Thailand', place: 'Krabi' })).body.items).toEqual([]);
+    } finally {
+      vi.restoreAllMocks();
+    }
+    const page = await call('GET', '/partners/price-card/843710');
+    expect(page.body).toContain('data-gyg-partner-id="GYG1"');
+    expect((await call('GET', '/partners/price-card/5')).status).toBe(404);
+    for (const click of saved().clicks) expect(click.surface).toBe('deal');
+    writeFileSync(join(dirname(process.env.STORE_PATH!), 'partners.json'), JSON.stringify({ ...saved(), clicks: [] }));
   });
 
   it('counts a tap, ties it to the trip and its creator, and imports what it earned', async () => {

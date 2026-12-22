@@ -50,6 +50,7 @@ export function parseOpen(input: unknown) {
     children: count(row.children, 11),
     infants: count(row.infants, 11),
     business: row.business === true || row.business === 'true' || undefined,
+    product: partner === 'viator' && typeof row.product === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(row.product) ? row.product : undefined,
   };
   return {
     partner,

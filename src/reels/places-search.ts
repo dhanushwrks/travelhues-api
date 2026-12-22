@@ -57,6 +57,12 @@ export class PlacesSearch {
     });
   }
 
+  /** One place, for the page about it. Not kept: only its id may be stored. */
+  details(placeId: string, fields: string) {
+    this.calls += 1;
+    return this.maps.request(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=en`, fields);
+  }
+
   private async ask(key: string, method: 'searchText' | 'searchNearby', body: unknown): Promise<PlaceMatch[]> {
     const hit = this.cache.get(key);
     if (hit && Date.now() - hit.at < 24 * 60 * 60 * 1000) return hit.results;
@@ -95,6 +101,12 @@ function toMatch(value: unknown): PlaceMatch | null {
     types: Array.isArray(place.types) ? place.types : [],
   };
 }
+
+/** Places everyone calls one thing and Google lists under another. */
+const officialNames: [RegExp, string][] = [[/\bwat pho\b/i, 'Wat Phra Chetuphon']];
+
+/** The name to look a place up by, and to check the answer against. */
+export const officialName = (name: string) => officialNames.find(([said]) => said.test(name))?.[1] ?? name;
 
 /** True when Google's top result is clearly the place the reel meant. */
 export function confidentMatch(mentioned: string, match: PlaceMatch, country: string) {

@@ -2,10 +2,11 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { RateLimit } from '../maps/rate-limit.js';
 import { PlannerStore } from '../planner/planner.store.js';
-import { disclosure, earns, partnerKeys, partnerName, partners, partnerUrl, settingsFor } from './partner-links.js';
+import { carriesAccount, disclosure, earns, partnerKeys, partnerName, partners, partnerUrl, settingsFor } from './partner-links.js';
 import { majorUnits, parseCommission, parseImport, parseOpen } from './partners.parse.js';
 import { PartnersStore } from './partners.store.js';
 import type { PartnerClick, PartnerCommission } from './partners.types.js';
+import { ViatorDeals } from './viator.js';
 
 /** A tap waits this long for its click to be saved, then opens anyway. */
 const patience = 1500;
@@ -18,6 +19,7 @@ export class PartnersService {
     private readonly store: PartnersStore,
     private readonly planner: PlannerStore,
     private readonly limit: RateLimit,
+    private readonly viator: ViatorDeals,
   ) {}
 
   /** Saves the tap and returns the partner's address. The one way out to a partner. */
@@ -26,11 +28,22 @@ export class PartnersService {
     const wanted = parseOpen(input);
     // Letters and numbers only: Viator accepts nothing else but dashes.
     const ref = `th${randomBytes(10).toString('hex')}`;
-    const url = partnerUrl(wanted.partner, wanted.search, ref);
+    const tour = wanted.search.product ? await this.tourPage(wanted.search.product, ref) : '';
+    const url = tour || partnerUrl(wanted.partner, wanted.search, ref);
     if (!url) throw new BadRequestException(`${partnerName(wanted.partner)} has no page for that`);
-    const affiliate = earns(wanted.partner);
+    const affiliate = tour ? carriesAccount(tour) : earns(wanted.partner);
     if (count) await this.save({ ...this.tripOf(wanted.planId, userId), ref, partner: wanted.partner, vertical: wanted.vertical, surface: wanted.surface, itemId: wanted.itemId, destination: wanted.search.destination ?? '', place: wanted.search.place ?? '', affiliate }, userId);
     return { url, clickId: ref, partner: partnerName(wanted.partner), affiliate, disclosure: affiliate ? disclosure : '' };
+  }
+
+  /** The tour's own page, or '' so the tap still opens a search for it. */
+  private async tourPage(product: string, ref: string) {
+    try {
+      return await this.viator.linkFor(product, ref);
+    } catch (error) {
+      this.logger.warn(`No page for a Viator tour: ${(error as Error).message}`);
+      return '';
+    }
   }
 
   private async save(click: Omit<PartnerClick, 'id' | 'userId' | 'createdAt'>, userId?: string) {

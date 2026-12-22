@@ -3,6 +3,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { int, obj, oneOf, text } from '../commerce/commerce.parse.js';
 import { decodeUpload } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
+import { AiAllowance } from './ai-allowance.js';
 import { dayLabel, daysBetween, peopleText } from './plan-builder.js';
 import { destinations } from './planner.catalog.js';
 import { parseNewItem, parseStartDate } from './planner.parse.js';
@@ -39,6 +40,7 @@ export class TripAssistantService {
     private readonly plans: PlannerService,
     private readonly limit: RateLimit,
     private readonly ai: TripAi,
+    private readonly allowance: AiAllowance,
   ) {}
 
   /** Booked, or carrying a ticket: only the traveler touches these. */
@@ -56,7 +58,7 @@ export class TripAssistantService {
     if (this.ai.configured()) {
       this.limit.take(`ai-wish:${who}`, 8, undefined, slowDown);
       try {
-        return { source: 'ai', wish: await this.ai.wish(said, today) };
+        return { source: 'ai', wish: await this.allowance.use(who, () => this.ai.wish(said, today)) };
       } catch (error) {
         this.ai.warn('Reading a trip wish', error);
       }
@@ -79,11 +81,12 @@ export class TripAssistantService {
     const open = [...missing, ...toBook];
     if (this.ai.configured()) {
       this.limit.take(`ai-ask:${user.id}`, 10, undefined, slowDown);
+      await this.allowance.check(user.id);
       try {
         const items = this.plans.itemsOf(id);
         const codes = new Map(items.map((row, i) => [`a${i + 1}`, row]));
         const codeOf = new Map(items.map((row, i) => [row.id, `a${i + 1}`]));
-        const { answer, changes } = await this.ai.ask(
+        const { answer, changes } = await this.allowance.use(user.id, () => this.ai.ask(
           {
             answers: this.plans.answersOf(plan),
             days: view.days.map((day) => ({
@@ -98,7 +101,7 @@ export class TripAssistantService {
           message,
           history,
           input.day === undefined ? 0 : int(input.day, 'Day', 0, 60),
-        );
+        ));
         return { source: 'ai', answer, changes: this.proposals(plan, codes, changes) };
       } catch (error) {
         this.ai.warn('The assistant', error);
@@ -193,9 +196,10 @@ export class TripAssistantService {
     let source = 'text';
     if (this.ai.configured()) {
       this.limit.take(`ai-booking:${user.id}`, 8, undefined, slowDown);
+      await this.allowance.check(user.id);
       try {
         const answers = this.plans.answersOf(plan);
-        found = await this.ai.bookings(said, file, { destination: plan.destination, when: answers.dateMode === 'specific' ? `starting ${plan.startDate}, ${answers.days} days, ${peopleText(answers)}` : `${answers.days} days in ${plan.month}` });
+        found = await this.allowance.use(user.id, () => this.ai.bookings(said, file, { destination: plan.destination, when: answers.dateMode === 'specific' ? `starting ${plan.startDate}, ${answers.days} days, ${peopleText(answers)}` : `${answers.days} days in ${plan.month}` }));
         source = 'ai';
       } catch (error) {
         this.ai.warn('Reading bookings', error);
