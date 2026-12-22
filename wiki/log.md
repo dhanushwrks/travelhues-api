@@ -101,3 +101,7 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 ## [2026-12-22] feature | Trip costs, visa-free countries and packing lists
 
 `GET /planner/destinations` carries a rough cost at three comfort levels and, for Indian passports, a visa-free card with official sources. Eight more countries with areas, routes and entry rules. A packing list for each person on a trip under `/plans/:id/packing`, with migration `20261228120000_packing_lists.sql`, to apply before deploying. A visa line with nothing to get is done on its own. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/entry-rules.md](concepts/entry-rules.md). Not deployed.
+
+## [2026-12-22] feature | Season cards and trip videos
+
+`GET /planner/seasons` for Home's "Plan your trip to…" cards. Trip videos: creators upload one or paste a YouTube or Instagram link under `/me/studio/videos`, Home reads `/planner/videos`, admins promote or hide under `/admin/trip-videos`. Migration `20261229120000_trip_videos.sql`, to apply before deploying. `GET /media/:name` answers byte ranges. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
