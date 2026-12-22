@@ -15,7 +15,7 @@ Money is integer **paise** in the database and **rupees** (`…Inr`) in JSON.
 
 | Topic | Rule |
 |---|---|
-| Payments | **Mock** for now. `POST /payments/mock/:orderId/confirm` stands in for a gateway webhook. Off in production unless `MOCK_PAYMENTS=on`. A real gateway replaces only that step (`markPaid` / `markFailed`). |
+| Payments | **Mock** for now. `POST /payments/mock/:orderId/confirm` stands in for a gateway webhook. Off in production unless `MOCK_PAYMENTS=on` (`src/commerce/payments.ts`). While payments are closed, `POST /orders` is refused and settings, setup and page responses carry `paymentsOpen: false`, so the app says "Booking opens soon". A real gateway replaces only that step (`markPaid` / `markFailed`). |
 | Platform fee | One setting, `commerce_settings.platform_fee_bps` (default 1500 = 15%). Fixed on each order when it is created. Final number not decided yet. |
 | Price suggestions | Admin-set `price_bands` per service and follower band; `default` band is the fallback. Creators may charge anything. |
 | Kits | Creators paste **their own** affiliate links. TravelHues logs views/clicks; no commission split yet. |
@@ -25,6 +25,8 @@ Money is integer **paise** in the database and **rupees** (`…Inr`) in JSON.
 ## Services
 
 Kinds: `dm` (Priority DM), `call` (1:1 video call), `custom_plan` (personalised itinerary), `plan_review`. One row per creator per kind in `creator_services`.
+
+Services are public and bookable only while the creator's `status` is `live` and the profile is not hidden; the owner always sees them. Going live needs one enabled service, and weekly hours when calls are on.
 
 ## Order lifecycle
 
@@ -38,7 +40,7 @@ pending_payment ──pay──▶ paid ──accept──▶ in_progress ──
 
 - **content**: paid → `completed` at once and written to `content_purchases`, so existing unlock logic keeps working.
 - **dm**: the creator's first message marks it `delivered`. Deadline = service `sla_hours` (default 24).
-- **custom_plan / plan_review**: `deliver` attaches `{storySlug, itinerarySlug}` (required for custom plans).
+- **custom_plan / plan_review**: `deliver` attaches `{storySlug, itinerarySlug}` or a studio trip `{tripId}` (one is required for custom plans). A trip is given to the buyer as a ₹0 unlock; drafts stay private to the creator and the buyers they were given to.
 - **call**: a `held` booking is made at checkout (30 min), `booked` on payment. Overlaps are refused (DB exclusion constraint + in-memory check). Completed automatically 24 h after the call ends.
 - `OrdersService.sweep()` runs every minute: expires holds, refunds missed deadlines, auto-completes.
 
@@ -71,7 +73,7 @@ Creator studio (`/me/*`, role `tcc`):
 
 | Route | Notes |
 |---|---|
-| `GET|PATCH /me/creator/settings` | `livesIn` (ISO-2), `timezone`, `onboardingStep`, `coverPreset`, `status` (`live` needs one enabled service, or `paused`). |
+| `GET|PATCH /me/creator/settings` | `livesIn` (ISO-2), `timezone`, `onboardingStep`, `coverPreset`, `status` (`live` needs one enabled service, plus hours when calls are on; or `paused`). |
 | `GET /me/creator/dashboard` | 7-day stats, needs-you orders, extraction drafts, setup checklist. |
 | `GET /me/services`, `PUT /me/services/:kind` | `{enabled, priceInr (≥49), durationMin (call), slaHours, maxPerDay (call), description}`. Each row includes `youGetInr` and `suggestion`. |
 | `GET /me/pricing/suggestions?kind=` | Suggested range for the creator's follower band. |
@@ -80,7 +82,7 @@ Creator studio (`/me/*`, role `tcc`):
 | `GET /me/slots` | The creator's own open slots. |
 | `PUT /me/storefront` | `{shelves:[{shelf, hidden, items:[{ref, pinned}]}], coverPreset}`. |
 | `GET /me/creator/orders?kind=&status=` | Comma-separated filters; sorted by due time. |
-| `POST /me/creator/orders/:id/accept|decline|deliver` | decline `{reason}` refunds 100%; deliver `{message?, itinerary?}`. |
+| `POST /me/creator/orders/:id/accept|decline|deliver` | decline `{reason}` refunds 100%; deliver `{message?, itinerary?, tripId?}`. |
 | `PUT /me/creator/orders/:id/meeting-link` | `{meetingUrl}` (https). |
 | `GET /me/creator/earnings` | available / pending / paid-out, last 7 days, by kind, payouts. |
 | `GET|POST /me/kits`, `GET|PATCH|DELETE /me/kits/:id`, `POST /me/kits/:id/publish` | Publish needs `{disclosureAccepted:true}` and one item. Delete archives. |

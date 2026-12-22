@@ -12,15 +12,9 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, dayLabel, daysFromStops, draftPreview } from './plan-builder.js';
 import { destinations, offersFor, quotesFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { parseAnswers, parseCreatePlan, parseItemPatch, parseNewItem, parseNights } from './planner.parse.js';
+import { requireMockPayments } from '../commerce/payments.js';
 import { PlannerStore } from './planner.store.js';
 import { rupeesOf, type PlanFile, type PlanItem, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
-
-/** Unlocks, deposits and boosts are mock payments: off in production unless MOCK_PAYMENTS=on, as for commerce orders. */
-export function requireMockPayments() {
-  if (process.env.NODE_ENV === 'production' && process.env.MOCK_PAYMENTS !== 'on') {
-    throw new ForbiddenException('Mock payments are switched off');
-  }
-}
 
 type Actor = { id: string };
 
@@ -95,6 +89,13 @@ export class PlannerService {
     };
   }
 
+  /** Drafts are private: only the creator, or a traveler it was made for, can open one. */
+  private requireVisible(template: TripTemplate, userId?: string) {
+    if (template.status === 'live' || (userId && template.creatorId === userId)) return;
+    const given = userId && this.planner.find('unlocks', (row) => row.templateId === template.id && row.userId === userId);
+    if (!given) throw new NotFoundException('That trip was not found');
+  }
+
   unlocked(template: TripTemplate, userId?: string) {
     if (template.pricePaise === 0) return true;
     if (!userId) return false;
@@ -142,7 +143,7 @@ export class PlannerService {
 
   templateDetail(id: string, viewerId?: string) {
     const template = this.template(id);
-    if (template.status !== 'live' && template.creatorId !== viewerId) throw new NotFoundException('That trip was not found');
+    this.requireVisible(template, viewerId);
     const open = this.unlocked(template, viewerId);
     const free = Math.max(1, template.freeDays);
     const outline =
@@ -167,7 +168,7 @@ export class PlannerService {
           : { n: i + 1, title: day.title || day.place, sub: day.sub || (day.stay ? `Stay: ${day.stay}` : ''), locked: false, items: day.items };
       }),
       perks: template.creatorId
-        ? ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'One free question to the creator, then paid calls and DMs', 'Updates when the creator revisits']
+        ? ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'Priority DMs and calls with the creator, when they take bookings', 'Updates when the creator revisits']
         : ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'Visa and packing checklist for your passport'],
     };
   }
@@ -260,6 +261,7 @@ export class PlannerService {
     if (input.mode === 'creator') {
       if (!input.templateId) throw new BadRequestException('Pick a trip to start from');
       template = this.template(input.templateId);
+      this.requireVisible(template, user.id);
       if (!this.unlocked(template, user.id)) throw new ForbiddenException('Unlock this trip first');
     }
     const profile = this.store.getProfiles().find((row) => row.id === user.id) as (Profile & { homeAirport?: string }) | undefined;

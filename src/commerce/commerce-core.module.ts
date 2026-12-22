@@ -1,9 +1,12 @@
 import { Module } from '@nestjs/common';
+import { StoreModule } from '../store/store.module.js';
 import { CommerceStore } from './commerce.store.js';
+import { CreatorsService } from './creators.service.js';
 
-/** Just the store, so other modules (people) can read commerce rows without a cycle. */
+/** The store and creator settings, so other modules (people, planner) can read them without a cycle. */
 @Module({
-  providers: [CommerceStore],
-  exports: [CommerceStore],
+  imports: [StoreModule],
+  providers: [CommerceStore, CreatorsService],
+  exports: [CommerceStore, CreatorsService],
 })
 export class CommerceCoreModule {}

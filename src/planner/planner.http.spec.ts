@@ -6,6 +6,7 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '../app.module.js';
 import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
+import { parseInviteAccount } from '../people/people.parse.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 
@@ -19,6 +20,7 @@ type Person = { id: string; username: string; displayName: string; email: string
 const people: Record<string, Person> = {
   aarav: { id: '00000000-0000-4000-8000-0000000000a1', username: 'aarav', displayName: 'Aarav', email: 'a@x.test', role: 'tcc' },
   dev: { id: '00000000-0000-4000-8000-0000000000b1', username: 'dev', displayName: 'Dev', email: 'd@x.test', role: 'traveler' },
+  nila: { id: '00000000-0000-4000-8000-0000000000d1', username: 'nila', displayName: 'Nila', email: 'n@x.test', role: 'tcc' },
   meera: { id: '00000000-0000-4000-8000-0000000000c1', username: 'meera', displayName: 'Meera', email: 'm@x.test', role: 'traveler' },
 };
 
@@ -269,5 +271,74 @@ describe('trip planner over HTTP', () => {
     expect(home.body.stats.unlocks).toBe(1);
     expect(home.body.todos.some((t: any) => t.mark === 'GROUP')).toBe(true);
     expect(home.body.earnings.rows.find((r: any) => r.key === 'unlocks').amount).toBeCloseTo(399.2);
+  });
+
+  it('takes a new creator from an empty page to a paid DM, call and custom plan', async () => {
+    expect(parseInviteAccount({ email: 'n@x.test', password: 'secret1', name: 'Nila', handle: 'nila', country: 'IN', dateOfBirth: '1995-02-01', socials: [{ platform: 'instagram', url: 'https://instagram.com/nila' }] }).bio).toBe('');
+
+    const start = await call('nila', 'GET', '/me/studio/setup');
+    expect(start.body.steps.map((s: any) => s.key)).toEqual(['page', 'services', 'promo', 'trip', 'live']);
+    expect(start.body.done).toBe(0);
+    expect((await call('nila', 'GET', '/me/studio')).body.todos).toEqual([]);
+
+    // Nothing is bookable until the creator goes live, and calls need hours first.
+    await call('nila', 'PUT', '/me/services/dm', { enabled: true, priceInr: 499 });
+    await call('nila', 'PUT', '/me/services/call', { enabled: true, priceInr: 999 });
+    await call('nila', 'PUT', '/me/services/custom_plan', { enabled: true, priceInr: 2999 });
+    expect((await call('nila', 'GET', '/me/studio/setup')).body.steps.map((s: any) => s.key)).toContain('hours');
+    expect((await call('', 'GET', '/creators/nila/page')).body.services).toEqual([]);
+    expect((await call('dev', 'POST', '/orders', { kind: 'dm', creator: 'nila', details: { question: 'Hi?' } })).status).toBe(403);
+    expect((await call('nila', 'PATCH', '/me/creator/settings', { status: 'live' })).status).toBe(400);
+    const weekly = Object.fromEntries(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((d) => [d, [{ start: '09:00', end: '21:00' }]]));
+    await call('nila', 'PUT', '/me/availability', { timezone: 'Asia/Kolkata', weekly });
+    expect((await call('nila', 'PATCH', '/me/creator/settings', { status: 'live' })).status).toBe(200);
+    const page = await call('', 'GET', '/creators/nila/page');
+    expect(page.body.services.map((s: any) => s.kind)).toEqual(['dm', 'call', 'custom_plan']);
+    expect(page.body.nextCall).toBeTruthy();
+
+    // Promo item: tapping it counts a click and opens the creator's own link.
+    expect((await call('nila', 'POST', '/me/studio/products', { url: 'http://127.0.0.1/x' })).status).toBe(400);
+    const promo = await call('nila', 'POST', '/me/studio/products', { url: 'https://www.amazon.in/dp/x?tag=nila-21', title: 'Dry bag' });
+    expect(promo.body[0].partner).toBe('Amazon');
+    const tap = await fetch(`${base}/r/products/${promo.body[0].id}`, { redirect: 'manual' });
+    expect(tap.status).toBe(302);
+    expect(tap.headers.get('location')).toBe('https://www.amazon.in/dp/x?tag=nila-21');
+    const renamed = await call('nila', 'PATCH', `/me/studio/products/${promo.body[0].id}`, { title: 'Dry bag, 10 L' });
+    expect(renamed.body[0]).toMatchObject({ title: 'Dry bag, 10 L', clicks: 1, listed: true });
+
+    // Priority DM: the first reply delivers it.
+    const buy = async (body: unknown) => {
+      const made = await call('dev', 'POST', '/orders', body);
+      expect(made.status).toBe(201);
+      await call('dev', 'POST', `/payments/mock/${made.body.order.id}/confirm`, { outcome: 'success' });
+      return made.body.order.id as string;
+    };
+    const dm = await buy({ kind: 'dm', creator: 'nila', details: { question: 'Is Koh Lanta calm in July?' } });
+    expect((await call('nila', 'GET', '/me/studio')).body.todos[0].title).toBe('1 Priority DM');
+    await call('nila', 'POST', `/orders/${dm}/messages`, { body: 'Yes, with some rain.' });
+    expect((await call('dev', 'GET', `/orders/${dm}`)).body.status).toBe('delivered');
+
+    // Custom plan: the creator hands over a private draft that only this buyer can open.
+    const trip = await call('nila', 'POST', '/me/studio/trips', { title: 'Lanta for Dev', country: 'Thailand', price: 0, freeDays: 1, status: 'draft', stops: [{ place: 'Koh Lanta', nights: 2, stayName: 'Beach hut', stayPick: 'a', nightly: 2000 }] });
+    expect(trip.status).toBe(201);
+    const plan = await buy({ kind: 'custom_plan', creator: 'nila', details: { brief: { destination: 'Koh Lanta', days: 3 } } });
+    expect((await call('nila', 'POST', `/me/creator/orders/${plan}/deliver`, {})).status).toBe(400);
+    expect((await call('dev', 'GET', `/planner/templates/${trip.body.id}`)).status).toBe(404);
+    expect((await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: trip.body.id })).status).toBe(404);
+    const done = await call('nila', 'POST', `/me/creator/orders/${plan}/deliver`, { tripId: trip.body.id, message: 'Here it is' });
+    expect(done.body.details.deliverable).toEqual({ tripId: trip.body.id, title: 'Lanta for Dev' });
+    expect((await call('dev', 'GET', `/planner/templates/${trip.body.id}`)).body.unlocked).toBe(true);
+    expect((await call('meera', 'GET', `/planner/templates/${trip.body.id}`)).status).toBe(404);
+
+    // No order, and no held call slot, while payments are closed.
+    const env = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    expect((await call('', 'GET', '/creators/nila/page')).body.paymentsOpen).toBe(false);
+    expect((await call('dev', 'POST', '/orders', { kind: 'dm', creator: 'nila', details: { question: 'Hi?' } })).status).toBe(403);
+    process.env.NODE_ENV = env;
+
+    // Pausing takes the services off the page.
+    await call('nila', 'PATCH', '/me/creator/settings', { status: 'paused' });
+    expect((await call('', 'GET', '/creators/nila/page')).body.services).toEqual([]);
   });
 });

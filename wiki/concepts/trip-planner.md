@@ -61,19 +61,22 @@ The detail response for a template spreads the card and then sets `days` to the 
 | Route | Purpose |
 |-------|---------|
 | `GET /me/studio` | Stats, earnings and "needs you" to-dos (DMs, calls, custom plans from commerce orders; brand offers; group trips; drafts) |
+| `GET /me/studio/setup` | Guided setup progress: `{status, seen, steps [{key, done}], done, total, platformFeePercent, paymentsOpen}`. Keys: `page`, `services`, `hours` (only when calls are on), `promo`, `trip`, `live` |
 | `GET /me/studio/earnings` | Rows by source: unlocks (80% to creator), calls, DMs, custom plans, group trips (less 8% fee); booking and product commissions read 0 until partner reports exist |
 | `GET /me/studio/builder/presets[/:name]`, `GET /me/studio/builder/catalog?place` | Build-a-trip presets (stay options A / B / own affiliate link) and day catalog |
 | `GET/POST /me/studio/trips`, `GET/PATCH /me/studio/trips/:id` | Templates: create, price, free days, publish / draft / archive |
 | `GET/POST /me/studio/groups`, `GET/PATCH /me/studio/groups/:id` | Group trips (`group_trips`, `group_trip_signups`): seats, price, deposit %, inclusions, cancellation policy |
-| `GET/POST /me/studio/products`, `PATCH/DELETE /me/studio/products/:id` | Linked products (`creator_products`), listed / hidden, 7-day boost (mock) |
+| `GET/POST /me/studio/products`, `PATCH/DELETE /me/studio/products/:id` | Promo items: the creator's own affiliate links (`creator_products`), listed / hidden, 7-day boost (mock). `POST {url}` reads the name from the shop page and refuses private hosts; `PATCH` also takes `title`, `category` |
 | `GET /me/studio/offers`, `POST /me/studio/offers/:id/accept\|decline` | Brand offers (`brand_offers`); two sample offers are seeded on first visit |
 | `GET/PUT /me/studio/storefront` | Section order, hidden sections, featured trip, reel → trip links (`storefront_layouts`) |
+
+Public page: `GET /creators/:username/page` returns the storefront in the creator's section order with `services` (live creators only), `nextCall`, `stats`, `paymentsOpen`, trips, group trips and `gear`. Gear carries `openPath` (`GET /r/products/:id`, a 302 that counts a click), never the raw link. Hidden creators return 404. The app uses these studio products and layout as the storefront; the commerce kits and shelves are not used by the mobile app.
 
 All new tables have RLS on with no policies; only the API's service key reads them.
 
 ## Tests
 
-`src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings).
+`src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
 
 ## Related
 

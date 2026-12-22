@@ -1,11 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { CreatorsService } from '../commerce/creators.service.js';
+import { storeName } from '../commerce/kits.service.js';
+import { paymentsOpen, requireMockPayments } from '../commerce/payments.js';
+import { publicHttpUrl, readOpenGraph } from '../trips/link-preview.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, daysFromStops } from './plan-builder.js';
 import { activityFor, destinationFor, destinations } from './planner.catalog.js';
 import { parseGroupTrip, parseLayout, parseProduct, parseProductPatch, parseTemplate, parseTemplatePatch } from './planner.parse.js';
-import { PlannerService, requireMockPayments } from './planner.service.js';
+import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import {
   rupeesOf,
@@ -43,6 +47,7 @@ export class StudioService {
     private readonly commerce: CommerceStore,
     private readonly store: StoreService,
     private readonly traveler: PlannerService,
+    private readonly creators: CreatorsService,
   ) {}
 
   // ── Builder presets ───────────────────────────────────────────────────────
@@ -393,13 +398,16 @@ export class StudioService {
   async addProduct(user: Actor, body: unknown) {
     const input = parseProduct(body);
     for (const id of input.templateIds) this.own(user, id);
-    const host = new URL(input.url).hostname.replace(/^www\./, '');
+    const link = publicHttpUrl(input.url);
+    const store = storeName(link);
+    // The name comes from the shop page when the creator leaves it out.
+    const title = input.title || (await readOpenGraph(link.toString())).title.slice(0, 120).trim();
     await this.planner.put('products', {
       id: randomUUID(),
       creatorId: user.id,
-      title: input.title || `Your linked product, ${input.category.toLowerCase()}`,
+      title: title || `${input.category} from ${store}`,
       category: input.category,
-      partner: input.partner || host,
+      partner: input.partner || store,
       url: input.url,
       commissionBps: input.commissionBps,
       listed: true,
@@ -420,10 +428,20 @@ export class StudioService {
     const until = new Date(Date.now() + boostDays * 86_400_000).toISOString();
     await this.planner.put('products', {
       ...row,
+      title: patch.title ?? row.title,
+      category: patch.category ?? row.category,
       listed: patch.listed ?? row.listed,
       boostedUntil: patch.boost === undefined ? row.boostedUntil : patch.boost ? until : null,
     });
     return this.myProducts(user);
+  }
+
+  /** A traveler tapped a promo item: count it and send them to the creator's link. */
+  async productClick(id: string) {
+    const row = this.planner.find('products', (item) => item.id === id && item.listed);
+    if (!row) throw new NotFoundException('That product was not found');
+    await this.planner.put('products', { ...row, clicks: row.clicks + 1 });
+    return row.url;
   }
 
   async removeProduct(user: Actor, id: string) {
@@ -485,7 +503,7 @@ export class StudioService {
 
   /** The creator page as travelers see it, in the creator's order. */
   publicStorefront(username: string) {
-    const owner = this.store.getProfiles().find((p) => p.username === username && !p.deletedAt && !p.disabled);
+    const owner = this.store.getProfiles().find((p) => p.username === username && !p.deletedAt && !p.disabled && !p.hidden);
     if (!owner || owner.role !== 'tcc') throw new NotFoundException('That creator was not found');
     const layout = this.layoutOf(owner.id);
     const trips = this.planner.filter('templates', (row) => row.creatorId === owner.id && row.status === 'live').map((row) => this.traveler.cardView(row));
@@ -495,7 +513,9 @@ export class StudioService {
       .map((row) => this.groupView(row, false));
     const gear = this.planner
       .filter('products', (row) => row.creatorId === owner.id && row.listed)
-      .map((row) => ({ id: row.id, title: row.title, category: row.category, partner: row.partner }));
+      .sort((a, b) => (b.boostedUntil ?? '').localeCompare(a.boostedUntil ?? '') || b.createdAt.localeCompare(a.createdAt))
+      .map((row) => ({ id: row.id, title: row.title, category: row.category, partner: row.partner, openPath: `/r/products/${row.id}` }));
+    const bookable = this.creators.creatorSettings(owner.id).status === 'live';
     return {
       creator: { username: owner.username, displayName: owner.displayName, avatarUrl: owner.avatarUrl ?? '' },
       sections: layout.sections.filter((key) => !layout.hidden.includes(key)),
@@ -503,7 +523,41 @@ export class StudioService {
       trips,
       groups,
       gear,
+      services: bookable ? this.creators.serviceCards(owner.id) : [],
+      nextCall: bookable ? (this.creators.slots(owner.id)[0]?.startsAt ?? null) : null,
+      stats: this.creators.storefrontStats(owner.id),
+      paymentsOpen: paymentsOpen(),
       reelLinks: layout.reelLinks,
+    };
+  }
+
+  // ── Setup ─────────────────────────────────────────────────────────────────
+
+  /**
+   * What a new creator still has to set up, in order. Every step except
+   * `live` can be skipped; `hours` only counts when calls are on.
+   */
+  setup(user: Actor) {
+    const profile = this.store.getProfiles().find((p) => p.id === user.id);
+    const settings = this.creators.creatorSettings(user.id);
+    const services = this.creators.services(user.id).filter((row) => row.enabled);
+    const calls = services.some((row) => row.kind === 'call');
+    const steps = [
+      { key: 'page', done: !!profile?.avatarUrl && (profile?.bio ?? '').trim().length >= 20 },
+      { key: 'services', done: services.length > 0 },
+      ...(calls ? [{ key: 'hours', done: this.creators.hasHours(user.id) }] : []),
+      { key: 'promo', done: !!this.planner.find('products', (row) => row.creatorId === user.id) },
+      { key: 'trip', done: !!this.planner.find('templates', (row) => row.creatorId === user.id && row.status === 'live') },
+      { key: 'live', done: settings.status === 'live' },
+    ];
+    return {
+      status: settings.status,
+      seen: settings.onboardingStep,
+      steps,
+      done: steps.filter((step) => step.done).length,
+      total: steps.length,
+      platformFeePercent: this.creators.settings().platformFeeBps / 100,
+      paymentsOpen: paymentsOpen(),
     };
   }
 
@@ -513,13 +567,12 @@ export class StudioService {
     const orders = this.commerce.filter('orders', (row) => row.creatorId === user.id);
     const open = (kind: string) => orders.filter((row) => row.kind === kind && (row.status === 'paid' || row.status === 'in_progress')).length;
     const templates = this.planner.filter('templates', (row) => row.creatorId === user.id && row.status !== 'archived');
-    const offers = this.planner.filter('offers', (row) => row.creatorId === user.id && row.status === 'pending');
     const groups = this.myGroups(user).filter((g) => g.status === 'open' || g.status === 'full');
     const todos: { mark: string; title: string; sub: string; go: string; ref?: string }[] = [];
-    if (open('dm')) todos.push({ mark: 'DM', title: `${open('dm')} priority DMs`, sub: 'Reply before the deadline or the buyer is refunded', go: 'inbox:DMs' });
-    if (open('call')) todos.push({ mark: 'CALL', title: `${open('call')} calls booked`, sub: 'See times in your inbox', go: 'inbox:Calls' });
-    if (open('custom_plan')) todos.push({ mark: 'PLAN', title: `${open('custom_plan')} custom itinerary requests`, sub: 'Answer within 2 days', go: 'inbox:Requests' });
-    if (offers.length) todos.push({ mark: 'DEAL', title: `${offers.length} brand offers`, sub: offers[0].brand, go: 'shop:Marketplace' });
+    if (open('dm')) todos.push({ mark: 'DM', title: open('dm') === 1 ? '1 Priority DM' : `${open('dm')} Priority DMs`, sub: 'Reply before the deadline or the buyer is refunded', go: 'inbox:DMs' });
+    if (open('call')) todos.push({ mark: 'CALL', title: open('call') === 1 ? '1 call booked' : `${open('call')} calls booked`, sub: 'Add a meeting link before it starts', go: 'inbox:Calls' });
+    const plans = open('custom_plan') + open('plan_review');
+    if (plans) todos.push({ mark: 'PLAN', title: plans === 1 ? '1 plan request' : `${plans} plan requests`, sub: 'Deliver before the deadline or the buyer is refunded', go: 'inbox:Requests' });
     for (const g of groups) {
       const left = g.seats - g.filled;
       todos.push({ mark: 'GROUP', title: `${g.title}: ${left > 0 ? `${left} seats left` : 'full'}`, sub: g.balancesDue ? `${g.balancesDue} balances due ${g.balanceDueOn}` : g.link, go: 'group', ref: g.id });
@@ -548,11 +601,11 @@ export class StudioService {
     const groupPaid = this.planner.filter('signups', (s) => groups.has(s.groupTripId) && s.status !== 'cancelled').reduce((a, s) => a + s.paidPaise, 0);
     const products = this.planner.filter('products', (row) => row.creatorId === user.id);
     const rows = [
-      { key: 'unlocks', label: 'Trip unlocks', sub: `${unlocks.length} plans sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)) },
+      { key: 'unlocks', label: 'Trip unlocks', sub: `${unlocks.filter((u) => u.pricePaise > 0).length} plans sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)) },
       { key: 'bookings', label: 'Booking commissions', sub: 'Stays, ferries, activities', amount: 0 },
       { key: 'calls', label: '1:1 calls', sub: `${count('call')} calls`, amount: rupeesOf(net('call')) },
       { key: 'dms', label: 'Priority DMs', sub: `${count('dm')} answered`, amount: rupeesOf(net('dm')) },
-      { key: 'custom', label: 'Custom itineraries', sub: `${count('custom_plan')} plans`, amount: rupeesOf(net('custom_plan')) },
+      { key: 'custom', label: 'Custom itineraries', sub: `${count('custom_plan') + count('plan_review')} plans`, amount: rupeesOf(net('custom_plan') + net('plan_review')) },
       { key: 'products', label: 'Product sales', sub: `${products.reduce((a, p) => a + p.sales, 0)} products sold`, amount: 0 },
       { key: 'groups', label: 'Group trips', sub: `Collected ${rupeesOf(groupPaid).toLocaleString('en-IN')}`, amount: rupeesOf(Math.round(groupPaid * (1 - groupFeeBps / 10_000))) },
     ];
