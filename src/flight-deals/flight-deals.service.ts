@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.user.js';
+import { isSampleLink } from '../partners/partner-links.js';
 import { StoreService } from '../store/store.service.js';
 import {
   assertOriginIata,
@@ -37,7 +38,7 @@ export class FlightDealsService {
     const originCode = origin ? normalizeIata(origin) : '';
     const filtered = this.store
       .getFlightDeals()
-      .filter((deal) => deal.status === 'published')
+      .filter((deal) => deal.status === 'published' && !isSampleLink(deal.affiliateUrl))
       .filter((deal) => Date.parse(deal.validFrom) <= now && Date.parse(deal.validUntil) >= now)
       .filter((deal) => !originCode || deal.originIata === originCode);
 
@@ -53,7 +54,7 @@ export class FlightDealsService {
 
   getPublic(id: string) {
     const deal = this.requireDeal(id);
-    if (deal.status !== 'published') throw new NotFoundException('That deal was not found');
+    if (deal.status !== 'published' || isSampleLink(deal.affiliateUrl)) throw new NotFoundException('That deal was not found');
     const now = Date.now();
     if (Date.parse(deal.validFrom) > now || Date.parse(deal.validUntil) < now) {
       throw new NotFoundException('That deal was not found');
@@ -77,8 +78,9 @@ export class FlightDealsService {
 
   bookRedirect(dealId: string, user: AuthUser | undefined) {
     const deal = this.getPublic(dealId);
+    const clickId = randomUUID();
     void this.store.recordFlightDealEvent({
-      id: randomUUID(),
+      id: clickId,
       dealId,
       profileId: user?.id ?? '',
       eventType: 'affiliate_click',
@@ -86,8 +88,8 @@ export class FlightDealsService {
       createdAt: new Date().toISOString(),
     });
     const url = new URL(deal.affiliateUrl);
-    const subId = user?.id ? `th_deal_${dealId}_u_${user.id}` : `th_deal_${dealId}_anon`;
-    url.searchParams.set('sub_id', subId);
+    // The click's own number, never the traveler's id.
+    url.searchParams.set('sub_id', `th_d_${clickId.replaceAll('-', '')}`);
     return url.toString();
   }
 

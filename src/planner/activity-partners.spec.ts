@@ -1,4 +1,7 @@
+import { partnerUrl } from '../partners/partner-links.js';
 import { activityLinks, searchWords } from './activity-partners.js';
+
+const urls = (title: string, place: string, destination: string) => activityLinks(title, place, destination).map(({ go: { partner, ...search } }) => partnerUrl(partner, search, 'c1'));
 
 describe('booking links for activities', () => {
   afterEach(() => {
@@ -13,27 +16,33 @@ describe('booking links for activities', () => {
     expect(searchWords('Morning walk', 'Pai')).toBe('Pai');
   });
 
-  it('links to both, on the page of the place', () => {
-    const [klook, guide] = activityLinks('Floating market morning trip', 'Bangkok', 'Thailand');
-    expect(klook).toMatchObject({ partner: 'Klook', affiliate: false, url: 'https://www.klook.com/en-IN/search/result/?query=Bangkok%20floating%20market' });
-    expect(guide).toMatchObject({ partner: 'GetYourGuide', affiliate: false, url: 'https://www.getyourguide.com/bangkok-l169/' });
+  it('links to all three, on the page of the place', () => {
+    expect(activityLinks('Floating market morning trip', 'Bangkok', 'Thailand').map((row) => [row.partner, row.affiliate])).toEqual([['Klook', false], ['GetYourGuide', false], ['Viator', false]]);
+    expect(urls('Floating market morning trip', 'Bangkok', 'Thailand')).toEqual([
+      'https://www.klook.com/en-IN/search/result/?query=Bangkok%20floating%20market',
+      'https://www.getyourguide.com/bangkok-l169/',
+      'https://www.viator.com/searchResults/all?text=Bangkok%20floating%20market',
+    ]);
   });
 
   it('falls back to the country page, and leaves GetYourGuide out where it has none', () => {
-    expect(activityLinks('Temple visit', 'Chiang Rai', 'Thailand')[1].url).toBe('https://www.getyourguide.com/thailand-l169040/');
-    expect(activityLinks('Kayak', 'Havelock', 'Andaman').map((row) => row.partner)).toEqual(['Klook']);
+    expect(urls('Temple visit', 'Chiang Rai', 'Thailand')[1]).toBe('https://www.getyourguide.com/thailand-l169040/');
+    expect(activityLinks('Kayak', 'Havelock', 'Andaman').map((row) => row.partner)).toEqual(['Klook', 'Viator']);
   });
 
   it('uses the partner accounts once they are set', () => {
     process.env.KLOOK_AFFILIATE_LINK = 'https://affiliate.example/go?aid=1&to={url}';
     process.env.GETYOURGUIDE_PARTNER_ID = 'ABC 1';
-    const [klook, guide] = activityLinks('Kayak', 'Krabi', 'Thailand');
-    expect(klook).toMatchObject({ affiliate: true, url: `https://affiliate.example/go?aid=1&to=${encodeURIComponent('https://www.klook.com/en-IN/search/result/?query=Krabi%20Kayak')}` });
-    expect(guide).toMatchObject({ affiliate: true, url: 'https://www.getyourguide.com/krabi-l2174/?partner_id=ABC%201' });
+    expect(activityLinks('Kayak', 'Krabi', 'Thailand').map((row) => row.affiliate)).toEqual([true, true, false]);
+    expect(urls('Kayak', 'Krabi', 'Thailand').slice(0, 2)).toEqual([
+      `https://affiliate.example/go?aid=1&to=${encodeURIComponent('https://www.klook.com/en-IN/search/result/?query=Krabi%20Kayak')}`,
+      'https://www.getyourguide.com/krabi-l2174/?partner_id=ABC%201&cmp=c1',
+    ]);
   });
 
   it('ignores a Klook link that has no place for the page', () => {
     process.env.KLOOK_AFFILIATE_LINK = 'https://affiliate.example/go?aid=1';
-    expect(activityLinks('Kayak', 'Krabi', 'Thailand')[0]).toMatchObject({ affiliate: false, url: expect.stringContaining('klook.com') });
+    expect(activityLinks('Kayak', 'Krabi', 'Thailand')[0].affiliate).toBe(false);
+    expect(urls('Kayak', 'Krabi', 'Thailand')[0]).toContain('klook.com');
   });
 });

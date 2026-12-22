@@ -73,21 +73,32 @@ const insurance: EntryRule = {
   optional: true,
 };
 
+// The key is older than the split from the eSIM below; plans have it saved as done.
 function money(currency: string, cash: string): EntryRule {
   return {
     key: 'money-sim',
-    title: 'Money and SIM',
-    sub: `${currency} cash for small places, a card for the rest, and an eSIM`,
-    steps: [
-      `Carry some ${currency} cash: ${cash}`,
-      'Tell your bank you are travelling, or carry a forex card.',
-      'Buy an eSIM before you fly, or a tourist SIM at the airport.',
-    ],
+    title: 'Money for the trip',
+    sub: `Some ${currency} in cash for small places, a card for the rest`,
+    steps: [`Carry some cash in ${currency}: ${cash}`, 'Tell your bank you are travelling, or carry a forex card.'],
     links: [],
     urgent: false,
     optional: true,
   };
 }
+
+const esim: EntryRule = {
+  key: 'esim',
+  title: 'Internet on your phone',
+  sub: 'An eSIM works as soon as you land',
+  steps: [
+    'Check that your phone takes an eSIM: dial *#06# and look for an EID number.',
+    'Install it at home on Wi-Fi, and switch it on when you land.',
+    'No eSIM on your phone? Buy a tourist SIM at the airport with your passport.',
+  ],
+  links: [],
+  urgent: false,
+  optional: true,
+};
 
 const thailandForIndia: EntryGuide = {
   country: 'TH',
@@ -165,6 +176,7 @@ const thailandForIndia: EntryGuide = {
     },
     insurance,
     money('baht', 'street food, markets, tuk-tuks and boats are cash-first.'),
+    esim,
   ],
 };
 
@@ -230,6 +242,7 @@ export function entryGuide(destination: string, passport: string): EntryGuide | 
       { key: 'visa', title: `${countryName} visa and entry`, sub: 'Check the embassy site for your passport', steps: ['Look up your passport on the official embassy or e-Visa site.', 'Passports usually need 6 months of validity.'], links: [], urgent: true },
       insurance,
       money('local currency', 'small shops and transport often take cash only.'),
+      esim,
     ],
   };
 }

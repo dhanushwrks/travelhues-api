@@ -54,19 +54,20 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 `TripAi` (`src/planner/trip-ai.ts`) uses `GeminiClient.generate` with forced JSON: whole trips, changes to a draft, ideas for one day, areas of a country, and reading a flight or stay confirmation (text, PDF or picture). User text is fenced and treated as data. Confirmations never return names, contact or payment details, and the email is not stored. When the main model is slow or overloaded, a backup model (`GEMINI_BACKUP_MODEL`, default `gemini-flash-lite-latest`) is asked too and the first answer wins. Saving an agent plan looks up at most 20 places in Google.
 
-### Sample flights and stays
+### Finding flights and stays
 
-`travel-options.ts` returns made-up fares and stay types (`sample: true`, no airline or hotel names) with real Skyscanner and Booking.com search links that carry the route, dates and people. Replace these two functions when the partner APIs are connected.
+`travel-options.ts` returns links only, with the route, dates and people filled in: Aviasales and Skyscanner for flights, Booking.com for stays. There are no fares or room prices; `options` stays in the answer, empty, for app versions that still read it. `ideasFor(place)` in `planner.catalog.ts` gives activity and food ideas without prices, and `GET /plans/:id/items/:itemId/quotes` answers an empty list for the same old apps.
 
-Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sample data** (no invented ratings or save counts) (responses carry `sample: true`); booking only records the state and partner name, it does not call a partner.
+All links are explained in [partner-links.md](partner-links.md).
 
 ### Where to book an activity
 
-`activity-partners.ts` gives every open Activity, Sight and bookable Food item a `bookAt` list of `{partner, note, url, affiliate}`: Klook and GetYourGuide. It is left out once the item is booked or has a ticket. Day offers and `GET /planner/activities` carry it too.
+`activity-partners.ts` gives every open Activity, Sight and bookable Food item a `bookAt` list for Klook, GetYourGuide and Viator; open flights and stays get theirs from `travel-options.ts`. It is left out once the item is booked.
 
-- **Klook** opens its search with the place and a few key words. Whole titles find nothing there, so the words are cut down (`searches` holds the ones that needed picking by hand).
-- **GetYourGuide** opens the place's own page. Its open search ignored the words when checked on 2026-12-22, so the page id is what counts (`guidePages`). A place without a page falls back to the country's.
-- **Affiliate ids** are server settings. `KLOOK_AFFILIATE_LINK` is a link from the Klook partner account with `{url}` where the target goes; `GETYOURGUIDE_PARTNER_ID` is added as `partner_id`. Without them the links work but earn nothing, and `affiliate` is false; the app shows a commission note only when it is true.
+- **Klook** and **Viator** open their search with the place and a few key words. Whole titles find nothing on Klook, so the words are cut down (`searches` holds the ones that needed picking by hand).
+- **GetYourGuide** opens the place's own page, or the country's.
+
+The before-you-go list carries `partners` on the eSIM, money and insurance lines, and `spending` on the money line: our rough amount a day by budget, days and people, which the traveler can change.
 
 ### Routes
 
@@ -78,7 +79,7 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `POST /planner/templates/:id/unlock` | user | Mock unlock |
 | `GET /planner/areas?destination` | guest | Parts of a country to choose from |
 | `POST /planner/drafts` | guest | Draft from `{answers}`; `{answers, current, change}` edits it |
-| `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Sample fares and stays with partner links |
+| `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Partner links for the route, or for the nights |
 | `POST /planner/read-booking` | user | `{kind: flight\|stay, text?, dataUrl?}` → booking facts to check |
 | `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
@@ -101,7 +102,7 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `GET /me/plans`, `POST /plans`, `GET/DELETE /plans/:id` | user | Plans |
 | `PATCH /plans/:id/stops/:stopId` | user | Nights |
 | `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
-| `GET /plans/:id/items/:itemId/quotes` | user | Three partner quotes |
+| `GET /plans/:id/items/:itemId/quotes` | user | Always empty; kept for older apps |
 | `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
 | `PATCH /plans/:id/checks/:checkId` | user | Before-you-go list |
 | `GET /creators/:username/page` | guest | Public storefront in the creator's section order |

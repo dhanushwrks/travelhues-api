@@ -86,11 +86,11 @@ describe('withSubId', () => {
   it('keeps existing partner params and adds the tracking id', () => {
     const url = new URL(withSubId(make('x', 0, 0), 'u1'));
     expect(url.searchParams.get('aid')).toBe('9');
-    expect(url.searchParams.get('sub_id')).toBe('th_l_x_u_u1');
+    expect(url.searchParams.get('sub_id')).toBe('th_l_u1');
   });
 
-  it('uses the partner parameter name and tags anonymous clicks', () => {
-    const url = new URL(withSubId(make('x', 0, 0, { subIdParam: 'label' })));
-    expect(url.searchParams.get('label')).toBe('th_l_x_anon');
+  it('uses the partner parameter name', () => {
+    const url = new URL(withSubId(make('x', 0, 0, { subIdParam: 'label' }), 'c-1'));
+    expect(url.searchParams.get('label')).toBe('th_l_c1');
   });
 });

@@ -12,10 +12,7 @@ import type { Listing, ListingEvent } from '../listings/listings.types.js';
 import type { CreatorInvite, Profile, WaitlistRequest } from '../people/people.types.js';
 import type { Settings } from './store.types.js';
 import { seedSpotCatalog, type SpotCatalogItem } from '../content/spot-catalog.js';
-import { seedFlightDeals } from './seed-flight-deals.js';
 import { seedGlimpses } from './seed-glimpses.js';
-import { seedHueAds } from './seed-hue-ads.js';
-import { seedListings } from './seed-listings.js';
 
 type StoreFile = {
   settings: Settings;
@@ -496,58 +493,6 @@ export class StoreService implements OnModuleInit {
     await run;
   }
 
-  private async ensureDefaultFlightDeals() {
-    const desired = seedFlightDeals(this.data.stories);
-    if (!desired.length) return;
-    const known = new Set(
-      this.data.flightDeals.map((item) => item.externalId || `${item.storySlug}-${item.originIata}`),
-    );
-    const added: FlightDeal[] = [];
-    for (const deal of desired) {
-      const key = deal.externalId || `${deal.storySlug}-${deal.originIata}`;
-      if (known.has(key)) continue;
-      this.data.flightDeals.push(deal);
-      known.add(key);
-      added.push(deal);
-    }
-    if (!added.length) return;
-    await this.persistSeededFlightDeals(added);
-  }
-
-  private async ensureDefaultListings() {
-    const known = new Set(this.data.listings.map((item) => item.externalId).filter(Boolean));
-    const added = seedListings().filter((item) => !known.has(item.externalId));
-    if (!added.length) return;
-    this.data.listings.push(...added);
-    if (this.supabase) {
-      for (const listing of added) {
-        const result = await this.supabase.from('listings').upsert(mapListingRow(listing));
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
-      }
-      return;
-    }
-    if (!this.usesDatabase()) await this.persistFile();
-  }
-
-  private async ensureDefaultHueAds() {
-    const known = new Set(this.data.hueAds.map((item) => item.externalId).filter(Boolean));
-    const added = seedHueAds().filter((ad) => !known.has(ad.externalId));
-    if (!added.length) return;
-    this.data.hueAds.push(...added);
-    if (this.supabase) {
-      for (const ad of added) {
-        const result = await this.supabase.from('hue_ads').upsert(mapHueAdRow(ad));
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
-      }
-      return;
-    }
-    if (!this.usesDatabase()) await this.persistFile();
-  }
-
   private async ensureDefaultGlimpses() {
     const desired = seedGlimpses(this.data.stories, this.data.profiles);
     if (!desired.length) return;
@@ -571,21 +516,6 @@ export class StoreService implements OnModuleInit {
     const persist = [...toAdd, ...toRefresh];
     if (!persist.length) return;
     await this.persistSeededGlimpses(persist);
-  }
-
-  private async persistSeededFlightDeals(deals: FlightDeal[]) {
-    if (this.supabase) {
-      for (const deal of deals) {
-        const result = await this.supabase.from('flight_deals').upsert(mapDealRow(deal));
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
-      }
-      return;
-    }
-    if (!this.usesDatabase()) {
-      await this.persistFile();
-    }
   }
 
   private async persistSeededGlimpses(glimpses: Glimpse[]) {
@@ -622,9 +552,6 @@ export class StoreService implements OnModuleInit {
     } else {
       await this.loadFile();
     }
-    await this.ensureDefaultFlightDeals();
-    await this.ensureDefaultHueAds();
-    await this.ensureDefaultListings();
     await this.ensureDefaultGlimpses();
   }
 

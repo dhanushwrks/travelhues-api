@@ -134,62 +134,20 @@ export function activitiesIn(destination: string) {
   return areasFor(destination).filter((row) => activities[row.name]).map((row) => ({ place: row.name, title: activities[row.name] }));
 }
 
-export type PartnerOffer = {
-  id: string;
-  kind: ItemKind;
-  tab: 'Stays' | 'Activities' | 'Food' | 'Commute';
-  title: string;
-  sub: string;
-  partner: string;
-  saving: string;
-  pricePaise: number;
-};
+export type Idea = { id: string; tab: 'Activities' | 'Food'; kind: ItemKind; title: string; sub: string };
 
-/** Sample offers for the add sheet and the "near your stay" picks. */
-export function offersFor(place: string, stay: string, travellers: number): PartnerOffer[] {
-  const n = Math.max(1, travellers);
-  const stayShort = stay.split(',')[0] || 'your stay';
+/** Things to do and eat in any place, for the add sheet. No prices: we do not know them. */
+export function ideasFor(place: string): Idea[] {
   const key = place.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const offer = (
-    id: string,
-    tab: PartnerOffer['tab'],
-    kind: ItemKind,
-    title: string,
-    partner: string,
-    sub: string,
-    saving: string,
-    rupees: number,
-  ): PartnerOffer => ({ id: `${key}-${id}`, tab, kind, title, partner, sub, saving, pricePaise: rupees * 100 });
+  const idea = (id: string, tab: Idea['tab'], title: string, sub: string): Idea => ({ id: `${key}-${id}`, tab, kind: tab === 'Food' ? 'Food' : 'Activity', title, sub });
   return [
-    offer('stay-a', 'Stays', 'Stay', `Boutique hotel in ${place}`, 'Stay partner A', '₹3,400 a night', '18% below usual', 3400),
-    offer('stay-b', 'Stays', 'Stay', 'Homestay with breakfast', 'Stay partner B', '₹2,100 a night · free cancellation', 'Free cancellation', 2100),
-    offer('stay-c', 'Stays', 'Stay', `View room, ${place}`, 'Stay partner C', '₹5,800 a night', 'Member price', 5800),
-    offer('act-a', 'Activities', 'Activity', activityFor(place), '', 'Half or full day', '', 2450 * n),
-    offer('act-b', 'Activities', 'Activity', 'Half-day kayak or cycle', '', 'Half day', '', 1800 * n),
-    offer('act-c', 'Activities', 'Activity', 'Cooking class with a market visit', '', '3 hours', '', 2600 * n),
-    offer('food-a', 'Food', 'Food', `${place} street food tasting`, '', '3 hours', '', 1600 * n),
-    offer('food-b', 'Food', 'Food', 'Dinner at a local favourite', 'Table booking', 'Free to book', 'Free', 0),
-    offer('food-c', 'Food', 'Food', 'Breakfast café near your stay', '', `6 min walk from ${stayShort}`, 'Pay there', 0),
-    offer('go-a', 'Commute', 'Commute', 'Airport transfer to your stay', 'Transfer partner A', 'Fixed price', 'Fixed price, no haggling', 1200),
-    offer('go-b', 'Commute', 'Commute', 'Driver for the day', 'Transfer partner A', `From ${stayShort}`, 'Fixed price', 2200),
-    offer('go-c', 'Commute', 'Commute', 'Scooter for the day', 'Rental partner B', '₹350 a day', 'Helmet included', 350),
+    idea('act-a', 'Activities', activityFor(place), 'Half or full day'),
+    idea('act-b', 'Activities', 'Half-day kayak or cycle', 'Half day'),
+    idea('act-c', 'Activities', 'Cooking class with a market visit', '3 hours'),
+    idea('food-a', 'Food', `${place} street food tasting`, '3 hours'),
+    idea('food-b', 'Food', 'Dinner at a local favourite', 'Ask at your stay'),
+    idea('food-c', 'Food', 'Breakfast café near your stay', 'Pay there'),
   ];
-}
-
-/** Three partner quotes for one bookable item. */
-export function quotesFor(kind: ItemKind, pricePaise: number) {
-  const label =
-    ({ Train: 'Rail', Flight: 'Flight', Stay: 'Stay', Activity: 'Activity', Ferry: 'Ferry', Commute: 'Transfer', Food: 'Food tour' } as Record<string, string>)[kind] ??
-    'Travel';
-  const rows: [string, number, string][] =
-    kind === 'Stay'
-      ? [['A', 0, 'Member price, free cancellation'], ['B', -0.06, 'Lowest price, pay now'], ['C', 0.05, 'Breakfast included']]
-      : [['A', 0, 'Free cancellation until 48 h before'], ['B', -0.04, 'Pay now, no changes'], ['C', 0.03, 'Includes breakfast or seat choice']];
-  return rows.map(([letter, delta, note]) => ({
-    partner: `${label} partner ${letter}`,
-    note,
-    price: Math.round((pricePaise * (1 + delta)) / 1000) * 10,
-  }));
 }
 
 function days(rows: [string, string][]): TemplateDay[] {

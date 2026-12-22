@@ -12,11 +12,12 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
 import { activityLinks, bookedWithPartners } from './activity-partners.js';
-import { activitiesIn, activityFor, destinations, offersFor, quotesFor, spotsFor, systemTemplates } from './planner.catalog.js';
+import { activitiesIn, activityFor, destinations, ideasFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
 import { confidentMatch } from '../reels/places-search.js';
-import { flightOptions, stayOptions } from './travel-options.js';
+import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi } from './trip-ai.js';
+import { partnerLink, type PartnerLink } from '../partners/partner-links.js';
 import { requireMockPayments } from '../commerce/payments.js';
 import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTripPage, type PlanRole } from './plan-share.js';
 import { PlannerStore } from './planner.store.js';
@@ -26,6 +27,8 @@ type Actor = { id: string };
 
 const maxFilesPerItem = 8;
 const fileLinkSeconds = 600;
+/** Rupees a person a day for food, local transport and tickets. Our own starting point for the traveler to change, not a price. */
+const dailySpending: Record<Answers['budget'], number> = { Budget: 2000, Comfort: 4000, Luxury: 9000 };
 /** Google lookups when a drafted plan is saved, so its places land on the map. */
 const maxPinned = 20;
 const transport = new Set(['Flight', 'Train', 'Ferry', 'Commute']);
@@ -540,13 +543,14 @@ export class PlannerService {
     const days = this.daysOf(plan, stops);
     const share = this.shareView(user, plan);
     const names = new Map(share.people.map((row) => [row.id, row.you ? 'You' : row.name.split(' ')[0]]));
+    const fullAnswers = this.answersOf(plan);
     const shown = (row: PlanItem) => ({
       ...this.itemView(row),
-      ...this.bookAt(row, days.find((day) => day.n === row.day)?.place ?? '', plan.destination),
+      ...this.bookAt(row, plan, fullAnswers, days.find((day) => day.n === row.day)),
       ...(share.role === 'viewer' ? { confirmation: '', note: '', files: [] } : {}),
       addedBy: share.people.length > 1 && row.addedBy ? (names.get(row.addedBy) ?? '') : '',
     });
-    const { startDate: _placeholder, ...answers } = this.answersOf(plan);
+    const { startDate: _placeholder, ...answers } = fullAnswers;
     return {
       ...this.summary(plan),
       share,
@@ -618,14 +622,40 @@ export class PlannerService {
             sources: guide.sources,
           }
         : null,
-      checks: planChecks(guide, plan.dateMode === 'flexible' ? '' : plan.startDate, nights, done),
+      checks: planChecks(guide, plan.dateMode === 'flexible' ? '' : plan.startDate, nights, done).map((row) => ({
+        ...row,
+        partners: this.checkPartners(row.key, plan.destination),
+        // Only a starting point: the traveler changes the amount a day in the app.
+        ...(row.key === 'money-sim' ? { spending: { perDay: dailySpending[(plan.budget as string) === 'Splurge' ? 'Luxury' : plan.budget], days: nights + 1, people: (plan.adults ?? plan.travellers) + (plan.children ?? 0) } } : {}),
+      })),
     };
   }
 
-  /** Klook and GetYourGuide, for what is not booked yet. */
-  private bookAt(row: PlanItem, place: string, destination: string) {
-    const open = row.booking === 'none' || row.booking === 'to_book';
-    return open && bookedWithPartners(row.kind, row.booking) ? { bookAt: activityLinks(row.title, place, destination) } : {};
+  /** Who sells what a line of the list asks for. */
+  private checkPartners(key: string, destination: string): PartnerLink[] {
+    if (key === 'esim') return partnerLink('airalo', 'esim', `eSIM for ${destination}`, { destination });
+    if (key === 'money-sim') return partnerLink('bookmyforex', 'forex', 'Forex card or cash, delivered in India', { destination });
+    if (key === 'insurance') return partnerLink('insurance', 'insurance', 'See plans and prices on their site', { destination });
+    return [];
+  }
+
+  /** Where to book one item, until it is booked. */
+  private bookAt(row: PlanItem, plan: TripPlan, answers: Answers, day: { place: string; date: string } | undefined): { bookAt?: PartnerLink[] } {
+    if (row.booking !== 'none' && row.booking !== 'to_book') return {};
+    const place = day?.place ?? '';
+    // A month alone has no real dates to search for.
+    const date = plan.dateMode === 'flexible' ? '' : (day?.date ?? '');
+    const people = { adults: answers.adults, children: answers.children, infants: answers.infants };
+    if (row.kind === 'Flight') {
+      const code = (value = '') => (/^[A-Z]{3}$/.test(value) ? value : '');
+      const from = code(row.details?.from);
+      const to = code(row.details?.to);
+      // One leg when we know both airports, otherwise the trip there and back.
+      const links = from && to ? flightLinks({ destination: plan.destination, from, to, ...(date ? { start: date } : { month: plan.startDate.slice(0, 7) }), ...people, business: answers.budget === 'Luxury' }) : flightOptions(answers, code(plan.homeAirport) || 'BLR').links;
+      return { bookAt: links };
+    }
+    if (row.kind === 'Stay') return { bookAt: stayLinks({ place, destination: plan.destination, ...(date ? { start: date, end: addDays(date, row.details?.nights ?? 1) } : {}), ...people }) };
+    return bookedWithPartners(row.kind, row.booking) ? { bookAt: activityLinks(row.title, place, plan.destination) } : {};
   }
 
   /** Things to do in a country, with where to book them. For Home, before there is a trip. */
@@ -922,11 +952,10 @@ export class PlannerService {
     return { place: day.place, groups };
   }
 
+  /** Apps from before December 2026 ask for this. There are no sample prices any more; booking links are on the item. */
   quotes(user: Actor, id: string, itemId: string) {
     this.plan(user, id, 'edit');
-    const row = this.item(id, itemId);
-    if (row.booking === 'none') throw new BadRequestException('There is nothing to book for this item');
-    return { item: this.itemView(row), quotes: quotesFor(row.kind, row.pricePaise), sample: true };
+    return { item: this.itemView(this.item(id, itemId)), quotes: [] };
   }
 
   dayOffers(user: Actor, id: string, dayNumber: number) {
@@ -934,26 +963,20 @@ export class PlannerService {
     const stops: PlanStop[] = this.stopsOf(id);
     const day = this.daysOf(plan, stops).find((d) => d.n === dayNumber);
     if (!day) throw new NotFoundException('That day was not found');
-    const offers = offersFor(day.place, day.last ? '' : day.stay, plan.travellers).map((row) => ({
-      id: row.id,
-      tab: row.tab,
-      kind: row.kind,
-      title: row.title,
-      sub: row.partner ? `${row.partner} · ${row.sub}` : row.sub,
-      partner: row.partner,
-      saving: row.saving,
-      price: rupeesOf(row.pricePaise),
+    const offers = ideasFor(day.place).map((row) => ({
+      ...row,
+      partner: '',
+      saving: '',
+      price: 0,
       ...(row.tab === 'Activities' || row.id.endsWith('food-a') ? { bookAt: activityLinks(row.title, day.place, plan.destination) } : {}),
     }));
-    const picks = ['act-a', 'food-a', 'go-b', 'stay-c'].map((key) => offers.find((row) => row.id.endsWith(key))!).filter(Boolean);
     return {
       place: day.place,
       stay: day.stay,
       picksTitle: `Near ${(!day.last && day.stay.split(',')[0]) || day.place}`,
-      picks,
+      picks: offers.filter((row) => row.id.endsWith('act-a') || row.id.endsWith('food-a')),
       offers,
       places: spotsFor(day.place),
-      sample: true,
     };
   }
 
