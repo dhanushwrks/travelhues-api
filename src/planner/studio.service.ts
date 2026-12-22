@@ -55,7 +55,7 @@ export class StudioService {
   /** Stops with two partner stays each, for "Build it yourself". */
   builderPresets() {
     return destinations
-      .filter((item) => item.name !== 'Korea')
+      .filter((item) => item.name !== 'Korea' && !item.within)
       .map((item) => ({
         name: item.name,
         cover: item.cover,

@@ -360,7 +360,7 @@ If there is no booking, return an empty list.`;
     const { value } = await this.gemini.generate({
       system: `You read one or two sentences about a trip and fill in a form. ${GUARD}
 Fill in only what is said or plainly meant; use "" or 0 or an empty list for the rest. Today is ${today}.
-destination: the country as people say it ("Thailand"), or the state or city when no country fits better; for a city in Thailand, Vietnam, Japan or Indonesia use the country and put the city in areas. areas: towns or islands named, in order.
+destination: the country as people say it ("Thailand"), or the state or city when no country fits better; for a city or island in Thailand, Indonesia, Malaysia, Vietnam or Japan use the country (Bali is in Indonesia) and put the city in areas. areas: towns or islands named, in order.
 startDate and endDate: YYYY-MM-DD, only when exact dates are said; both in the future. days: number of days including the first and last ("a week" is 7, "5 nights" is 6). month: like "Mar 2027", the next one that is not over, when a month but no exact date is said.
 who: exactly Solo, Couple, Family or Friends. Solo for one person, Couple for two partners, Family with parents or children, Friends for friends or an adult group. adults, children (2 to 11) and infants (under 2) only for Friends and Family, counting the writer.
 budget: exactly Budget for cheap, Comfort for mid-range, Luxury for high-end. pace: exactly Relaxed for slow, Balanced, or Packed for seeing a lot.`,

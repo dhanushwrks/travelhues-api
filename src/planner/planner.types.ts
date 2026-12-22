@@ -3,6 +3,7 @@
  * rupees in JSON views. See supabase/migrations/20261221120000_trip_planner.sql.
  */
 
+import type { PackingLine } from './packing.js';
 import type { PlaceGuide } from './place-details.js';
 
 export const itemKinds = ['Flight', 'Train', 'Ferry', 'Stay', 'Activity', 'Food', 'Sight', 'Commute', 'Note'] as const;
@@ -190,7 +191,10 @@ export type ItemDetails = {
 export type PlanFile = {
   id: string;
   planId: string;
-  itemId: string;
+  /** On a booking, or null on a line of the before-you-go list. */
+  itemId: string | null;
+  /** The line it is on, or empty. */
+  checkKey?: string;
   fileName: string;
   mimeType: string;
   sizeBytes: number;
@@ -209,6 +213,44 @@ export type PlanCheck = {
   sub: string;
   urgent: boolean;
   done: boolean;
+  /** How it was settled, for lines with choices. */
+  choice?: string;
+  /** Whose passports this trip checks; on the passport line only. */
+  travelers?: string[];
+};
+
+/** A link kept instead of a file: a ticket, a policy, an e-visa page. */
+export type PlanLink = {
+  id: string;
+  planId: string;
+  itemId: string | null;
+  checkKey: string;
+  url: string;
+  label: string;
+  addedBy: string;
+  createdAt: string;
+};
+
+/** Someone a traveler goes with, or the traveler. No passport number: only what the dates need. */
+export type Traveler = {
+  id: string;
+  ownerId: string;
+  name: string;
+  isMe: boolean;
+  passportCountry: string;
+  passportExpiry: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** One thing one person packs for a trip. */
+export type PackingItem = PackingLine & {
+  id: string;
+  planId: string;
+  ownerId: string;
+  packed: boolean;
+  position: number;
+  createdAt: string;
 };
 
 export type GroupTrip = {
@@ -288,6 +330,9 @@ export type PlannerData = {
   items: PlanItem[];
   checks: PlanCheck[];
   files: PlanFile[];
+  links: PlanLink[];
+  travelers: Traveler[];
+  packing: PackingItem[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];

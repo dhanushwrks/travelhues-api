@@ -271,7 +271,7 @@ export class TripAssistantService {
       saved.push(item.id);
     }
     // Files are stored after everything is on the plan, so a full disk cannot lose a booking.
-    if (ticket) for (const itemId of saved.slice(0, 4)) await this.plans.addFile(user, id, itemId, ticket);
+    if (ticket) for (const itemId of saved.slice(0, 4)) await this.plans.addFile(user, id, { itemId }, ticket);
     return this.done(user, id, before);
   }
 

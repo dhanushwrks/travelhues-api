@@ -59,8 +59,9 @@ describe('partner links', () => {
     expect(partnerUrl('tripcom', { from: 'BLR', to: 'BKK', month: '2027-03' }, 'th1')).toBe('');
   });
 
-  it('hides insurance until there is a partner', () => {
-    expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })).toEqual([]);
+  it('opens an ordinary insurance page until there is a partner', () => {
+    expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })[0]).toMatchObject({ partner: 'Policybazaar', affiliate: false });
+    expect(partnerUrl('insurance', {}, 'th_4')).toBe('https://www.policybazaar.com/travel-insurance/');
     vi.stubEnv('INSURANCE_AFFILIATE_LINK', 'https://cover.test/plans?ref={click}');
     vi.stubEnv('INSURANCE_NAME', 'Cover Co');
     expect(partnerLink('insurance', 'insurance', '', { destination: 'Thailand' })[0]).toMatchObject({ partner: 'Cover Co', affiliate: true });

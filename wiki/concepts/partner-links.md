@@ -12,7 +12,7 @@ The API builds every partner address. Apps and pages never hold one: they get a 
 
 ## Partners
 
-`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Trip.com (flights and stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (hidden until it has a link and a name).
+`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Trip.com (flights and stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (Policybazaar's ordinary travel page, which earns nothing, until `INSURANCE_AFFILIATE_LINK` and `INSURANCE_NAME` are set). BookMyForex also opens its ordinary page until it has a link. Neither shows the commission note.
 
 A partner without settings opens as a plain link and does not earn. With `<NAME>_AFFILIATE_LINK` or `<NAME>_AFFILIATE_PARAMS` it does. See `.env.example`. We use the exact link the partner account gives, because the tag names could not all be confirmed from public pages.
 

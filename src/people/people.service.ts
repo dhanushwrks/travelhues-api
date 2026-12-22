@@ -13,6 +13,7 @@ import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { PlannerStore } from '../planner/planner.store.js';
 import { StoreService } from '../store/store.service.js';
 import {
   parseInviteAccount,
@@ -34,6 +35,7 @@ export class PeopleService {
     private readonly store: StoreService,
     private readonly auth: AuthService,
     private readonly commerce: CommerceStore,
+    private readonly planner: PlannerStore,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -372,6 +374,9 @@ export class PeopleService {
         }
       }
     });
+    // Names and passport dates of the people they travel with are not kept.
+    await this.planner.remove('travelers', (row) => row.ownerId === user.id);
+    await this.planner.remove('packing', (row) => row.ownerId === user.id);
   }
 
   publicProfile(username: string, viewer?: AuthUser | null) {
