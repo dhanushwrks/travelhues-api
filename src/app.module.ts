@@ -16,6 +16,7 @@ import { PurchasesModule } from './purchases/purchases.module.js';
 import { FlightDealsModule } from './flight-deals/flight-deals.module.js';
 import { TripsModule } from './trips/trips.module.js';
 import { PartnersModule } from './partners/partners.module.js';
+import { ReferralsModule } from './referrals/referrals.module.js';
 import { PlannerModule } from './planner/planner.module.js';
 
 @Module({
@@ -36,6 +37,7 @@ import { PlannerModule } from './planner/planner.module.js';
     ReelsModule,
     PlannerModule,
     PartnersModule,
+    ReferralsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

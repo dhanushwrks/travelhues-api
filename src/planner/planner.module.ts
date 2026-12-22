@@ -7,6 +7,7 @@ import { GoogleMapsClient } from '../maps/google-maps.client.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { GeminiClient } from '../reels/gemini.client.js';
 import { PlacesSearch } from '../reels/places-search.js';
+import { AiAllowance } from './ai-allowance.js';
 import { CreatorGuard } from './creator.guard.js';
 import { PlannerController, StudioController } from './planner.controller.js';
 import { PlannerService } from './planner.service.js';
@@ -18,6 +19,6 @@ import { TripAssistantService } from './trip-assistant.service.js';
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule],
   controllers: [PlannerController, StudioController],
-  providers: [PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService],
+  providers: [PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance],
 })
 export class PlannerModule {}

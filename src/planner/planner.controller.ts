@@ -3,6 +3,7 @@ import type { Response } from 'express';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
 import { clientAddress } from '../maps/rate-limit.js';
+import { AiAllowance } from './ai-allowance.js';
 import { CreatorGuard } from './creator.guard.js';
 import { PlannerService } from './planner.service.js';
 import { StudioService } from './studio.service.js';
@@ -20,7 +21,16 @@ export class PlannerController {
     private readonly planner: PlannerService,
     private readonly studio: StudioService,
     private readonly assistant: TripAssistantService,
+    private readonly allowance: AiAllowance,
   ) {}
+
+  /** How many AI requests are left today. */
+  @Get('planner/ai-allowance')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  aiAllowance(@Req() request: MaybeAuthedRequest) {
+    return this.allowance.view(caller(request));
+  }
 
   /** Fills in the trip questions from one sentence. */
   @Post('planner/wish')
@@ -194,6 +204,31 @@ export class PlannerController {
   @UseGuards(OptionalUserGuard)
   deals(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
     return this.planner.deals(body, caller(request));
+  }
+
+  /** Hours, rating and reviews of one place, live from Google. */
+  @Post('planner/place')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  placeDetails(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.placeDetails(body, caller(request));
+  }
+
+  /** What to expect there: our own guide. */
+  @Post('planner/place-guide')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  placeGuide(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.placeGuide(body, caller(request));
+  }
+
+  /** Writes the guide for something on the plan if it has none, and answers with the plan. */
+  @Post('plans/:id/items/:itemId/guide')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  itemGuide(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string) {
+    return this.planner.itemGuide(request.user, id, itemId);
   }
 
   @Get('planner/search')

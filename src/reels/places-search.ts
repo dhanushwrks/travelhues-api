@@ -57,6 +57,12 @@ export class PlacesSearch {
     });
   }
 
+  /** One place, for the page about it. Not kept: only its id may be stored. */
+  details(placeId: string, fields: string) {
+    this.calls += 1;
+    return this.maps.request(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=en`, fields);
+  }
+
   private async ask(key: string, method: 'searchText' | 'searchNearby', body: unknown): Promise<PlaceMatch[]> {
     const hit = this.cache.get(key);
     if (hit && Date.now() - hit.at < 24 * 60 * 60 * 1000) return hit.results;

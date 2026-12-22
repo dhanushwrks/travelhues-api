@@ -3,6 +3,8 @@
  * rupees in JSON views. See supabase/migrations/20261221120000_trip_planner.sql.
  */
 
+import type { PlaceGuide } from './place-details.js';
+
 export const itemKinds = ['Flight', 'Train', 'Ferry', 'Stay', 'Activity', 'Food', 'Sight', 'Commute', 'Note'] as const;
 export type ItemKind = (typeof itemKinds)[number];
 
@@ -180,6 +182,8 @@ export type ItemDetails = {
   arrive?: string;
   /** Where to book or look it up. */
   url?: string;
+  /** What to expect there, written by our AI. Empty `about`: it does not know the place. */
+  guide?: PlaceGuide;
 };
 
 /** A ticket, voucher or confirmation attached to a plan item. Stored under TRIP_FILES_DIR/plans. */

@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { GeminiClient, type GeminiPart } from '../reels/gemini.client.js';
+import { crowdLevels, toGuide, type PlaceGuide } from './place-details.js';
 import { dayLabel, addDays, peopleText } from './plan-builder.js';
 import { budgets, itemKinds, paces, whos, type Answers, type DraftItem, type ItemKind } from './planner.types.js';
 
@@ -37,6 +38,20 @@ const tripSchema = {
   required: ['summary', 'days'],
 };
 const ideasSchema = { type: 'OBJECT', properties: { ideas: { type: 'ARRAY', items: item } }, required: ['ideas'] };
+const guideSchema = {
+  type: 'OBJECT',
+  properties: {
+    known: { type: 'BOOLEAN' },
+    about: { type: 'STRING' },
+    expect: { type: 'ARRAY', items: { type: 'STRING' } },
+    crowd: { type: 'STRING', enum: [...crowdLevels] },
+    crowdNote: { type: 'STRING' },
+    best: { type: 'STRING' },
+    takes: { type: 'STRING' },
+    tips: { type: 'ARRAY', items: { type: 'STRING' } },
+  },
+  required: ['known', 'about', 'expect', 'crowd', 'crowdNote', 'best', 'takes', 'tips'],
+};
 const areasSchema = {
   type: 'OBJECT',
   properties: {
@@ -184,6 +199,28 @@ ${ask || 'No special wish.'}
     const ideas = items((value as { ideas?: unknown } | null)?.ideas).filter((row) => !taken.has(row.title.toLowerCase()));
     if (!ideas.length) throw new Error('No ideas came back');
     return ideas.slice(0, 6);
+  }
+
+  /** What to expect at a place, from what the model knows of it. Nothing from Google goes in. */
+  async guide(name: string, kind: string, town: string, country: string): Promise<PlaceGuide> {
+    const { value } = await this.gemini.generate({
+      system: `You brief travelers from India on a place or activity they are about to visit. ${GUARD}
+Write only what is widely known and stays true from year to year. Never state prices, opening hours, ratings or what reviewers say; the app shows those itself.
+known: false when you are not sure which place this is or know little about it. Do not guess from the name.
+about: what it is and why people go, two short plain sentences, at most 220 characters.
+expect: 3 things they will see, do or notice, each at most 90 characters. Include the hard parts: heat, steps, touts, queues, rough boats.
+crowd: how busy it usually is. crowdNote: when it is at its busiest and quietest, one sentence, at most 110 characters.
+best: the best time to go, at most 24 characters, such as "Before 9 am" or "Just before sunset".
+takes: how long people usually stay, at most 20 characters, such as "2 to 3 hours".
+tips: 2 or 3 useful things: what to wear or carry, rules, food for vegetarians when it matters. Each at most 90 characters.
+No sales talk, no exclamation marks.`,
+      parts: [{ text: `<place>${name}</place>\n<kind>${kind}</kind>\n<where>${[town, country].filter(Boolean).join(', ')}</where>` }],
+      schema: guideSchema,
+      temperature: 0.2,
+      timeoutMs: 25_000,
+      backupAfterMs: 5_000,
+    });
+    return toGuide(value);
   }
 
   async areas(destination: string) {
