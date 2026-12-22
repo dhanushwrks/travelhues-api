@@ -1,16 +1,27 @@
-import { buildPlan, daysFromStops, draftPreview, fitNights, startFromMonth } from './plan-builder.js';
+import { buildPlan, builtInDraft, daysFromStops, fitNights, routeFor, startFromMonth } from './plan-builder.js';
+import { hopBetween, movesBetween } from './planner.areas.js';
+import { parseAnswers } from './planner.parse.js';
 import type { Answers } from './planner.types.js';
+import { readBookingText, readLeg, readTrip } from './trip-ai.js';
+import { flightOptions, stayOptions } from './travel-options.js';
 
 const answers: Answers = {
   destination: 'Vietnam',
+  areas: [],
+  dateMode: 'flexible',
   month: 'Mar 2027',
-  startDate: '',
-  lengthLabel: '5 to 7 days',
+  startDate: '2027-03-06',
+  days: 7,
+  lengthLabel: '7 days',
   who: 'Couple',
   travellers: 2,
+  adults: 2,
+  children: 0,
+  infants: 0,
   budget: 'Comfort',
   pace: 'Balanced',
   interests: ['Food'],
+  brief: '',
 };
 
 describe('plan builder', () => {
@@ -40,39 +51,101 @@ describe('plan builder', () => {
     expect(days[0].label).toBe('Sat 6 Mar');
   });
 
-  it('builds a self plan with flights, a stay per stop and moves between stops', () => {
-    const built = buildPlan({ ownerId: 'u', answers, mode: 'self', flights: 'attached', attachedStays: [0] });
-    const nights = built.stops.reduce((a, s) => a + s.nights, 0);
-    expect(nights).toBe(6);
-    const stays = built.items.filter((i) => i.kind === 'Stay');
-    expect(stays).toHaveLength(3);
-    expect(stays[0].booking).toBe('attached');
-    expect(stays[1].booking).toBe('to_book');
-    expect(built.items.filter((i) => i.kind === 'Flight').every((i) => i.booking === 'attached')).toBe(true);
-    expect(built.items.filter((i) => i.kind === 'Commute')).toHaveLength(2);
-    expect(built.items.some((i) => i.source === 'ai')).toBe(false);
-    expect(Math.max(...built.items.map((i) => i.day))).toBe(nights + 1);
+  it('numbers the days of a flexible trip and dates the days of a fixed one', () => {
+    const stops = [{ place: 'Hanoi', nights: 2, stayName: '' }];
+    expect(daysFromStops(stops, '').map((d) => [d.label, d.date])).toEqual([['Day 1', ''], ['Day 2', ''], ['Day 3', '']]);
+    expect(daysFromStops(stops, '2027-03-06').at(-1)!.date).toBe('2027-03-08');
   });
 
-  it('fills days with places for an AI plan', () => {
-    const built = buildPlan({ ownerId: 'u', answers, mode: 'ai' });
-    expect(built.items.some((i) => i.source === 'ai')).toBe(true);
+  it('reads the date, people and budget answers', () => {
+    const fixed = parseAnswers({ destination: 'Thailand', dateMode: 'specific', startDate: '2027-03-06', endDate: '2027-03-12', who: 'Family', adults: 2, children: 1, infants: 1, budget: 'Splurge' });
+    expect(fixed).toMatchObject({ days: 7, month: 'Mar 2027', travellers: 4, budget: 'Luxury' });
+    expect(parseAnswers({ destination: 'Thailand', dateMode: 'flexible', days: 5, month: 'Apr 2027', who: 'Solo', travellers: 6 })).toMatchObject({ days: 5, travellers: 1, dateMode: 'flexible' });
+    // Apps from before this change.
+    expect(parseAnswers({ destination: 'Thailand', month: 'Mar 2027', lengthLabel: '5 to 7 days' })).toMatchObject({ days: 7, dateMode: 'flexible' });
+    expect(() => parseAnswers({ destination: 'Thailand', dateMode: 'specific', startDate: '2027-03-06', endDate: '2027-03-06' })).toThrow('one night');
+    expect(() => parseAnswers({ destination: 'Thailand', days: 3, month: 'Mar 2027', areas: ['Bangkok', 'Krabi', 'Phuket'] })).toThrow('Pick fewer places');
+    expect(() => parseAnswers({ destination: 'Thailand', days: 5, who: 'Friends', adults: 10, infants: 3 })).toThrow('12 people');
   });
 
-  it('saves the same day plans the draft showed', () => {
+  it('spreads the days over the picked areas, in order', () => {
+    const route = routeFor({ ...answers, destination: 'Thailand', areas: ['Bangkok', 'Chiang Mai'], days: 8 }, 'self');
+    expect(route.map((r) => r.place)).toEqual(['Bangkok', 'Chiang Mai']);
+    expect(route[0].nights + route[1].nights).toBe(7);
+    expect(routeFor({ ...answers, days: 2 }, 'ai')).toHaveLength(1);
+    expect(routeFor(answers, 'self')).toEqual([{ place: 'Vietnam', nights: 6 }]);
+  });
+
+  it('starts a self plan with only what the traveler added', () => {
+    const empty = buildPlan({ ownerId: 'u', answers, mode: 'self' });
+    expect(empty.items).toEqual([]);
+    const built = buildPlan({
+      ownerId: 'u',
+      answers,
+      mode: 'self',
+      items: [{ key: 'stay-a', day: 1, time: '', kind: 'Stay', title: 'My hotel', sub: '', pricePaise: 0, booking: 'attached', confirmation: 'HB1', details: { nights: 2 } }],
+    });
+    expect(built.items).toHaveLength(1);
+    expect(built.keys['stay-a']).toBe(built.items[0].id);
+  });
+
+  it('saves the same built-in days the draft showed, without repeats', () => {
     const thai = { ...answers, destination: 'Thailand' };
-    const draft = draftPreview(thai);
+    const draft = builtInDraft(thai);
+    expect(draft.source).toBe('builtin');
+    expect(draft.days).toHaveLength(7);
     const { items } = buildPlan({ ownerId: 'u1', answers: thai, mode: 'ai' });
-    for (const day of draft.days.slice(0, -1)) {
-      const titles = items.filter((row) => row.day === day.n && row.source === 'ai').map((row) => row.title);
-      expect(titles.length).toBeGreaterThan(0);
-      for (const title of titles) expect(day.what).toContain(title);
-    }
+    expect(items.map((row) => row.title)).toEqual(draft.days.flatMap((day) => day.items.map((row) => row.title)));
+    const sights = items.filter((row) => row.kind === 'Sight' || row.kind === 'Food').map((row) => row.title);
+    expect(new Set(sights).size).toBe(sights.length);
+    expect(items.every((row) => row.pricePaise === 0)).toBe(true);
   });
 
-  it('previews an AI draft without saving', () => {
-    const draft = draftPreview(answers);
-    expect(draft.headline).toMatch(/^6 nights in Vietnam/);
-    expect(draft.days).toHaveLength(7);
+  it('turns the AI answer into a route and drops what does not fit', () => {
+    const day = (place: string, ...titles: string[]) => ({ place, items: titles.map((title) => ({ time: '9:00', kind: 'Sight', title, sub: '' })) });
+    const raw = { summary: 'Ok', days: [day('bangkok', 'Wat Pho', 'Wat Pho'), day('Bangkok'), day('Krabi', 'Railay'), day('Krabi'), day('Krabi')] };
+    const trip = readTrip(raw, { ...answers, areas: ['Bangkok', 'Krabi'], days: 4 });
+    expect(trip.route).toEqual([{ place: 'Bangkok', nights: 2 }, { place: 'Krabi', nights: 1 }]);
+    expect(trip.days).toHaveLength(4);
+    expect(trip.days[0]).toEqual([{ time: '09:00', kind: 'Sight', title: 'Wat Pho', sub: '' }]);
+    expect(() => readTrip(raw, { ...answers, days: 9 })).toThrow('instead of 9');
+    expect(() => readTrip(null, answers)).toThrow();
+  });
+
+  it('links sample fares and stays to the partner search with the real dates', () => {
+    const fixed = { ...answers, destination: 'Thailand', areas: ['Bangkok', 'Phuket'], dateMode: 'specific' as const, infants: 1, travellers: 3 };
+    const flights = flightOptions(fixed, 'DEL');
+    expect(flights).toMatchObject({ sample: true, to: 'BKK', back: 'HKT' });
+    expect(flights.url).toContain('/flights/del/bkk/270306/270312/');
+    expect(flights.options).toHaveLength(3);
+    const open = flightOptions({ ...answers, destination: 'Thailand' }, 'DEL').url;
+    expect(open).toContain('oym=2703');
+    const stays = stayOptions('Phuket', fixed, '2027-03-09', 3);
+    expect(stays.options[0].url).toContain('checkin=2027-03-09&checkout=2027-03-12');
+    expect(stays.options[0].total).toBe(stays.options[0].nightly * 3);
+  });
+
+  it('knows common routes and estimates short hops', () => {
+    expect(movesBetween('Phi Phi', 'Krabi')[0]).toMatchObject({ kind: 'Ferry', title: 'Phi Phi to Krabi: ferry' });
+    const hop = hopBetween({ name: 'Wat Pho', lat: 13.7465, lng: 100.493 }, { name: 'Wat Arun', lat: 13.7437, lng: 100.4889 });
+    expect(hop.map((o) => o.mode)).toEqual(['Walk', 'Taxi or tuk-tuk']);
+    expect(hopBetween({ name: 'a', lat: null, lng: null }, { name: 'b', lat: 1, lng: 1 })).toEqual([]);
+  });
+
+  it('finds a labelled booking code without the AI and guesses nothing else', () => {
+    expect(readBookingText('flight', 'Your PNR: AB12CD. Flight 6E 1057 to Bangkok')).toMatchObject({ reference: 'AB12CD', out: { number: '6E 1057' } });
+    expect(readBookingText('flight', 'Hello from the airline, see you soon')).toEqual({ reference: '', out: null, home: null });
+    expect(readBookingText('stay', 'Booking number: 4821.993.112')).toMatchObject({ reference: '4821.993.112' });
+  });
+
+  it('keeps the airline code with the flight number', () => {
+    const leg = { from: 'BLR', to: 'BKK', date: '2027-03-06', depart: '6:20', arrive: '11:40' };
+    expect(readLeg({ ...leg, carrier: '6E', number: '1055' })).toMatchObject({ carrier: '', number: '6E 1055', depart: '06:20' });
+    expect(readLeg({ ...leg, carrier: 'IndiGo', number: '6E 1055' })).toMatchObject({ carrier: 'IndiGo', number: '6E 1055' });
+  });
+
+  it('shows sample arrivals in local time', () => {
+    const best = flightOptions({ ...answers, destination: 'Thailand', areas: ['Bangkok'] }, 'BLR').options[0];
+    expect([best.outDepart, best.outArrive, best.homeDepart, best.homeArrive]).toEqual(['06:30', '12:00', '16:00', '18:30']);
   });
 });

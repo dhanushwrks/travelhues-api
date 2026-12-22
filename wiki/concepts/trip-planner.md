@@ -2,7 +2,7 @@
 title: Trip planner and creator studio
 tags: [api, planner, studio]
 sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Trip planner and creator studio
@@ -11,17 +11,35 @@ Module: `src/planner/` (`PlannerModule`). Migration: `supabase/migrations/202612
 
 ## Traveler side
 
-A traveler answers five questions (place, month and length, who and how many, budget / pace / interests, how to plan) and gets a **plan** (`trip_plans`) in one of three modes:
+A traveler answers a few questions (place, areas, dates, who, budget / pace / interests, how to plan) and gets a **plan** (`trip_plans`) in one of three modes:
 
 | Mode | Source |
 |------|--------|
 | `creator` | A **trip template** (`trip_templates`). Paid creator templates must be unlocked first (`template_unlocks`, mock payment). |
-| `ai` | `POST /planner/drafts` preview from the destination catalog, with nights per stop adjustable. Rule-based, not a model call. |
-| `self` | Flights (attached / to book / skip), then stays per stop (booked by the traveler or partner deals), then days. |
+| `ai` | The answers plus the traveler's own words (`brief`) go to the trip agent (`trip-ai.ts`, Gemini). `POST /planner/drafts` returns the draft; the same route takes `{current, change}` to edit it. Without the agent it returns the built-in draft with `source: catalog`; a `change` then answers 503. |
+| `self` | Flights and stays (booked, to book or skipped), then empty days to fill. |
+
+### Answers
+
+- **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
+- **People:** Solo is 1 and Couple is 2. Friends and Family count `adults`, `children` (2 to 11) and `infants` (under 2), 12 at most.
+- **Budget:** Budget / Comfort / Luxury. Old app versions may still send `Splurge`; it is read as Luxury.
+- **Areas:** parts of the country in visit order, from `planner.areas.ts` or, for other countries, the agent. Empty means "suggest places".
+- Migration: `20261223120000_easy_trip_planning.sql` (also adds `trip_plan_items.details`: nights, from, to, carrier, number, arrive, url).
+
+Plans hold only what the traveler or the agent added; nothing is invented. The view's `todo` list names what is still open (`Flight`, `Stay`, `Move`).
 
 Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`, `photo_name`) and the traveler's own `note`; files are indexed in `trip_plan_files` and stored on disk under `TRIP_FILES_DIR/plans` (migration `20261222120000_planner_places_files.sql`). The before-you-go list is built from [entry-rules.md](entry-rules.md).
 
 A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
+
+### Trip agent
+
+`TripAi` (`src/planner/trip-ai.ts`) uses `GeminiClient.generate` with forced JSON: whole trips, changes to a draft, ideas for one day, areas of a country, and reading a flight or stay confirmation (text, PDF or picture). User text is fenced and treated as data. Confirmations never return names, contact or payment details, and the email is not stored. When the main model is slow or overloaded, a backup model (`GEMINI_BACKUP_MODEL`, default `gemini-flash-lite-latest`) is asked too and the first answer wins. Saving an agent plan looks up at most 20 places in Google.
+
+### Sample flights and stays
+
+`travel-options.ts` returns made-up fares and stay types (`sample: true`, no airline or hotel names) with real Skyscanner and Booking.com search links that carry the route, dates and people. Replace these two functions when the partner APIs are connected.
 
 Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sample data** (no invented ratings or save counts) (responses carry `sample: true`); booking only records the state and partner name, it does not call a partner.
 
@@ -33,7 +51,14 @@ Partner offers, quotes and day picks come from `planner.catalog.ts` and are **sa
 | `GET /planner/catalog?country&source&mood&q` | guest | Template cards; `source` All / TravelHues / Creators |
 | `GET /planner/templates/:id` | optional | Detail; days after `freeDays` locked until unlocked |
 | `POST /planner/templates/:id/unlock` | user | Mock unlock |
-| `POST /planner/drafts` | guest | AI-mode preview |
+| `GET /planner/areas?destination` | guest | Parts of a country to choose from |
+| `POST /planner/drafts` | guest | Draft from `{answers}`; `{answers, current, change}` edits it |
+| `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Sample fares and stays with partner links |
+| `POST /planner/read-booking` | user | `{kind: flight\|stay, text?, dataUrl?}` → booking facts to check |
+| `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |
+| `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
+| `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
+| `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | Change places and nights; set the first date |
 | `GET /planner/places?place&q` | guest | Built-in places (fallback list) |
 | `GET /plans/:id/places?day&q` | user | Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
@@ -76,7 +101,7 @@ All new tables have RLS on with no policies; only the API's service key reads th
 
 ## Tests
 
-`src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
+`src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (flexible and dated plans, drafts, booking reader, self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
 
 ## Related
 

@@ -49,3 +49,7 @@ Found testing on a phone. `POST /plans/:id/items` refused places whose Google ph
 ## [2026-12-22] feature | Creator setup and public storefront
 
 Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username/page` now carries services, next call, stats and `paymentsOpen`. Services show only for live creators; going live with calls on needs hours. Orders are refused while payments are closed. Custom plans can be delivered as a studio trip. Bio is optional when redeeming an invite. No migration. Not deployed.
+
+## [2026-12-22] feature | Easier trip planning
+
+Answers now hold specific or flexible dates, areas, adults / children / infants, Luxury (was Splurge) and the traveler's own description. New trip agent (`trip-ai.ts`) writes and edits itineraries, suggests ideas for a day and reads booking confirmations, with a built-in fallback. New routes for areas, sample flights and stays with Skyscanner / Booking.com links, booking reader, search before a plan exists, day ideas, commutes, route and dates. Plans no longer start with invented stays or flights. `GeminiClient.generate` added with a backup model. Migration `20261223120000_easy_trip_planning.sql` (applied to the travelhues Supabase project on 2026-12-22 via MCP). The box needs `GEMINI_API_KEY`. Details: [concepts/trip-planner.md](concepts/trip-planner.md). Not deployed.

@@ -13,6 +13,7 @@ import { StoreService } from '../store/store.service.js';
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-planner-')), 'store.json');
 process.env.TRIP_FILES_DIR = mkdtempSync(join(tmpdir(), 'th-plan-files-'));
 delete process.env.GOOGLE_MAPS_SERVER_KEY;
+delete process.env.GEMINI_API_KEY;
 delete process.env.SUPABASE_URL;
 delete process.env.SUPABASE_SECRET_KEY;
 
@@ -77,39 +78,91 @@ describe('trip planner over HTTP', () => {
     await app.close();
   });
 
-  it('plans a trip myself: bookings first, then the days', async () => {
-    const created = await call('dev', 'POST', '/plans', { answers, mode: 'self', flights: 'attached', nights: [2, 1, 3] });
+  it('plans a trip myself: empty days, then bookings, places and ways around', async () => {
+    const mine = { destination: 'Thailand', areas: ['Bangkok', 'Krabi'], dateMode: 'flexible', days: 5, month: 'Mar 2027', who: 'Family', adults: 2, infants: 1, budget: 'Luxury' };
+    const created = await call('dev', 'POST', '/plans', {
+      answers: mine,
+      mode: 'self',
+      items: [
+        { key: 'out', day: 1, kind: 'Flight', title: 'BLR to BKK', time: '06:30', booking: 'attached', confirmation: 'AB12CD', details: { from: 'BLR', to: 'BKK', number: '6E 1057' } },
+        { key: 'stay-0', day: 1, kind: 'Stay', title: 'Riverside', booking: 'attached', confirmation: '4821', details: { nights: 1 } },
+      ],
+    });
     expect(created.status).toBe(201);
     const plan = created.body;
-    expect(plan.nights).toBe(6);
-    expect(plan.days).toHaveLength(7);
-    expect(plan.days[0].stay).toBe('Old quarter boutique hotel');
-    expect(plan.checks).toHaveLength(3);
+    expect(plan).toMatchObject({ dateMode: 'flexible', startDate: '', dateRange: 'Mar 2027 · 5 days', travellers: 3 });
+    expect(plan.answers).toMatchObject({ infants: 1, budget: 'Luxury', areas: ['Bangkok', 'Krabi'] });
+    expect(plan.days.map((d: any) => d.label)).toEqual(['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5']);
+    expect(plan.days[0].stay).toBe('Riverside');
+    expect(plan.days[1].items).toEqual([]);
+    expect(plan.days[0].items.find((i: any) => i.id === plan.created.out).confirmation).toBe('AB12CD');
+    expect(plan.todo.map((t: any) => [t.kind, t.place, t.day, t.nights])).toEqual([
+      ...(plan.stops[0].nights > 1 ? [['Stay', 'Bangkok', 2, plan.stops[0].nights - 1]] : []),
+      ['Move', 'Krabi', plan.stops[0].nights + 1, 0],
+      ['Stay', 'Krabi', plan.stops[0].nights + 1, plan.stops[1].nights],
+      ['Flight', 'home', 5, 0],
+    ]);
+    expect(plan.checks.every((c: any) => c.dueOn === null)).toBe(true);
 
-    // Someone else cannot read it.
+    // Someone else cannot read or change it.
     expect((await call('meera', 'GET', `/plans/${plan.id}`)).status).toBe(403);
+    expect((await call('meera', 'POST', `/plans/${plan.id}/days/2/ideas`, {})).status).toBe(403);
 
-    // One more night in Hanoi pushes the later stays and the flight home by a day.
-    const longer = await call('dev', 'PATCH', `/plans/${plan.id}/stops/${plan.stops[0].id}`, { nights: 3 });
-    expect(longer.body.days).toHaveLength(8);
-    const home = longer.body.days[7].items.find((i: any) => i.title === 'Flight home');
-    expect(home).toBeTruthy();
+    // Things with a time sit in time order; a free text note goes at the end.
+    await call('dev', 'POST', `/plans/${plan.id}/items`, { day: 2, kind: 'Food', title: 'Chinatown', time: '19:00' });
+    await call('dev', 'POST', `/plans/${plan.id}/items`, { day: 2, kind: 'Note', title: 'Carry cash', source: 'note' });
+    let view = await call('dev', 'POST', `/plans/${plan.id}/items`, { day: 2, kind: 'Sight', title: 'Wat Pho', time: '09:00' });
+    expect(view.body.days[1].items.map((i: any) => i.title)).toEqual(['Wat Pho', 'Chinatown', 'Carry cash']);
+    view = await call('dev', 'PATCH', `/plans/${plan.id}/items/${view.body.days[1].items[0].id}`, { time: '20:30' });
+    expect(view.body.days[1].items.map((i: any) => i.title)).toEqual(['Chinatown', 'Wat Pho', 'Carry cash']);
 
-    // Add a place, then book a stay through a partner.
-    const added = await call('dev', 'POST', `/plans/${plan.id}/items`, { day: 2, kind: 'Sight', title: 'Temple of Literature', source: 'search' });
-    expect(added.body.days[1].items.some((i: any) => i.title === 'Temple of Literature')).toBe(true);
-    const stay = longer.body.stops[1];
-    const quotes = await call('dev', 'GET', `/plans/${plan.id}/items/${stay.itemId}/quotes`);
-    expect(quotes.body.quotes).toHaveLength(3);
-    const booked = await call('dev', 'PATCH', `/plans/${plan.id}/items/${stay.itemId}`, { booking: 'booked', partner: quotes.body.quotes[1].partner });
-    expect(booked.body.stops[1].booking).toBe('booked');
-    expect(booked.body.bookings.done).toBeGreaterThan(2);
+    // Without the AI, ideas come from our own list and skip what is planned.
+    const ideas = await call('dev', 'POST', `/plans/${plan.id}/days/2/ideas`, { ask: 'something calm' });
+    expect(ideas.body.source).toBe('builtin');
+    expect(ideas.body.ideas.map((i: any) => i.title)).not.toContain('Wat Pho');
 
-    const offers = await call('dev', 'GET', `/plans/${plan.id}/days/2/offers`);
-    expect(offers.body.picks).toHaveLength(4);
+    const move = plan.stops[0].nights + 1;
+    const ways = await call('dev', 'GET', `/plans/${plan.id}/days/${move}/commutes`);
+    expect(ways.body.groups[0]).toMatchObject({ from: 'Bangkok', to: 'Krabi' });
+    expect(ways.body.groups[0].options[0].url).toContain('https://www.google.com/maps/dir/');
+
+    // Edit the route: swap the places and add one. The trip grows by its nights.
+    const [bangkok, krabi] = plan.stops;
+    const route = await call('dev', 'PUT', `/plans/${plan.id}/route`, { stops: [{ id: krabi.id, place: 'Krabi', nights: 2 }, { id: bangkok.id, place: 'Bangkok', nights: 2 }, { place: 'Pai', nights: 1 }] });
+    expect(route.status).toBe(200);
+    expect(route.body.stops.map((s: any) => s.place)).toEqual(['Krabi', 'Bangkok', 'Pai']);
+    expect(route.body.days).toHaveLength(6);
+    expect((await call('dev', 'PUT', `/plans/${plan.id}/route`, { stops: [] })).status).toBe(400);
+
+    // Fix the dates: the same days get dates.
+    const dated = await call('dev', 'PUT', `/plans/${plan.id}/dates`, { startDate: '2027-03-20' });
+    expect(dated.body).toMatchObject({ dateMode: 'specific', startDate: '2027-03-20', endDate: '2027-03-25' });
+    expect(dated.body.days[0].label).toBe('Sat 20 Mar');
+    expect((await call('dev', 'PUT', `/plans/${plan.id}/dates`, { startDate: '2020-01-01' })).status).toBe(400);
 
     const list = await call('dev', 'GET', '/me/plans');
     expect(list.body).toHaveLength(1);
+    expect((await call('dev', 'DELETE', `/plans/${plan.id}`)).status).toBe(200);
+  });
+
+  it('answers guests before they sign in, and reads bookings only after', async () => {
+    const areas = await call('', 'GET', '/planner/areas?destination=thailand');
+    expect(areas.body.areas.map((a: any) => a.name)).toEqual(expect.arrayContaining(['Bangkok', 'Chiang Mai', 'Koh Samui']));
+    expect((await call('', 'GET', '/planner/areas?destination=Italy')).body.areas).toEqual([]);
+    const when = { destination: 'Thailand', areas: ['Phuket'], dateMode: 'specific', startDate: '2027-03-06', endDate: '2027-03-09', who: 'Couple' };
+    const draft = await call('', 'POST', '/planner/drafts', { answers: { ...when, brief: 'Slow mornings' } });
+    expect(draft.status).toBe(200);
+    expect(draft.body).toMatchObject({ source: 'builtin', stops: [{ place: 'Phuket', nights: 3 }] });
+    expect(draft.body.days[0].label).toBe('Sat 6 Mar');
+    // A change needs the AI: say so instead of returning a different draft.
+    const change = await call('', 'POST', '/planner/drafts', { answers: when, change: 'More food', previous: [{ place: 'Phuket', items: [] }] });
+    expect(change.status).toBe(503);
+    expect((await call('', 'POST', '/planner/flight-options', { answers: when, from: 'BOM' })).body).toMatchObject({ sample: true, from: 'BOM', to: 'HKT' });
+    expect((await call('', 'POST', '/planner/stay-options', { answers: when, place: 'Phuket', checkIn: '2027-03-06', nights: 3 })).body.options).toHaveLength(3);
+    expect((await call('', 'GET', '/planner/search?destination=Thailand&place=Phuket&q=old')).body.source).toBe('catalog');
+    expect((await call('', 'POST', '/planner/read-booking', { kind: 'flight', text: 'PNR: AB12CD' })).status).toBe(403);
+    expect((await call('dev', 'POST', '/planner/read-booking', { kind: 'flight', text: 'PNR: AB12CD' })).body).toMatchObject({ source: 'text', booking: { reference: 'AB12CD' } });
+    expect((await call('dev', 'POST', '/planner/read-booking', { kind: 'flight' })).status).toBe(400);
   });
 
   it('plans Thailand with entry rules, Google places and booking files', async () => {
