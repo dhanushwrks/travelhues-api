@@ -12,7 +12,7 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
 import { activityLinks, bookedWithPartners } from './activity-partners.js';
-import { anyStay, ideaCard, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
+import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
 import { activitiesIn, activityFor, destinations, ideasFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
 import { confidentMatch } from '../reels/places-search.js';
@@ -312,11 +312,15 @@ export class PlannerService {
       const center = around ? { lat: ask.lat!, lng: ask.lng! } : area ? { lat: area.lat, lng: area.lng } : await this.google.center(ask.place, country);
       if (center) {
         const same = ask.want === 'stay' ? sameKindOfStay(ask.name) : null;
-        const look = async (types: string[]) => pick(await this.google.nearby(types, center, reach(ask.want, around)), ask);
+        const look = async (types: string[]) => pick(await this.google.nearby(types, center, reach(ask.want, around), ask.want === 'do' ? notBooked : []), ask);
         let rows = same ? await look(same) : [];
         const similar = rows.length > 0;
         if (!similar) rows = await look(ask.want === 'stay' ? anyStay : thingsToSee);
-        if (rows.length) return { place: ask.place, source: 'google', similar, items: rows.map((row) => toCard(row, ask)) };
+        if (rows.length) {
+          // Our own tour for the place comes first: it is something to book, and many sights are not.
+          const tour = ask.want === 'do' && !around ? activitiesIn(ask.destination).find((row) => row.place === ask.place && row.title !== ask.name) : undefined;
+          return { place: ask.place, source: 'google', similar, items: [...(tour ? [ideaCard(tour.title, ask)] : []), ...rows.map((row) => toCard(row, ask))] };
+        }
       }
     } catch (error) {
       this.logger.warn(`No places nearby from Google: ${(error as Error).message}`);

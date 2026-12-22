@@ -52,6 +52,9 @@ const stayKinds: [RegExp, string[]][] = [
 export const anyStay = ['lodging'];
 export const thingsToSee = ['tourist_attraction', 'amusement_park', 'water_park', 'aquarium', 'zoo', 'national_park', 'museum', 'historical_landmark'];
 
+/** Popular, but nobody sells a ticket or a tour to them. */
+export const notBooked = ['market', 'shopping_mall', 'sculpture'];
+
 /** The same kind of stay, or null when the name does not say which. */
 export const sameKindOfStay = (name: string) => stayKinds.find(([words]) => words.test(name))?.[1] ?? null;
 

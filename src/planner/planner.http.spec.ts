@@ -446,7 +446,8 @@ describe('trip planner over HTTP', () => {
       expect(new URL(link.body.url).searchParams.get('ss')).toBe('Centara Ao Nang Krabi Thailand');
 
       const town = (await call('', 'POST', '/planner/nearby', { destination: 'Thailand', place: 'Krabi', want: 'do' })).body;
-      expect(town.items[0]).toMatchObject({ distanceM: null, bookAt: [{ partner: 'Klook' }, { partner: 'GetYourGuide' }, { partner: 'Viator' }] });
+      expect(town.items[0]).toMatchObject({ name: 'Hong islands by speedboat', photoName: '' });
+      expect(town.items[1]).toMatchObject({ distanceM: null, bookAt: [{ partner: 'Klook' }, { partner: 'GetYourGuide' }, { partner: 'Viator' }] });
 
       nearby.mockRejectedValue(new Error('down'));
       expect((await call('', 'POST', '/planner/nearby', { ...looking, want: 'stay' })).body.items).toEqual([]);

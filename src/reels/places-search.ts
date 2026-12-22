@@ -44,11 +44,12 @@ export class PlacesSearch {
   }
 
   /** The most popular places of these kinds around a point. */
-  async nearby(types: string[], center: Center, radius: number, max = 20): Promise<PlaceMatch[]> {
+  async nearby(types: string[], center: Center, radius: number, not: string[] = [], max = 20): Promise<PlaceMatch[]> {
     // About a kilometre, so everyone looking at the same spot shares one answer.
     const at = { lat: Number(center.lat.toFixed(2)), lng: Number(center.lng.toFixed(2)) };
-    return this.ask(`nearby|${types.join()}|${at.lat},${at.lng}|${radius}|${max}`, 'searchNearby', {
+    return this.ask(`nearby|${types.join()}|${not.join()}|${at.lat},${at.lng}|${radius}|${max}`, 'searchNearby', {
       includedTypes: types,
+      ...(not.length ? { excludedTypes: not } : {}),
       languageCode: 'en',
       maxResultCount: max,
       rankPreference: 'POPULARITY',

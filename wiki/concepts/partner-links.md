@@ -45,6 +45,7 @@ Listings, flight deals and hue ads whose links go to example.com are samples. Th
 `POST /planner/nearby` (guests too) answers `{ place, source, similar, items }` for `{ want: 'stay' | 'do', destination, place, name?, placeId?, lat?, lng?, start?, end?, adults?, children?, infants? }`. Code: `src/planner/nearby.ts`.
 
 - Places come from Google Nearby Search by popularity, rated 4 or more by at least 20 people, up to 8, without the one on screen. Within 4 km of a stay, 12 km of an activity, or 15 km of a town centre.
+- Things to do leave out markets, malls and sculptures, which nobody sells. For a whole town, our own tour for it comes first, without a photo.
 - A name that says hostel, resort or guest house looks for the same kind first (`similar: true`), then any stay.
 - Each has `bookAt`: Booking.com searched for the hotel's name, Trip.com for its town, or the activity partners.
 - No prices. `source` is `google`, `ours` (our own ideas, when Google does not answer) or `none`.
