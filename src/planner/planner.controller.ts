@@ -171,6 +171,13 @@ export class PlannerController {
     return this.studio.publicStorefront(username);
   }
 
+  @Get('r/products/:id')
+  async product(@Param('id') id: string, @Res() response: Response) {
+    const target = await this.studio.productClick(id);
+    response.setHeader('Cache-Control', 'no-store');
+    response.redirect(302, target);
+  }
+
   @Get('group-trips/:slug')
   @Header('Cache-Control', 'no-store')
   group(@Param('slug') slug: string) {
@@ -194,6 +201,12 @@ export class StudioController {
   @Header('Cache-Control', 'private, no-store')
   summary(@Req() request: AuthedRequest) {
     return this.studio.summary(request.user);
+  }
+
+  @Get('setup')
+  @Header('Cache-Control', 'private, no-store')
+  setup(@Req() request: AuthedRequest) {
+    return this.studio.setup(request.user);
   }
 
   @Get('earnings')

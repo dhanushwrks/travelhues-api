@@ -1,7 +1,6 @@
 import {
   BadRequestException,
   ConflictException,
-  ForbiddenException,
   Injectable,
   NotFoundException,
   OnModuleDestroy,
@@ -22,7 +21,9 @@ import {
   type OrderStatus,
   type Payment,
 } from './commerce.types.js';
+import { PlannerStore } from '../planner/planner.store.js';
 import { CreatorsService } from './creators.service.js';
+import { requireMockPayments } from './payments.js';
 
 const HOLD_MS = 30 * 60 * 1000;
 const AUTO_COMPLETE_MS = 3 * 24 * 60 * 60 * 1000;
@@ -50,6 +51,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     private readonly commerce: CommerceStore,
     private readonly creators: CreatorsService,
     private readonly store: StoreService,
+    private readonly planner: PlannerStore,
   ) {}
 
   onModuleInit() {
@@ -66,6 +68,8 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
   // ---- buying -----------------------------------------------------------------
 
   async create(user: AuthUser, body: unknown) {
+    // Without a way to pay, an order would only hold a call slot until it expires.
+    requireMockPayments();
     const record = obj(body);
     const kind = oneOf(record.kind, ['content', ...serviceKinds] as const, 'Order kind');
     const now = new Date();
@@ -163,9 +167,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
 
   /** Stand-in for a payment gateway. Disabled in production unless MOCK_PAYMENTS=on. */
   async confirmMock(user: AuthUser, orderId: string, body: unknown) {
-    if (process.env.NODE_ENV === 'production' && process.env.MOCK_PAYMENTS !== 'on') {
-      throw new ForbiddenException('Mock payments are switched off');
-    }
+    requireMockPayments();
     const outcome = oneOf(obj(body ?? { outcome: 'success' }).outcome ?? 'success', ['success', 'failure'] as const, 'Outcome');
     const order = this.requireOrder(orderId);
     if (order.buyerId !== user.id) throw new NotFoundException('That order was not found');
@@ -261,10 +263,11 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const record = obj(body ?? {});
     const details = { ...order.details };
     if (order.kind === 'custom_plan' || order.kind === 'plan_review') {
+      const tripId = text(record.tripId, 'Trip', 64);
       const deliverable = obj(record.itinerary ?? {}, 'Itinerary');
       const storySlug = text(deliverable.storySlug, 'Story', 120);
       const itinerarySlug = text(deliverable.itinerarySlug, 'Itinerary', 120);
-      if (order.kind === 'custom_plan' && (!storySlug || !itinerarySlug)) {
+      if (order.kind === 'custom_plan' && !tripId && (!storySlug || !itinerarySlug)) {
         throw new BadRequestException('Attach the itinerary you made');
       }
       if (storySlug) {
@@ -274,6 +277,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
         }
         details.deliverable = { storySlug, itinerarySlug };
       }
+      if (tripId) details.deliverable = await this.giveTrip(user.id, order.buyerId, tripId);
     }
     if (order.kind === 'call') {
       const booking = this.booking(order.id);
@@ -286,6 +290,23 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const next: Order = { ...order, details, status: 'delivered', deliveredAt: now, updatedAt: now };
     await this.commerce.put('orders', next);
     return this.view(next, user.id);
+  }
+
+  /** Hands a trip from the creator's builder to the buyer. A draft stays private to the two of them. */
+  private async giveTrip(creatorId: string, buyerId: string, tripId: string) {
+    const trip = this.planner.find('templates', (row) => row.id === tripId && row.creatorId === creatorId && row.status !== 'archived');
+    if (!trip) throw new NotFoundException('That trip was not found');
+    if (!this.planner.find('unlocks', (row) => row.templateId === trip.id && row.userId === buyerId)) {
+      await this.planner.put('unlocks', {
+        id: randomUUID(),
+        templateId: trip.id,
+        userId: buyerId,
+        pricePaise: 0,
+        provider: 'mock',
+        createdAt: new Date().toISOString(),
+      });
+    }
+    return { tripId: trip.id, title: trip.title };
   }
 
   async setMeetingLink(user: AuthUser, orderId: string, body: unknown) {

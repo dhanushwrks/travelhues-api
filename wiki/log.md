@@ -45,3 +45,7 @@ Planner plans now use Google Places for day items (`GET /plans/:id/places`, bias
 ## [2026-12-22] fix | Google places with long photo names; draft matches the saved plan
 
 Found testing on a phone. `POST /plans/:id/items` refused places whose Google photo name passed 400 characters; the photo and maps link are now optional extras that are dropped when malformed or over 2,000 characters. The AI draft preview and the saved plan pick day spots through one helper, so they match.
+
+## [2026-12-22] feature | Creator setup and public storefront
+
+Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username/page` now carries services, next call, stats and `paymentsOpen`. Services show only for live creators; going live with calls on needs hours. Orders are refused while payments are closed. Custom plans can be delivered as a studio trip. Bio is optional when redeeming an invite. No migration. Not deployed.

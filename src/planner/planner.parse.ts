@@ -248,6 +248,8 @@ export function parseProduct(value: unknown) {
 export function parseProductPatch(value: unknown) {
   const body = obj(value, 'Changes');
   return {
+    title: body.title === undefined ? undefined : text(body.title, 'Name', 120, { required: true }),
+    category: body.category === undefined ? undefined : oneOf(body.category, productCategories, 'Category'),
     listed: body.listed === undefined ? undefined : bool(body.listed, 'Listed'),
     boost: body.boost === undefined ? undefined : bool(body.boost, 'Boost'),
   };

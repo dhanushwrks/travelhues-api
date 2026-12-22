@@ -8,12 +8,12 @@ import { PlacesSearch } from '../reels/places-search.js';
 import { CreatorGuard } from './creator.guard.js';
 import { PlannerController, StudioController } from './planner.controller.js';
 import { PlannerService } from './planner.service.js';
-import { PlannerStore } from './planner.store.js';
+import { PlannerCoreModule } from './planner-core.module.js';
 import { StudioService } from './studio.service.js';
 
 @Module({
-  imports: [StoreModule, AuthModule, CommerceCoreModule],
+  imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule],
   controllers: [PlannerController, StudioController],
-  providers: [PlannerStore, PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit],
+  providers: [PlannerService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit],
 })
 export class PlannerModule {}

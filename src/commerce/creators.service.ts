@@ -4,6 +4,7 @@ import type { AuthUser } from '../auth/auth.user.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { CommerceStore } from './commerce.store.js';
+import { paymentsOpen } from './payments.js';
 import {
   bool,
   hhmm,
@@ -87,7 +88,7 @@ export class CreatorsService {
 
   settingsView() {
     const settings = this.settings();
-    return { platformFeePercent: settings.platformFeeBps / 100, platformFeeBps: settings.platformFeeBps, paymentProvider: settings.paymentProvider };
+    return { platformFeePercent: settings.platformFeeBps / 100, platformFeeBps: settings.platformFeeBps, paymentProvider: settings.paymentProvider, paymentsOpen: paymentsOpen() };
   }
 
   feeFor(amountPaise: number) {
@@ -127,6 +128,9 @@ export class CreatorsService {
       const status = oneOf(record.status, ['live', 'paused'] as const, 'Status');
       if (status === 'live' && !this.services(user.id).some((item) => item.enabled)) {
         throw new BadRequestException('Turn on at least one service before going live');
+      }
+      if (status === 'live' && this.service(user.id, 'call')?.enabled && !this.hasHours(user.id)) {
+        throw new BadRequestException('Add the hours you take calls, or turn calls off');
       }
       next.status = status;
     }
@@ -296,6 +300,10 @@ export class CreatorsService {
 
   availability(creatorId: string): CreatorAvailability | undefined {
     return this.commerce.find('availability', (row) => row.creatorId === creatorId);
+  }
+
+  hasHours(creatorId: string) {
+    return Object.values(this.availability(creatorId)?.weekly ?? {}).some((windows) => windows && windows.length > 0);
   }
 
   myAvailability(user: AuthUser) {
@@ -504,15 +512,7 @@ export class CreatorsService {
             priceInr: item.purchaseOnly ? (item.priceInr ?? 99) : 0,
           })),
       }));
-    const services = this.services(profile.id)
-      .filter((item) => item.enabled)
-      .map((item) => ({
-        kind: item.kind,
-        priceInr: inr(item.pricePaise),
-        durationMin: item.durationMin,
-        slaHours: item.slaHours,
-        description: item.description,
-      }));
+    const services = own || settings.status === 'live' ? this.serviceCards(profile.id) : [];
     const kits = this.commerce
       .filter('kits', (kit) => kit.creatorId === profile.id && (kit.status === 'published' || (own && kit.status === 'draft')))
       .map((kit) => {
@@ -551,6 +551,20 @@ export class CreatorsService {
     };
   }
 
+  /** Enabled services as a traveler sees them. */
+  serviceCards(creatorId: string) {
+    return this.services(creatorId)
+      .filter((item) => item.enabled)
+      .sort((a, b) => serviceKinds.indexOf(a.kind) - serviceKinds.indexOf(b.kind))
+      .map((item) => ({
+        kind: item.kind,
+        priceInr: inr(item.pricePaise),
+        durationMin: item.durationMin,
+        slaHours: item.slaHours,
+        description: item.description,
+      }));
+  }
+
   /**
    * Public trust signals: finished service orders and the median hours from
    * payment to the creator's first message (last 90 days, null under 3 samples).
@@ -582,7 +596,7 @@ export class CreatorsService {
   creatorByUsername(username: string): Profile {
     const profile = this.store.getProfiles().find((item) => item.username === username && !item.deletedAt);
     if (!profile || profile.role !== 'tcc' || profile.disabled) throw new NotFoundException('That creator was not found');
-    if (this.creatorSettings(profile.id).status === 'paused') {
+    if (profile.hidden || this.creatorSettings(profile.id).status !== 'live') {
       throw new ForbiddenException('This creator is not taking bookings right now');
     }
     return profile;

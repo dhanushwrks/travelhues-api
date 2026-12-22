@@ -20,7 +20,7 @@ export function parseWaitlist(body: unknown): Omit<ProfileDraft, 'headline'> & {
 export function parseInviteAccount(body: unknown) {
   const record = asRecord(body);
   return {
-    ...parseProfileFields(record, { headlineOptional: true }),
+    ...parseProfileFields(record, { headlineOptional: true, bioOptional: true }),
     email: asEmail(record.email),
     password: asPassword(record.password),
     avatarDataUrl: optionalDataUrl(record.avatarDataUrl),
@@ -89,7 +89,7 @@ export function parseUsernameQuery(value: string) {
 
 function parseProfileFields(
   record: Record<string, unknown>,
-  options: { headlineOptional: boolean },
+  options: { headlineOptional: boolean; bioOptional?: boolean },
 ): ProfileDraft {
   return {
     displayName: asText(record.name ?? record.displayName, 'Name', 80),
@@ -97,7 +97,7 @@ function parseProfileFields(
     headline: options.headlineOptional
       ? asHeadline(record.headline ?? '')
       : asHeadline(record.headline),
-    bio: asBio(record.bio),
+    bio: options.bioOptional && !String(record.bio ?? '').trim() ? '' : asBio(record.bio),
     dateOfBirth: asDateOfBirth(record.dateOfBirth),
     country: asCountry(record.country),
     hobbies: asHobbies(record.hobbies ?? []),
