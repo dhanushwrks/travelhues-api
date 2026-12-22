@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { areaNamed, movesBetween } from './planner.areas.js';
 import { destinationFor, spotsFor } from './planner.catalog.js';
+import { coverFor } from './trip-art.js';
 import type { Answers, DraftItem, ItemDetails, PlanCheck, PlanItem, PlanMode, PlanStop, TripPlan, TripTemplate } from './planner.types.js';
 
 /**
@@ -171,7 +172,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     ownerId: input.ownerId,
     title: `${name} trip`,
     destination: name,
-    cover: template?.cover || destination.cover,
+    cover: template?.cover || coverFor(route, destination.cover),
     month: answers.month,
     dateMode: answers.dateMode,
     startDate: answers.startDate || startFromMonth(answers.month),
@@ -306,7 +307,7 @@ export function draftView(answers: Answers, route: { place: string; nights: numb
     source,
     headline: `${total} days in ${destination.name}`,
     summary,
-    cover: destination.cover,
+    cover: coverFor(route, destination.cover),
     airports: destination.airports,
     nights: route.map((row) => row.nights),
     stops: route,
