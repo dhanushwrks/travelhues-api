@@ -12,6 +12,7 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
 import { activityLinks, bookedWithPartners } from './activity-partners.js';
+import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
 import { activitiesIn, activityFor, destinations, ideasFor, spotsFor, systemTemplates } from './planner.catalog.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
 import { confidentMatch } from '../reels/places-search.js';
@@ -294,6 +295,39 @@ export class PlannerService {
     const days = this.daysOf(plan);
     const day = days.find((d) => d.n === dayNumber) ?? days[0];
     return this.searchPlaces(plan.destination, day?.place ?? plan.destination, q, `plan-places:${user.id}`, 60);
+  }
+
+  /**
+   * Places to book around what someone is looking at. `similar` says the stays
+   * are of the same kind. Stays need Google; things to do have our own list.
+   */
+  async nearby(body: unknown, who: string) {
+    const ask = parseNearby(body);
+    if (!ask.place) throw new BadRequestException('Pick a place first');
+    this.limit.take(`nearby:${who}`, 60);
+    const around = ask.lat !== null && ask.lng !== null;
+    const country = destinationCountry[ask.destination] ?? '';
+    try {
+      const area = areaNamed(ask.place);
+      const center = around ? { lat: ask.lat!, lng: ask.lng! } : area ? { lat: area.lat, lng: area.lng } : await this.google.center(ask.place, country);
+      if (center) {
+        const same = ask.want === 'stay' ? sameKindOfStay(ask.name) : null;
+        const look = async (types: string[]) => pick(await this.google.nearby(types, center, reach(ask.want, around), ask.want === 'do' ? notBooked : []), ask);
+        let rows = same ? await look(same) : [];
+        const similar = rows.length > 0;
+        if (!similar) rows = await look(ask.want === 'stay' ? anyStay : thingsToSee);
+        if (rows.length) {
+          // Our own tour for the place comes first: it is something to book, and many sights are not.
+          const tour = ask.want === 'do' && !around ? activitiesIn(ask.destination).find((row) => row.place === ask.place && row.title !== ask.name) : undefined;
+          return { place: ask.place, source: 'google', similar, items: [...(tour ? [ideaCard(tour.title, ask)] : []), ...rows.map((row) => toCard(row, ask))] };
+        }
+      }
+    } catch (error) {
+      this.logger.warn(`No places nearby from Google: ${(error as Error).message}`);
+    }
+    if (ask.want === 'stay') return { place: ask.place, source: 'none', similar: false, items: [] };
+    const own = ideasFor(ask.place).filter((row) => row.tab === 'Activities' && row.title !== ask.name);
+    return { place: ask.place, source: 'ours', similar: false, items: own.map((row) => ideaCard(row.title, ask)) };
   }
 
   private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number) {

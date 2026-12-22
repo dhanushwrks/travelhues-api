@@ -180,6 +180,14 @@ export class PlannerController {
     return this.planner.stayOptions(body);
   }
 
+  /** Cards for similar stays or more to do around what is on screen, with where to book each. */
+  @Post('planner/nearby')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  nearby(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.nearby(body, caller(request));
+  }
+
   @Get('planner/search')
   @UseGuards(OptionalUserGuard)
   search(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '', @Query('place') place = '', @Query('q') q = '') {

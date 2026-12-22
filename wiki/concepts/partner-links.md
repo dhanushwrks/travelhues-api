@@ -12,11 +12,11 @@ The API builds every partner address. Apps and pages never hold one: they get a 
 
 ## Partners
 
-`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (hidden until it has a link and a name).
+`partner-links.ts` holds the registry: a name, what it sells, and a function from a search to its page. Aviasales, Skyscanner (flights), Booking.com (stays), Trip.com (flights and stays), Klook, GetYourGuide, Viator (activities), Airalo (eSIM), BookMyForex (money), insurance (hidden until it has a link and a name).
 
 A partner without settings opens as a plain link and does not earn. With `<NAME>_AFFILIATE_LINK` or `<NAME>_AFFILIATE_PARAMS` it does. See `.env.example`. We use the exact link the partner account gives, because the tag names could not all be confirmed from public pages.
 
-Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores the words, so its place pages are used. Agoda dropped the place from the link, so it is left out until there is an account link.
+Notes from checking the pages on 2026-12-22: GetYourGuide's open search ignores the words, so its place pages are used. Trip.com finds no hotels by name, so `tripCities` holds its number for each place; places without one, and trips without dates, have no Trip.com link. Agoda dropped the place from the link, so it is left out until there is an account link.
 
 ## Routes
 
@@ -39,3 +39,14 @@ Both tables have row level security on and no policies: only the API reads them.
 ## Made-up offers
 
 Listings, flight deals and hue ads whose links go to example.com are samples. The API hides them (`isSampleLink`), no longer seeds them, and the migration archives them. Nothing is deleted.
+
+## Cards for nearby places
+
+`POST /planner/nearby` (guests too) answers `{ place, source, similar, items }` for `{ want: 'stay' | 'do', destination, place, name?, placeId?, lat?, lng?, start?, end?, adults?, children?, infants? }`. Code: `src/planner/nearby.ts`.
+
+- Places come from Google Nearby Search by popularity, rated 4 or more by at least 20 people, up to 8, without the one on screen. Within 4 km of a stay, 12 km of an activity, or 15 km of a town centre.
+- Things to do leave out markets, malls and sculptures, which nobody sells. For a whole town, our own tour for it comes first, without a photo.
+- A name that says hostel, resort or guest house looks for the same kind first (`similar: true`), then any stay.
+- Each has `bookAt`: Booking.com searched for the hotel's name, Trip.com for its town, or the activity partners.
+- No prices. `source` is `google`, `ours` (our own ideas, when Google does not answer) or `none`.
+- Cost: one Google call (Enterprise, because of ratings) for a spot and a kind of place, kept 24 hours in memory and shared by everyone. Photos are separate calls. 60 requests a minute per person.

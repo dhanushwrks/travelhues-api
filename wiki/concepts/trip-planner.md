@@ -56,7 +56,7 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 ### Finding flights and stays
 
-`travel-options.ts` returns links only, with the route, dates and people filled in: Aviasales and Skyscanner for flights, Booking.com for stays. There are no fares or room prices; `options` stays in the answer, empty, for app versions that still read it. `ideasFor(place)` in `planner.catalog.ts` gives activity and food ideas without prices, and `GET /plans/:id/items/:itemId/quotes` answers an empty list for the same old apps.
+`travel-options.ts` returns links only, with the route, dates and people filled in: Aviasales, Skyscanner and Trip.com for flights, Booking.com and Trip.com for stays. There are no fares or room prices; `options` stays in the answer, empty, for app versions that still read it. `ideasFor(place)` in `planner.catalog.ts` gives activity and food ideas without prices, and `GET /plans/:id/items/:itemId/quotes` answers an empty list for the same old apps.
 
 All links are explained in [partner-links.md](partner-links.md).
 
@@ -82,6 +82,7 @@ The before-you-go list carries `partners` on the eSIM, money and insurance lines
 | `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Partner links for the route, or for the nights |
 | `POST /planner/read-booking` | user | `{kind: flight\|stay, text?, dataUrl?}` → booking facts to check |
 | `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |
+| `POST /planner/nearby` | guest | Real places around what is on screen, with where to book each: [partner-links.md](partner-links.md) |
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
 | `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
 | `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | Change places and nights; set the first date |

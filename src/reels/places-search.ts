@@ -34,16 +34,34 @@ export class PlacesSearch {
 
   async search(query: string, country: string, near: Center | null, max = 3): Promise<PlaceMatch[]> {
     const key = `${query.toLowerCase()}|${country}|${near ? `${near.lat.toFixed(2)},${near.lng.toFixed(2)}` : ''}|${max}`;
-    const hit = this.cache.get(key);
-    if (hit && Date.now() - hit.at < 24 * 60 * 60 * 1000) return hit.results;
-    this.calls += 1;
-    const data = await this.maps.request('https://places.googleapis.com/v1/places:searchText', FIELDS, {
+    return this.ask(key, 'searchText', {
       textQuery: query,
       languageCode: 'en',
       maxResultCount: max,
       ...(country ? { regionCode: country } : {}),
       ...(near ? { locationBias: { circle: { center: { latitude: near.lat, longitude: near.lng }, radius: 50_000 } } } : {}),
     });
+  }
+
+  /** The most popular places of these kinds around a point. */
+  async nearby(types: string[], center: Center, radius: number, not: string[] = [], max = 20): Promise<PlaceMatch[]> {
+    // About a kilometre, so everyone looking at the same spot shares one answer.
+    const at = { lat: Number(center.lat.toFixed(2)), lng: Number(center.lng.toFixed(2)) };
+    return this.ask(`nearby|${types.join()}|${not.join()}|${at.lat},${at.lng}|${radius}|${max}`, 'searchNearby', {
+      includedTypes: types,
+      ...(not.length ? { excludedTypes: not } : {}),
+      languageCode: 'en',
+      maxResultCount: max,
+      rankPreference: 'POPULARITY',
+      locationRestriction: { circle: { center: { latitude: at.lat, longitude: at.lng }, radius } },
+    });
+  }
+
+  private async ask(key: string, method: 'searchText' | 'searchNearby', body: unknown): Promise<PlaceMatch[]> {
+    const hit = this.cache.get(key);
+    if (hit && Date.now() - hit.at < 24 * 60 * 60 * 1000) return hit.results;
+    this.calls += 1;
+    const data = await this.maps.request(`https://places.googleapis.com/v1/places:${method}`, FIELDS, body);
     const results = (Array.isArray(data.places) ? data.places : []).map(toMatch).filter((item): item is PlaceMatch => item !== null);
     if (this.cache.size > 5000) this.cache.clear();
     this.cache.set(key, { at: Date.now(), results });
@@ -72,6 +90,8 @@ function toMatch(value: unknown): PlaceMatch | null {
     ratingCount: typeof place.userRatingCount === 'number' ? place.userRatingCount : null,
     mapsUrl: place.googleMapsUri ?? '',
     photoName: Array.isArray(place.photos) && typeof place.photos[0]?.name === 'string' ? place.photos[0].name : '',
+    photoBy: String(place.photos?.[0]?.authorAttributions?.[0]?.displayName ?? ''),
+    photoByUrl: String(place.photos?.[0]?.authorAttributions?.[0]?.uri ?? '').replace(/^\/\//, 'https://'),
     types: Array.isArray(place.types) ? place.types : [],
   };
 }
