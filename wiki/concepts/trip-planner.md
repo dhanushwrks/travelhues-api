@@ -46,7 +46,7 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 ### Assistant in a trip
 
-`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
+`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
 
 `POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen.
 

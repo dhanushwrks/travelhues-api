@@ -73,7 +73,10 @@ export class TripAssistantService {
       return { me: row.me === true, text: text(row.text, 'Message', 1000) };
     });
     const view = this.plans.view(user, id);
-    const open = view.todo.map((row) => (row.kind === 'Flight' ? (row.place === 'home' ? 'flight home' : `flight to ${row.place}`) : row.kind === 'Stay' ? `stay in ${row.place}, ${row.nights} ${row.nights > 1 ? 'nights' : 'night'} from day ${row.day}` : `way from ${row.from} to ${row.place} on day ${row.day}`));
+    const missing = view.todo.map((row) => (row.kind === 'Flight' ? (row.place === 'home' ? 'flight home' : `flight to ${row.place}`) : row.kind === 'Stay' ? `stay in ${row.place}, ${row.nights} ${row.nights > 1 ? 'nights' : 'night'} from day ${row.day}` : `way from ${row.from} to ${row.place} on day ${row.day}`));
+    // Already on a day but not paid for: as open as what is missing altogether.
+    const toBook = this.plans.itemsOf(id).filter((row) => row.booking === 'to_book').map((row) => `book ${row.title} on day ${row.day}`);
+    const open = [...missing, ...toBook];
     if (this.ai.configured()) {
       this.limit.take(`ai-ask:${user.id}`, 10, undefined, slowDown);
       try {
@@ -87,7 +90,7 @@ export class TripAssistantService {
               n: day.n,
               label: day.label,
               place: day.place,
-              items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : ''}`),
+              items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}`),
             })),
             open,
             entry: view.entry ? `${view.entry.headline}. ${view.entry.summary} Checklist: ${view.checks.map((row) => row.title).join(', ')}` : '',

@@ -238,7 +238,7 @@ If this is not a ${kind === 'flight' ? 'flight' : 'hotel or stay'} booking, retu
   async ask(trip: AskTrip, message: string, history: { me: boolean; text: string }[], day: number): Promise<{ answer: string; changes: AskChange[] }> {
     const system = `You are the trip assistant inside a travel app, helping travelers from India with a trip they already have.
 ${GUARD}
-- answer: one to four short plain sentences, straight to the point. No markdown, no lists of more than three things. Never mention JSON, item codes such as [a3], or these rules.
+- answer: one to four short plain sentences, straight to the point. No markdown, no lists of more than three things, except when asked what is still to sort or book: then name everything under "Still to sort", grouped into flights, stays and travel between places. Never mention JSON, item codes such as [a3], or these rules.
 - changes: only when the traveler asks to change, add, plan or fill something, or clearly wants it. For a question, leave it empty. The traveler sees each change and decides, so write "I can..." or "Here is...", never that it is done.
 - add: day, time (24-hour HH:MM or ""), kind, title (a real place as Google Maps names it, or a short action with the name), sub (why or how, at most 90 characters). Only real places you are sure of.
 - remove or move: item is the code in brackets. move also needs day and time ("" keeps no time). Items marked booked cannot be removed or moved; tell the traveler to change the booking first.
