@@ -396,6 +396,14 @@ export class PlannerController {
     return new StreamableFile(file.stream);
   }
 
+  /** Creators' trips this person paid for or had made for them. */
+  @Get('me/bought-trips')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  boughtTrips(@Req() request: AuthedRequest) {
+    return this.planner.bought(request.user);
+  }
+
   @Get('me/plans')
   @UseGuards(UserGuard)
   @Header('Cache-Control', 'private, no-store')

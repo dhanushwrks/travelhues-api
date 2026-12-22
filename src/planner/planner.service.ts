@@ -210,6 +210,18 @@ export class PlannerService {
     };
   }
 
+  /** Newest first. A draft still shows: they paid for it. */
+  bought(user: Actor) {
+    const profiles = this.profiles();
+    return this.planner
+      .filter('unlocks', (row) => row.userId === user.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .flatMap((row) => {
+        const template = this.planner.find('templates', (item) => item.id === row.templateId && item.status !== 'archived');
+        return template ? [{ ...this.cardView(template, profiles), paid: rupeesOf(row.pricePaise), boughtAt: row.createdAt }] : [];
+      });
+  }
+
   /** Mock payment: unlocks a paid creator trip. Real payments go through orders. */
   async unlock(user: Actor, id: string) {
     const template = this.template(id);

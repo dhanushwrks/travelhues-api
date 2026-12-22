@@ -117,3 +117,7 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 ## [2026-12-23] feature | Admin sign-in with email and password
 
 `POST /admin/login` with `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (made by `scripts/admin-password.mjs`): `src/admin/admin-session.ts`. `ADMIN_TOKEN` still works for scripts. Set both on the server before deploying the admin site. Not deployed.
+
+## [2026-12-23] feature | Me page
+
+`GET /me/bought-trips` lists the trips a traveler bought from creators. `PATCH /me` accepts an empty `bio`; creators still need one. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

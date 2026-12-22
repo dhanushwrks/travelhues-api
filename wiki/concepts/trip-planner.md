@@ -163,6 +163,7 @@ Home gets ten at most: promoted first, then creators take turns, newest first. A
 | `POST /planner/wish` | guest | A sentence about the trip → answers |
 | `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
 | `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |
+| `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
 | `PUT /plans/:id/days/:day/order` | user | Order of a day's items |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
 | `PATCH/DELETE /plans/:id/people/:userId` | owner (or yourself, to leave) | Change a partner's role, remove, leave |

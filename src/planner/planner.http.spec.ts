@@ -281,6 +281,8 @@ describe('trip planner over HTTP', () => {
 
     const open = await call('dev', 'POST', `/planner/templates/${built.body.id}/unlock`);
     expect(open.body.unlocked).toBe(true);
+    expect((await call('dev', 'GET', '/me/bought-trips')).body).toMatchObject([{ id: built.body.id, creator: { username: 'aarav' }, boughtAt: expect.any(String) }]);
+    expect((await call('meera', 'GET', '/me/bought-trips')).body).toEqual([]);
     const plan = await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: built.body.id });
     expect(plan.status).toBe(201);
     expect(plan.body.days).toHaveLength(4);
