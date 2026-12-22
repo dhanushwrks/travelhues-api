@@ -1,9 +1,10 @@
 import { BadRequestException } from '@nestjs/common';
 import { bool, int, obj, oneOf, rupees, text } from '../commerce/commerce.parse.js';
-import { lengths } from './plan-builder.js';
+import { addDays, daysBetween, lengths, monthOf, startFromMonth } from './plan-builder.js';
 import {
   budgets,
   cancellations,
+  dateModes,
   itemKinds,
   moods,
   paces,
@@ -13,6 +14,7 @@ import {
   templateItemKinds,
   whos,
   type Answers,
+  type ItemDetails,
   type ItemKind,
   type StorefrontSection,
   type TemplateDay,
@@ -46,21 +48,65 @@ function httpUrl(value: unknown, label: string, options: { required?: boolean } 
   }
 }
 
+export const maxTripDays = 31;
+
 export function parseAnswers(value: unknown): Answers {
   const body = obj(value, 'Trip answers');
   const destination = text(body.destination, 'Place', 80, { required: true });
-  const lengthLabel = body.lengthLabel === undefined ? '5 to 7 days' : oneOf(body.lengthLabel, Object.keys(lengths), 'Trip length');
+  const areas = [...new Set(list(body.areas, 'Areas', 8, 80))];
+  const when = parseWhen(body);
+  if (areas.length > when.days - 1) {
+    throw new BadRequestException(`${when.days} days is enough for ${when.days - 1} ${when.days === 2 ? 'place' : 'places'}. Pick fewer places or add days`);
+  }
   return {
     destination,
-    month: text(body.month, 'Month', 20),
-    startDate: date(body.startDate, 'Start date'),
-    lengthLabel,
-    who: body.who === undefined ? 'Couple' : oneOf(body.who, whos, 'Who is going'),
-    travellers: body.travellers === undefined ? 2 : int(body.travellers, 'Travellers', 1, 12),
-    budget: body.budget === undefined ? 'Comfort' : oneOf(body.budget, budgets, 'Budget'),
+    areas,
+    ...when,
+    ...parsePeople(body),
+    // Older apps still send "Splurge".
+    budget: body.budget === undefined ? 'Comfort' : body.budget === 'Splurge' ? 'Luxury' : oneOf(body.budget, budgets, 'Budget'),
     pace: body.pace === undefined ? 'Balanced' : oneOf(body.pace, paces, 'Pace'),
     interests: list(body.interests, 'Interests', 12, 40),
+    brief: text(body.brief, 'Your trip in your words', 1500),
   };
+}
+
+/** Specific: first and last day. Flexible: a number of days and a month. */
+function parseWhen(body: Record<string, unknown>): Pick<Answers, 'dateMode' | 'month' | 'startDate' | 'days' | 'lengthLabel'> {
+  const startDate = date(body.startDate, 'Start date');
+  const dateMode = body.dateMode === undefined ? (startDate ? 'specific' : 'flexible') : oneOf(body.dateMode, dateModes, 'Dates');
+  let days = 0;
+  if (dateMode === 'specific') {
+    if (!startDate) throw new BadRequestException('Pick the day you leave');
+    const endDate = date(body.endDate, 'End date');
+    if (endDate) days = daysBetween(startDate, endDate) + 1;
+    // One day of slack: it may still be yesterday in UTC where the traveler is.
+    if (startDate < addDays(new Date().toISOString().slice(0, 10), -1)) throw new BadRequestException('The trip has to start today or later');
+  }
+  if (!days && body.days !== undefined) days = int(body.days, 'Days', 2, maxTripDays);
+  if (!days) {
+    // Apps before December 2026 send a length label instead.
+    const label = body.lengthLabel === undefined ? '5 to 7 days' : oneOf(body.lengthLabel, Object.keys(lengths), 'Trip length');
+    days = lengths[label] + 1;
+  }
+  if (days < 2) throw new BadRequestException('The trip needs at least one night');
+  if (days > maxTripDays) throw new BadRequestException(`Trips can be up to ${maxTripDays} days`);
+  const month = dateMode === 'specific' ? monthOf(startDate) : text(body.month, 'Month', 20);
+  return { dateMode, month, startDate: dateMode === 'specific' ? startDate : startFromMonth(month), days, lengthLabel: `${days} days` };
+}
+
+/** Solo is one and a couple is two; friends and family are counted by age. */
+function parsePeople(body: Record<string, unknown>): Pick<Answers, 'who' | 'travellers' | 'adults' | 'children' | 'infants'> {
+  const who = body.who === undefined ? 'Couple' : oneOf(body.who, whos, 'Who is going');
+  if (who === 'Solo') return { who, travellers: 1, adults: 1, children: 0, infants: 0 };
+  if (who === 'Couple') return { who, travellers: 2, adults: 2, children: 0, infants: 0 };
+  const total = body.travellers === undefined ? 2 : int(body.travellers, 'Travellers', 1, 12);
+  const adults = body.adults === undefined ? total : int(body.adults, 'Adults', 1, 12);
+  const children = body.children === undefined ? 0 : int(body.children, 'Children', 0, 11);
+  const infants = body.infants === undefined ? 0 : int(body.infants, 'Infants', 0, 11);
+  const travellers = adults + children + infants;
+  if (travellers > 12) throw new BadRequestException('Plans are for up to 12 people');
+  return { who, travellers, adults, children, infants };
 }
 
 export function parseNights(value: unknown) {
@@ -69,21 +115,64 @@ export function parseNights(value: unknown) {
   return value.map((n) => int(n, 'Nights at a stop', 1, 30));
 }
 
+/** Places in order with their nights: an AI draft's route, or one edited in the app. */
+export function parseRoute(value: unknown) {
+  if (!Array.isArray(value) || value.length === 0 || value.length > 12) throw new BadRequestException('Add 1 to 12 places');
+  const stops = value.map((raw, i) => {
+    const row = obj(raw, `Place ${i + 1}`);
+    return {
+      id: row.id === undefined || row.id === null ? '' : text(row.id, 'Place', 64),
+      place: text(row.place, 'Place', 80, { required: true }),
+      nights: int(row.nights, 'Nights', 1, 30),
+    };
+  });
+  if (stops.reduce((sum, row) => sum + row.nights, 0) > maxTripDays - 1) throw new BadRequestException(`Trips can be up to ${maxTripDays} days`);
+  return stops;
+}
+
 export function parseCreatePlan(value: unknown) {
   const body = obj(value, 'Trip');
-  const attached = body.attachedStays;
-  if (attached !== undefined && (!Array.isArray(attached) || attached.some((n) => !Number.isInteger(n) || n < 0 || n > 11))) {
-    throw new BadRequestException('Attached stays must be stop positions');
-  }
+  if (body.items !== undefined && (!Array.isArray(body.items) || body.items.length > 250)) throw new BadRequestException('Items must be a list of up to 250');
   return {
     answers: parseAnswers(body.answers),
     mode: oneOf(body.mode, planModes, 'How to plan'),
     templateId: body.templateId === undefined || body.templateId === null ? null : text(body.templateId, 'Trip', 64, { required: true }),
-    nights: parseNights(body.nights),
-    flights:
-      body.flights === undefined ? undefined : oneOf(body.flights, ['attached', 'booked', 'to_book', 'skip'] as const, 'Flights'),
-    attachedStays: (attached as number[] | undefined) ?? [],
+    route: body.route === undefined || body.route === null ? undefined : parseRoute(body.route),
+    /** Flights, stays and drafted days to save with the plan. `key` lets the app find an item again to add its files. */
+    items: body.items === undefined ? undefined : (body.items as unknown[]).map((raw) => {
+            const item = parseNewItem(raw);
+            return { ...item, booking: item.booking ?? ('none' as const), key: text(obj(raw, 'Item').key, 'Key', 40) };
+          }),
   };
+}
+
+export function parseDraftRequest(value: unknown) {
+  const body = obj(value, 'Trip');
+  const days = body.previous === undefined || body.previous === null ? [] : (body.previous as unknown[]);
+  if (!Array.isArray(days) || days.length > maxTripDays) throw new BadRequestException('The current draft is not valid');
+  return {
+    answers: parseAnswers(body.answers),
+    nights: parseNights(body.nights),
+    /** What to change in the draft on screen, in the traveler's words. */
+    change: text(body.change, 'What to change', 500),
+    previous: days.map((raw) => {
+      const day = obj(raw, 'Day');
+      return { place: text(day.place, 'Place', 80), items: list(day.items, 'Day', 12, 200) };
+    }),
+  };
+}
+
+export function parseBookingRead(value: unknown) {
+  const body = obj(value, 'Booking');
+  const email = text(body.text, 'Email', 20_000);
+  if (!email && !body.dataUrl) throw new BadRequestException('Paste the confirmation email or add the file');
+  return { kind: oneOf(body.kind, ['flight', 'stay'] as const, 'Kind'), email, dataUrl: body.dataUrl };
+}
+
+export function parseStartDate(value: unknown) {
+  const start = date(obj(value, 'Dates').startDate, 'Start date', { required: true });
+  if (start < addDays(new Date().toISOString().slice(0, 10), -1)) throw new BadRequestException('The trip has to start today or later');
+  return start;
 }
 
 export function parseNewItem(value: unknown) {
@@ -97,8 +186,28 @@ export function parseNewItem(value: unknown) {
     pricePaise: body.price === undefined ? 0 : rupees(body.price, 'Price', 50_00_000),
     partner: text(body.partner, 'Partner', 80),
     source: body.source === undefined ? 'search' : oneOf(body.source, ['search', 'reel', 'partner', 'note', 'ai'] as const, 'Source'),
+    booking: body.booking === undefined ? undefined : oneOf(body.booking, ['none', 'to_book', 'attached'] as const, 'Booking'),
+    confirmation: text(body.confirmation, 'Confirmation', 120),
+    note: text(body.note, 'Note', 500),
+    details: parseDetails(body.details),
     ...parsePlace(body.place),
   };
+}
+
+function parseDetails(value: unknown): ItemDetails {
+  if (value === undefined || value === null) return {};
+  const body = obj(value, 'Details');
+  const url = httpUrl(body.url, 'Link');
+  const details: ItemDetails = {
+    ...(body.nights === undefined || body.nights === null ? {} : { nights: int(body.nights, 'Nights', 1, 30) }),
+    from: text(body.from, 'From', 40),
+    to: text(body.to, 'To', 40),
+    carrier: text(body.carrier, 'Airline', 60),
+    number: text(body.number, 'Flight number', 20),
+    arrive: text(body.arrive, 'Arrival time', 10),
+    url,
+  };
+  return Object.fromEntries(Object.entries(details).filter(([, item]) => item !== '')) as ItemDetails;
 }
 
 /** A Google place picked in the app; only the owner sees it, but keep links and ids well formed. */
@@ -135,6 +244,8 @@ export function parseItemPatch(value: unknown) {
     partner: body.partner === undefined ? undefined : text(body.partner, 'Partner', 80),
     confirmation: body.confirmation === undefined ? undefined : text(body.confirmation, 'Confirmation', 120),
     note: body.note === undefined ? undefined : text(body.note, 'Note', 500),
+    title: body.title === undefined ? undefined : text(body.title, 'Title', 160, { required: true }),
+    details: body.details === undefined ? undefined : parseDetails(body.details),
   };
 }
 

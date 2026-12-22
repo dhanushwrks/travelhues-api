@@ -8,7 +8,7 @@ const WINDOW_MS = 60_000;
 export class RateLimit {
   private readonly hits = new Map<string, { count: number; resetAt: number }>();
 
-  take(key: string, limit: number, now = Date.now()) {
+  take(key: string, limit: number, now = Date.now(), message = 'Too many map requests. Try again in a minute.') {
     const entry = this.hits.get(key);
     if (!entry || entry.resetAt <= now) {
       if (this.hits.size > 5_000) this.prune(now);
@@ -17,7 +17,7 @@ export class RateLimit {
     }
     if (entry.count >= limit) {
       throw new HttpException(
-        'Too many map requests. Try again in a minute.',
+        message,
         HttpStatus.TOO_MANY_REQUESTS,
       );
     }

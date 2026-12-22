@@ -1,15 +1,17 @@
 import { randomUUID } from 'node:crypto';
-import { destinationFor, spotsFor, type Destination } from './planner.catalog.js';
-import type { Answers, PlanCheck, PlanItem, PlanMode, PlanStop, TripPlan, TripTemplate } from './planner.types.js';
+import { areaNamed, movesBetween } from './planner.areas.js';
+import { destinationFor, spotsFor } from './planner.catalog.js';
+import type { Answers, DraftItem, ItemDetails, PlanCheck, PlanItem, PlanMode, PlanStop, TripPlan, TripTemplate } from './planner.types.js';
 
 /**
  * Pure planning rules, shared by the API and its tests:
- * - the trip length answer decides the nights,
- * - stays per stop decide where each night is,
+ * - the dates (or the number of days) decide the nights,
+ * - the nights at each stop decide where each day is,
  * - nights + 1 decide the days,
- * - every day carries its stay and place.
+ * - a flexible trip has numbered days without dates.
  */
 
+/** Length labels sent by apps from before December 2026, in nights. */
 export const lengths: Record<string, number> = {
   '3 to 4 days': 3,
   '5 to 7 days': 6,
@@ -70,6 +72,25 @@ export function dayLabel(date: string) {
   };
 }
 
+export function daysBetween(from: string, to: string) {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}
+
+export function monthOf(date: string) {
+  return `${monthNames[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
+}
+
+/** The places to visit with their nights, from the answers. */
+export function routeFor(answers: Answers, mode: PlanMode): { place: string; nights: number }[] {
+  const nights = answers.days - 1;
+  const destination = destinationFor(answers.destination);
+  const picked = answers.areas.map((name) => ({ place: name, nights: areaNamed(name)?.nights ?? 2 }));
+  // Planning it yourself without areas: leave the country as one place to fill in later.
+  const stops = picked.length ? picked : mode === 'self' ? [{ place: destination.name, nights }] : destination.stops.slice(0, nights).map(({ place, nights: n }) => ({ place, nights: n }));
+  const fitted = fitNights(stops.map((row) => row.nights), nights);
+  return stops.map((row, i) => ({ place: row.place, nights: fitted[i] }));
+}
+
 export type DayShape = {
   n: number;
   date: string;
@@ -82,7 +103,7 @@ export type DayShape = {
   last: boolean;
 };
 
-/** The days a set of stops makes: one per night, plus the day you fly home. */
+/** The days a set of stops makes: one per night, plus the day you leave. An empty start date gives "Day 1", "Day 2"… */
 export function daysFromStops(stops: Pick<PlanStop, 'place' | 'nights' | 'stayName'>[], startDate: string): DayShape[] {
   const stopOfNight: number[] = [];
   stops.forEach((item, k) => {
@@ -92,11 +113,11 @@ export function daysFromStops(stops: Pick<PlanStop, 'place' | 'nights' | 'stayNa
   return Array.from({ length: total + 1 }, (_, i) => {
     const last = i === total;
     const k = last ? stopOfNight[Math.max(0, total - 1)] ?? 0 : stopOfNight[i];
-    const date = addDays(startDate, i);
+    const date = startDate ? addDays(startDate, i) : '';
     return {
       n: i + 1,
       date,
-      ...dayLabel(date),
+      ...(date ? dayLabel(date) : { dow: 'Day', num: String(i + 1), label: `Day ${i + 1}` }),
       place: stops[k]?.place ?? '',
       stay: last ? 'None, flying home' : stops[k]?.stayName ?? '',
       stopIndex: k,
@@ -105,18 +126,20 @@ export function daysFromStops(stops: Pick<PlanStop, 'place' | 'nights' | 'stayNa
   });
 }
 
-export type FlightChoice = 'attached' | 'booked' | 'to_book' | 'skip';
+/** An item to save with a new plan. */
+export type SeedItem = Pick<PlanItem, 'day' | 'time' | 'kind' | 'title' | 'sub' | 'pricePaise' | 'booking'> &
+  Partial<Pick<PlanItem, 'partner' | 'confirmation' | 'note' | 'source' | 'ref'>> &
+  Partial<PlaceFields> & { details?: ItemDetails; key?: string };
 
 export type BuildInput = {
   ownerId: string;
   answers: Answers;
   mode: PlanMode;
   template?: TripTemplate | null;
-  /** Nights per stop, when the traveler changed them in self planning. */
-  nights?: number[];
-  flights?: FlightChoice;
-  /** Stop positions whose stay the traveler already booked themself. */
-  attachedStays?: number[];
+  /** Places and nights, when a draft or the traveler already set them. */
+  route?: { place: string; nights: number }[];
+  /** Flights, stays and drafted days. Leave out in `ai` mode to use the built-in draft. */
+  items?: SeedItem[];
   homeAirport?: string;
   now?: string;
 };
@@ -124,195 +147,185 @@ export type BuildInput = {
 export type PlaceFields = Pick<PlanItem, 'placeId' | 'lat' | 'lng' | 'address' | 'mapsUrl' | 'photoName'>;
 export const noPlace: PlaceFields = { placeId: '', lat: null, lng: null, address: '', mapsUrl: '', photoName: '' };
 
-export type BuiltPlan = { plan: TripPlan; stops: PlanStop[]; items: PlanItem[]; checks: PlanCheck[] };
+export type BuiltPlan = { plan: TripPlan; stops: PlanStop[]; items: PlanItem[]; checks: PlanCheck[]; keys: Record<string, string> };
 
-function presetStops(destination: Destination, template?: TripTemplate | null) {
-  if (template && template.stops.length > 0) {
-    return template.stops.map((item) => ({ place: item.place, nights: item.nights, stay: item.stayName, nightly: Math.round(item.nightlyPaise / 100) }));
-  }
-  return destination.stops;
+export function peopleText(answers: Pick<Answers, 'travellers'>) {
+  return `${answers.travellers} ${answers.travellers > 1 ? 'travellers' : 'traveller'}`;
 }
 
+/**
+ * A plan holds only what the traveler or the draft put in it: planning it
+ * yourself starts with empty days. Creator trips bring their own stays and days.
+ */
 export function buildPlan(input: BuildInput): BuiltPlan {
   const now = input.now ?? new Date().toISOString();
-  const { answers, mode } = input;
+  const { answers, mode, template } = input;
   const destination = destinationFor(answers.destination);
-  const preset = presetStops(destination, input.template);
-  const target = lengths[answers.lengthLabel] ?? 6;
-  const nights =
-    input.nights && input.nights.length === preset.length
-      ? input.nights.map((n) => Math.max(1, Math.min(30, Math.round(n))))
-      : input.template && input.template.stops.length > 0
-        ? preset.map((item) => item.nights)
-        : fitNights(preset.map((item) => item.nights), target);
-  const startDate = answers.startDate || startFromMonth(answers.month);
-  const home = input.homeAirport || 'BLR';
-  const travellers = answers.travellers;
-  const people = `${travellers} ${travellers > 1 ? 'travellers' : 'traveller'}`;
   const planId = randomUUID();
-  const name = input.template?.country || destination.name;
+  const name = template?.country || destination.name;
+  const fromTemplate = template && template.stops.length > 0 ? template.stops : null;
+  const route = fromTemplate ?? input.route ?? (template ? systemRoute(template) : routeFor(answers, mode));
 
   const plan: TripPlan = {
     id: planId,
     ownerId: input.ownerId,
     title: `${name} trip`,
     destination: name,
-    cover: input.template?.cover || destination.cover,
+    cover: template?.cover || destination.cover,
     month: answers.month,
-    startDate,
+    dateMode: answers.dateMode,
+    startDate: answers.startDate || startFromMonth(answers.month),
     lengthLabel: answers.lengthLabel,
     who: answers.who,
-    travellers,
+    travellers: answers.travellers,
+    adults: answers.adults,
+    children: answers.children,
+    infants: answers.infants,
     budget: answers.budget,
     pace: answers.pace,
     interests: answers.interests,
+    brief: answers.brief,
     mode,
-    templateId: input.template?.id ?? null,
-    homeAirport: home,
+    templateId: template?.id ?? null,
+    homeAirport: input.homeAirport || 'BLR',
     storySlug: null,
     createdAt: now,
     updatedAt: now,
   };
 
-  const stops: PlanStop[] = preset.map((item, position) => ({
+  const stops: PlanStop[] = route.map((item, position) => ({
     id: randomUUID(),
     planId,
     position,
     place: item.place,
-    nights: nights[position],
-    stayName: item.stay,
-    nightlyPaise: item.nightly * 100,
+    nights: item.nights,
+    stayName: fromTemplate?.[position].stayName ?? '',
+    nightlyPaise: fromTemplate?.[position].nightlyPaise ?? 0,
   }));
 
-  const days = daysFromStops(stops, startDate);
+  const days = daysFromStops(stops, answers.dateMode === 'specific' ? plan.startDate : '');
   const items: PlanItem[] = [];
-  const add = (
-    day: number,
-    item: Omit<PlanItem, 'id' | 'planId' | 'day' | 'position' | 'createdAt' | 'partner' | 'confirmation' | keyof PlaceFields | 'note'> &
-      Partial<Pick<PlanItem, 'partner'>>,
-  ) => {
-    const position = items.filter((row) => row.day === day).length;
-    items.push({ id: randomUUID(), planId, day, position, createdAt: now, partner: '', confirmation: '', note: '', ...noPlace, ...item });
+  const keys: Record<string, string> = {};
+  const add = ({ key, ...item }: SeedItem) => {
+    const id = randomUUID();
+    if (key) keys[key] = id;
+    const position = items.filter((row) => row.day === item.day).length;
+    items.push({ partner: '', confirmation: '', note: '', ref: '', source: 'plan', details: {}, ...noPlace, ...item, id, planId, position, createdAt: now });
   };
-  const flightState = input.flights ?? 'to_book';
-  const attached = new Set(input.attachedStays ?? []);
 
-  for (const day of days) {
-    const first = day.n === 1;
-    if (first && flightState !== 'skip') {
-      add(day.n, {
-        time: '07:00',
-        kind: 'Flight',
-        title: `Flight to ${stops[0]?.place ?? name}`,
-        sub: `${home} to ${destination.airports[0]} · ${people}`,
-        pricePaise: 14200 * 100 * travellers,
-        booking: flightState,
-        source: 'plan',
-        ref: 'flight-out',
-      });
-    }
-    const previous = days[day.n - 2];
-    if (!day.last && (first || previous.stopIndex !== day.stopIndex)) {
-      if (!first) {
-        add(day.n, {
-          time: '09:00',
-          kind: 'Commute',
-          title: `${previous.place} to ${day.place}`,
-          sub: 'Train, bus or ferry',
-          pricePaise: 1800 * 100 * travellers,
+  if (template) {
+    for (const day of days) {
+      const st = stops[day.stopIndex];
+      const first = day.n === 1 || days[day.n - 2].stopIndex !== day.stopIndex;
+      if (st.stayName && first && !day.last) {
+        add({
+          day: day.n,
+          time: '14:00',
+          kind: 'Stay',
+          title: `${st.stayName}, ${st.nights} ${st.nights > 1 ? 'nights' : 'night'}`,
+          sub: 'Check-in from 2 PM',
+          pricePaise: st.nightlyPaise * st.nights,
           booking: 'to_book',
-          source: 'plan',
-          ref: `move-${day.stopIndex}`,
+          ref: `stay-${st.position}`,
         });
       }
-      const st = stops[day.stopIndex];
-      add(day.n, {
-        time: '14:00',
-        kind: 'Stay',
-        title: `${st.stayName}, ${st.nights} ${st.nights > 1 ? 'nights' : 'night'}`,
-        sub: 'Check-in from 2 PM',
-        pricePaise: st.nightlyPaise * st.nights,
-        booking: attached.has(st.position) ? 'attached' : 'to_book',
-        source: 'plan',
-        ref: `stay-${st.position}`,
-      });
-    }
-    const templateDay = input.template?.dayPlan[day.n - 1];
-    if (mode === 'creator' && templateDay) {
-      for (const item of templateDay.items) {
-        add(day.n, {
+      const outline = template.dayPlan[day.n - 1];
+      if (!outline) continue;
+      for (const item of outline.items) {
+        add({
+          day: day.n,
           time: '',
-          kind: item.kind === 'Place' ? 'Sight' : item.kind === 'Tip' || item.kind === 'Reel' || item.kind === 'Buy' ? 'Note' : (item.kind as PlanItem['kind']),
+          kind: item.kind === 'Place' ? 'Sight' : item.kind === 'Food' || item.kind === 'Activity' ? item.kind : 'Note',
           title: item.name,
           sub: item.sub,
           pricePaise: 0,
           booking: 'none',
           source: 'template',
-          ref: '',
         });
       }
-      if (templateDay.items.length === 0 && templateDay.title) {
-        add(day.n, { time: '', kind: 'Note', title: templateDay.title, sub: templateDay.sub, pricePaise: 0, booking: 'none', source: 'template', ref: '' });
+      if (outline.items.length === 0 && outline.title) {
+        add({ day: day.n, time: '', kind: 'Note', title: outline.title, sub: outline.sub, pricePaise: 0, booking: 'none', source: 'template' });
       }
-    } else if (mode !== 'self' && !day.last) {
-      const [a, b] = daySpots(day.place, day.n);
-      if (!first) add(day.n, { time: '10:00', kind: a.kind, title: a.name, sub: a.sub, pricePaise: 0, booking: 'none', source: 'ai', ref: '' });
-      add(day.n, { time: '18:00', kind: b.kind, title: b.name, sub: b.sub, pricePaise: 0, booking: 'none', source: 'ai', ref: '' });
     }
-    if (day.last && flightState !== 'skip') {
-      add(day.n, {
-        time: '16:00',
-        kind: 'Flight',
-        title: 'Flight home',
-        sub: `${destination.airports[1]} to ${home} · ${people}`,
-        pricePaise: 15100 * 100 * travellers,
-        booking: flightState,
-        source: 'plan',
-        ref: 'flight-home',
-      });
+  } else if (input.items) {
+    // Bookings lead the day unless a time says otherwise.
+    const order = (row: SeedItem) => row.time || (row.kind === 'Flight' ? '00:00' : row.kind === 'Note' ? '99' : '12:00');
+    for (const item of input.items.slice().sort((a, b) => a.day - b.day || order(a).localeCompare(order(b)))) add(item);
+  } else if (mode === 'ai') {
+    for (const day of builtInDays(stops, days, name)) {
+      for (const item of day.items) add({ ...item, day: day.n, pricePaise: 0, booking: 'none', source: 'ai' });
     }
   }
 
   // The before-you-go list is built from entry-rules.ts when the plan is read.
-  const checks: PlanCheck[] = [];
-
-  return { plan, stops, items, checks };
+  return { plan, stops, items, checks: [], keys };
 }
 
-/** The day's main plan and its evening. The preview and the saved plan both use this, so they always match. */
-function daySpots(place: string, day: number) {
-  const spots = spotsFor(place);
-  return [spots[(day * 2) % spots.length], spots[(day * 2 + 1) % spots.length]] as const;
+/** TravelHues starter trips list days and places but no nights: spread the nights over the places. */
+function systemRoute(template: TripTemplate) {
+  const places = template.places.length ? template.places : [template.country];
+  const nights = fitNights(places.map(() => 1), Math.max(places.length, template.dayPlan.length - 1));
+  return places.map((place, i) => ({ place, nights: nights[i] }));
 }
 
-/** The AI draft preview: one line per day, before anything is saved. */
-export function draftPreview(answers: Answers, nightsOverride?: number[]) {
+/** The built-in day plan: used when the AI planner is not available. */
+function builtInDays(stops: Pick<PlanStop, 'place'>[], days: DayShape[], country: string) {
+  return days.map((day) => {
+    const items: DraftItem[] = [];
+    const previous = days[day.n - 2];
+    if (!day.last) {
+      if (previous && previous.stopIndex !== day.stopIndex) {
+        const [way] = movesBetween(stops[previous.stopIndex].place, day.place, country);
+        items.push({ time: '09:00', kind: way.kind, title: way.title, sub: way.sub });
+      }
+      const spots = spotsFor(day.place);
+      const nth = days.filter((row) => row.place === day.place && row.n < day.n).length;
+      // Two new places a day; once the list runs out the day is left free.
+      const [a, b] = spots.slice(nth * 2, nth * 2 + 2);
+      if (a && day.n > 1) items.push({ time: '11:00', kind: a.kind, title: a.name, sub: a.sub });
+      const evening = day.n > 1 ? b : a;
+      if (evening) items.push({ time: '18:00', kind: evening.kind, title: evening.name, sub: evening.sub });
+      if (!a) items.push({ time: '', kind: 'Note', title: `Free day in ${day.place}`, sub: 'Rest, or ask for ideas for this day' });
+    }
+    return { ...day, items };
+  });
+}
+
+export type DraftDay = DayShape & { items: DraftItem[] };
+
+/** The draft the app shows, from the AI's days or from the built-in ones. Nothing is saved. */
+export function draftView(answers: Answers, route: { place: string; nights: number }[], source: 'ai' | 'builtin', summary: string, planned?: DraftItem[][]) {
   const destination = destinationFor(answers.destination);
-  const nights =
-    nightsOverride && nightsOverride.length === destination.stops.length
-      ? nightsOverride
-      : fitNights(destination.stops.map((item) => item.nights), lengths[answers.lengthLabel] ?? 6);
-  const stops = destination.stops.map((item, k) => ({ place: item.place, nights: nights[k], stayName: item.stay }));
-  const startDate = answers.startDate || startFromMonth(answers.month);
-  const days = daysFromStops(stops, startDate);
-  const total = nights.reduce((a, b) => a + b, 0);
-  const people = `${answers.travellers} ${answers.travellers > 1 ? 'travellers' : 'traveller'}`;
-  const interests = answers.interests.length ? answers.interests.join(', ').toLowerCase() : 'of everything';
+  const stops = route.map((row) => ({ ...row, stayName: '' }));
+  const shapes = daysFromStops(stops, answers.dateMode === 'specific' ? answers.startDate : '');
+  const days: DraftDay[] = planned ? shapes.map((day, i) => ({ ...day, items: planned[i] ?? [] })) : builtInDays(stops, shapes, destination.name);
+  const total = shapes.length;
   return {
-    headline: `${total} nights in ${destination.name}, ${destination.stops.map((item) => item.place).join(', ')}`,
-    summary: `For ${answers.who.toLowerCase()} travel, ${people}, with more ${interests}. ${answers.pace} pace and ${answers.budget.toLowerCase()} stays. Stops follow the easiest route, with one main plan a day and time to wander.`,
-    nights,
-    stops: stops.map((item, k) => ({ ...item, nightly: destination.stops[k].nightly })),
-    airports: destination.airports,
+    source,
+    headline: `${total} days in ${destination.name}`,
+    summary,
     cover: destination.cover,
-    days: days.map((day, i) => {
-      const [a, b] = daySpots(day.place, day.n);
-      const what = day.last
-        ? `Fly home from ${destination.airports[1]}`
-        : i === 0
-          ? `Land, check in, then ${b.name}`
-          : `${a.name}, then ${b.name}`;
-      return { n: day.n, dow: day.dow, num: day.num, label: day.label, place: day.place, what, stay: day.last ? 'Flight home' : `Stay: ${day.stay}` };
-    }),
+    airports: destination.airports,
+    nights: route.map((row) => row.nights),
+    stops: route,
+    days: days.map((day) => ({
+      n: day.n,
+      date: day.date,
+      dow: day.dow,
+      num: day.num,
+      label: day.label,
+      place: day.place,
+      last: day.last,
+      what: day.items.map((row) => row.title).join(', then ') || (day.last ? 'Pack and head home' : 'Free day'),
+      stay: '',
+      items: day.items,
+    })),
   };
+}
+
+export function builtInDraft(answers: Answers, nights?: number[]) {
+  const base = routeFor(answers, 'ai');
+  const route = nights && nights.length === base.length ? base.map((row, i) => ({ ...row, nights: nights[i] })) : base;
+  const interests = answers.interests.length ? ` with more ${answers.interests.join(', ').toLowerCase()}` : '';
+  return draftView(answers, route, 'builtin', `A simple start for ${peopleText(answers)}${interests}. Two places a day, in route order, with time to wander.`);
 }

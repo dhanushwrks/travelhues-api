@@ -1,10 +1,16 @@
-import { Body, Controller, Delete, Get, Header, Param, Patch, Post, Put, Query, Req, Res, StreamableFile, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, Patch, Post, Put, Query, Req, Res, StreamableFile, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
+import { clientAddress } from '../maps/rate-limit.js';
 import { CreatorGuard } from './creator.guard.js';
 import { PlannerService } from './planner.service.js';
 import { StudioService } from './studio.service.js';
+
+/** Who to count requests for: the person, or the address for guests. */
+function caller(request: MaybeAuthedRequest) {
+  return request.user?.id ?? clientAddress(request);
+}
 
 /** Traveler planner and public creator trip routes. */
 @Controller()
@@ -38,9 +44,74 @@ export class PlannerController {
     return this.planner.unlock(request.user, id);
   }
 
+  /** Parts of a country to choose from. Guests answer the questions too, so these routes need no sign-in. */
+  @Get('planner/areas')
+  @UseGuards(OptionalUserGuard)
+  areas(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '') {
+    return this.planner.areas(destination, caller(request));
+  }
+
+  /** The AI itinerary, or a change to it (`change` + `previous`). Falls back to the built-in draft. */
   @Post('planner/drafts')
-  draft(@Body() body: unknown) {
-    return this.planner.draft(body);
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  draft(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.draft(body, caller(request));
+  }
+
+  /** Sample fares until Skyscanner is connected, with a link to its own search. */
+  @Post('planner/flight-options')
+  @HttpCode(200)
+  flightOptions(@Body() body: unknown) {
+    return this.planner.flightOptions(body);
+  }
+
+  /** Sample stays until Booking.com is connected, with links to its own search. */
+  @Post('planner/stay-options')
+  @HttpCode(200)
+  stayOptions(@Body() body: unknown) {
+    return this.planner.stayOptions(body);
+  }
+
+  @Get('planner/search')
+  @UseGuards(OptionalUserGuard)
+  search(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '', @Query('place') place = '', @Query('q') q = '') {
+    return this.planner.searchAround(destination, place, q, caller(request));
+  }
+
+  /** Reads a pasted confirmation email or a ticket file into booking fields. */
+  @Post('planner/read-booking')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  readBooking(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.planner.readBooking(request.user, body);
+  }
+
+  @Post('plans/:id/days/:day/ideas')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  ideas(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string, @Body() body: unknown) {
+    return this.planner.dayIdeas(request.user, id, Number(day), body);
+  }
+
+  @Get('plans/:id/days/:day/commutes')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  commutes(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string) {
+    return this.planner.commutes(request.user, id, Number(day));
+  }
+
+  @Put('plans/:id/route')
+  @UseGuards(UserGuard)
+  route(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.setRoute(request.user, id, body);
+  }
+
+  /** Fixes the dates of a flexible trip. */
+  @Put('plans/:id/dates')
+  @UseGuards(UserGuard)
+  dates(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.setDates(request.user, id, body);
   }
 
   @Get('planner/places')

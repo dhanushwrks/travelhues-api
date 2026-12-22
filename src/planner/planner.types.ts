@@ -13,7 +13,8 @@ export const planModes = ['creator', 'ai', 'self'] as const;
 export type PlanMode = (typeof planModes)[number];
 
 export const whos = ['Solo', 'Couple', 'Friends', 'Family'] as const;
-export const budgets = ['Budget', 'Comfort', 'Splurge'] as const;
+export const budgets = ['Budget', 'Comfort', 'Luxury'] as const;
+export const dateModes = ['specific', 'flexible'] as const;
 export const paces = ['Relaxed', 'Balanced', 'Packed'] as const;
 export const moods = ['', 'Beaches', 'Food', 'Culture', 'Mountains', 'Nature'] as const;
 export const productCategories = ['Gear', 'Toiletries', 'Snacks', 'SIM and data', 'Clothing'] as const;
@@ -88,13 +89,24 @@ export type TripPlan = {
   destination: string;
   cover: string;
   month: string;
+  /**
+   * `flexible`: the traveler only knows the month. `startDate` is then a
+   * placeholder inside that month (for sorting) and is never shown.
+   */
+  dateMode: (typeof dateModes)[number];
   startDate: string;
   lengthLabel: string;
   who: (typeof whos)[number];
+  /** Everyone: adults + children + infants. */
   travellers: number;
+  adults: number;
+  children: number;
+  infants: number;
   budget: (typeof budgets)[number];
   pace: (typeof paces)[number];
   interests: string[];
+  /** What the traveler told the planner in their own words. */
+  brief: string;
   mode: PlanMode;
   templateId: string | null;
   homeAirport: string;
@@ -137,7 +149,22 @@ export type PlanItem = {
   photoName: string;
   /** The traveler's own booking notes (seat, room, pickup time). */
   note: string;
+  details: ItemDetails;
   createdAt: string;
+};
+
+/** Extra facts about a flight or stay. All optional. */
+export type ItemDetails = {
+  /** Stays: nights from the item's day. */
+  nights?: number;
+  /** Flights: airport or city codes, carrier and landing time. */
+  from?: string;
+  to?: string;
+  carrier?: string;
+  number?: string;
+  arrive?: string;
+  /** Where to book or look it up. */
+  url?: string;
 };
 
 /** A ticket, voucher or confirmation attached to a plan item. Stored under TRIP_FILES_DIR/plans. */
@@ -250,18 +277,30 @@ export type PlannerData = {
 
 export type PlannerKind = keyof PlannerData;
 
-/** The five questions, as the app sends them. */
+/** The questions, as the app sends them; dates and people are resolved by `parseAnswers`. */
 export type Answers = {
   destination: string;
+  /** Parts of the country, in the order the traveler picked them. Empty: not sure yet. */
+  areas: string[];
+  dateMode: (typeof dateModes)[number];
   month: string;
   startDate: string;
+  /** Days including the first and last. */
+  days: number;
   lengthLabel: string;
   who: (typeof whos)[number];
   travellers: number;
+  adults: number;
+  children: number;
+  infants: number;
   budget: (typeof budgets)[number];
   pace: (typeof paces)[number];
   interests: string[];
+  brief: string;
 };
+
+/** One planned thing in a draft, before it is saved. */
+export type DraftItem = { time: string; kind: ItemKind; title: string; sub: string };
 
 export function rupeesOf(paise: number) {
   return Math.round(paise) / 100;
