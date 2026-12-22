@@ -159,7 +159,8 @@ describe('the admin desk over HTTP', () => {
     expect(rules.find((row: any) => row.country === 'Thailand')).toMatchObject({ written: true });
     expect(rules.find((row: any) => row.country === 'Japan')).toMatchObject({ written: false, checkedOn: null, due: true });
     expect(rules.some((row: any) => row.country === 'Kerala')).toBe(false);
-    expect((await call('admin', 'GET', '/admin/desk')).body).toMatchObject({ travellers: 1, creators: 1, suspended: 0, takenDown: 0, owed: 0 });
+    expect((await call('admin', 'GET', '/admin/desk')).body).toMatchObject({ travellers: 1, creators: 1, suspended: 0, takenDown: 0, owed: 0, waiting: 0 });
+    expect((await call('admin', 'GET', '/admin/desk')).body.plans.daily).toHaveLength(30);
     const history = (await call('admin', 'GET', '/admin/desk/history')).body.map((row: any) => row.text);
     expect(history[0]).toBe('Turned AI back on');
     expect(history).toContain('Suspended @nila: Copied photos');

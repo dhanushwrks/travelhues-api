@@ -37,13 +37,19 @@ export class DeskService {
     const made = (days: number) => plans.filter((row) => Date.parse(row.createdAt) >= since(days));
     const places = new Map<string, number>();
     for (const row of made(30)) places.set(row.destination, (places.get(row.destination) ?? 0) + 1);
+    // Days as people in India see them.
+    const dayOf = (at: number) => new Date(at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const perDay = new Map<string, number>();
+    for (const row of plans) perDay.set(dayOf(Date.parse(row.createdAt)), (perDay.get(dayOf(Date.parse(row.createdAt))) ?? 0) + 1);
+    const daily = Array.from({ length: 30 }, (_, i) => dayOf(Date.now() - (29 - i) * dayMs)).map((day) => ({ day, count: perDay.get(day) ?? 0 }));
     const rules = this.entryRules();
     const ai = await this.allowance.today();
     return {
       travellers: profiles.filter((row) => row.role === 'traveler').length,
       creators: profiles.filter((row) => row.role === 'tcc').length,
       suspended: Object.keys(this.controls.all.suspended).length,
-      plans: { total: plans.length, week: made(7).length, month: made(30).length, shared: new Set(this.planner.all('members').map((row) => row.planId)).size },
+      plans: { total: plans.length, week: made(7).length, month: made(30).length, shared: new Set(this.planner.all('members').map((row) => row.planId)).size, daily },
+      waiting: this.store.getWaitlist().filter((row) => row.status === 'pending').length,
       topPlaces: [...places].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, count]) => ({ name, count })),
       creatorTrips: this.planner.filter('templates', (row) => !!row.creatorId && row.status === 'live').length,
       takenDown: contentKinds.reduce((sum, kind) => sum + Object.keys(this.controls.all.takenDown[kind]).length, 0),

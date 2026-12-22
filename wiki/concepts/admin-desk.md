@@ -4,7 +4,7 @@
 
 | Route | What |
 |-------|------|
-| `GET /admin/desk` | Numbers, and what needs an admin |
+| `GET /admin/desk` | Numbers, trips for each of the last 30 days (Indian days), creators waiting, and what needs an admin |
 | `GET /admin/desk/people?q=&show=` | Accounts (`creators`, `travellers`, `suspended`), at most 100, emails partly hidden |
 | `POST /admin/desk/people/:id/suspend` `{reason}`, `/restore` | See below |
 | `GET /admin/desk/content` | Creators' trips, group trips and promo items |

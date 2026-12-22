@@ -4,26 +4,17 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { timingSafeEqual } from 'node:crypto';
 import type { Request } from 'express';
+import { same, sessionOk } from './admin-session.js';
 
-function tokensMatch(provided: string, expected: string) {
-  const left = Buffer.from(provided);
-  const right = Buffer.from(expected);
-  if (left.length !== right.length) return false;
-  return timingSafeEqual(left, right);
-}
-
+/** Someone signed in with the admin password, or a script with `ADMIN_TOKEN`. */
 @Injectable()
 export class AdminGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
-    const expected = process.env.ADMIN_TOKEN ?? '';
-    const request = context.switchToHttp().getRequest<Request>();
-    const header = request.header('authorization') ?? '';
+    const key = process.env.ADMIN_TOKEN ?? '';
+    const header = context.switchToHttp().getRequest<Request>().header('authorization') ?? '';
     const provided = header.startsWith('Bearer ') ? header.slice(7) : '';
-    if (!expected || !provided || !tokensMatch(provided, expected)) {
-      throw new UnauthorizedException('Admin token was rejected');
-    }
-    return true;
+    if (provided && ((key && same(provided, key)) || sessionOk(provided))) return true;
+    throw new UnauthorizedException('Sign in to the admin site again');
   }
 }
