@@ -123,6 +123,23 @@ describe('planning together, the assistant and bookings', () => {
     expect(titles(longer.body, krabi + 1)).toEqual(['Railay']);
   });
 
+  it('counts what is on the trip but not booked as still to sort', async () => {
+    const plan = await newPlan('dev', { items: [{ day: 1, kind: 'Stay', title: 'Riverside hotel', booking: 'to_book', details: { nights: 2 } }, { day: 3, kind: 'Commute', title: 'Bangkok to Krabi', booking: 'to_book' }, { day: 2, kind: 'Sight', title: 'Wat Pho' }] });
+    const offline = (await call('dev', 'POST', `/plans/${plan.id}/ask`, { message: 'What is still to book?' })).body.answer;
+    expect(offline).toContain('flight to Bangkok');
+    expect(offline).toContain('book Riverside hotel on day 1');
+    expect(offline).toContain('book Bangkok to Krabi on day 3');
+    expect(offline).not.toContain('Wat Pho');
+
+    let told: AskTrip | undefined;
+    vi.spyOn(ai, 'configured').mockReturnValue(true);
+    vi.spyOn(ai, 'ask').mockImplementation(async (trip) => ((told = trip), { answer: 'ok', changes: [] }));
+    await call('dev', 'POST', `/plans/${plan.id}/ask`, { message: 'What is still to book?' });
+    expect(told!.open).toContain('book Riverside hotel on day 1');
+    expect(told!.days[0].items.join()).toContain('Riverside hotel (not booked yet)');
+    expect(told!.days[1].items.join()).not.toContain('not booked');
+  });
+
   it('asks the assistant, applies what was ticked, and undoes it', async () => {
     const plan = await newPlan('dev', { items: [{ day: 1, kind: 'Stay', title: 'Riverside', booking: 'attached', confirmation: 'SECRET1', details: { nights: 2 } }, { day: 2, kind: 'Sight', title: 'Wat Pho', time: '09:00' }, { day: 2, kind: 'Food', title: 'Jay Fai', time: '19:00' }] });
     const offline = await call('dev', 'POST', `/plans/${plan.id}/ask`, { message: 'What is left?' });

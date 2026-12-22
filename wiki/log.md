@@ -61,3 +61,7 @@ Plans whose items had no Google place showed a drawn map in the app. Stops now r
 ## [2026-12-22] feature | One trip for bookings, partners and the assistant
 
 Plans can be shared by invite link or code with editors and viewers, with a public page that leaves out bookings. New trip assistant proposes changes the traveler ticks and can undo; the booking reader takes several bookings from one message and files each on its day; a sentence fills the start screen. Migration `20261224120000_plan_sharing.sql` (applied to the travelhues Supabase project on 2026-12-22 via MCP, as `plan_sharing`). Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-22] fix | Assistant counts items waiting to be booked
+
+Asked "What is still to book?", the assistant named only missing flights, because items marked `to_book` were not in what it was told. They are now, with or without the AI. No schema or route change. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
