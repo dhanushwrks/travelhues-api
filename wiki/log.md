@@ -101,3 +101,7 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 ## [2026-12-22] feature | Trip costs, visa-free countries and packing lists
 
 `GET /planner/destinations` carries a rough cost at three comfort levels and, for Indian passports, a visa-free card with official sources. Eight more countries with areas, routes and entry rules. A packing list for each person on a trip under `/plans/:id/packing`, with migration `20261228120000_packing_lists.sql`, to apply before deploying. A visa line with nothing to get is done on its own. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/entry-rules.md](concepts/entry-rules.md). Not deployed.
+
+## [2026-12-22] feature | Admin desk
+
+`/admin/desk`: accounts, creator content, trip costs, visa rule dates, AI limits, payouts owed and a history: [concepts/admin-desk.md](concepts/admin-desk.md). Migration `20261230120000_admin_controls.sql`, to apply before deploying. Not deployed.

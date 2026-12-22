@@ -2,6 +2,8 @@ import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { ControlsService } from '../controls/controls.service.js';
+import type { AiLimits } from '../controls/controls.types.js';
 
 /**
  * `ask`: what someone asked the AI to do. `guide`: a place guide written when a
@@ -34,9 +36,43 @@ export class AiAllowance {
   private loaded: Promise<void> | null = null;
   private saving: Promise<void> = Promise.resolve();
 
+  constructor(private readonly controls: ControlsService) {}
+
+  /** Set on the admin desk, or else in the server's settings. */
+  limits(): AiLimits {
+    return (
+      this.controls.all.ai ?? {
+        memberAsks: fromEnv('AI_DAILY_LIMIT', 40),
+        guestAsks: fromEnv('AI_GUEST_DAILY_LIMIT', 15),
+        memberGuides: fromEnv('AI_DAILY_GUIDES', 60),
+        guestGuides: fromEnv('AI_GUEST_DAILY_GUIDES', 20),
+        paused: false,
+      }
+    );
+  }
+
+  /** Today's use for the admin desk. Guests are only ever a number. */
+  async today() {
+    await this.ready();
+    const rows = Object.entries(this.counts);
+    const sum = (use: AiUse) => rows.reduce((total, [, row]) => total + (row[use] ?? 0), 0);
+    const members = rows.filter(([key, row]) => isMember(key) && (row.ask ?? 0) > 0);
+    return {
+      asks: sum('ask'),
+      guides: sum('guide'),
+      people: members.length,
+      guests: rows.filter(([key, row]) => !isMember(key) && (row.ask ?? 0) > 0).length,
+      top: members
+        .map(([id, row]) => ({ id, asks: row.ask ?? 0 }))
+        .sort((a, b) => b.asks - a.asks)
+        .slice(0, 10),
+    };
+  }
+
   limitFor(who: string, use: AiUse = 'ask') {
-    if (use === 'guide') return isMember(who) ? fromEnv('AI_DAILY_GUIDES', 60) : fromEnv('AI_GUEST_DAILY_GUIDES', 20);
-    return isMember(who) ? fromEnv('AI_DAILY_LIMIT', 40) : fromEnv('AI_GUEST_DAILY_LIMIT', 15);
+    const limits = this.limits();
+    if (use === 'guide') return isMember(who) ? limits.memberGuides : limits.guestGuides;
+    return isMember(who) ? limits.memberAsks : limits.guestAsks;
   }
 
   async view(who: string) {
@@ -54,6 +90,8 @@ export class AiAllowance {
   }
 
   private assertLeft(who: string, use: AiUse) {
+    // The same answer as a used-up day, which every screen already knows how to show.
+    if (this.limits().paused) throw new HttpException('AI help is taking a break. Everything else still works.', HttpStatus.TOO_MANY_REQUESTS);
     const limit = this.limitFor(who, use);
     if ((this.counts[this.keyOf(who)]?.[use] ?? 0) < limit) return;
     const message = isMember(who)
