@@ -673,6 +673,17 @@ describe('trip planner over HTTP', () => {
     for (const plan of [there, thai, long]) await call('dev', 'DELETE', `/plans/${plan.id}`);
   });
 
+  it('counts the days to go by the date in India', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-10T19:00:00Z') });
+    try {
+      const plan = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination: 'Japan', dateMode: 'specific', startDate: '2027-01-12', endDate: '2027-01-15', who: 'Solo', budget: 'Comfort' }, items: [] })).body;
+      expect(plan.daysToGo).toBe(1);
+      await call('dev', 'DELETE', `/plans/${plan.id}`);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps a packing list for each person', async () => {
     const make = async (destination: string) => (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination, dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-12', who: 'Couple', budget: 'Comfort' }, items: [] })).body;
     const plan = await make('Thailand');

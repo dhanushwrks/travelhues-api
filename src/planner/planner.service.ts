@@ -22,7 +22,7 @@ import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraf
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi } from './trip-ai.js';
-import { AiAllowance } from './ai-allowance.js';
+import { AiAllowance, today as indiaToday } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
 import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
 import { ViatorDeals } from '../partners/viator.js';
@@ -662,7 +662,8 @@ export class PlannerService {
     const open = this.todo(items, this.daysOf(plan, stops)).filter((row) => row.kind !== 'Move').length;
     const nights = stops.reduce((a, b) => a + b.nights, 0);
     const end = addDays(plan.startDate, nights);
-    const today = new Date().toISOString().slice(0, 10);
+    // The day it is in India: in UTC a trip would read a day further off until 5:30 in the morning.
+    const today = indiaToday();
     const flexible = plan.dateMode === 'flexible';
     const daysToGo = Math.round((Date.parse(`${plan.startDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
     return {
