@@ -7,6 +7,7 @@
  * text, the date and the wiki page `concepts/entry-rules.md`.
  */
 
+import { localApps, type LocalApp } from './local-apps.js';
 import { areaNamed, areas } from './planner.areas.js';
 import { visaFree, visaFreeCheckedOn, type VisaFree } from './visa-free.js';
 
@@ -34,6 +35,8 @@ export type EntryRule = {
   choices?: Choice[];
   /** Only for trips that go to one of these places. */
   places?: string[];
+  /** What to install. The steps say the same for apps from before this. */
+  apps?: LocalApp[];
 };
 
 /** `keeps`: attaching a document means this one. */
@@ -67,6 +70,7 @@ export const destinationCountry: Record<string, string> = {
   Indonesia: 'ID',
   Malaysia: 'MY',
   Korea: 'KR',
+  'South Korea': 'KR',
   Andaman: 'IN',
   Kerala: 'IN',
   ...Object.fromEntries(visaFree.map((row) => [row.name, row.country])),
@@ -399,6 +403,198 @@ function malaysiaForIndia(landing: string): EntryGuide {
   };
 }
 
+const JP_SOURCES: EntryLink[] = [
+  { label: 'Embassy of Japan in India: visa', url: 'https://www.in.emb-japan.go.jp/itpr_en/Visa.html' },
+  { label: 'Japan eVISA: who can apply', url: 'https://www.mofa.go.jp/j_info/visit/visa/visaonline.html' },
+  { label: 'Visit Japan Web (official)', url: 'https://services.digital.go.jp/en/visit-japan-web/' },
+];
+
+const japanForIndia: EntryGuide = {
+  country: 'JP',
+  countryName: 'Japan',
+  passport: 'IN',
+  headline: 'Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Japan. You apply through VFS, up to 3 months before you travel. For tourism it comes as an eVISA: one entry, up to 90 days. The visa fee is ₹500, and VFS adds its service charge.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'ask the Embassy of Japan which visa you need' },
+  checkedOn: '2026-12-23',
+  sources: JP_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Japan tourist visa',
+      sub: '₹500 and the VFS charge, apply up to 3 months before',
+      steps: [
+        'Apply through VFS in India, from 3 months before you travel. You need no appointment.',
+        'Apply early: the embassy says processing times vary a lot and it cannot rush one.',
+        'The visa fee for Indians is ₹500 since 1 July 2026. VFS charges its service fee on top.',
+        'A tourist visa comes as an eVISA, for one entry and up to 90 days. There is no sticker in your passport.',
+        'At the airport you open the "visa issuance notice" live on your phone. A PDF, a screenshot or a print is not accepted, so have internet when you check in.',
+      ],
+      links: [JP_SOURCES[0], JP_SOURCES[1]],
+      urgent: true,
+      opensDaysBefore: 90,
+      dueDaysBefore: 30,
+      attach: 'Visa papers',
+    },
+    { ...passportRule('Japan'), sub: 'Japan asks for a valid one; 6 months is the safe choice' },
+    {
+      key: 'arrival-card',
+      title: 'Visit Japan Web',
+      sub: 'Immigration and customs, filled in before you land',
+      steps: [
+        'Fill in immigration and customs online, and show the code when you land. You need your passport, your ticket and an email address.',
+        'It is not required: without it you fill in the forms on arrival.',
+      ],
+      links: [JP_SOURCES[2]],
+      urgent: false,
+      optional: true,
+      dueDaysBefore: 1,
+      attach: 'Entry code',
+    },
+    ...booked,
+    insurance,
+    money('yen', 'small restaurants, temples and buses are often cash-only.'),
+    esim,
+  ],
+};
+
+const KR_SOURCES: EntryLink[] = [
+  { label: 'Embassy of Korea in India: visa', url: 'https://overseas.mofa.go.kr/in-en/wpge/m_2660/contents.do' },
+  { label: 'Embassy of Korea in India: visa fees', url: 'https://overseas.mofa.go.kr/in-en/brd/m_20446/view.do?seq=748829' },
+  { label: 'Korea e-Arrival card (official, free)', url: 'https://www.e-arrivalcard.go.kr' },
+];
+/** The online card is closed for maintenance up to and including this day, says its own site. */
+const koreaCardClosedUntil = '2027-01-06';
+
+function koreaForIndia(landing: string): EntryGuide {
+  const paper = !!landing && landing <= koreaCardClosedUntil;
+  return {
+    country: 'KR',
+    countryName: 'South Korea',
+    passport: 'IN',
+    headline: 'Visa needed before you fly',
+    summary:
+      'Indian passport holders need a visa for South Korea. A single entry of up to 90 days costs ₹3,600 at the embassy, plus the visa centre\'s charge. Where you apply depends on the state you live in. Every visitor with a visa also fills in the free arrival card.',
+    maxVisaFreeDays: null,
+    stay: { days: 90, over: 'ask the Embassy of Korea which visa you need' },
+    checkedOn: '2026-12-23',
+    sources: KR_SOURCES,
+    specific: true,
+    rules: [
+      {
+        key: 'visa',
+        title: 'Korea tourist visa',
+        sub: '₹3,600 for one entry, up to 90 days',
+        steps: [
+          'North and east India apply at the Korean Visa Application Centre (VFS) in New Delhi or Kolkata.',
+          'Maharashtra, Gujarat, Goa, Madhya Pradesh and Telangana belong to the consulate in Mumbai. Karnataka, Kerala, Tamil Nadu and Andhra Pradesh belong to Chennai.',
+          'The embassy asks for proof of your job or business, tax returns for 2 years and bank statements for 6 months. It can ask for more.',
+          'The fee is ₹3,600 for one entry of up to 90 days, or ₹8,100 for many entries, since 1 August 2026. The visa centre adds its own charge.',
+          'No processing time is published, so apply at least a month before you fly.',
+          'K-ETA is only for passports that need no visa. It does not replace this.',
+        ],
+        links: [KR_SOURCES[0], KR_SOURCES[1]],
+        urgent: true,
+        dueDaysBefore: 30,
+        attach: 'Visa',
+      },
+      { ...passportRule('South Korea'), sub: '6 months from landing is the safe choice' },
+      paper
+        ? {
+            key: 'arrival-card',
+            title: 'Arrival card, on paper',
+            sub: 'The online form is closed until 6 January 2027',
+            steps: ['Fill in the paper card on the plane or when you land. It is free.', 'Have your passport, your flight and your first address ready.', 'The date can change, so look at the official site before you fly.'],
+            links: [KR_SOURCES[2]],
+            urgent: false,
+            dueDaysBefore: 0,
+          }
+        : {
+            key: 'arrival-card',
+            title: 'Korea e-Arrival card',
+            sub: 'Free, filed in the 3 days before you land',
+            steps: [
+              'Fill it in on e-arrivalcard.go.kr up to 3 days before you land, by the date in Korea. It is free: ignore sites that charge.',
+              'You need it with a visa too.',
+              'Have your passport, your flight and your first address ready.',
+              'The site is closed for maintenance until about 6 January 2027. If it is still closed, fill in the paper card on the plane.',
+            ],
+            links: [KR_SOURCES[2]],
+            urgent: true,
+            opensDaysBefore: 3,
+            dueDaysBefore: 0,
+            attach: 'Arrival card',
+          },
+      ...booked,
+      insurance,
+      money('won', 'markets, street food and topping up a transport card need cash.'),
+      esim,
+    ],
+  };
+}
+
+const VN_SOURCES: EntryLink[] = [
+  { label: 'Vietnam e-visa (official)', url: 'https://evisa.gov.vn' },
+  { label: 'Vietnam Tourism: visa requirements', url: 'https://vietnam.travel/plan-your-trip/visa-requirements' },
+  { label: 'Vietnam pre-arrival form (official)', url: 'https://prearrival.immigration.gov.vn' },
+];
+
+const vietnamForIndia: EntryGuide = {
+  country: 'VN',
+  countryName: 'Vietnam',
+  passport: 'IN',
+  headline: 'e-Visa online, up to 90 days',
+  summary:
+    'Indian passport holders need a visa for Vietnam. The e-visa is done online: US$25 for one entry or US$50 for many, for up to 90 days. Immigration also asks visitors to send their details online before they land.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'ask the Embassy of Vietnam which visa you need' },
+  checkedOn: '2026-12-23',
+  sources: VN_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Vietnam e-visa',
+      sub: 'US$25 for one entry, up to 90 days',
+      steps: [
+        'Apply on evisa.gov.vn. Many lookalike sites charge extra: the official address ends in .gov.vn.',
+        'It is US$25 for one entry and US$50 for many. It is not refunded if the visa is refused.',
+        'Allow two weeks. The portal says 3 working days, the tourist board 3 to 5, and mistakes mean starting again.',
+        'Leaving Vietnam and coming back, for Cambodia or Laos? Pick many entries.',
+        'You choose the airport or border you come in by. Check that yours is on the list.',
+        'Only going to Phu Quoc, on a flight straight from abroad? The tourist board says stays of up to 30 days there need no visa.',
+      ],
+      links: [VN_SOURCES[0], VN_SOURCES[1]],
+      urgent: true,
+      dueDaysBefore: 14,
+      attach: 'Visa or e-visa',
+    },
+    { ...passportRule('Vietnam'), sub: 'From the day you land, with 2 blank pages' },
+    {
+      key: 'arrival-card',
+      title: 'Pre-arrival form',
+      sub: 'Your details for immigration, sent before you land',
+      steps: [
+        'Fill it in on prearrival.immigration.gov.vn in the last 3 days before you land. It is a government form: do not pay another site for it.',
+        'We found no official list of the airports that need it, so fill it in wherever you land.',
+        'It does not replace the e-visa.',
+      ],
+      links: [VN_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 3,
+      dueDaysBefore: 0,
+      attach: 'Confirmation',
+    },
+    ...booked,
+    insurance,
+    money('dong', 'street food, markets and small towns are cash-first.'),
+    esim,
+  ],
+};
+
 /** The guide for a country where Indians need no visa to arrange: its card, plus the lines every trip has. */
 function visaFreeGuide(row: VisaFree): EntryGuide {
   const [currency, why] = row.cash;
@@ -453,13 +649,44 @@ function visaFreeGuide(row: VisaFree): EntryGuide {
 const visaFreeGuides = new Map(visaFree.filter((row) => row.country !== 'TH').map((row) => [row.country, visaFreeGuide(row)]));
 
 /** Our Indian-passport guide for a country, or null. The day of landing matters where rules are about to change. */
-const forIndia = (country: string, landing: string) => (country === 'TH' ? thailandForIndia : country === 'ID' ? indonesiaForIndia : country === 'MY' ? malaysiaForIndia(landing) : (visaFreeGuides.get(country) ?? null));
+const writtenForIndia: Record<string, (landing: string) => EntryGuide> = {
+  TH: () => thailandForIndia,
+  ID: () => indonesiaForIndia,
+  MY: malaysiaForIndia,
+  JP: () => japanForIndia,
+  KR: koreaForIndia,
+  VN: () => vietnamForIndia,
+};
+const forIndia = (country: string, landing: string) => writtenForIndia[country]?.(landing) ?? visaFreeGuides.get(country) ?? null;
 
 /** Where any passport can look itself up. */
 const visaSites: Record<string, EntryLink> = { TH: { label: 'Thai e-Visa (official)', url: 'https://www.thaievisa.go.th' }, ID: ID_SOURCES[0], MY: MY_SOURCES[1] };
 
+/** The apps line, for a country we know apps for. */
+function appsRule(destination: string, country: string): EntryRule[] {
+  const apps = localApps(destination, country);
+  if (!apps.length) return [];
+  return [
+    {
+      key: 'apps',
+      title: 'Apps to download',
+      sub: apps.map((row) => row.name).join(', '),
+      steps: apps.map((row) => `${row.name}: ${row.why.charAt(0).toLowerCase()}${row.why.slice(1)}.`),
+      links: [],
+      urgent: false,
+      optional: true,
+      apps,
+    },
+  ];
+}
+
 /** Rules for a passport and destination; general advice and official links when we hold none for that passport. */
 export function entryGuide(destination: string, passport: string, landing = ''): EntryGuide | null {
+  const guide = rulesFor(destination, passport, landing);
+  return guide && { ...guide, rules: [...guide.rules, ...appsRule(destination, guide.country)] };
+}
+
+function rulesFor(destination: string, passport: string, landing: string): EntryGuide | null {
   const country = destinationCountry[destination] ?? (destination.length === 2 ? destination.toUpperCase() : '');
   const pass = (passport || 'IN').toUpperCase();
   if (!country) return null;
@@ -542,6 +769,16 @@ function addDays(date: string, days: number) {
 }
 
 /** The before-you-go list for one plan, with dates worked out from the first day. `places` are its stops. */
+/** The apps of a rule with their page in each store; empty where they are not in it. */
+export function storeApps(rule: EntryRule) {
+  return (rule.apps ?? []).map((row) => ({
+    name: row.name,
+    why: row.why,
+    android: row.android ? `https://play.google.com/store/apps/details?id=${row.android}` : '',
+    ios: row.ios ? `https://apps.apple.com/app/id${row.ios}` : '',
+  }));
+}
+
 export function planChecks(guide: EntryGuide | null, startDate: string, nights: number, places: string[]) {
   if (!guide) return [];
   // A stop we do not know may well be there, so only a trip made of other places drops a local rule.
@@ -560,6 +797,7 @@ export function planChecks(guide: EntryGuide | null, startDate: string, nights: 
       optional: rule.optional ?? false,
       attach: rule.visaFree && !tooLong ? '' : (rule.attach ?? ''),
       choices: (rule.choices ?? []).map(({ key, label, sub }) => ({ key, label, sub })),
+      apps: storeApps(rule),
       opensOn: startDate && rule.opensDaysBefore !== undefined ? addDays(startDate, -rule.opensDaysBefore) : null,
       dueOn: startDate && rule.dueDaysBefore !== undefined ? addDays(startDate, -rule.dueDaysBefore) : null,
     }));

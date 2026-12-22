@@ -1,10 +1,11 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, existsSync } from 'node:fs';
 import { mkdir, open, rename, rm } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { Transform, type Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { BadRequestException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { startEarly } from '../http/mp4-start.js';
 import { mediaDir } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { normalizeReelUrl } from '../reels/reels.service.js';
@@ -12,7 +13,7 @@ import { StoreService } from '../store/store.service.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import type { TripVideo } from './planner.types.js';
-import { forgetVideos } from './trip-video-files.js';
+import { TripVideoFiles } from './trip-video-files.js';
 
 type Actor = { id: string };
 
@@ -47,6 +48,7 @@ export class YoutubeCheck {
  */
 @Injectable()
 export class TripVideosService {
+  private readonly logger = new Logger(TripVideosService.name);
   /** One play and one open a day for each person and video. */
   private counted = { day: '', keys: new Set<string>() };
 
@@ -56,6 +58,7 @@ export class TripVideosService {
     private readonly store: StoreService,
     private readonly youtube: YoutubeCheck,
     private readonly rate: RateLimit,
+    private readonly files: TripVideoFiles,
   ) {}
 
   // ── Home ──────────────────────────────────────────────────────────────────
@@ -132,7 +135,7 @@ export class TripVideosService {
 
     let made: Pick<TripVideo, 'source' | 'url' | 'poster' | 'caption'>;
     if (raw.startsWith('/')) {
-      if (!/^\/media\/[a-f0-9]{16}\.(mp4|webm|mov)$/.test(raw)) throw new BadRequestException('Upload the video again');
+      if (!/^\/media\/[a-f0-9]{16}\.(mp4|webm|mov)$/.test(raw) || !existsSync(join(mediaDir(), basename(raw)))) throw new BadRequestException('Upload the video again');
       const poster = typeof input.poster === 'string' && /^\/media\/[a-f0-9]{16}\.(jpg|png|webp)$/.test(input.poster) ? input.poster : '';
       made = { source: 'upload', url: raw, poster, caption };
     } else {
@@ -149,6 +152,10 @@ export class TripVideosService {
       }
     }
     if (mine.some((row) => row.url === made.url)) throw new BadRequestException('You already added that video');
+    if (made.source === 'upload') {
+      const [url, poster] = await Promise.all([this.files.share(user.id, made.url), this.files.share(user.id, made.poster)]);
+      made = { ...made, url, poster };
+    }
     const row: TripVideo = {
       id: randomUUID(),
       creatorId: user.id,
@@ -176,7 +183,7 @@ export class TripVideosService {
 
   async remove(user: Actor, id: string) {
     this.own(user, id);
-    await forgetVideos(this.planner, (row) => row.id === id);
+    await this.files.forget((row) => row.id === id);
   }
 
   private own(user: Actor, id: string) {
@@ -215,6 +222,8 @@ export class TripVideosService {
       await pipeline(request, cap, createWriteStream(part));
       const ext = await kindOf(part);
       if (!ext) throw new BadRequestException('Use an MP4, MOV or WebM video');
+      // A video that starts late still plays, so a failure here is not the creator's problem.
+      if (ext !== 'webm') await startEarly(part).catch((error: Error) => this.logger.warn(`Could not move a video's index: ${error.message}`));
       await rename(part, join(mediaDir(), `${name}.${ext}`));
       return { url: `/media/${name}.${ext}` };
     } catch (error) {

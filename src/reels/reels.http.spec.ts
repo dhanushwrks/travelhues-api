@@ -261,6 +261,27 @@ describe('saved from reels', () => {
     metadataStatus = 200;
   });
 
+  it('keeps every shared reel, even when its places cannot be looked for', async () => {
+    const add = (who: string, id: string) => call(who, 'POST', '/me/reels', { url: `https://www.instagram.com/reel/${id}/` });
+    const key = process.env.SUPADATA_API_KEY;
+    delete process.env.SUPADATA_API_KEY;
+    const kept = await add('vik', 'KEPT1');
+    process.env.SUPADATA_API_KEY = key;
+    expect(kept.status).toBe(201);
+    expect(kept.body).toMatchObject({ status: 'failed', canRetry: true, found: 0, error: expect.stringContaining('not switched on') });
+    // Sharing it again once it can be read finds the places.
+    expect((await add('vik', 'KEPT1')).body.status).toBe('processing');
+    await reels.drain();
+    expect((await call('vik', 'GET', `/me/reels/${kept.body.id}`)).body).toMatchObject({ status: 'review', found: 5, kept: 0 });
+
+    // Past the day's limit the link is still kept, and costs nothing.
+    for (let i = 0; i < 12; i++) expect((await add('vik', `MANY${i}`)).status).toBe(201);
+    const list = (await call('vik', 'GET', '/me/reels')).body as any[];
+    expect(list.filter((row) => row.error?.includes('Try this one again tomorrow')).length).toBeGreaterThanOrEqual(2);
+    expect((await call('vik', 'POST', '/me/reels', { url: list.find((row) => row.error?.includes('tomorrow')).url })).body.status).toBe('failed');
+    await reels.drain();
+  });
+
   it('rejects links that are not reels', async () => {
     expect((await call('tara', 'POST', '/me/reels', { url: 'https://example.com/x' })).status).toBe(400);
     expect((await call('', 'POST', '/me/reels', { url: 'https://www.instagram.com/reel/A1/' })).status).toBe(403);

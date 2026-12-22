@@ -13,10 +13,10 @@
  *
  * The page addresses were opened and checked on 2026-12-22.
  */
-export const verticals = ['flight', 'stay', 'activity', 'esim', 'forex', 'insurance'] as const;
+export const verticals = ['flight', 'stay', 'activity', 'esim', 'forex', 'insurance', 'visa'] as const;
 export type Vertical = (typeof verticals)[number];
 
-export const partnerKeys = ['aviasales', 'skyscanner', 'booking', 'tripcom', 'klook', 'getyourguide', 'viator', 'airalo', 'bookmyforex', 'insurance'] as const;
+export const partnerKeys = ['aviasales', 'skyscanner', 'booking', 'tripcom', 'klook', 'getyourguide', 'viator', 'airalo', 'bookmyforex', 'insurance', 'atlys'] as const;
 export type PartnerKey = (typeof partnerKeys)[number];
 
 /** What to look for. The app sends it back as it got it; the API builds the address. */
@@ -100,6 +100,9 @@ const guidePages: Record<string, string> = {
 const tripCities: Record<string, number> = { bangkok: 359, 'chiang mai': 623, phuket: 725, krabi: 1405, 'phi phi': 1228, 'koh samui': 1229, 'koh phangan': 36057, hanoi: 286, 'kuala lumpur': 315, langkawi: 1225, yogyakarta: 741 };
 
 const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 'vietnam-esim', japan: 'japan-esim', bali: 'indonesia-esim', indonesia: 'indonesia-esim', malaysia: 'malaysia-esim', korea: 'south-korea-esim' };
+
+/** Atlys's page for a country. Only where a visa is needed. */
+const visaPages: Record<string, string> = { japan: 'japan', korea: 'south-korea', vietnam: 'vietnam', indonesia: 'indonesia', bali: 'indonesia', malaysia: 'malaysia', thailand: 'thailand' };
 
 const key = (value = '') => value.trim().toLowerCase();
 const compact = (date: string) => date.slice(2).replaceAll('-', '');
@@ -202,6 +205,8 @@ export const partners: Record<PartnerKey, Partner> = {
   bookmyforex: { name: 'BookMyForex', env: 'BOOKMYFOREX', verticals: ['forex'], page: () => 'https://www.bookmyforex.com/forex/buy' },
   // An ordinary page where people compare plans, until we have a partner. INSURANCE_AFFILIATE_LINK and INSURANCE_NAME replace it.
   insurance: { name: 'Policybazaar', env: 'INSURANCE', verticals: ['insurance'], page: () => 'https://www.policybazaar.com/travel-insurance/' },
+  // An ordinary page too, until ATLYS_AFFILIATE_LINK is set.
+  atlys: { name: 'Atlys', env: 'ATLYS', verticals: ['visa'], page: (s) => (visaPages[key(s.destination)] ? `https://www.atlys.com/en-IN/visa/${visaPages[key(s.destination)]}-visa` : '') },
 };
 
 const setting = (name: string) => (process.env[name] ?? '').trim();
@@ -214,7 +219,7 @@ type Tracking = { kind: 'link' | 'params'; value: string } | null;
 function trackingOf(id: PartnerKey): Tracking {
   const { env } = partners[id];
   const link = setting(`${env}_AFFILIATE_LINK`);
-  if (link.startsWith('https://') && URL.canParse(link) && (link.includes('{url}') || id === 'insurance' || id === 'bookmyforex')) return { kind: 'link', value: link };
+  if (link.startsWith('https://') && URL.canParse(link) && (link.includes('{url}') || id === 'insurance' || id === 'bookmyforex' || id === 'atlys')) return { kind: 'link', value: link };
   const params = setting(`${env}_AFFILIATE_PARAMS`).replace(/^[?&]/, '');
   if (params.includes('=')) return { kind: 'params', value: params };
   if (id === 'getyourguide' && setting('GETYOURGUIDE_PARTNER_ID')) {

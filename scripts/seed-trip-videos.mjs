@@ -4,15 +4,18 @@
  * the app's Home has something to play before real creators add theirs. Made
  * from our own illustrations and marked `sample`: the app says so on each.
  *
- * Safe to run again: rows that exist are left alone, so one an admin hid stays
- * hidden. `--remove` takes them all away.
+ * The files go to the public `trip-videos` storage bucket, where creators' own
+ * videos live too.
+ *
+ * Safe to run again: rows that exist only get the files' address, so one an
+ * admin hid stays hidden. `--remove` takes them all away.
  *
  * Usage, from the repo root on the API box (reads .env):
  *   node --env-file=.env scripts/seed-trip-videos.mjs [--remove]
  * then reload the API so it reads the new rows:
  *   pm2 reload travelhues-api --update-env
  */
-import { copyFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
@@ -26,6 +29,10 @@ if (!url || !key) {
 const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 const from = join(dirname(fileURLToPath(import.meta.url)), 'trip-video-samples');
 const media = process.env.MEDIA_DIR ?? join(process.cwd(), 'data', 'media');
+
+const bucket = db.storage.from('trip-videos');
+const types = { mp4: 'video/mp4', jpg: 'image/jpeg' };
+const keyOf = (creator, file, ext) => `${creator}/${file}.${ext}`;
 
 const captions = {
   1001: 'Lantern nights in Chiang Mai, slow mornings in Pai',
@@ -50,7 +57,9 @@ function check({ error, data }) {
 }
 
 if (process.argv.includes('--remove')) {
-  check(await db.from('trip_videos').delete().in('id', samples.map((row) => row.id)));
+  const gone = check(await db.from('trip_videos').delete().in('id', samples.map((row) => row.id)).select('id, creator_id'));
+  const keys = gone.flatMap((row) => ['mp4', 'jpg'].map((ext) => keyOf(row.creator_id, samples.find((item) => item.id === row.id).file, ext)));
+  if (keys.length) check(await bucket.remove(keys));
   for (const row of samples) for (const ext of ['mp4', 'jpg']) await rm(join(media, `${row.file}.${ext}`), { force: true });
   console.log('removed the sample videos');
   process.exit(0);
@@ -59,8 +68,16 @@ if (process.argv.includes('--remove')) {
 const trips = check(await db.from('trip_templates').select('id, creator_id').in('id', samples.map((row) => row.template_id)));
 const owner = new Map(trips.map((row) => [row.id, row.creator_id]));
 const rows = samples.filter((row) => owner.has(row.template_id));
-await mkdir(media, { recursive: true });
-for (const row of rows) for (const ext of ['mp4', 'jpg']) await copyFile(join(from, `${row.file}.${ext}`), join(media, `${row.file}.${ext}`));
+const address = {};
+await Promise.all(
+  rows.flatMap((row) =>
+    Object.keys(types).map(async (ext) => {
+      const name = keyOf(owner.get(row.template_id), row.file, ext);
+      check(await bucket.upload(name, await readFile(join(from, `${row.file}.${ext}`)), { contentType: types[ext], cacheControl: '31536000', upsert: true }));
+      address[`${row.file}.${ext}`] = bucket.getPublicUrl(name).data.publicUrl;
+    }),
+  ),
+);
 check(
   await db.from('trip_videos').upsert(
     rows.map((row, i) => ({
@@ -68,8 +85,8 @@ check(
       creator_id: owner.get(row.template_id),
       template_id: row.template_id,
       source: 'upload',
-      url: `/media/${row.file}.mp4`,
-      poster: `/media/${row.file}.jpg`,
+      url: address[`${row.file}.mp4`],
+      poster: address[`${row.file}.jpg`],
       caption: row.caption,
       sample: true,
       // Old on purpose: a creator's own video always comes before a sample.
@@ -78,4 +95,6 @@ check(
     { onConflict: 'id', ignoreDuplicates: true },
   ),
 );
-console.log(`${rows.length} sample videos in place, files in ${media}`);
+// Rows from before the bucket still point at this server's own copies, which stay for phones that have the old address.
+for (const row of rows) check(await db.from('trip_videos').update({ url: address[`${row.file}.mp4`], poster: address[`${row.file}.jpg`] }).eq('id', row.id).eq('sample', true));
+console.log(`${rows.length} sample videos in place in the trip-videos bucket`);

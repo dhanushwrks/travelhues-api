@@ -7,27 +7,28 @@ import { cleanFileName, decodeUpload, fileSignatureOk, filesDir, signFile } from
 import { RateLimit } from '../maps/rate-limit.js';
 import { PlacesSearch } from '../reels/places-search.js';
 import { maxTravelers, parseCheck, parseSavedLink, passportLines, passportSummary } from './before-you-go.js';
-import { destinationCountry, entryGuide, passportNeededUntil, planChecks, type EntryRule } from './entry-rules.js';
+import { destinationCountry, entryGuide, passportNeededUntil, planChecks, storeApps, type EntryRule } from './entry-rules.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
-import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, thingsToSee, toCard } from './nearby.js';
+import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
 import { dailySpending, tripBudget } from './trip-budget.js';
 import { visaFreeCard } from './visa-free.js';
 import { activitiesIn, activityFor, destinations, ideasFor, partOf, spotsFor, systemTemplates } from './planner.catalog.js';
-import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseStartDate } from './planner.parse.js';
+import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi } from './trip-ai.js';
 import { AiAllowance } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
-import { partnerLink, partnerName, type PartnerLink } from '../partners/partner-links.js';
+import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
 import { ViatorDeals } from '../partners/viator.js';
 import { requireMockPayments } from '../commerce/payments.js';
 import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTripPage, type PlanRole } from './plan-share.js';
 import { PlannerStore } from './planner.store.js';
+import { TripReviews } from './trip-reviews.js';
 import { rupeesOf, type Answers, type PlanCheck, type PlanFile, type PlanItem, type PlanLink, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
 
 type Actor = { id: string };
@@ -41,7 +42,9 @@ const maxPinned = 20;
 const shown = (guide: PlaceGuide | null) => (guide?.about ? guide : null);
 
 /** What the partner buttons on a line of the list are for. */
-const partnersTitles: Record<string, string> = { flights: 'Book now', stay: 'Book now', insurance: 'Get it now', 'money-sim': 'Buy forex', esim: 'Get an eSIM' };
+const partnersTitles: Record<string, string> = { flights: 'Book now', stay: 'Book now', insurance: 'Get it now', 'money-sim': 'Buy forex', esim: 'Get an eSIM', visa: 'Get visa support' };
+
+const visaHelp = 'They apply for you, for a fee';
 
 const transport = new Set(['Flight', 'Train', 'Ferry', 'Commute']);
 const slowDown = 'That is a lot of requests. Try again in a minute.';
@@ -57,6 +60,7 @@ export class PlannerService {
     private readonly ai: TripAi,
     private readonly viator: ViatorDeals,
     private readonly allowance: AiAllowance,
+    private readonly reviews: TripReviews,
   ) {}
 
   private readonly logger = new Logger(PlannerService.name);
@@ -71,7 +75,9 @@ export class PlannerService {
     const own = this.passportOf(userId);
     const guide = entryGuide(destination, passport || own.passport);
     if (!guide) throw new NotFoundException('We do not have entry rules for that place yet');
-    return { ...guide, passportAssumed: !passport && own.assumed };
+    const help = (key: string, attach = '', visaFree = false) => (key === 'visa' && guide.specific && attach && !visaFree ? partnerLink('atlys', 'visa', visaHelp, { destination }) : []);
+    const rules = guide.rules.map((rule) => ({ ...rule, apps: storeApps(rule), partners: help(rule.key, rule.attach, rule.visaFree), partnersTitle: partnersTitles[rule.key] ?? '' }));
+    return { ...guide, rules, passportAssumed: !passport && own.assumed };
   }
 
   // ── Catalog ───────────────────────────────────────────────────────────────
@@ -150,7 +156,7 @@ export class PlannerService {
       price: rupeesOf(template.pricePaise),
       source: creator ? 'creator' : 'travelhues',
       creator,
-      rating: template.rating,
+      ...this.reviews.score([template.id]),
       buyers: template.buyers,
       saves: template.saves,
       status: template.status,
@@ -203,6 +209,18 @@ export class PlannerService {
         ? ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'Priority DMs and calls with the creator, when they take bookings', 'Updates when the creator revisits']
         : ['Day-by-day plan you can change with AI', 'Partner links for every stay, flight and activity', 'Visa and packing checklist for your passport'],
     };
+  }
+
+  /** Newest first. A draft still shows: they paid for it. */
+  bought(user: Actor) {
+    const profiles = this.profiles();
+    return this.planner
+      .filter('unlocks', (row) => row.userId === user.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .flatMap((row) => {
+        const template = this.planner.find('templates', (item) => item.id === row.templateId && item.status !== 'archived');
+        return template ? [{ ...this.cardView(template, profiles), paid: rupeesOf(row.pricePaise), boughtAt: row.createdAt }] : [];
+      });
   }
 
   /** Mock payment: unlocks a paid creator trip. Real payments go through orders. */
@@ -734,9 +752,25 @@ export class PlannerService {
         stay: day.last ? day.stay : (this.stayOn(items, day.n)?.title ?? day.stay),
         last: day.last,
         items: items.filter((row) => row.day === day.n).map(shown),
+        hops: this.hopsOf(items.filter((row) => row.day === day.n), plan.destination),
       })),
       ...this.beforeYouGo(user, plan, share.role, stops, items, todo),
     };
+  }
+
+  /** How to get from each place of a day to the next one, where the traveler has not said so themself. */
+  private hopsOf(items: PlanItem[], country: string) {
+    const hops: { from: string; to: string; options: ReturnType<typeof hopBetween> }[] = [];
+    let before: PlanItem | null = null;
+    for (const row of items) {
+      // A note is not a stop. A ride, or a place we cannot put on the map, breaks the chain.
+      if (row.kind === 'Note') continue;
+      const next = transport.has(row.kind) || row.lat === null || row.lng === null ? null : row;
+      const options = before && next ? hopBetween({ name: before.title, lat: before.lat, lng: before.lng }, { name: next.title, lat: next.lat, lng: next.lng }, country) : [];
+      if (before && next && options.length) hops.push({ from: before.id, to: next.id, options });
+      before = next;
+    }
+    return hops;
   }
 
   /** A stay the traveler added covers its own nights; a creator's stay covers its stop. */
@@ -792,7 +826,7 @@ export class PlannerService {
         choice: looking ? '' : (mark?.choice ?? ''),
         ...(passports && !looking ? { passports } : {}),
         ...this.attachments(looking ? () => false : (file) => file.planId === plan.id && file.checkKey === row.key),
-        partners: settled.done && row.key !== 'esim' ? [] : this.checkPartners(row.key, plan, todo),
+        partners: settled.done && row.key !== 'esim' ? [] : row.key === 'visa' && (!guide?.specific || row.attach === '') ? [] : this.checkPartners(row.key, plan, todo),
         partnersTitle: partnersTitles[row.key] ?? '',
         // Only a starting point: the traveler changes the amount a day in the app.
         ...(row.key === 'money-sim' ? { spending: { perDay: dailySpending(plan.destination, (plan.budget as string) === 'Splurge' ? 'Luxury' : plan.budget), days: nights + 1, people: (plan.adults ?? plan.travellers) + (plan.children ?? 0) } } : {}),
@@ -879,6 +913,7 @@ export class PlannerService {
     }
     if (key === 'esim') return partnerLink('airalo', 'esim', `eSIM for ${destination}`, { destination });
     if (key === 'money-sim') return partnerLink('bookmyforex', 'forex', 'Forex card or cash, delivered in India', { destination });
+    if (key === 'visa') return partnerLink('atlys', 'visa', visaHelp, { destination });
     if (key === 'insurance') return partnerLink('insurance', 'insurance', 'See plans and prices on their site', { destination });
     return [];
   }
@@ -898,7 +933,7 @@ export class PlannerService {
       const links = from && to ? flightLinks({ destination: plan.destination, from, to, ...(date ? { start: date } : { month: plan.startDate.slice(0, 7) }), ...people, business: answers.budget === 'Luxury' }) : flightOptions(answers, code(plan.homeAirport) || 'BLR').links;
       return { bookAt: links };
     }
-    if (row.kind === 'Stay') return { bookAt: stayLinks({ place, destination: plan.destination, ...(date ? { start: date, end: addDays(date, row.details?.nights ?? 1) } : {}), ...people }) };
+    if (row.kind === 'Stay') return { bookAt: (row.placeId ? (search: Search) => stayLinksFor(row.title, search) : stayLinks)({ place, destination: plan.destination, ...(date ? { start: date, end: addDays(date, row.details?.nights ?? 1) } : {}), ...people }) };
     return bookedWithPartners(row.kind, row.booking) ? { bookAt: activityLinks(row.title, place, plan.destination) } : {};
   }
 
@@ -1044,7 +1079,11 @@ export class PlannerService {
     const days = this.daysOf(plan);
     if (input.day > days.length) throw new BadRequestException(`This trip has ${days.length} days`);
     const existing = this.itemsOf(id).filter((row) => row.day === input.day);
-    if (existing.some((row) => row.title === input.title)) throw new BadRequestException('That is already on this day');
+    const { at, replaces } = parseSpot(body);
+    // The same note or taxi can be there twice.
+    if (input.kind !== 'Note' && input.kind !== 'Commute' && existing.some((row) => row.title === input.title && row.id !== replaces)) throw new BadRequestException('That is already on this day');
+    const old = replaces ? this.item(id, replaces) : null;
+    if (old && (old.kind !== 'Stay' || input.kind !== 'Stay' || old.booking === 'booked' || old.booking === 'attached')) throw new BadRequestException('Only a stay that is not booked can be replaced');
     const row: PlanItem = {
       ...input,
       id: randomUUID(),
@@ -1055,7 +1094,8 @@ export class PlannerService {
       addedBy: user.id,
       createdAt: new Date().toISOString(),
     };
-    await this.planner.put('items', input.time ? this.byTime(existing, row) : row);
+    await this.planner.put('items', input.time ? this.byTime(existing, row) : at !== undefined && at < existing.length ? [...existing.slice(0, at), row, ...existing.slice(at)].map((item, position) => ({ ...item, position })) : row);
+    if (old) await this.removeItem(user, id, old.id);
     // What to expect there is saved too. Nobody waits for the AI: it fills in behind.
     if (guideKinds.has(row.kind)) {
       const known = this.knownGuide(this.askOf(row));
@@ -1076,13 +1116,19 @@ export class PlannerService {
   }
 
   /**
-   * Puts one day in the order the traveler dragged it into. A dragged item
+   * Puts one day in the order the traveler dragged it into. `ids` is the whole
+   * day, and `moved` the dragged item, which may come from another day. An item
    * whose time no longer fits its neighbours loses the time, unless it is booked.
    */
   async setOrder(user: Actor, id: string, dayNumber: number, body: unknown) {
-    this.plan(user, id, 'edit');
+    const plan = this.plan(user, id, 'edit');
     const input = (body ?? {}) as { ids?: unknown; moved?: unknown };
-    const rows = this.itemsOf(id).filter((row) => row.day === dayNumber);
+    const all = this.itemsOf(id);
+    // The one that was dragged may come from another day.
+    const guest = all.find((row) => row.id === input.moved && row.day !== dayNumber);
+    if (guest && !this.daysOf(plan).some((day) => day.n === dayNumber)) throw new NotFoundException('That day was not found');
+    if (guest?.ref.startsWith('stay-')) throw new BadRequestException('A stay follows the nights of your trip. Change the nights instead');
+    const rows = [...all.filter((row) => row.day === dayNumber), ...(guest ? [{ ...guest, day: dayNumber }] : [])];
     const ids = Array.isArray(input.ids) ? (input.ids as unknown[]) : [];
     const list = ids.map((itemId) => rows.find((row) => row.id === itemId));
     if (list.length !== rows.length || new Set(ids).size !== rows.length || list.some((row) => !row)) {
@@ -1096,7 +1142,8 @@ export class PlannerService {
       const early = next.slice(at + 1).some((row) => !!row.time && row.time < moved.time);
       if (late || early) next[at] = { ...moved, time: '' };
     }
-    await this.planner.put('items', next);
+    const left = guest ? all.filter((row) => row.day === guest.day && row.id !== guest.id).map((row, position) => ({ ...row, position })) : [];
+    await this.planner.put('items', [...next, ...left]);
     return this.view(user, id);
   }
 

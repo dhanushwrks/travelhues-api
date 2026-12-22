@@ -70,6 +70,7 @@ export type TripTemplate = {
   status: 'draft' | 'live' | 'archived';
   views: number;
   buyers: number;
+  /** Not used: the cards show the reviews' own average. */
   rating: number | null;
   saves: number;
   createdAt: string;
@@ -264,6 +265,19 @@ export type TripVideo = {
   createdAt: string;
 };
 
+/** What a traveler who used a creator's trip thought of it. One each. */
+export type TripReview = {
+  id: string;
+  templateId: string;
+  userId: string;
+  rating: number;
+  text: string;
+  /** Taken off by TravelHues. */
+  hidden: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type PackingItem = PackingLine & {
   id: string;
   planId: string;
@@ -354,6 +368,7 @@ export type PlannerData = {
   travelers: Traveler[];
   packing: PackingItem[];
   videos: TripVideo[];
+  reviews: TripReview[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];

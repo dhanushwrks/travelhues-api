@@ -10,7 +10,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { mediaDir } from '../http/uploads.js';
-import { forgetVideos } from '../planner/trip-video-files.js';
+import { TripVideoFiles } from '../planner/trip-video-files.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
@@ -38,6 +38,7 @@ export class PeopleService {
     private readonly auth: AuthService,
     private readonly commerce: CommerceStore,
     private readonly planner: PlannerStore,
+    private readonly videoFiles: TripVideoFiles,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -379,7 +380,8 @@ export class PeopleService {
     // Names and passport dates of the people they travel with are not kept.
     await this.planner.remove('travelers', (row) => row.ownerId === user.id);
     await this.planner.remove('packing', (row) => row.ownerId === user.id);
-    await forgetVideos(this.planner, (row) => row.creatorId === user.id);
+    await this.planner.remove('reviews', (row) => row.userId === user.id);
+    await this.videoFiles.forget((row) => row.creatorId === user.id);
   }
 
   publicProfile(username: string, viewer?: AuthUser | null) {

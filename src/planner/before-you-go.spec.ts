@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseCheck, parseSavedLink, parseTraveler, passportLines, passportSummary } from './before-you-go.js';
 import { entryGuide, passportNeededUntil, passportState, planChecks } from './entry-rules.js';
+import { allLocalApps } from './local-apps.js';
 import { areaNamed, areasFor, hopBetween, movesBetween } from './planner.areas.js';
 import { packingIdeas, parsePackingItems } from './packing.js';
 import { destinations, stockCovers, systemTemplates } from './planner.catalog.js';
@@ -37,11 +38,58 @@ describe('entry rules by country', () => {
       const links = [entryGuide(country, 'IN', '2027-03-10')!, entryGuide(country, 'GB')!].flatMap((guide) => [...guide.sources, ...guide.rules.flatMap((rule) => rule.links)]);
       for (const { url } of links) expect(new URL(url).hostname).toMatch(/(\.go\.th|thaiembassy\.org|\.go\.id|\.gov\.my|\.gov\.in)$/);
     }
-    expect(entryGuide('Malaysia', 'GB')!.rules.map((rule) => rule.key)).toEqual(['visa', 'passport', 'arrival-card', 'flights', 'stay', 'insurance', 'money-sim', 'esim']);
+    expect(entryGuide('Malaysia', 'GB')!.rules.map((rule) => rule.key)).toEqual(['visa', 'passport', 'arrival-card', 'flights', 'stay', 'insurance', 'money-sim', 'esim', 'apps']);
   });
 
   it('says what to do when the trip is longer than the visa', () => {
     expect(planChecks(entryGuide('Indonesia', 'IN'), '', 34, [])[0].sub).toContain('35 days, more than 30: extend the visa');
+  });
+});
+
+describe('Japan, Korea and Vietnam', () => {
+  const line = (country: string, key: string, landing = '2027-04-10') => planChecks(entryGuide(country, 'IN', landing), landing, 6, []).find((row) => row.key === key)!;
+
+  it('says a visa is needed, from official pages only', () => {
+    for (const country of ['Japan', 'Korea', 'South Korea', 'Vietnam']) {
+      const guide = entryGuide(country, 'IN', '2027-04-10')!;
+      expect(guide).toMatchObject({ specific: true, maxVisaFreeDays: null, stay: { days: 90 } });
+      expect(line(country, 'visa')).toMatchObject({ urgent: true });
+      expect(line(country, 'visa').attach).not.toBe('');
+      for (const { url } of [...guide.sources, ...guide.rules.flatMap((rule) => rule.links)]) expect(new URL(url).hostname).toMatch(/(\.go\.jp|\.go\.kr|\.gov\.vn|\.gov\.in|^evisa\.gov\.vn|^vietnam\.travel)$/);
+      // We hold nothing for other passports.
+      expect(entryGuide(country, 'GB')).toMatchObject({ specific: false, headline: 'Check visa rules' });
+    }
+    expect(line('Japan', 'visa')).toMatchObject({ opensOn: '2027-01-10', dueOn: '2027-03-11' });
+  });
+
+  it('knows the Korean arrival card is on paper while its site is closed', () => {
+    expect(line('Korea', 'arrival-card', '2027-01-06')).toMatchObject({ title: 'Arrival card, on paper', urgent: false, opensOn: null });
+    expect(line('Korea', 'arrival-card', '2027-01-07')).toMatchObject({ title: 'Korea e-Arrival card', opensOn: '2027-01-04' });
+  });
+});
+
+describe('apps to download', () => {
+  it('has a list for every country we offer', () => {
+    for (const { name } of destinations) {
+      const line = planChecks(entryGuide(name, 'IN'), '', 5, []).find((row) => row.key === 'apps');
+      expect(line, name).toMatchObject({ optional: true, urgent: false, attach: '' });
+      expect(line!.apps.length, name).toBeGreaterThan(1);
+      // Apps from before this only show the steps.
+      expect(line!.steps).toHaveLength(line!.apps.length);
+    }
+    expect(planChecks(entryGuide('Kerala', 'IN'), '', 5, []).find((row) => row.key === 'apps')!.apps.map((row) => row.name)).toContain('Kerala Savaari');
+  });
+
+  it('opens each app in its own store', () => {
+    for (const [, apps] of allLocalApps) {
+      for (const app of apps) {
+        expect(app.android || app.ios).toBeTruthy();
+        if (app.android) expect(app.android).toMatch(/^[A-Za-z]\w*(\.\w+)+$/);
+        expect(app.why.length).toBeLessThan(60);
+      }
+    }
+    const suica = planChecks(entryGuide('Japan', 'IN'), '', 5, []).find((row) => row.key === 'apps')!.apps[0];
+    expect(suica).toEqual({ name: 'Welcome Suica Mobile', why: 'Tap in on trains, buses and at shops', android: '', ios: 'https://apps.apple.com/app/id6738336566' });
   });
 });
 
@@ -132,7 +180,7 @@ describe('visa-free countries', () => {
     expect(visa('Philippines', 6).attach).toBe('');
     expect(visa('Philippines', 20)).toMatchObject({ attach: 'Visa or e-visa' });
     expect(visa('Bhutan', 6)).toMatchObject({ title: 'Entry permit', attach: 'Entry permit', urgent: true });
-    expect(keys('Nepal', [])).toEqual(['visa', 'id', 'flights', 'stay', 'insurance', 'money-sim', 'esim']);
+    expect(keys('Nepal', [])).toEqual(['visa', 'id', 'flights', 'stay', 'insurance', 'money-sim', 'esim', 'apps']);
   });
 
   it('says nothing about other passports', () => {
