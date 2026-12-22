@@ -48,7 +48,7 @@ Found testing on a phone. `POST /plans/:id/items` refused places whose Google ph
 
 ## [2026-12-22] feature | Creator setup and public storefront
 
-Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username/page` now carries services, next call, stats and `paymentsOpen`. Services show only for live creators; going live with calls on needs hours. Orders are refused while payments are closed. Custom plans can be delivered as a studio trip. Bio is optional when redeeming an invite. No migration. Not deployed.
+Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username/page` now carries services, next call, stats and `paymentsOpen`. Services show only for live creators; going live with calls on needs hours. Orders are refused while payments are closed. Custom plans can be delivered as a studio trip. Bio is optional when redeeming an invite. No migration. Deployed 22 December.
 
 ## [2026-12-22] feature | Easier trip planning
 
@@ -94,13 +94,17 @@ New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILI
 
 `POST /planner/place`, `POST /planner/place-guide`, `POST /plans/:id/items/:itemId/guide`, `GET /planner/ai-allowance`: [concepts/trip-planner.md](concepts/trip-planner.md). `/me/referrals` and `/admin/referrals`, with migration `20261226120000_creator_referrals.sql`: [concepts/creator-commerce.md](concepts/creator-commerce.md).
 
+## [2026-12-22] feature | Place drawings on new trips
+
+New trips and drafts use the `trip-art` bucket for 16 places. No migration. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
 ## [2026-12-22] feature | Before you go, Indonesia and Malaysia
 
-Lines of the list can be settled with a choice, a PDF, a picture or a link; partners sit where the thing is needed; `/me/travelers` keeps passport expiry dates and trips check them. Entry rules, areas, activities and a starter trip for Indonesia and Malaysia. Malaysia asks Indian passports for an eVISA from 1 January 2027. Migration `20261227120000_before_you_go.sql`, to apply before deploying. Details: [concepts/entry-rules.md](concepts/entry-rules.md). Not deployed.
+Lines of the list can be settled with a choice, a PDF, a picture or a link; partners sit where the thing is needed; `/me/travelers` keeps passport expiry dates and trips check them. Entry rules, areas, activities and a starter trip for Indonesia and Malaysia. Malaysia asks Indian passports for an eVISA from 1 January 2027. Migration `20261227120000_before_you_go.sql`, to apply before deploying. Details: [concepts/entry-rules.md](concepts/entry-rules.md).
 
 ## [2026-12-22] feature | Trip costs, visa-free countries and packing lists
 
-`GET /planner/destinations` carries a rough cost at three comfort levels and, for Indian passports, a visa-free card with official sources. Eight more countries with areas, routes and entry rules. A packing list for each person on a trip under `/plans/:id/packing`, with migration `20261228120000_packing_lists.sql`, to apply before deploying. A visa line with nothing to get is done on its own. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/entry-rules.md](concepts/entry-rules.md). Not deployed.
+`GET /planner/destinations` carries a rough cost at three comfort levels and, for Indian passports, a visa-free card with official sources. Eight more countries with areas, routes and entry rules. A packing list for each person on a trip under `/plans/:id/packing`, with migration `20261228120000_packing_lists.sql`, to apply before deploying. A visa line with nothing to get is done on its own. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/entry-rules.md](concepts/entry-rules.md).
 
 ## [2026-12-22] feature | Season cards and trip videos
 
