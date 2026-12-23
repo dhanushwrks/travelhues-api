@@ -32,6 +32,20 @@ export class DeskController {
     return this.desk.restore(id);
   }
 
+  @Post('people/:id/unmask')
+  @HttpCode(200)
+  @Header('Cache-Control', 'private, no-store')
+  unmask(@Param('id') id: string, @Body() body: unknown) {
+    return this.desk.unmask(id, body);
+  }
+
+  @Post('waitlist/:id/unmask')
+  @HttpCode(200)
+  @Header('Cache-Control', 'private, no-store')
+  unmaskRequest(@Param('id') id: string, @Body() body: unknown) {
+    return this.desk.unmaskRequest(id, body);
+  }
+
   @Get('content')
   content() {
     return this.desk.content();

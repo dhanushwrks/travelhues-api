@@ -232,6 +232,16 @@ export type PlanLink = {
   createdAt: string;
 };
 
+/** A visa someone holds. Never its number. */
+export type Visa = {
+  /** Two letters, or EU for the Schengen area. */
+  country: string;
+  entries: 'single' | 'multiple';
+  /** The dates printed on it, YYYY-MM-DD. */
+  validFrom: string | null;
+  validUntil: string;
+};
+
 /** Someone a traveler goes with, or the traveler. No passport number: only what the dates need. */
 export type Traveler = {
   id: string;
@@ -240,6 +250,8 @@ export type Traveler = {
   isMe: boolean;
   passportCountry: string;
   passportExpiry: string | null;
+  /** Missing on rows from before visas were kept. */
+  visas?: Visa[];
   createdAt: string;
   updatedAt: string;
 };

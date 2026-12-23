@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { shownHandle } from '../controls/masking.js';
 import { StoreService } from '../store/store.service.js';
 import { PlannerStore } from './planner.store.js';
 import type { TripReview } from './planner.types.js';
@@ -85,7 +86,7 @@ export class TripReviews {
   // ── TravelHues ────────────────────────────────────────────────────────────
 
   all() {
-    const people = new Map(this.store.getProfiles().map((row) => [row.id, row.username]));
+    const people = new Map(this.store.getProfiles().map((row) => [row.id, shownHandle(row)]));
     const trips = new Map(this.planner.filter('templates', () => true).map((row) => [row.id, row.title]));
     return this.planner
       .filter('reviews', () => true)

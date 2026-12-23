@@ -104,12 +104,12 @@ export class TripAssistantService {
         ));
         return { source: 'ai', answer, changes: this.proposals(plan, codes, changes) };
       } catch (error) {
-        this.ai.warn('The assistant', error);
+        this.ai.warn('Niya', error);
       }
     }
     // Still useful without the AI: the one thing we always know.
     const left = open.length ? `Still to sort on this trip: ${open.join('; ')}.` : 'Everything on this trip is sorted.';
-    return { source: 'builtin', answer: `The assistant is not available right now. ${left}`, changes: [] };
+    return { source: 'builtin', answer: `Niya is not available right now. ${left}`, changes: [] };
   }
 
   /** Drops what cannot be done and says the rest in words. */

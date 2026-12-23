@@ -1,22 +1,16 @@
-import { openAsBlob } from 'node:fs';
+import { createWriteStream, openAsBlob } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
+import { pipeline } from 'node:stream/promises';
 import { Injectable, Logger } from '@nestjs/common';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { mediaDir } from '../http/uploads.js';
+import { openFile } from '../http/sealed-files.js';
+import { mediaDir, mediaTypes } from '../http/uploads.js';
 import { StoreService } from '../store/store.service.js';
 import { PlannerStore } from './planner.store.js';
 import type { TripVideo } from './planner.types.js';
 
 const bucket = 'trip-videos';
-const types: Record<string, string> = {
-  mp4: 'video/mp4',
-  mov: 'video/quicktime',
-  webm: 'video/webm',
-  jpg: 'image/jpeg',
-  png: 'image/png',
-  webp: 'image/webp',
-};
 /** A file keeps its name for life, so phones and the CDN may keep it for a year. */
 const forever = '31536000';
 
@@ -52,15 +46,19 @@ export class TripVideoFiles {
     const storage = this.storage();
     if (!storage) return path;
     const file = join(mediaDir(), basename(path));
-    const contentType = types[extname(file).slice(1)];
+    const contentType = mediaTypes[extname(file).slice(1)];
+    const plain = `${file}.open`;
     const key = `${creatorId}/${basename(file)}`;
     try {
-      // Read from disk as it goes out: a video never sits in memory.
-      const { error } = await storage.upload(key, await openAsBlob(file, { type: contentType }), { contentType, cacheControl: forever, upsert: true });
+      // Unlocked and read from disk as it goes out: a video never sits in memory.
+      await pipeline((await openFile(file)).stream, createWriteStream(plain, { mode: 0o600 }));
+      const { error } = await storage.upload(key, await openAsBlob(plain, { type: contentType }), { contentType, cacheControl: forever, upsert: true });
       if (error) throw error;
     } catch (error) {
       this.logger.warn(`Storage did not take ${key}, serving it from here: ${error instanceof Error ? error.message : error}`);
       return path;
+    } finally {
+      await rm(plain, { force: true }).catch(() => undefined);
     }
     if (!this.used(path)) await rm(file, { force: true }).catch(() => undefined);
     return this.base() + key;

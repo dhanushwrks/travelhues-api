@@ -13,10 +13,10 @@
  *
  * The page addresses were opened and checked on 2026-12-22.
  */
-export const verticals = ['flight', 'stay', 'activity', 'esim', 'forex', 'insurance', 'visa'] as const;
+export const verticals = ['flight', 'stay', 'activity', 'esim', 'forex', 'insurance', 'visa', 'transfer'] as const;
 export type Vertical = (typeof verticals)[number];
 
-export const partnerKeys = ['aviasales', 'skyscanner', 'booking', 'tripcom', 'klook', 'getyourguide', 'viator', 'airalo', 'bookmyforex', 'insurance', 'atlys'] as const;
+export const partnerKeys = ['aviasales', 'skyscanner', 'booking', 'tripcom', 'klook', 'getyourguide', 'viator', 'airalo', 'bookmyforex', 'insurance', 'atlys', 'savaari', 'bookingtaxi'] as const;
 export type PartnerKey = (typeof partnerKeys)[number];
 
 /** What to look for. The app sends it back as it got it; the API builds the address. */
@@ -103,6 +103,9 @@ const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 
 
 /** Atlys's page for a country. Only where a visa is needed. */
 const visaPages: Record<string, string> = { japan: 'japan', korea: 'south-korea', vietnam: 'vietnam', indonesia: 'indonesia', bali: 'indonesia', malaysia: 'malaysia', thailand: 'thailand' };
+
+/** Savaari's page for the city of an airport. Any other name in its address shows a general page. */
+const savaariCities: Record<string, string> = { BLR: 'bangalore', BOM: 'mumbai', HYD: 'hyderabad', DEL: 'delhi', MAA: 'chennai', COK: 'kochi', CCU: 'kolkata' };
 
 const key = (value = '') => value.trim().toLowerCase();
 const compact = (date: string) => date.slice(2).replaceAll('-', '');
@@ -207,6 +210,9 @@ export const partners: Record<PartnerKey, Partner> = {
   insurance: { name: 'Policybazaar', env: 'INSURANCE', verticals: ['insurance'], page: () => 'https://www.policybazaar.com/travel-insurance/' },
   // An ordinary page too, until ATLYS_AFFILIATE_LINK is set.
   atlys: { name: 'Atlys', env: 'ATLYS', verticals: ['visa'], page: (s) => (visaPages[key(s.destination)] ? `https://www.atlys.com/en-IN/visa/${visaPages[key(s.destination)]}-visa` : '') },
+  // Rides to the airport. Ordinary pages until we have an account with them.
+  savaari: { name: 'Savaari', env: 'SAVAARI', verticals: ['transfer'], page: (s) => (savaariCities[s.from ?? ''] ? `https://www.savaari.com/${savaariCities[s.from!]}/airport-taxi` : '') },
+  bookingtaxi: { name: 'Booking.com Taxi', env: 'BOOKING_TAXI', verticals: ['transfer'], page: () => 'https://www.booking.com/taxi/index.html' },
 };
 
 const setting = (name: string) => (process.env[name] ?? '').trim();

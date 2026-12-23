@@ -13,6 +13,7 @@ import { CreatorGuard } from './creator.guard.js';
 import { PlannerController, PackingController, StudioController, StudioVideosController, TravelersController, TripReviewsAdminController, TripVideosAdminController } from './planner.controller.js';
 import { PlannerService } from './planner.service.js';
 import { PackingService } from './packing.service.js';
+import { PlacePhotos } from './place-photos.js';
 import { PlannerCoreModule } from './planner-core.module.js';
 import { StudioService } from './studio.service.js';
 import { TravelersService } from './travelers.service.js';
@@ -23,7 +24,7 @@ import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule, ControlsModule],
   controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController, TripReviewsAdminController],
-  providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, TripVideosService, YoutubeCheck],
+  providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck],
   exports: [AiAllowance],
 })
 export class PlannerModule {}

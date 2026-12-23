@@ -6,6 +6,7 @@ import { Transform, type Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { BadRequestException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { startEarly } from '../http/mp4-start.js';
+import { sealFile } from '../http/sealed-files.js';
 import { mediaDir } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { normalizeReelUrl } from '../reels/reels.service.js';
@@ -224,6 +225,7 @@ export class TripVideosService {
       if (!ext) throw new BadRequestException('Use an MP4, MOV or WebM video');
       // A video that starts late still plays, so a failure here is not the creator's problem.
       if (ext !== 'webm') await startEarly(part).catch((error: Error) => this.logger.warn(`Could not move a video's index: ${error.message}`));
+      await sealFile(part);
       await rename(part, join(mediaDir(), `${name}.${ext}`));
       return { url: `/media/${name}.${ext}` };
     } catch (error) {

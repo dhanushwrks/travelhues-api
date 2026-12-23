@@ -129,3 +129,15 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 ## [2026-12-23] feature | Visas for Japan, Korea and Vietnam, apps, ways between stops
 
 Written entry rules for Japan, South Korea and Vietnam (Indian passport). Apps to download per country. Atlys as a stand-in for visa support. Days carry `hops`; items take `at` and `replaces`. No migration. Details: [concepts/entry-rules.md](concepts/entry-rules.md), [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] fix | Nights of a creator's stay
+
+A plan now sends a creator's stay with the nights of its stop in `details.nights`, and its name without them. Before, swapping it for a nearby stay offered 1 night, and partner searches for it asked for 1 night. A booked one that outlives its stop keeps its nights. See [[concepts/trip-planner]]
+
+## [2026-12-23] feature | Encrypted files, hidden personal data, visas, rides to the airport
+
+Uploads are encrypted on disk, and older ones are locked at the next start (`FILE_KEY`, or a key the server makes). Admins see personal data partly hidden and can open it with a reason that is kept. A traveller's public page no longer has their country, home airport or countries visited. Travellers keep the visas they hold, which settle the visa line of a trip (migration `20270102120000_traveler_visas.sql`, apply before the deploy). Flights carry the way to their airport, with Savaari and Booking.com Taxi as stand-ins for transfers. See [[concepts/personal-data]], [[concepts/entry-rules]], [[concepts/trip-planner]], [[concepts/partner-links]].
+
+## [2026-12-23] feature | Photos on the itinerary, Niya
+
+`POST /planner/photo` finds one picture of a place and who took it, for the cards of an itinerary. The trip assistant is called Niya and says it is an AI when asked. See [[concepts/trip-planner]].

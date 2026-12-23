@@ -87,9 +87,32 @@ describe('the admin desk over HTTP', () => {
   });
 
   it('finds people without showing whole email addresses', async () => {
-    const { people, total } = (await call('admin', 'GET', '/admin/desk/people?q=devika@')).body;
+    const { people, total } = (await call('admin', 'GET', '/admin/desk/people?q=Devika@x.test')).body;
     expect(total).toBe(1);
-    expect(people[0]).toMatchObject({ username: 'dev', email: 'de***@x.test', creator: false });
+    expect(people[0]).toMatchObject({ username: 'de***', name: 'D***', email: 'de***@x.test', creator: false });
+    expect((await call('admin', 'GET', '/admin/desk/people?q=devika@')).body.total).toBe(0);
+    // A creator's name is on their own page.
+    expect((await call('admin', 'GET', '/admin/desk/people?q=nila')).body.people[0]).toMatchObject({ username: 'nila', name: 'Nila', email: 'n***@x.test' });
+  });
+
+  it('shows personal details only with a reason, and writes down that it did', async () => {
+    const path = `/admin/desk/people/${users.dev.id}/unmask`;
+    expect((await call('dev', 'POST', path, { reason: 'x' })).status).toBe(401);
+    expect((await call('admin', 'POST', path, {})).status).toBe(400);
+    expect((await call('admin', 'POST', '/admin/desk/people/nobody/unmask', { reason: 'x' })).status).toBe(404);
+    const seen = await call('admin', 'POST', path, { reason: 'Asked us to change their email' });
+    expect(seen).toMatchObject({ status: 200, body: { name: 'Dev', username: 'dev', email: 'devika@x.test', country: 'IN' } });
+    const [line] = (await call('admin', 'GET', '/admin/desk/history')).body;
+    expect(line.text).toBe('Saw the personal details of @de*** (00000000): Asked us to change their email');
+
+    await app.get(StoreService).updateCommunity((draft) => {
+      draft.waitlist.push({ id: 'ask1', status: 'pending', createdAt: '2026-12-01T00:00:00.000Z', name: 'Asha Rao', country: 'IN', dateOfBirth: '1994-05-02', socials: [], handle: 'asha', bio: 'Slow trips', hobbies: [], countriesTraveled: [] });
+    });
+    expect((await call('admin', 'GET', '/admin/waitlist')).body[0]).toMatchObject({ name: 'A*** R***', dateOfBirth: '***', handle: 'asha' });
+    expect((await call('admin', 'POST', '/admin/waitlist/ask1/status', { status: 'declined' })).body.name).toBe('A*** R***');
+    expect((await call('admin', 'POST', '/admin/desk/waitlist/ask1/unmask', { reason: 'Check their age' })).body).toEqual({ id: 'ask1', name: 'Asha Rao', dateOfBirth: '1994-05-02' });
+    // Masked for the desk only: what we hold is whole.
+    expect(app.get(StoreService).getWaitlist().find((row) => row.id === 'ask1')?.name).toBe('Asha Rao');
   });
 
   it('takes a trip down with a reason, keeps it down, and features others', async () => {
@@ -148,7 +171,7 @@ describe('the admin desk over HTTP', () => {
     expect(await allowance.use(users.dev.id, async () => 'ok')).toBe('ok');
     await expect(allowance.check(users.dev.id)).rejects.toThrow("today's 1 AI");
     const { body } = await call('admin', 'PUT', '/admin/desk/ai', { ...limits, paused: true });
-    expect(body.today).toMatchObject({ asks: 1, people: 1, top: [{ username: 'dev', asks: 1 }] });
+    expect(body.today).toMatchObject({ asks: 1, people: 1, top: [{ username: 'de***', asks: 1 }] });
     await expect(allowance.check('203.0.113.9')).rejects.toThrow('taking a break');
     expect((await call('admin', 'PUT', '/admin/desk/ai', { ...limits, memberAsks: 0 })).status).toBe(400);
     await call('admin', 'PUT', '/admin/desk/ai', limits);

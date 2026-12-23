@@ -33,7 +33,11 @@ Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`,
 
 Every stop in a plan response has `lat` / `lng`, so the app's map always has somewhere to open. Known areas have fixed positions in `planner.areas.ts`; places the traveler typed are looked up on Google when the plan is created, opened or its route changes, and remembered in memory (null when Google has no confident match). AI and creator-template places are also looked up when a plan is saved, up to 20 per plan.
 
-A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, passports, flights, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
+A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, passports, flights, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. A creator's stay (`ref` = `stay-N`) is sent with `details.nights` of its stop and its name without the nights, so every stay in a plan answers the same way. Flight out and home are booked together.
+
+### The ride to the airport
+
+`src/planner/airport-ride.ts`. Every flight in a plan carries `ride` for people who can edit: the airport it leaves from, when to be there (3 hours before a flight abroad, 2 inside a country; `dayBefore` for the evening before), Google Maps directions (from where the phone is at home, from the stay on the way back), the ride already on the day (`itemId`) and partners to book one with. The airport comes from the ticket (`details.from`), then the title ("BLR to BKK", "Mumbai to Phuket"), then the trip: home airport on the first day, the last stop's on the last. `sure: false` says it was a guess. Airports without a name in the file get no ride. A ride is an ordinary `Commute` item with `details.to` set to the airport code.
 
 ### Planning together
 
@@ -44,7 +48,7 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 - `GET /trip/:code` is a public page for phones without the app: title, dates, days and place names only. Flights, stays, codes, notes and tickets are never on it. It sends `noindex`.
 - `trip_plan_items.added_by` says who added an item; the app shows it on shared trips.
 
-### Assistant in a trip
+### Niya, the assistant in a trip
 
 `trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
 
@@ -64,6 +68,7 @@ All links are explained in [partner-links.md](partner-links.md).
 
 Two halves that are never mixed (`src/planner/place-details.ts`):
 
+- **A picture for a card**, `POST /planner/photo` with the same body → `{ photo: { name, by, byUrl } }` or `null`. `src/planner/place-photos.ts`. Asking Google for photos alone is free, a search is not: the place id found for a name is kept in `photo-places.json` next to `STORE_PATH`, the photo itself for 12 hours in memory. "Hong islands by speedboat" is also looked up as "Hong islands"; words that name no place ("Lunch", "Free morning") and unsure matches get no picture. Loading the picture (`/places/photo`) is billed by Google per photo and size, once in 12 hours for everyone. The photographer's name goes next to it.
 - **Google's**, `POST /planner/place` `{ placeId?, name, place, destination, kind }` → `{ google }`: rating, week of hours, phone, website, up to 6 photos and 5 reviews with their authors, in Google's order. Read live and never stored: Google's terms let us keep the place id only. Reviews make it the dearest Place Details tier (Enterprise + Atmosphere), so it is only called when a place is opened. `google: null` when Google does not answer.
 - **Ours**, `POST /planner/place-guide` → `{ guide }`: what it is, what to expect, usual crowds, best time, time needed, tips. Written by the AI from its own knowledge; nothing from Google is given to it. Google has no crowd data, so `crowd` is an estimate and is labelled so. Empty when the AI does not know the place.
 

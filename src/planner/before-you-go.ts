@@ -1,10 +1,12 @@
 import { BadRequestException } from '@nestjs/common';
 import { passportState, type EntryRule, type PassportState } from './entry-rules.js';
-import type { Traveler } from './planner.types.js';
+import { isCountryCode } from '../people/countries.js';
+import type { Traveler, Visa } from './planner.types.js';
 
 /** Small rules behind the before-you-go list: links people save, who is travelling, and their passports. */
 
 export const maxTravelers = 20;
+const maxVisas = 20;
 
 type Body = Record<string, unknown> | null;
 
@@ -31,6 +33,29 @@ export function parseCheck(body: unknown, rule: Pick<EntryRule, 'choices'>): { d
   return { done: input.done, choice: '' };
 }
 
+const realDate = (date: unknown): date is string =>
+  typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date && date >= '2000-01-01' && date <= '2100-01-01';
+
+function parseVisa(value: unknown): Visa {
+  const input = value as Body;
+  const country = typeof input?.country === 'string' ? input.country.trim().toUpperCase() : '';
+  if (country !== 'EU' && !isCountryCode(country)) throw new BadRequestException('Pick the country of the visa');
+  if (input?.entries !== 'single' && input?.entries !== 'multiple') throw new BadRequestException('Say if the visa is for one entry or many');
+  if (!realDate(input.validUntil)) throw new BadRequestException('Pick the last day on the visa');
+  const from = input.validFrom ?? null;
+  if (from !== null && from !== '' && !realDate(from)) throw new BadRequestException('Pick the first day on the visa');
+  if (from && from > input.validUntil) throw new BadRequestException('The visa ends before it starts');
+  return { country, entries: input.entries, validFrom: from || null, validUntil: input.validUntil };
+}
+
+/** Apps from before 2027 do not send `visas`: what is saved then stays. */
+export function parseVisas(body: unknown): { visas?: Visa[] } {
+  const list = (body as Body)?.visas;
+  if (list === undefined) return {};
+  if (!Array.isArray(list) || list.length > maxVisas) throw new BadRequestException(`Up to ${maxVisas} visas a traveller`);
+  return { visas: list.map(parseVisa).sort((a, b) => b.validUntil.localeCompare(a.validUntil)) };
+}
+
 export function parseTraveler(body: unknown) {
   const input = body as Body;
   const name = typeof input?.name === 'string' ? input.name.replace(/\s+/g, ' ').trim() : '';
@@ -39,9 +64,7 @@ export function parseTraveler(body: unknown) {
   if (!/^[A-Z]{2}$/.test(passportCountry)) throw new BadRequestException('Pick the passport country');
   const date = input?.passportExpiry;
   if (date === null || date === undefined || date === '') return { name, passportCountry, passportExpiry: null, isMe: input?.isMe === true };
-  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date || date < '2000-01-01' || date > '2100-01-01') {
-    throw new BadRequestException('Pick the expiry date on the passport');
-  }
+  if (!realDate(date)) throw new BadRequestException('Pick the expiry date on the passport');
   return { name, passportCountry, passportExpiry: date, isMe: input?.isMe === true };
 }
 
@@ -69,4 +92,35 @@ export function passportSummary(lines: PassportLine[], people: number, ticked: b
   if (!lines.length) return { done: false, auto: false, sub: "Add who is travelling and we'll check the dates" };
   if (undated.length) return { done: false, auto: false, sub: undated.length === 1 ? `Add ${undated[0].name}'s expiry date` : `Add ${undated.length} expiry dates` };
   return { done: false, auto: false, sub: `${lines.length} of ${people} travellers checked` };
+}
+
+/** `ok`: covers the whole trip. `short`: they hold one, but not for all of it. */
+export type VisaState = 'ok' | 'short' | 'none';
+export type VisaLine = { id: string; name: string; mine: boolean; state: VisaState; validUntil: string | null };
+
+const longDay = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+/** Everyone's visa for one country against the days of the trip. Dates go only to the person who added them. */
+export function visaLines(people: Traveler[], country: string, first: string, last: string, viewerId: string): VisaLine[] {
+  return people.map((row) => {
+    const held = row.passportCountry === country ? [] : (row.visas ?? []).filter((visa) => visa.country === country);
+    const covers = held.find((visa) => (visa.validFrom ?? '') <= first && visa.validUntil >= last);
+    const best = covers ?? held[0];
+    const mine = row.ownerId === viewerId;
+    return { id: row.id, name: row.name, mine, state: covers || row.passportCountry === country ? 'ok' : best ? 'short' : 'none', validUntil: mine && best ? best.validUntil : null };
+  });
+}
+
+/** Where the visa line stands, once someone on the trip has a visa saved. Before that the rule speaks for itself. */
+export function visaSummary(lines: VisaLine[], people: number, ticked: boolean): { done?: boolean; auto?: boolean; sub?: string } {
+  if (lines.every((row) => row.state === 'none')) return {};
+  const short = lines.filter((row) => row.state === 'short');
+  if (short.length) {
+    const [first] = short;
+    const until = first.validUntil ? ` It is valid until ${longDay(first.validUntil)}.` : '';
+    return { done: false, auto: false, sub: short.length === 1 ? `${first.name}'s visa does not cover every day of this trip.${until}` : `${short.length} visas do not cover every day of this trip` };
+  }
+  const ok = lines.filter((row) => row.state === 'ok').length;
+  if (ok >= people) return { done: true, auto: true, sub: ok === 1 ? 'Your saved visa covers this trip' : `All ${ok} visas cover this trip` };
+  return ticked ? {} : { sub: `${ok} of ${people} travellers have a visa saved` };
 }
