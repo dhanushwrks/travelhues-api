@@ -7,7 +7,8 @@ import { activityLinks } from './activity-partners.js';
  * Google, each with the partners that sell it. No prices, we do not know them.
  */
 
-export type Want = 'stay' | 'do';
+/** `eat`: popular places to eat. Nobody sells those here, so they carry no partner links. */
+export type Want = 'stay' | 'do' | 'eat';
 
 export type NearbyAsk = {
   want: Want;
@@ -51,6 +52,8 @@ const stayKinds: [RegExp, string[]][] = [
 
 export const anyStay = ['lodging'];
 export const thingsToSee = ['tourist_attraction', 'amusement_park', 'water_park', 'aquarium', 'zoo', 'national_park', 'museum', 'historical_landmark'];
+
+export const placesToEat = ['restaurant', 'cafe', 'bakery'];
 
 /** Popular, but nobody sells a ticket or a tour to them. */
 export const notBooked = ['market', 'shopping_mall', 'sculpture'];
@@ -104,7 +107,7 @@ export function toCard(row: PlaceMatch, ask: NearbyAsk): NearbyCard {
     photoBy: row.photoBy ?? '',
     photoByUrl: row.photoByUrl ?? '',
     distanceM: from && metresBetween(from, row),
-    bookAt: ask.want === 'stay' ? stayLinksFor(row.name, { ...where, ...ask.search }) : activityLinks(row.name, ask.place, ask.destination),
+    bookAt: ask.want === 'eat' ? [] : ask.want === 'stay' ? stayLinksFor(row.name, { ...where, ...ask.search }) : activityLinks(row.name, ask.place, ask.destination),
   };
 }
 
@@ -126,7 +129,7 @@ export function parseNearby(body: unknown): NearbyAsk {
   const start = date(row.start);
   const end = date(row.end);
   return {
-    want: row.want === 'stay' ? 'stay' : 'do',
+    want: row.want === 'stay' || row.want === 'eat' ? row.want : 'do',
     destination: text(row.destination, 60),
     place: text(row.place, 80) || text(row.destination, 60),
     name: text(row.name, 120),

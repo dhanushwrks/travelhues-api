@@ -1,3 +1,4 @@
+import type { MonthGuide } from '../month-guides/month-guides.types.js';
 /**
  * Trip planner and creator studio rows. Money is integer paise in rows and
  * rupees in JSON views. See supabase/migrations/20261221120000_trip_planner.sql.
@@ -432,6 +433,7 @@ export type PlannerData = {
   reviews: TripReview[];
   bookingEmails: BookingEmail[];
   bookingSenders: BookingSender[];
+  monthGuides: MonthGuide[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];

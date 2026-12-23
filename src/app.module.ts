@@ -20,6 +20,7 @@ import { PartnersModule } from './partners/partners.module.js';
 import { ReferralsModule } from './referrals/referrals.module.js';
 import { PlannerModule } from './planner/planner.module.js';
 import { BookingMailModule } from './booking-mail/booking-mail.module.js';
+import { MonthGuidesModule } from './month-guides/month-guides.module.js';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { BookingMailModule } from './booking-mail/booking-mail.module.js';
     ReelsModule,
     PlannerModule,
     BookingMailModule,
+    MonthGuidesModule,
     PartnersModule,
     ReferralsModule,
     DeskModule,

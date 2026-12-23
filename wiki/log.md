@@ -157,3 +157,7 @@ A planned trip starts with the way there and ends with the way home. Inside Indi
 ## [2026-12-23] feature | Several countries, going back, nights on the way
 
 A trip can cross countries, come back to a city, spend a night travelling and have day trips. New `trip-route.ts`, `trip-entry.ts`, `country-names.ts`; `answers.countries` and `answers.places`; `entries`, `nudges` and day fields in a plan; `PATCH /plans/:id/stops/:stopId` takes `overnight` and `early`. Rules for Hong Kong registration and the Schengen visa. Migration `20270103120000_multi_city_trips.sql`, to apply before deploying. Not deployed. See [[concepts/trip-planner]], [[concepts/entry-rules]], [[concepts/booking-emails]].
+
+## [2026-12-23] feature | Best places of the month
+
+A weekly job chooses up to 12 places for the coming month and writes a guide to each from open sources: map, when to visit, need to know, festivals, transport and how easy it is, scams, trending places, food. New module `src/month-guides/`, table `month_guides` (migration `20270104120000_month_guides.sql`), settings `MONTH_GUIDES` and `GUIDES_USER_AGENT`. `POST /planner/nearby` also takes `want: 'eat'`. Not deployed. Details: [concepts/month-guides.md](concepts/month-guides.md).
