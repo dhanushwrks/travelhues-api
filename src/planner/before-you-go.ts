@@ -96,18 +96,19 @@ export function passportSummary(lines: PassportLine[], people: number, ticked: b
 
 /** `ok`: covers the whole trip. `short`: they hold one, but not for all of it. */
 export type VisaState = 'ok' | 'short' | 'none';
-export type VisaLine = { id: string; name: string; mine: boolean; state: VisaState; validUntil: string | null };
+export type VisaLine = { id: string; name: string; mine: boolean; state: VisaState; validUntil: string | null; /** Good for the dates, but for one entry only, and the trip has more. */ once?: boolean };
 
 const longDay = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** Everyone's visa for one country against the days of the trip. Dates go only to the person who added them. */
-export function visaLines(people: Traveler[], country: string, first: string, last: string, viewerId: string): VisaLine[] {
+export function visaLines(people: Traveler[], country: string, first: string, last: string, viewerId: string, entries = 1): VisaLine[] {
   return people.map((row) => {
     const held = row.passportCountry === country ? [] : (row.visas ?? []).filter((visa) => visa.country === country);
-    const covers = held.find((visa) => (visa.validFrom ?? '') <= first && visa.validUntil >= last);
-    const best = covers ?? held[0];
+    const dated = held.filter((visa) => (visa.validFrom ?? '') <= first && visa.validUntil >= last);
+    const covers = dated.find((visa) => entries < 2 || visa.entries === 'multiple');
+    const best = covers ?? dated[0] ?? held[0];
     const mine = row.ownerId === viewerId;
-    return { id: row.id, name: row.name, mine, state: covers || row.passportCountry === country ? 'ok' : best ? 'short' : 'none', validUntil: mine && best ? best.validUntil : null };
+    return { id: row.id, name: row.name, mine, state: covers || row.passportCountry === country ? 'ok' : best ? 'short' : 'none', validUntil: mine && best ? best.validUntil : null, ...(!covers && dated.length ? { once: true } : {}) };
   });
 }
 
@@ -117,6 +118,7 @@ export function visaSummary(lines: VisaLine[], people: number, ticked: boolean):
   const short = lines.filter((row) => row.state === 'short');
   if (short.length) {
     const [first] = short;
+    if (short.length === 1 && first.once) return { done: false, auto: false, sub: `${first.name}'s visa is for one entry, and this trip enters more than once` };
     const until = first.validUntil ? ` It is valid until ${longDay(first.validUntil)}.` : '';
     return { done: false, auto: false, sub: short.length === 1 ? `${first.name}'s visa does not cover every day of this trip.${until}` : `${short.length} visas do not cover every day of this trip` };
   }

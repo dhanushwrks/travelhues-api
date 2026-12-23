@@ -28,7 +28,7 @@ const names: Record<string, string> = {
   NRT: 'Tokyo Narita', HND: 'Tokyo Haneda', KIX: 'Osaka Kansai', HIJ: 'Hiroshima', CTS: 'Sapporo New Chitose',
   DPS: 'Bali', YIA: 'Yogyakarta', SUB: 'Surabaya', CGK: 'Jakarta', LOP: 'Lombok', LBJ: 'Labuan Bajo',
   KUL: 'Kuala Lumpur', PEN: 'Penang', LGK: 'Langkawi', ICN: 'Seoul Incheon', GMP: 'Seoul Gimpo', PUS: 'Busan', CJU: 'Jeju',
-  KTM: 'Kathmandu', PKR: 'Pokhara', PBH: 'Paro', MLE: 'Malé', MRU: 'Mauritius', CEB: 'Cebu', MNL: 'Manila', ALA: 'Almaty', NAN: 'Nadi', MFM: 'Macau', SIN: 'Singapore', DXB: 'Dubai',
+  KTM: 'Kathmandu', PKR: 'Pokhara', PBH: 'Paro', MLE: 'Malé', MRU: 'Mauritius', CEB: 'Cebu', MNL: 'Manila', ALA: 'Almaty', NAN: 'Nadi', HKG: 'Hong Kong', MFM: 'Macau', SIN: 'Singapore', DXB: 'Dubai',
 };
 
 const home = 'India';
@@ -52,16 +52,16 @@ const inCity = (city = '') => {
  * Where a flight leaves from and goes to: what was typed or read, or what its
  * place in the trip says. `sure` is false when the start is only our guess.
  */
-export function flightAirports(flight: PlanItem, trip: { homeAirport: string; first: boolean; last: boolean; there: string; back: string }) {
+export function flightAirports(flight: PlanItem, trip: { homeAirport: string; first: boolean; last: boolean; there: string; back: string; /** In the middle of the trip: the airports of the two places. */ move?: { from: string; to: string } }) {
   const typed = /\b([A-Z]{3})\s*(?:to|-|–|→)\s*([A-Z]{3})\b/.exec(flight.title);
   const [start = '', end = ''] = flight.title.split(/\s+to\s+/i);
   const known = code(trip.homeAirport);
-  const guess = trip.first ? known : trip.last ? code(trip.back) : '';
+  const guess = trip.first ? known : trip.last ? code(trip.back) : code(trip.move?.from);
   const onTicket = code(flight.details?.from) || typed?.[1] || '';
   const city = inCity(flight.details?.from).concat(inCity(start));
   return {
     from: onTicket || (city.includes(guess) ? guess : city[0]) || guess,
-    to: code(flight.details?.to) || typed?.[2] || inCity(end.split(',')[0])[0] || (trip.first ? code(trip.there) : trip.last ? known : ''),
+    to: code(flight.details?.to) || typed?.[2] || inCity(end.split(',')[0])[0] || (trip.first ? code(trip.there) : trip.last ? known : code(trip.move?.to)),
     sure: !!onTicket || new Set(city).size === 1,
   };
 }

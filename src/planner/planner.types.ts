@@ -1,8 +1,10 @@
+import type { MonthGuide } from '../month-guides/month-guides.types.js';
 /**
  * Trip planner and creator studio rows. Money is integer paise in rows and
  * rupees in JSON views. See supabase/migrations/20261221120000_trip_planner.sql.
  */
 
+import type { Early } from './trip-route.js';
 import type { DayPart, Leg, TravelMode, Way } from './getting-there.js';
 import type { PackingLine } from './packing.js';
 import type { PlaceGuide } from './place-details.js';
@@ -142,6 +144,12 @@ export type PlanStop = {
   nights: number;
   stayName: string;
   nightlyPaise: number;
+  /** Our name of the country. Missing or empty on trips from before 2027: the trip's own. */
+  country?: string;
+  /** The night before this place is spent travelling to it. */
+  overnight?: boolean;
+  /** What they do when they land long before check-in. */
+  early?: Early;
 };
 
 export type PlanItem = {
@@ -184,6 +192,10 @@ export type ItemDetails = {
   carrier?: string;
   number?: string;
   arrive?: string;
+  /** Days after it leaves. Missing: the next day when it lands at an earlier hour than it leaves. */
+  arriveDay?: number;
+  /** The way there takes the night: they land on day 2. */
+  overnight?: boolean;
   /** Where to book or look it up. */
   url?: string;
   /** The journey from home or back, how, and the other ways there are. See getting-there.ts. */
@@ -421,6 +433,7 @@ export type PlannerData = {
   reviews: TripReview[];
   bookingEmails: BookingEmail[];
   bookingSenders: BookingSender[];
+  monthGuides: MonthGuide[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];
@@ -430,11 +443,18 @@ export type PlannerData = {
 
 export type PlannerKind = keyof PlannerData;
 
+/** A place they picked. `nights` null: not said, so we choose. 0: a day trip. */
+export type AnswerPlace = { place: string; country: string; nights: number | null; overnight: boolean };
+
 /** The questions, as the app sends them; dates and people are resolved by `parseAnswers`. */
 export type Answers = {
   destination: string;
   /** Parts of the country, in the order the traveler picked them. Empty: not sure yet. */
   areas: string[];
+  /** The same places with their country and nights. Missing from apps before 2027. */
+  places?: AnswerPlace[];
+  /** Every country of the trip. Missing or one: `destination`. */
+  countries?: string[];
   dateMode: (typeof dateModes)[number];
   month: string;
   startDate: string;

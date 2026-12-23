@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import { destinationCountry } from './entry-rules.js';
-import { maxPackingItems, packingGroups, packingIdeas, packingKey, parsePackingItems, parsePackingPatch } from './packing.js';
+import { codeOf } from './entry-rules.js';
+import { maxPackingItems, packingFor, packingGroups, packingKey, parsePackingItems, parsePackingPatch } from './packing.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import type { PackingItem } from './planner.types.js';
@@ -24,8 +24,8 @@ export class PackingService {
     const plan = this.plans.viewable(user, planId);
     const items = this.mine(user, planId);
     const have = new Set(items.map((row) => packingKey(row.title)));
-    const ideas = packingIdeas({
-      country: destinationCountry[plan.destination] ?? '',
+    const countries = [...new Set(this.plans.stopsOf(planId).map((row) => codeOf(row.country || plan.destination)))];
+    const ideas = packingFor(countries.length ? countries : [codeOf(plan.destination)], {
       days: this.plans.nightsOf(planId) + 1,
       month: Number(plan.startDate.slice(5, 7)),
       children: plan.children ?? 0,

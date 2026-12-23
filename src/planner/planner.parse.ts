@@ -1,6 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { bool, int, obj, oneOf, rupees, text } from '../commerce/commerce.parse.js';
 import { dayParts, legNames, travelModes, type Getting, type Journey, type LegChoice, type Way } from './getting-there.js';
+import { ourName } from './country-names.js';
+import { countryOf, earlyChoices, isCountry, nightsIn, routeProblem, splitCountries } from './trip-route.js';
 import { addDays, daysBetween, lengths, monthOf, startFromMonth } from './plan-builder.js';
 import {
   budgets,
@@ -15,6 +17,7 @@ import {
   templateItemKinds,
   whos,
   type Answers,
+  type AnswerPlace,
   type ItemDetails,
   type ItemKind,
   type StorefrontSection,
@@ -51,17 +54,60 @@ function httpUrl(value: unknown, label: string, options: { required?: boolean } 
 
 export const maxTripDays = 31;
 
+/** The most places on one trip. */
+export const maxStops = 12;
+const maxCountries = 8;
+
+/**
+ * Where they go. Apps from before 2027 send one destination and a list of
+ * areas, where people also typed "Hong Kong" on a Korea trip. The rest comes
+ * from `countries` and `places`, which can repeat a place.
+ */
+function parseWhere(body: Record<string, unknown>) {
+  const typed = text(body.destination, 'Place', 80, { required: true });
+  const said = list(body.countries, 'Countries', maxCountries, 80).map(ourName);
+  const countries = [...new Set([...(said.length ? [] : splitCountries(typed)), ...said])];
+  const rows = body.places === undefined || body.places === null ? undefined : body.places;
+  if (rows !== undefined && (!Array.isArray(rows) || rows.length > maxStops)) throw new BadRequestException(`Up to ${maxStops} places a trip`);
+  const picked = rows
+    ? (rows as unknown[]).map((raw) => {
+        const row = obj(raw, 'Place');
+        return {
+          place: text(row.place, 'Place', 80, { required: true }),
+          said: text(row.country, 'Country', 80),
+          nights: row.nights === undefined || row.nights === null ? null : int(row.nights, 'Nights', 0, 30),
+          overnight: row.overnight === undefined ? false : bool(row.overnight, 'Overnight'),
+        };
+      })
+    : list(body.areas, 'Areas', maxStops, 80).map((place) => ({ place, said: '', nights: null, overnight: false }));
+  const places: AnswerPlace[] = [];
+  for (const { place, said: named, ...rest } of picked) {
+    // "Korea, Hong Kong, Macau" typed as towns of Korea: the first is where they are going already.
+    if (!named && countries.length === 1 && countries[0] === ourName(place) && picked.some((row) => ourName(row.place) !== countries[0] && isCountry(row.place))) continue;
+    const country = countryOf(place, named, countries);
+    if (!countries.includes(country)) countries.push(country);
+    const before = places.at(-1);
+    // The same place twice in a row is one stay.
+    if (before && before.place.toLowerCase() === place.toLowerCase() && before.country === country && !rest.overnight) {
+      if (before.nights !== null && rest.nights !== null) before.nights += rest.nights;
+    } else places.push({ place, country, ...rest });
+  }
+  return { destination: countries[0], areas: places.map((row) => row.place), places, countries };
+}
+
 export function parseAnswers(value: unknown): Answers {
   const body = obj(value, 'Trip answers');
-  const destination = text(body.destination, 'Place', 80, { required: true });
-  const areas = [...new Set(list(body.areas, 'Areas', 8, 80))];
+  const where = parseWhere(body);
   const when = parseWhen(body);
-  if (areas.length > when.days - 1) {
-    throw new BadRequestException(`${when.days} days is enough for ${when.days - 1} ${when.days === 2 ? 'place' : 'places'}. Pick fewer places or add days`);
+  const night = (body.getting as { overnight?: unknown } | null | undefined)?.overnight === true && !where.places[0]?.overnight ? 1 : 0;
+  // Every place needs a night, but for day trips; a night on the way is one too.
+  const least = where.places.reduce((sum, row) => sum + (row.nights === 0 ? 0 : 1) + (row.overnight ? 1 : 0), night);
+  if (least > when.days - 1) {
+    const room = when.days - 1 - (least - where.places.filter((row) => row.nights !== 0).length);
+    throw new BadRequestException(room < 1 ? 'Add a day: a night on the way needs one too' : `${when.days} days is enough for ${room} ${room === 1 ? 'place' : 'places'}. Pick fewer places or add days`);
   }
   return {
-    destination,
-    areas,
+    ...where,
     ...when,
     ...parsePeople(body),
     // Older apps still send "Splurge".
@@ -83,6 +129,7 @@ export function parseGetting(answers: unknown): Getting | null {
     mode: choice(body.mode, travelModes, 'How you travel'),
     arrive: choice(body.arrive, dayParts, 'When you arrive'),
     leave: choice(body.leave, dayParts, 'When you leave'),
+    ...(body.overnight === true ? { overnight: true } : {}),
   };
 }
 
@@ -143,21 +190,27 @@ function parsePeople(body: Record<string, unknown>): Pick<Answers, 'who' | 'trav
 export function parseNights(value: unknown) {
   if (value === undefined || value === null) return undefined;
   if (!Array.isArray(value) || value.length > 12) throw new BadRequestException('Nights must be a list of up to 12 numbers');
-  return value.map((n) => int(n, 'Nights at a stop', 1, 30));
+  return value.map((n) => int(n, 'Nights at a stop', 0, 30));
 }
 
 /** Places in order with their nights: an AI draft's route, or one edited in the app. */
 export function parseRoute(value: unknown) {
-  if (!Array.isArray(value) || value.length === 0 || value.length > 12) throw new BadRequestException('Add 1 to 12 places');
+  if (!Array.isArray(value) || value.length === 0 || value.length > maxStops) throw new BadRequestException(`Add 1 to ${maxStops} places`);
   const stops = value.map((raw, i) => {
     const row = obj(raw, `Place ${i + 1}`);
     return {
       id: row.id === undefined || row.id === null ? '' : text(row.id, 'Place', 64),
       place: text(row.place, 'Place', 80, { required: true }),
-      nights: int(row.nights, 'Nights', 1, 30),
+      nights: int(row.nights, 'Nights', 0, 30),
+      // Apps from before 2027 leave these out: what the place has already then stays.
+      ...(typeof row.country === 'string' && row.country.trim() ? { country: ourName(text(row.country, 'Country', 80)) } : {}),
+      ...(row.overnight === undefined ? {} : { overnight: bool(row.overnight, 'Overnight') }),
+      ...(row.early === undefined ? {} : { early: oneOf(row.early, earlyChoices, 'Early arrival') }),
     };
   });
-  if (stops.reduce((sum, row) => sum + row.nights, 0) > maxTripDays - 1) throw new BadRequestException(`Trips can be up to ${maxTripDays} days`);
+  const problem = routeProblem(stops);
+  if (problem) throw new BadRequestException(problem);
+  if (nightsIn(stops) > maxTripDays - 1) throw new BadRequestException(`Trips can be up to ${maxTripDays} days`);
   return stops;
 }
 
@@ -191,7 +244,7 @@ export function parseDraftRequest(value: unknown) {
     change: text(body.change, 'What to change', 500),
     previous: days.map((raw) => {
       const day = obj(raw, 'Day');
-      return { place: text(day.place, 'Place', 80), items: list(day.items, 'Day', 12, 200) };
+      return { place: text(day.place, 'Place', 80), items: list(day.items, 'Day', 12, 200), overnight: typeof day.overnight === 'string' ? text(day.overnight, 'Place', 80) : '', home: day.home === true };
     }),
   };
 }
@@ -245,6 +298,7 @@ function parseDetails(value: unknown): ItemDetails {
     carrier: text(body.carrier, 'Airline', 60),
     number: text(body.number, 'Flight number', 20),
     arrive: text(body.arrive, 'Arrival time', 10),
+    ...(body.arriveDay === undefined || body.arriveDay === null ? {} : { arriveDay: int(body.arriveDay, 'Arrival day', 0, 3) }),
     url,
   };
   return Object.fromEntries(Object.entries(details).filter(([, item]) => item !== '')) as ItemDetails;

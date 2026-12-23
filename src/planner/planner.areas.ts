@@ -1,3 +1,4 @@
+import { ourName } from './country-names.js';
 import type { ItemKind } from './planner.types.js';
 
 /**
@@ -151,6 +152,11 @@ export const areas: Record<string, Area[]> = {
     area('Islands', 'Mamanuca Islands', 'Close islands, snorkelling', 3, 'NAN', -17.67, 177.1),
     area('Islands', 'Yasawa Islands', 'Remote beaches', 3, 'NAN', -16.93, 177.35),
   ],
+  'Hong Kong': [
+    area('Harbour', 'Kowloon', 'Markets, neon streets, harbour lights', 2, 'HKG', 22.2988, 114.1722),
+    area('Harbour', 'Hong Kong Island', 'Peak views, trams, dim sum', 2, 'HKG', 22.2793, 114.1628),
+    area('Islands', 'Lantau', 'Big Buddha, Disneyland, beaches', 1, 'HKG', 22.2665, 113.9418),
+  ],
   Macao: [
     area('Macao', 'Macao Peninsula', 'Old town, Ruins of St Paul', 2, 'MFM', 22.1987, 113.5439),
     area('Islands', 'Taipa', 'Village lanes, big resorts', 1, 'MFM', 22.156, 113.558),
@@ -159,13 +165,16 @@ export const areas: Record<string, Area[]> = {
 };
 
 export function areasFor(destination: string): Area[] {
-  const key = Object.keys(areas).find((name) => name.toLowerCase() === destination.trim().toLowerCase());
+  const wanted = ourName(destination).toLowerCase();
+  const key = Object.keys(areas).find((name) => name.toLowerCase() === wanted);
   return key ? areas[key] : [];
 }
 
-export function areaNamed(place: string): Area | undefined {
+/** With a country we hold places for, only its own: Kochi is a town in Japan too. */
+export function areaNamed(place: string, country = ''): Area | undefined {
   const name = place.trim().toLowerCase();
-  return Object.values(areas).flat().find((row) => row.name.toLowerCase() === name);
+  const own = areasFor(country);
+  return (own.length ? own : Object.values(areas).flat()).find((row) => row.name.toLowerCase() === name);
 }
 
 export type CommuteOption = { mode: string; kind: ItemKind; title: string; sub: string; url: string };
@@ -238,6 +247,16 @@ const legs: Record<string, Way[]> = {
   'Kota Kinabalu|Kuala Lumpur': [['Flight', 'Flight', 'About 2 h 40 min in the air']],
   'Kuala Lumpur|Kuching': [['Flight', 'Flight', 'About 1 h 45 min in the air']],
   'Kota Kinabalu|Kuching': [['Flight', 'Flight', 'About 1 h 25 min in the air']],
+  'Hong Kong Island|Kowloon': [['Metro', 'Commute', 'About 10 min under the harbour'], ['Star Ferry', 'Ferry', 'About 10 min across the harbour']],
+  'Hong Kong Island|Lantau': [['Metro', 'Commute', 'About 45 min to Tung Chung']],
+  'Kowloon|Lantau': [['Metro', 'Commute', 'About 40 min to Tung Chung']],
+  'Macao Peninsula|Taipa': [['Bus or taxi', 'Commute', 'About 15 min over the bridge']],
+};
+
+/** Between two countries, whatever the towns. */
+const borders: Record<string, Way[]> = {
+  'Hong Kong|Macao': [['Ferry', 'Ferry', 'About 1 h on the water, bring your passport'], ['Bridge bus', 'Commute', 'About 40 min over the bridge, plus both borders']],
+  'Malaysia|Singapore': [['Flight', 'Flight', 'About 1 h from Kuala Lumpur'], ['Bus', 'Commute', 'About 6 h from Kuala Lumpur with the border']],
 };
 
 type Point = { name: string; lat: number | null; lng: number | null };
@@ -248,21 +267,25 @@ export function directionsUrl(from: string, to: string, mode?: 'walking' | 'tran
   return `https://www.google.com/maps/dir/?${query}`;
 }
 
-/** Ways to get from one part of the country to the next. */
-export function movesBetween(from: string, to: string, country = ''): CommuteOption[] {
-  const full = (name: string) => (country && country !== name ? `${name}, ${country}` : name);
-  const known = legs[[from, to].sort().join('|')];
-  const ways: Way[] = known ?? [
+/** Ways to get from one place to the next, in the same country or the one after it. */
+export function movesBetween(from: string, to: string, country = '', next = country): CommuteOption[] {
+  const full = (name: string, land: string) => (land && land !== name ? `${name}, ${land}` : name);
+  const abroad = !!country && !!next && country !== next;
+  const known = legs[[from, to].sort().join('|')] ?? (abroad ? borders[[country, next].sort().join('|')] : undefined);
+  const ways: Way[] = known ?? (abroad ? [
+    ['Flight', 'Flight', 'Compare times before you book'],
+    ['Train, bus or ferry', 'Commute', 'Check the way and the border on Google Maps'],
+  ] : [
     ['Train or bus', 'Train', 'Check times on Google Maps'],
     ['Private car', 'Commute', 'Check the drive on Google Maps'],
     ['Flight', 'Flight', 'Worth a look for long distances'],
-  ];
+  ]);
   return ways.map(([mode, kind, about]) => ({
     mode,
     kind,
     title: `${from} to ${to}: ${mode.charAt(0).toLowerCase()}${mode.slice(1)}`,
     sub: about,
-    url: directionsUrl(full(from), full(to)),
+    url: directionsUrl(full(from, country), full(to, next)),
   }));
 }
 

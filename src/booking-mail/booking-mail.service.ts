@@ -8,7 +8,9 @@ import { ControlsService } from '../controls/controls.service.js';
 import { openFile, saveFile } from '../http/sealed-files.js';
 import { cleanFileName, filesDir, maxUploadBytes, uploadTypes } from '../http/uploads.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
-import { destinationCountry } from '../planner/entry-rules.js';
+import { codeOf } from '../planner/entry-rules.js';
+import { otherCountries } from '../planner/country-names.js';
+import { countriesIn } from '../planner/trip-route.js';
 import { addDays } from '../planner/plan-builder.js';
 import { destinations } from '../planner/planner.catalog.js';
 import { PlannerService } from '../planner/planner.service.js';
@@ -283,7 +285,7 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
     const plans = this.plansOf(user);
     if (planId) this.plans.editable(user, planId);
     const existing = row.bookings.map((booking) => this.onTrip(plans, booking, row.change));
-    const fitting = plans.filter((plan) => fits(plan, row.bookings, this.plans.daysOf(plan).length));
+    const fitting = plans.filter((plan) => fits(plan, row.bookings, this.plans.daysOf(plan).length, countriesIn(this.plans.stopsOf(plan.id))));
     const held = [...new Set(existing.flatMap((item) => (item ? [item.planId] : [])))];
     const chosen = planId ?? (held.length === 1 ? held[0] : !held.length && fitting.length === 1 ? fitting[0].id : null);
     const plan = plans.find((item) => item.id === chosen) ?? null;
@@ -442,12 +444,12 @@ function sameDay(plans: TripPlan[], item: PlanItem, booking: MailBooking) {
   return !booking.date || !plan || plan.dateMode === 'flexible' || addDays(plan.startDate, item.day - 1) === booking.date;
 }
 
-/** Whether bookings belong on a trip: its dates, give or take a day, and its country when both are known. */
-export function fits(plan: Pick<TripPlan, 'destination' | 'dateMode' | 'startDate'>, bookings: MailBooking[], days: number) {
-  const country = destinationCountry[plan.destination] ?? '';
+/** Whether bookings belong on a trip: its dates, give or take a day, and one of its countries when both are known. */
+export function fits(plan: Pick<TripPlan, 'destination' | 'dateMode' | 'startDate'>, bookings: MailBooking[], days: number, countries: string[] = [plan.destination]) {
+  const known = countries.map(codeOf).filter(Boolean);
   const places = bookings.map((row) => row.country).filter(Boolean);
-  const there = !!country && places.includes(country);
-  if (country && places.length && !there) return false;
+  const there = places.some((code) => known.includes(code));
+  if (known.length && places.length && !there) return false;
   if (plan.dateMode === 'flexible') return there;
   const dates = bookings.map((row) => row.date).filter(Boolean);
   if (!dates.length) return false;
@@ -456,11 +458,12 @@ export function fits(plan: Pick<TripPlan, 'destination' | 'dateMode' | 'startDat
   return dates.filter((date) => date >= from && date <= to).length * 2 >= dates.length;
 }
 
-/** Only for places we can plan. */
+/** Only for places we can plan. Several countries come in the order of their bookings. */
 function newTrip(bookings: MailBooking[]) {
-  const countries = [...new Set(bookings.map((row) => row.country).filter((code) => code && code !== 'IN'))];
-  const place = countries.length === 1 ? destinations.find((row) => !row.within && destinationCountry[row.name] === countries[0]) : undefined;
+  const codes = [...new Set([...bookings].sort((a, b) => (a.date || '9').localeCompare(b.date || '9')).map((row) => row.country).filter((code) => code && code !== 'IN'))];
+  const nameOf = (code: string) => destinations.find((row) => !row.within && codeOf(row.name) === code)?.name;
+  const countries = codes.flatMap((code) => nameOf(code) ?? (codes.length > 1 ? (Object.keys(otherCountries).find((name) => otherCountries[name] === code) ?? []) : []));
   const dates = bookings.flatMap((row) => [row.date, row.endDate]).filter(Boolean).sort();
-  if (!place || !dates.length || dates[0] < new Date().toISOString().slice(0, 10)) return null;
-  return { destination: place.name, startDate: dates[0], endDate: dates.at(-1)! };
+  if (!codes.some(nameOf) || !dates.length || dates[0] < new Date().toISOString().slice(0, 10)) return null;
+  return { destination: countries[0], countries, startDate: dates[0], endDate: dates.at(-1)! };
 }

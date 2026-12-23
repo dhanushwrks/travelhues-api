@@ -11,7 +11,7 @@ import { addDays } from './plan-builder.js';
 import { destinationFor } from './planner.catalog.js';
 import { tripBudget } from './trip-budget.js';
 
-type Season = {
+export type Season = {
   id: string;
   country: string;
   /** Reads on after "Plan your trip to Japan ". */

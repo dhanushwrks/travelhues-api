@@ -27,7 +27,7 @@ Off unless `BOOKING_MAIL_ADDRESS` and `BOOKING_MAIL_SECRET` are both set; `addre
 
 `mime.ts` reads the raw email without a library: plain or HTML text without links, PDFs and pictures, calendar entries, emails forwarded as attachments. `TripAi.mailBookings` returns the same booking facts as the reader in a trip, a country for each, and whether it is a change or cancellation. Links are never opened.
 
-A trip fits when at least half of the dates fall on it, give or take a day, and no other country is named. One that fits is suggested; several or none is a question. When none fits and we can plan the place, `newTrip` has the answers to start one. A booking with the same code already on a trip is a `duplicate`, or what a change replaces (`existing`).
+A trip fits when at least half of the dates fall on it, give or take a day, and no other country is named. One that fits is suggested; several or none is a question. When none fits and we can plan the place, `newTrip` has the answers to start one, with every country the bookings name (`countries`). A flight that lands a day or more later keeps `arriveDay`. A booking with the same code already on a trip is a `duplicate`, or what a change replaces (`existing`).
 
 Automatic forwarding rules (such as Gmail's) do not work: those emails come from the hotel, not the traveler.
 

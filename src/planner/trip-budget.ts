@@ -28,6 +28,7 @@ const aDay: Record<string, [number, number, number]> = {
   Philippines: [3500, 7500, 18000],
   Kazakhstan: [4500, 9000, 26000],
   Fiji: [7000, 15000, 35000],
+  'Hong Kong': [7000, 14000, 32000],
   Macao: [6500, 13000, 30000],
 };
 

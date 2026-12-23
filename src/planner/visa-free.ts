@@ -25,6 +25,8 @@ export type VisaFree = {
   steps: string[];
   /** What the country asks of the passport, for the passport line. Null: a voter ID works too. */
   passport: string | null;
+  /** No visa, but something to get online before the trip. Shown as still to do, with this to keep. */
+  before?: { title: string; sub: string; attach: string; link: Link };
   /** The six months count from the last day of the trip, not the first. */
   passportAfterStay?: true;
   arrival?: { title: string; sub: string; steps: string[]; link: Link; opensDaysBefore?: number };
@@ -164,6 +166,31 @@ export const visaFree: VisaFree[] = [
     passport: six,
     cash: ['Fijian dollars', 'villages, buses and small islands need cash.'],
     sources: [{ label: 'Fiji Ministry of Foreign Affairs: visa-exempt countries', url: 'https://www.foreignaffairs.gov.fj/?p=37132' }, mea],
+  },
+  {
+    name: 'Hong Kong',
+    country: 'HK',
+    label: 'Free online registration',
+    days: 14,
+    stay: 'Up to 14 days each visit',
+    over: 'get a visa from Hong Kong Immigration before you fly',
+    steps: [
+      'Indians need no visa, but every traveller registers online before they arrive. It is free and the answer comes at once.',
+      'Write everything exactly as it is in the passport: the registration works only with that passport.',
+      'Print the slip on white A4 paper and sign it. A parent signs for a child under 16.',
+      'It is good for six months and more than one visit, up to 14 days each.',
+      'Not accepted? Then you need a visa, which takes about 4 weeks.',
+      'Only changing planes, without leaving the transit area? Then you do not need it.',
+    ],
+    passport: 'Hong Kong asks for 6 months when you register',
+    before: {
+      title: 'Hong Kong registration',
+      sub: 'Free and online, before you travel',
+      attach: 'Notification slip',
+      link: { label: 'Pre-arrival registration for Indian nationals (official, free)', url: 'https://www.gov.hk/en/apps/immdes2indianparreg.htm' },
+    },
+    cash: ['Hong Kong dollars', 'street food, markets and topping up an Octopus card need cash.'],
+    sources: [{ label: 'Hong Kong Immigration: registration for Indian nationals', url: 'https://www.immd.gov.hk/eng/services/visas/pre-arrival_registration_for_indian_nationals.html' }],
   },
   {
     name: 'Macao',

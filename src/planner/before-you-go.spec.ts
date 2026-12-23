@@ -168,7 +168,7 @@ describe('visa-free countries', () => {
       const guide = entryGuide(row.name, 'IN', '2027-03-10')!;
       expect(guide).toMatchObject({ country: row.country, specific: true, maxVisaFreeDays: row.days });
       for (const { url } of [...row.sources, ...(row.arrival ? [row.arrival.link] : [])]) {
-        expect(new URL(url).hostname).toMatch(/(\.go\.th|thaiembassy\.org|\.gov\.(in|np|mv|fj|ph|mo)|govmu\.org|bhutan\.travel)$/);
+        expect(new URL(url).hostname).toMatch(/(\.go\.th|thaiembassy\.org|\.gov\.(in|np|mv|fj|ph|mo|hk)|govmu\.org|bhutan\.travel)$/);
       }
     }
     expect(['Malaysia', 'Indonesia', 'Japan'].map(visaFreeCard)).toEqual([null, null, null]);

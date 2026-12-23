@@ -3,7 +3,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { PlacesSearch, confidentMatch, officialName } from '../reels/places-search.js';
 import type { PlaceMatch } from '../reels/reels.types.js';
-import { destinationCountry } from './entry-rules.js';
+import { codeOf } from './entry-rules.js';
 import { toGooglePlace, type GooglePlace, type PlaceAsk } from './place-details.js';
 
 export type PlacePhoto = GooglePlace['photos'][number];
@@ -81,7 +81,7 @@ export class PlacePhotos {
     const key = `${ask.name}|${ask.place}|${ask.destination}`.toLowerCase();
     if (this.ids[key]) return this.ids[key];
     if (this.missing.has(key)) return '';
-    const country = destinationCountry[ask.destination] ?? '';
+    const country = codeOf(ask.destination);
     for (const name of photoNames(ask.name)) {
       const [match] = await this.google.search([name, ask.place || ask.destination].filter(Boolean).join(', '), country, null, 1);
       if (!match || !samePlace(name, match, country, ask)) continue;

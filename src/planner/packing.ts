@@ -48,6 +48,17 @@ const beach = new Set(['TH', 'ID', 'MY', 'MV', 'MU', 'PH', 'FJ']);
 const temples = new Set(['TH', 'ID', 'MY', 'NP', 'BT', 'JP']);
 
 /** A starting point worked out from the trip. People change it into their own list. */
+/** One list for a trip to several countries: whatever any of them needs. */
+export function packingFor(countries: string[], trip: Omit<PackingTrip, 'country'>): PackingLine[] {
+  const lists = countries.map((country) => packingIdeas({ ...trip, country }));
+  // A home stop asks for a photo ID, a stop abroad for a passport: the passport does for both.
+  const seen = new Set<string>();
+  const rows = lists.flat().filter((row) => !seen.has(row.title) && seen.add(row.title));
+  const abroad = countries.some((country) => country !== 'IN');
+  const strict = rows.some((row) => row.title === 'Passport');
+  return packingGroups.flatMap((group) => rows.filter((row) => row.group === group && !(abroad && row.title === 'Photo ID') && !(strict && row.title === 'Passport or original voter ID')));
+}
+
 export function packingIdeas(trip: PackingTrip): PackingLine[] {
   const home = trip.country === 'IN';
   const winter = trip.month >= 11 || trip.month <= 3;

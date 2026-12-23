@@ -352,6 +352,13 @@ export class PlannerController {
   }
 
   /** Google places for a day of the plan, biased to that day's stop. */
+  @Get('plans/:id/weather')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  planWeather(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.planner.weatherOf(request.user, id);
+  }
+
   @Get('plans/:id/places')
   @UseGuards(UserGuard)
   @Header('Cache-Control', 'private, no-store')
@@ -472,7 +479,7 @@ export class PlannerController {
   @Patch('plans/:id/stops/:stopId')
   @UseGuards(UserGuard)
   nights(@Req() request: AuthedRequest, @Param('id') id: string, @Param('stopId') stopId: string, @Body() body: unknown) {
-    return this.planner.setNights(request.user, id, stopId, body);
+    return this.planner.setStop(request.user, id, stopId, body);
   }
 
   @Post('plans/:id/items')

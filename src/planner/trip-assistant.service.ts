@@ -4,8 +4,10 @@ import { int, obj, oneOf, text } from '../commerce/commerce.parse.js';
 import { decodeUpload } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { AiAllowance } from './ai-allowance.js';
-import { dayLabel, daysBetween, peopleText } from './plan-builder.js';
+import { addDays, dayLabel, daysBetween, peopleText } from './plan-builder.js';
 import { destinations } from './planner.catalog.js';
+import { landsAfter } from './getting-there.js';
+import { countriesIn, countryOf, homeOfArea, routeProblem, turnNight } from './trip-route.js';
 import { parseNewItem, parseStartDate } from './planner.parse.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
@@ -16,16 +18,21 @@ type Actor = { id: string };
 
 /** One proposed change, with real ids and a line to show. The app sends back the ones to apply. */
 export type Change = {
-  type: 'add' | 'remove' | 'move' | 'nights';
+  type: AskChange['type'];
   itemId: string;
+  /** The place on the route it is about. For `addPlace`: the one it comes after, or '' for the end. */
+  stopId: string;
   day: number;
   time: string;
   kind: ItemKind;
   title: string;
   sub: string;
   place: string;
+  country: string;
   nights: number;
 };
+
+const routeTypes: AskChange['type'][] = ['nights', 'addPlace', 'removePlace', 'overnight'];
 
 type Snapshot = { plan: TripPlan; stops: PlanStop[]; items: PlanItem[] };
 
@@ -89,14 +96,15 @@ export class TripAssistantService {
         const { answer, changes } = await this.allowance.use(user.id, () => this.ai.ask(
           {
             answers: this.plans.answersOf(plan),
+            route: view.stops.map((row, i) => `[s${i + 1}] ${row.place}, ${row.country}, ${row.dayTrip ? 'day trip' : `${row.nights} ${row.nights === 1 ? 'night' : 'nights'}`}${row.overnight ? ', reached by an overnight journey' : ''}`).join('; '),
             days: view.days.map((day) => ({
               n: day.n,
               label: day.label,
-              place: day.place,
+              place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : [])].join(', '),
               items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}`),
             })),
             open,
-            entry: view.entry ? `${view.entry.headline}. ${view.entry.summary} Checklist: ${view.checks.map((row) => row.title).join(', ')}` : '',
+            entry: view.entries.length ? `${view.entries.map((row) => `${view.entries.length > 1 ? `${row.countryName}: ` : ''}${row.headline}. ${row.summary}`).join(' ')} Checklist: ${view.checks.map((row) => row.title).join(', ')}` : '',
           },
           message,
           history,
@@ -112,29 +120,64 @@ export class TripAssistantService {
     return { source: 'builtin', answer: `Niya is not available right now. ${left}`, changes: [] };
   }
 
+  /**
+   * The route after one change, or null when it cannot be done. Apps from
+   * before 2027 send only a place name with new nights.
+   */
+  private rerouted(stops: PlanStop[], change: Change): { stops: PlanStop[]; free: 'before' | 'here' | null } | null {
+    const named = stops.findIndex((st) => st.place.toLowerCase() === change.place.toLowerCase());
+    const k = change.stopId ? stops.findIndex((st) => st.id === change.stopId) : change.type === 'nights' ? named : -1;
+    const rows = stops.map((row) => ({ ...row }));
+    if (change.type === 'removePlace') return k < 0 || rows.length < 2 ? null : { stops: rows.filter((_, i) => i !== k), free: null };
+    if (change.type === 'overnight') return k < 0 ? null : turnNight(rows, k, change.nights > 0);
+    if (change.type === 'nights' && k >= 0) {
+      rows[k].nights = change.nights;
+      return { stops: rows, free: null };
+    }
+    if (!change.place || rows.length >= 12) return null;
+    const trip = countriesIn(stops);
+    const country = countryOf(change.place, change.country || (trip.length ? '' : homeOfArea(change.place)), trip);
+    const fresh: PlanStop = { id: randomUUID(), planId: stops[0]?.planId ?? '', position: 0, place: change.place, nights: change.nights, stayName: '', nightlyPaise: 0, country, overnight: false, early: '' };
+    rows.splice(k < 0 ? rows.length : k + 1, 0, fresh);
+    return { stops: rows, free: null };
+  }
+
   /** Drops what cannot be done and says the rest in words. */
   private proposals(plan: TripPlan, codes: Map<string, PlanItem>, changes: AskChange[]) {
-    const stops = this.plans.stopsOf(plan.id).map((row) => ({ ...row }));
-    const nights = changes.filter((row) => row.type === 'nights' && row.place && row.nights >= 1 && row.nights <= 30);
-    for (const row of nights) {
-      const at = stops.find((st) => st.place.toLowerCase() === row.place.toLowerCase());
-      if (at) at.nights = row.nights;
-      else stops.push({ id: '', planId: plan.id, position: stops.length, place: row.place, nights: row.nights, stayName: '', nightlyPaise: 0 });
+    const before = this.plans.stopsOf(plan.id);
+    const blank = { itemId: '', stopId: '', day: 0, time: '', kind: 'Sight' as ItemKind, title: '', sub: '', place: '', country: '', nights: 0 };
+    const nightsText = (n: number) => `${n} ${n > 1 ? 'nights' : 'night'}`;
+    let stops = before;
+    const route = new Map<AskChange, Change & { label: string }>();
+    for (const row of changes) {
+      if (!routeTypes.includes(row.type) || row.nights < 0 || row.nights > 30) continue;
+      const code = /^s(\d+)$/.exec(row.item);
+      const named = before.filter((st) => st.place.toLowerCase() === row.place.toLowerCase());
+      // Two visits to one place: without the code we would be guessing.
+      const at = code ? before[Number(code[1]) - 1] : row.type !== 'addPlace' && named.length === 1 ? named[0] : undefined;
+      if (!at && row.type !== 'addPlace' && (row.type !== 'nights' || named.length || !row.place || row.nights < 1)) continue;
+      const change: Change = { ...blank, type: row.type === 'nights' && !at ? 'addPlace' : row.type, stopId: at?.id ?? '', place: row.type === 'addPlace' ? row.place : (at?.place ?? row.place), country: row.type === 'addPlace' ? (row.country ?? '') : '', nights: row.nights };
+      if (change.type === 'nights' && at!.nights === row.nights) continue;
+      if (change.type === 'overnight' && (at!.overnight ?? false) === row.nights > 0) continue;
+      const next = this.rerouted(stops, change);
+      if (!next || routeProblem(next.stops)) continue;
+      stops = next.stops.map((st, position) => ({ ...st, position }));
+      const again = change.type !== 'addPlace' && before.filter((st) => st.place === at!.place).length > 1 ? ` (${before.filter((st, i) => st.place === at!.place && i <= before.indexOf(at!)).length === 1 ? 'first' : 'later'} visit)` : '';
+      const label = {
+        nights: () => (row.nights ? `${at!.place}${again}: ${nightsText(row.nights)} instead of ${at!.nights}` : `${at!.place}${again}: a day trip, no night`),
+        addPlace: () => `Add ${change.place}${at ? ` after ${at.place}` : ''}, ${row.nights ? nightsText(row.nights) : 'as a day trip'}`,
+        removePlace: () => `Take ${at!.place}${again} off the route`,
+        overnight: () => (row.nights ? `Travel to ${at!.place}${again} overnight` : `Travel to ${at!.place}${again} by day`),
+      }[change.type as 'nights' | 'addPlace' | 'removePlace' | 'overnight']();
+      route.set(row, { ...change, label });
     }
     const days = this.plans.daysOf(plan, stops);
-    const before = this.plans.stopsOf(plan.id);
     const when = (n: number, time: string) => `${days[n - 1].label}${time ? `, ${time}` : ''}`;
     const rows: (Change & { label: string })[] = [];
     for (const row of changes) {
-      const blank = { itemId: '', day: 0, time: '', kind: 'Sight' as ItemKind, title: '', sub: '', place: '', nights: 0 };
-      if (row.type === 'nights') {
-        if (!nights.includes(row)) continue;
-        const old = before.find((st) => st.place.toLowerCase() === row.place.toLowerCase());
-        if (old?.nights === row.nights) continue;
-        const count = `${row.nights} ${row.nights > 1 ? 'nights' : 'night'}`;
-        rows.push({ ...blank, type: 'nights', place: old?.place ?? row.place, nights: row.nights, label: old ? `${old.place}: ${count} instead of ${old.nights}` : `Add ${row.place}, ${count}` });
-        continue;
-      }
+      const known = route.get(row);
+      if (known) rows.push(known);
+      if (routeTypes.includes(row.type)) continue;
       const item = codes.get(row.item);
       const dayOk = row.day >= 1 && row.day <= days.length;
       if (row.type === 'add' && row.title && dayOk) {
@@ -156,15 +199,14 @@ export class TripAssistantService {
     const changes = raw.map(parseChange);
     const before = this.snapshot(id);
 
-    const nights = changes.filter((row) => row.type === 'nights');
-    if (nights.length) {
-      const stops = before.stops.map((row) => ({ ...row }));
-      for (const row of nights) {
-        const at = stops.find((st) => st.place.toLowerCase() === row.place.toLowerCase());
-        if (at) at.nights = row.nights;
-        else stops.push({ id: randomUUID(), planId: id, position: stops.length, place: row.place, nights: row.nights, stayName: '', nightlyPaise: 0 });
-      }
-      await this.plans.applyRoute(user, before.plan, stops);
+    // One at a time: each needs the days as they are after the one before it.
+    for (const row of changes.filter((item) => routeTypes.includes(item.type))) {
+      const plan = this.planner.find('plans', (item) => item.id === id)!;
+      const now = this.plans.stopsOf(id);
+      const next = this.rerouted(now, row);
+      if (!next) throw new ConflictException('Your route has changed since. Ask again');
+      if (next.free) await this.plans.freeNight(plan, now.findIndex((st) => st.id === row.stopId), next.free);
+      await this.plans.applyRoute(user, plan, next.stops);
     }
     const plan = this.planner.find('plans', (row) => row.id === id)!;
     const total = this.plans.daysOf(plan).length;
@@ -199,7 +241,7 @@ export class TripAssistantService {
       await this.allowance.check(user.id);
       try {
         const answers = this.plans.answersOf(plan);
-        found = await this.allowance.use(user.id, () => this.ai.bookings(said, file, { destination: plan.destination, when: answers.dateMode === 'specific' ? `starting ${plan.startDate}, ${answers.days} days, ${peopleText(answers)}` : `${answers.days} days in ${plan.month}` }));
+        found = await this.allowance.use(user.id, () => this.ai.bookings(said, file, { destination: countriesIn(this.plans.stopsOf(id)).join(', ') || plan.destination, when: answers.dateMode === 'specific' ? `starting ${plan.startDate}, ${answers.days} days, ${peopleText(answers)}` : `${answers.days} days in ${plan.month}` }));
         source = 'ai';
       } catch (error) {
         this.ai.warn('Reading bookings', error);
@@ -238,6 +280,7 @@ export class TripAssistantService {
           to: row.to,
           carrier: row.carrier,
           number: row.number,
+          ...(daysOn(row) ? { arriveDay: daysOn(row) } : {}),
           /** 0: the date is not on this trip, so the traveler picks a day. */
           day: n >= 1 && n <= days.length ? n : 0,
         };
@@ -255,7 +298,14 @@ export class TripAssistantService {
     if (ticket) decodeUpload(ticket.dataUrl);
     const before = this.snapshot(id);
     const plan = startDate ? { ...before.plan, dateMode: 'specific' as const, startDate } : before.plan;
-    const total = this.plans.daysOf(plan).length;
+    // Their flight leaves the evening before the trip and lands on its first day. The trip gets that night in
+    // front, so every hotel and every day keeps its date.
+    const nightOut = !!startDate && before.plan.dateMode !== 'flexible' && startDate === addDays(before.plan.startDate, -1) && !before.stops[0]?.overnight && input.bookings.some((raw) => {
+      const row = obj(raw, 'Booking');
+      return row.kind === 'Flight' && row.date === startDate && landsAfter({ kind: 'Flight', time: String(row.time ?? ''), details: (row.details ?? {}) as PlanItem['details'] }) > 0;
+    });
+    const route = nightOut ? before.stops.map((row, i) => (i ? row : { ...row, overnight: true })) : before.stops;
+    const total = this.plans.daysOf(plan, route).length;
     const rows = input.bookings.map((raw) => {
       const row = obj(raw, 'Booking');
       const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && plan.dateMode !== 'flexible' ? daysBetween(plan.startDate, row.date) + 1 : 0;
@@ -263,6 +313,7 @@ export class TripAssistantService {
       if (day < 1 || day > total) throw new BadRequestException(`Pick a day for ${typeof row.title === 'string' && row.title ? row.title.slice(0, 80) : 'each booking'}`);
       return { ...parseNewItem({ ...row, day, booking: 'attached', source: 'search' }), itemId: text(row.itemId, 'Item', 64) };
     });
+    if (nightOut) await this.plans.applyRoute(user, before.plan, route);
     if (startDate) await this.plans.setDates(user, id, { startDate });
     const saved: string[] = [];
     for (const row of rows) {
@@ -295,9 +346,9 @@ export class TripAssistantService {
     if (back.some((row) => then.has(row.id) && !now.has(row.id))) throw new ConflictException('The trip has changed since. Undo is not possible any more');
     this.undoable.delete(token as string);
     if (JSON.stringify(before.stops) !== JSON.stringify(after.stops)) await this.plans.putStops(id, before.stops);
-    if (before.plan.startDate !== after.plan.startDate || before.plan.dateMode !== after.plan.dateMode || before.plan.lengthLabel !== after.plan.lengthLabel) {
-      const { startDate, dateMode, month, lengthLabel } = before.plan;
-      await this.planner.put('plans', { ...this.planner.find('plans', (row) => row.id === id)!, startDate, dateMode, month, lengthLabel });
+    if (before.plan.startDate !== after.plan.startDate || before.plan.dateMode !== after.plan.dateMode || before.plan.lengthLabel !== after.plan.lengthLabel || before.plan.title !== after.plan.title) {
+      const { startDate, dateMode, month, lengthLabel, title } = before.plan;
+      await this.planner.put('plans', { ...this.planner.find('plans', (row) => row.id === id)!, startDate, dateMode, month, lengthLabel, ...(before.plan.title === after.plan.title ? {} : { title }) });
     }
     await this.plans.dropItems(new Set(after.items.filter((row) => !old.has(row.id)).map((row) => row.id)));
     if (back.length) await this.planner.put('items', back);
@@ -338,20 +389,29 @@ export class TripAssistantService {
 
 function parseChange(value: unknown): Change {
   const row = obj(value, 'Change');
-  const type = oneOf(row.type, ['add', 'remove', 'move', 'nights'] as const, 'Change');
+  const type = oneOf(row.type, ['add', 'remove', 'move', 'nights', 'addPlace', 'removePlace', 'overnight'] as const, 'Change');
   const time = text(row.time, 'Time', 5);
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new BadRequestException('Times look like 09:30');
   return {
     type,
     itemId: text(row.itemId, 'Item', 64, { required: type === 'remove' || type === 'move' }),
+    stopId: text(row.stopId, 'Place', 64, { required: type === 'removePlace' || type === 'overnight' }),
     day: type === 'add' || type === 'move' ? int(row.day, 'Day', 1, 60) : 0,
     time,
     kind: type === 'add' ? oneOf(row.kind, itemKinds, 'Kind') : 'Sight',
     title: text(row.title, 'Title', 160, { required: type === 'add' }),
     sub: text(row.sub, 'Details', 240),
-    place: text(row.place, 'Place', 80, { required: type === 'nights' }),
-    nights: type === 'nights' ? int(row.nights, 'Nights', 1, 30) : 0,
+    place: text(row.place, 'Place', 80, { required: type === 'nights' || type === 'addPlace' }),
+    country: text(row.country, 'Country', 80),
+    nights: routeTypes.includes(type) && type !== 'removePlace' ? int(row.nights, 'Nights', 0, 30) : 0,
   };
+}
+
+/** How many days after it leaves a journey lands, when the confirmation says so. */
+function daysOn(row: FoundBooking) {
+  if (row.kind === 'Stay' || row.kind === 'Activity' || row.kind === 'Food' || !row.date || !row.endDate) return 0;
+  const days = daysBetween(row.date, row.endDate);
+  return days >= 1 && days <= 3 ? days : 0;
 }
 
 function titleOf(row: FoundBooking) {

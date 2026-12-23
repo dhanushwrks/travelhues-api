@@ -99,7 +99,7 @@ const guidePages: Record<string, string> = {
 /** Trip.com's number for a place, read from its own hotel pages. It finds nothing by name, so other places have no link. */
 const tripCities: Record<string, number> = { bangkok: 359, 'chiang mai': 623, phuket: 725, krabi: 1405, 'phi phi': 1228, 'koh samui': 1229, 'koh phangan': 36057, hanoi: 286, 'kuala lumpur': 315, langkawi: 1225, yogyakarta: 741 };
 
-const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 'vietnam-esim', japan: 'japan-esim', bali: 'indonesia-esim', indonesia: 'indonesia-esim', malaysia: 'malaysia-esim', korea: 'south-korea-esim' };
+const esimPages: Record<string, string> = { thailand: 'thailand-esim', vietnam: 'vietnam-esim', japan: 'japan-esim', bali: 'indonesia-esim', indonesia: 'indonesia-esim', malaysia: 'malaysia-esim', korea: 'south-korea-esim', 'hong kong': 'hong-kong-esim' };
 
 /** Atlys's page for a country. Only where a visa is needed. */
 const visaPages: Record<string, string> = { japan: 'japan', korea: 'south-korea', vietnam: 'vietnam', indonesia: 'indonesia', bali: 'indonesia', malaysia: 'malaysia', thailand: 'thailand' };
