@@ -139,6 +139,17 @@ describe('the journal of a trip', () => {
     expect((await fetch(`${base}/trip-photos/${photo.id}`)).status).toBe(404);
   });
 
+  it('keeps a photo once when the phone sends it again', async () => {
+    const id = await trip();
+    const photo = { id: '7b0f2a52-3c1e-4d7b-9a51-0f6c5f1f2a10', day: 1, dataUrl };
+    await call('dev', 'POST', `/plans/${id}/photos`, photo);
+    const again = await call('dev', 'POST', `/plans/${id}/photos`, photo);
+    expect(again.body.photos.map((row: { id: string }) => row.id)).toEqual([photo.id]);
+    await join2(id, 'meera', 'editor');
+    expect((await call('meera', 'POST', `/plans/${id}/photos`, photo)).status).toBe(400);
+    expect((await call('dev', 'POST', `/plans/${id}/photos`, { ...photo, id: '../../store' })).status).toBe(400);
+  });
+
   it('refuses days to come, days that are not there, and what is not a photo', async () => {
     const id = await trip();
     expect((await call('dev', 'POST', `/plans/${id}/photos`, { day: 4, dataUrl })).body.message).toBe('That day has not come yet');

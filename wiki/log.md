@@ -177,3 +177,7 @@ Start a trip, tick or skip places, close each day with a line, move what was mis
 ## [2026-12-23] feature | Trip journal
 
 Photos by day, a journal, and a link the owner can share. New routes `/plans/:id/journal`, `/plans/:id/photos`, `/trip-photos/:id` and `/journal/:code`. Photos are cleaned of location data and kept encrypted on disk. Migration `20270106120000_trip_journal.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] change | Photos sent twice are kept once
+
+The app sends photos and ticks later when there was no connection. `POST /plans/:id/photos` takes an optional `id` made on the phone. Closing a day, ticks and starting were already safe to send again. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

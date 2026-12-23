@@ -18,6 +18,8 @@ import { maxPhotos, newJournalCode, photoPath, photoUrl, removePhotos } from './
 type Actor = Parameters<PlannerService['viewable']>[0];
 type Days = ReturnType<PlannerService['daysOf']>;
 
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 const slowDown = 'Too many requests. Try again in a minute.';
 
 /**
@@ -66,6 +68,14 @@ export class TripJournalService {
     const day = this.plans.daysOf(plan).find((row) => row.n === input.day);
     if (!day) throw new BadRequestException('Pick a day of this trip');
     if (day.date > latestToday()) throw new BadRequestException('That day has not come yet');
+    // Made on the phone, so a photo that is sent again after a lost answer is still one photo.
+    const photoId = input.id === undefined ? randomUUID() : text(input.id, 'Photo', 36, { required: true }).toLowerCase();
+    if (!uuid.test(photoId)) throw new BadRequestException('That photo is not valid');
+    const known = this.planner.find('photos', (row) => row.id === photoId);
+    if (known) {
+      if (known.planId === id && known.uploadedBy === user.id) return this.view(user, id);
+      throw new BadRequestException('That photo is not valid');
+    }
     this.limit.take(`trip-photo:${user.id}`, 60, undefined, slowDown);
     const room = () => {
       if (this.photos(id).length >= maxPhotos) throw new BadRequestException(`A trip can keep ${maxPhotos} photos. Remove some first.`);
@@ -74,7 +84,6 @@ export class TripJournalService {
     const caption = text(input.caption, 'Caption', 200);
     const upload = decodeUpload(input.dataUrl);
     const bytes = cleanPhoto(upload.bytes, upload.mimeType);
-    const photoId = randomUUID();
     const row: TripPhoto = {
       id: photoId,
       planId: id,

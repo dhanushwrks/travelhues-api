@@ -305,7 +305,7 @@ Tests: `src/planner/trip-mode.http.spec.ts`.
 | Route | Purpose |
 |---|---|
 | `GET /plans/:id/journal` | `{canShare, shared, code, withLines, photos: [{id, day, caption, shared, url, mine, by, canRemove}]}`. Every change below answers with it too |
-| `POST /plans/:id/photos` | `{day, dataUrl, caption?, shared?}`. JPEG or PNG under 8 MB, 300 for a trip, not for a day to come |
+| `POST /plans/:id/photos` | `{id?, day, dataUrl, caption?, shared?}`. `id` is a UUID made on the phone: the same photo sent again after a lost answer is kept once. JPEG or PNG under 8 MB, 300 for a trip, not for a day to come |
 | `PATCH`, `DELETE /plans/:id/photos/:photoId` | `{caption?, shared?, day?}`, by who added it or the owner. The owner cannot share what someone kept private |
 | `PUT /plans/:id/journal/share` | `{on, withLines?, fresh?}`, owner only |
 | `GET /trip-photos/:id?exp&sig` | The picture for the app; the link works for three to six hours |
