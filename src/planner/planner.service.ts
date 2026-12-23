@@ -12,18 +12,19 @@ import { destinationCountry, entryGuide, passportNeededUntil, planChecks, storeA
 import type { Profile } from '../people/people.types.js';
 import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
-import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type SeedItem } from './plan-builder.js';
+import { addDays, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, monthOf, type BuiltPlan, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { airportRide, flightAirports, rideAirport, transferLinks } from './airport-ride.js';
+import { airportRide, flightAirports, homeAirportOf, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
+import { inIndia, isLeg, isTicket, journeyView, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
 import { dailySpending, tripBudget } from './trip-budget.js';
 import { visaFreeCard } from './visa-free.js';
 import { activitiesIn, activityFor, destinations, ideasFor, partOf, spotsFor, systemTemplates } from './planner.catalog.js';
-import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
+import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { flightLinks, flightOptions, stayLinks, stayOptions } from './travel-options.js';
-import { readBookingText, TripAi } from './trip-ai.js';
+import { readBookingText, TripAi, type AiTrip } from './trip-ai.js';
 import { AiAllowance, today as indiaToday } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
 import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
@@ -33,7 +34,7 @@ import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTrip
 import { PlacePhotos } from './place-photos.js';
 import { PlannerStore } from './planner.store.js';
 import { TripReviews } from './trip-reviews.js';
-import { rupeesOf, type Answers, type PlanCheck, type PlanFile, type PlanItem, type PlanLink, type PlanStop, type TripPlan, type TripTemplate } from './planner.types.js';
+import { rupeesOf, type Answers, type PlanCheck, type PlanFile, type PlanItem, type PlanLink, type PlanStop, type PlanMode, type TripPlan, type TripTemplate } from './planner.types.js';
 
 type Actor = { id: string };
 
@@ -253,26 +254,40 @@ export class PlannerService {
   // ── Drafting a trip ───────────────────────────────────────────────────────
 
   private readonly foundAreas = new Map<string, Omit<Area, 'lat' | 'lng'>[]>();
+  /** Typed places the AI told us are in India. */
+  private readonly foundIndia = new Set<string>();
+
+  private isIndia(destination: string) {
+    return inIndia(destination) || this.foundIndia.has(destination.trim().toLowerCase());
+  }
+
+  private rememberIndia(destination: string) {
+    if (this.foundIndia.size > 2000) this.foundIndia.clear();
+    this.foundIndia.add(destination.trim().toLowerCase());
+  }
 
   /** Parts of a country to choose from. Ours for launch countries; the AI's for anywhere else. */
   async areas(destination: string, who: string) {
     const name = destination.trim().slice(0, 80);
     if (!name) throw new BadRequestException('Pick a place first');
     const own = areasFor(name);
-    if (own.length) return { destination: name, areas: own };
+    // `modes`: how people can get there from home. More than one only inside India.
+    const answer = (areas: Omit<Area, 'lat' | 'lng'>[]) => ({ destination: name, areas, modes: modesTo(name, this.isIndia(name)) });
+    if (own.length) return answer(own);
     const key = name.toLowerCase();
     const known = this.foundAreas.get(key);
-    if (known) return { destination: name, areas: known };
-    if (!this.ai.configured()) return { destination: name, areas: [] };
+    if (known) return answer(known);
+    if (!this.ai.configured()) return answer([]);
     this.limit.take(`ai-areas:${who}`, 8, undefined, slowDown);
     try {
-      const found = await this.allowance.use(who, () => this.ai.areas(name));
+      const { areas: found, india } = await this.allowance.use(who, () => this.ai.areas(name));
       if (this.foundAreas.size > 500) this.foundAreas.clear();
       this.foundAreas.set(key, found);
-      return { destination: name, areas: found };
+      if (india) this.rememberIndia(name);
+      return answer(found);
     } catch (error) {
       this.ai.warn('Areas', error);
-      return { destination: name, areas: [] };
+      return answer([]);
     }
   }
 
@@ -287,15 +302,27 @@ export class PlannerService {
       // A new trip falls back to our own draft. A change cannot, so say why.
       if (input.change) await this.allowance.check(who);
       try {
-        const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined));
-        return draftView(input.answers, trip.route, 'ai', trip.summary, trip.days);
+        const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting));
+        if (trip.travel?.india) this.rememberIndia(input.answers.destination);
+        return { ...draftView(input.answers, trip.route, 'ai', trip.summary, trip.days), ...this.travels(input.answers.destination, input.getting, trip.route, trip.travel) };
       } catch (error) {
         this.ai.warn('The itinerary', error);
       }
     }
     // A change cannot be made without the AI; keep the traveler's draft instead of replacing it.
     if (input.change) throw new ServiceUnavailableException('The trip assistant is not available right now. Your draft is unchanged');
-    return builtInDraft(input.answers, input.nights);
+    const draft = builtInDraft(input.answers, input.nights);
+    return { ...draft, ...this.travels(input.answers.destination, input.getting, draft.stops) };
+  }
+
+  /** How the draft starts and ends: the way there and the way home, with what else there is. */
+  private travels(destination: string, getting: Getting | null, route: { place: string }[], found?: AiTrip['travel']) {
+    if (!getting) return {};
+    const modes = modesTo(destination, this.isIndia(destination));
+    const ways = (name: Leg) => waysFor(modes, found?.[name].ways ?? []);
+    const there = legChoice(ways('there'), getting.mode, found?.there.best);
+    // The same way back: a car they drove there has to come home too.
+    return journeyView({ there, home: legChoice(ways('home'), there.mode) }, getting, route);
   }
 
   /** Facts from a pasted confirmation or a ticket file, to fill the booking form. Nothing is stored. */
@@ -572,8 +599,9 @@ export class PlannerService {
       template,
       route: input.route,
       items: input.items && input.mode !== 'creator' ? await this.pinned(input.items, input.answers, input.route) : undefined,
-      homeAirport: profile?.homeAirport || 'BLR',
+      homeAirport: homeAirportOf(input.getting?.from ?? '') || profile?.homeAirport || 'BLR',
     });
+    built.items.push(...this.legsFor(user.id, built, input.getting, input.mode === 'creator' ? {} : input.journey, input.mode));
     const total = built.stops.reduce((a, b) => a + b.nights, 0) + 1;
     if (built.items.some((row) => row.day > total)) throw new BadRequestException(`This trip has ${total} days`);
     // Drafted items were looked up before the plan was built; a template's or built-in plan's are looked up here.
@@ -583,6 +611,36 @@ export class PlannerService {
     await this.planner.put('items', items);
     await this.planner.put('checks', built.checks);
     return { ...(await this.open(user, built.plan.id)), created: built.keys };
+  }
+
+  /** The way there and back: as picked in the draft, or as answered when they fill the days themselves. */
+  private legsFor(ownerId: string, built: BuiltPlan, getting: Getting | null, picked: Partial<Journey>, mode: PlanMode): PlanItem[] {
+    const { plan, stops, items } = built;
+    const said = getting ?? { from: '', mode: '' as const, arrive: '' as const, leave: '' as const };
+    const modes = modesTo(plan.destination, this.isIndia(plan.destination) || legNames.some((leg) => (picked[leg]?.ways.length ?? 0) > 1));
+    const journey: Partial<Journey> = legNames.some((leg) => picked[leg])
+      ? Object.fromEntries(Object.entries(picked).map(([leg, row]) => [leg, legChoice(waysFor(modes, row.ways), row.mode)]))
+      : mode === 'self' && said.mode && modes.includes(said.mode)
+        ? { there: legChoice(waysFor(modes, []), said.mode), home: legChoice(waysFor(modes, []), said.mode) }
+        : {};
+    return legSeeds(journey, said, stops).map((seed) => ({
+      ...seed,
+      id: randomUUID(),
+      planId: plan.id,
+      position: items.filter((row) => row.day === seed.day).length,
+      partner: '',
+      confirmation: '',
+      note: '',
+      ref: '',
+      placeId: '',
+      lat: null,
+      lng: null,
+      address: '',
+      mapsUrl: '',
+      photoName: '',
+      addedBy: ownerId,
+      createdAt: plan.createdAt,
+    }));
   }
 
   /** Finds the AI's and creators' places on Google so they show on the map. Unsure matches stay unpinned. */
@@ -647,13 +705,24 @@ export class PlannerService {
     return this.planner.filter('stops', (row) => row.planId === planId).sort((a, b) => a.position - b.position);
   }
 
+  /** What is on the trip, day by day. A planned journey steps aside for its ticket, and comes back when that is removed. */
   itemsOf(planId: string) {
+    return withTickets(this.savedItems(planId));
+  }
+
+  private savedItems(planId: string) {
     return this.planner.filter('items', (row) => row.planId === planId).sort((a, b) => a.day - b.day || a.position - b.position);
+  }
+
+  /** How people can get to this trip from home. */
+  private modesOf(plan: TripPlan, items: PlanItem[]) {
+    return modesTo(plan.destination, this.isIndia(plan.destination) || items.some((row) => (row.details?.ways?.length ?? 0) > 1));
   }
 
   /** `open` counts flights and stays nobody has added yet, so a trip is never "all booked" with a night missing. */
   private bookingStats(items: PlanItem[], open: number) {
-    const bookable = items.filter((row) => row.booking !== 'none');
+    // A journey that is still to book is counted under `open`.
+    const bookable = items.filter((row) => row.booking !== 'none' && !openLeg(row));
     const total = bookable.length + open;
     const done = bookable.filter((row) => row.booking === 'booked' || row.booking === 'attached');
     const spent = done.reduce((a, row) => a + row.pricePaise, 0);
@@ -670,7 +739,7 @@ export class PlannerService {
   private summary(plan: TripPlan) {
     const stops = this.stopsOf(plan.id);
     const items = this.itemsOf(plan.id);
-    const open = this.todo(items, this.daysOf(plan, stops)).filter((row) => row.kind !== 'Move').length;
+    const open = this.todo(items, this.daysOf(plan, stops), plan).filter((row) => row.kind !== 'Move').length;
     const nights = stops.reduce((a, b) => a + b.nights, 0);
     const end = addDays(plan.startDate, nights);
     // The day it is in India: in UTC a trip would read a day further off until 5:30 in the morning.
@@ -743,11 +812,12 @@ export class PlannerService {
       ...this.itemView(row),
       ...(row.kind === 'Flight' && share.role !== 'viewer' ? this.rideTo(row, plan, fullAnswers, items, days) : {}),
       ...this.bookAt(row, plan, fullAnswers, days.find((day) => day.n === row.day)),
+      ...(openLeg(row) ? { mapUrl: legMap(row, days.find((day) => day.n === row.day)?.place ?? '', plan.destination) } : {}),
       ...(share.role === 'viewer' ? { confirmation: '', note: '', files: [], savedLinks: [] } : {}),
       addedBy: share.people.length > 1 && row.addedBy ? (names.get(row.addedBy) ?? '') : '',
     });
     const { startDate: _placeholder, ...answers } = fullAnswers;
-    const todo = this.todo(items, days);
+    const todo = this.todo(items, days, plan);
     return {
       ...this.summary(plan),
       share,
@@ -803,11 +873,18 @@ export class PlannerService {
   }
 
   /** What the trip still needs: flights, a stay for every night, a way between places. */
-  private todo(items: PlanItem[], days: ReturnType<typeof daysFromStops>) {
-    const rows: { kind: 'Flight' | 'Stay' | 'Move'; place: string; from: string; day: number; nights: number }[] = [];
+  private todo(items: PlanItem[], days: ReturnType<typeof daysFromStops>, plan: TripPlan) {
+    const rows: { kind: 'Flight' | 'Stay' | 'Move'; place: string; from: string; day: number; nights: number; leg?: Leg; mode?: string; modes?: string[] }[] = [];
+    const modes = this.modesOf(plan, items);
+    const india = modes.length > 1;
+    // There and back. The kind stays "Flight" for apps that know no other way.
+    const travel = (leg: Leg, day: number) => {
+      const own = items.find((row) => row.details?.leg === leg);
+      if ((own && legDone(own)) || items.some((row) => row.day === day && !isLeg(row) && (row.kind === 'Flight' || isTicket(row, india)))) return [];
+      return [{ kind: 'Flight' as const, place: leg === 'there' ? (days[0]?.place ?? '') : 'home', from: leg === 'there' ? '' : days[day - 1].place, day, nights: 0, leg, mode: own?.details.mode ?? '', modes }];
+    };
     const last = days.length;
-    const flights = items.filter((row) => row.kind === 'Flight');
-    if (!flights.some((row) => row.day === 1)) rows.push({ kind: 'Flight', place: days[0]?.place ?? '', from: '', day: 1, nights: 0 });
+    rows.push(...travel('there', 1));
     for (const day of days) {
       if (day.last) continue;
       const before = days[day.n - 2];
@@ -819,7 +896,7 @@ export class PlannerService {
       if (open?.kind === 'Stay' && open.place === day.place && open.day + open.nights === day.n) open.nights += 1;
       else rows.push({ kind: 'Stay', place: day.place, from: '', day: day.n, nights: 1 });
     }
-    if (last > 1 && !flights.some((row) => row.day === last)) rows.push({ kind: 'Flight', place: 'home', from: days[last - 1].place, day: last, nights: 0 });
+    if (last > 1) rows.push(...travel('home', last));
     return rows;
   }
 
@@ -883,12 +960,15 @@ export class PlannerService {
     if (key !== 'flights' && key !== 'stay') return {};
     const kind = key === 'flights' ? 'Flight' : 'Stay';
     const open = todo.filter((row) => row.kind === kind);
-    const mine = items.filter((row) => row.kind === kind);
-    const unbooked = mine.filter((row) => row.booking !== 'booked' && row.booking !== 'attached');
-    if (mine.length && !open.length && !unbooked.length) return { done: true, auto: true, sub: key === 'flights' ? 'Booked, there and back' : 'Booked for every night' };
+    const last = Math.max(...items.map((row) => row.day), 0);
+    const india = (open[0]?.modes?.length ?? 0) > 1 || items.some((row) => (row.details?.ways?.length ?? 0) > 1);
+    // A journey that is only planned is under `open` already.
+    const mine = items.filter((row) => (key === 'flights' ? legDone(row) || (!isLeg(row) && (row.kind === 'Flight' || ((row.day === 1 || row.day === last) && isTicket(row, india)))) : row.kind === kind));
+    const unbooked = mine.filter((row) => row.booking !== 'booked' && row.booking !== 'attached' && !legDone(row));
+    if (mine.length && !open.length && !unbooked.length) return { done: true, auto: true, sub: key === 'flights' ? (mine.some(legDone) || india ? 'Sorted, there and back' : 'Booked, there and back') : 'Booked for every night' };
     if (!mine.length) return {};
     if (unbooked.length) return { sub: `${unbooked.length} on your trip still to book` };
-    if (key === 'flights') return { sub: open[0].day === 1 ? 'The flight there is missing' : 'The flight home is missing' };
+    if (key === 'flights') return { sub: `The ${india ? 'way' : 'flight'} ${open[0].leg} is ${india ? 'not booked yet' : 'missing'}` };
     const missing = open.reduce((sum, row) => sum + row.nights, 0);
     return { sub: `${missing} ${missing === 1 ? 'night' : 'nights'} without a stay` };
   }
@@ -985,10 +1065,11 @@ export class PlannerService {
       const from = code(row.details?.from);
       const to = code(row.details?.to);
       // One leg when we know both airports, otherwise the trip there and back.
-      const links = from && to ? flightLinks({ destination: plan.destination, from, to, ...(date ? { start: date } : { month: plan.startDate.slice(0, 7) }), ...people, business: answers.budget === 'Luxury' }) : flightOptions(answers, code(plan.homeAirport) || 'BLR').links;
+      const links = from && to && !isLeg(row) ? flightLinks({ destination: plan.destination, from, to, ...(date ? { start: date } : { month: plan.startDate.slice(0, 7) }), ...people, business: answers.budget === 'Luxury' }) : flightOptions(answers, code(plan.homeAirport) || 'BLR').links;
       return { bookAt: links };
     }
     if (row.kind === 'Stay') return { bookAt: (row.placeId ? (search: Search) => stayLinksFor(row.title, search) : stayLinks)({ place, destination: plan.destination, ...(date ? { start: date, end: addDays(date, row.details?.nights ?? 1) } : {}), ...people }) };
+    if (isLeg(row)) return row.details.mode === 'Taxi' ? { bookAt: longTaxi(row.details.leg === 'there' ? homeAirportOf(row.details.home ?? '') : flightOptions(answers, '').back, people, date) } : {};
     const airport = rideAirport(row);
     if (airport) return { bookAt: transferLinks(airport, people, date) };
     return bookedWithPartners(row.kind, row.booking) ? { bookAt: activityLinks(row.title, place, plan.destination) } : {};
@@ -1083,7 +1164,17 @@ export class PlannerService {
       return start + Math.min(into, next.nights - 1);
     };
     const doomed = new Set<string>();
-    const items = this.itemsOf(plan.id).flatMap((row): PlanItem[] => {
+    const items = this.savedItems(plan.id).flatMap((row): PlanItem[] => {
+      // The way there stays first and the way home last. While nothing is booked they go to whatever place is there now.
+      if (row.details?.leg) {
+        const { leg, mode, home = '', part = '', ways = [] } = row.details;
+        const [was, now] = leg === 'there' ? [before[0]?.place, stops[0].place] : [before.at(-1)?.place, stops.at(-1)!.place];
+        const day = leg === 'there' ? 1 : days.length;
+        if (!openLeg(row) || was === now || !mode) return [{ ...row, day }];
+        const fresh = waysFor(ways.map((way) => way.mode), []);
+        const { kind, title, sub } = legItem(leg, fresh.find((way) => way.mode === mode) ?? fresh[0], { from: home, place: now, part });
+        return [{ ...row, day, kind, title, sub, details: { ...row.details, ways: fresh } }];
+      }
       if (/^(stay|move)-/.test(row.ref)) {
         const old = before[Number(row.ref.split('-')[1])];
         const next = stops.find((st) => st.id === old?.id && (st.stayName || row.ref.startsWith('move-')));
@@ -1120,6 +1211,29 @@ export class PlannerService {
     const moved = before.filter((st) => kept.has(st.id) && stops.find((row) => row.id === st.id)!.position !== st.position);
     if (moved.length) await this.planner.put('stops', moved.map((st) => ({ ...st, position: st.position + 100 })));
     await this.planner.put('stops', stops);
+  }
+
+  /** Picks how they get there or back, and marks it booked. There is one of each on a trip. */
+  async setJourney(user: Actor, id: string, name: string, body: unknown) {
+    const plan = this.plan(user, id, 'edit');
+    const leg = legNames.find((row) => row === name);
+    if (!leg) throw new NotFoundException('That journey was not found');
+    const { mode: raw, booked } = (body ?? {}) as { mode?: unknown; booked?: unknown };
+    const mode = parseMode(raw);
+    const saved = this.savedItems(id);
+    const old = saved.find((row) => row.details?.leg === leg);
+    if (old && !openLeg(old) && old.details.mode !== mode) throw new ConflictException('That is booked already. Remove the booking first');
+    const modes = this.modesOf(plan, saved);
+    if (!modes.includes(mode)) throw new BadRequestException(`There is no way to ${plan.destination} like that`);
+    const stops = this.stopsOf(id);
+    const other = saved.find((row) => row.details?.leg && row !== old);
+    const owner = this.store.getProfiles().find((row) => row.id === plan.ownerId) as (Profile & { homeAirport?: string }) | undefined;
+    const from = old?.details.home ?? other?.details.home ?? townOf(owner?.homeAirport ?? '');
+    const ways = waysFor(modes, old?.details.ways ?? []);
+    const [seed] = legSeeds({ [leg]: { mode, ways } }, { from, mode, arrive: old?.details.part ?? '', leave: old?.details.part ?? '' }, stops);
+    const base = old ?? (this.legsFor(user.id, { plan, stops, items: saved, checks: [], keys: {} }, null, { [leg]: { mode, ways } }, 'self')[0] as PlanItem);
+    await this.planner.put('items', { ...base, kind: seed.kind, title: seed.title, sub: seed.sub, details: { ...base.details, ...seed.details }, booking: booked === true ? 'booked' : base.booking });
+    return this.view(user, id);
   }
 
   /** Fixes the dates of a flexible trip: Day 1 becomes this date. */
@@ -1215,7 +1329,7 @@ export class PlannerService {
     const row = this.item(id, itemId);
     const patch = parseItemPatch(body);
     // Anything can carry the traveler's own booking; partner bookings need a price.
-    if (patch.booking && patch.booking !== 'attached' && row.booking === 'none') throw new BadRequestException('There is nothing to book for this item');
+    if (patch.booking && patch.booking !== 'attached' && row.booking === 'none' && !isLeg(row)) throw new BadRequestException('There is nothing to book for this item');
     if (patch.day !== undefined) {
       const days = this.daysOf(plan).length;
       if (patch.day > days) throw new BadRequestException(`This trip has ${days} days`);
@@ -1465,7 +1579,7 @@ export class PlannerService {
       return { found: false, html: missingTripPage() };
     }
     const { title, dateRange, places } = this.summary(plan);
-    const items = this.itemsOf(plan.id).filter((row) => row.kind !== 'Flight' && row.kind !== 'Stay' && row.kind !== 'Note');
+    const items = this.itemsOf(plan.id).filter((row) => row.kind !== 'Flight' && row.kind !== 'Stay' && row.kind !== 'Note' && !isLeg(row));
     const owner = (this.profiles().get(plan.ownerId)?.displayName || 'A traveler').split(' ')[0];
     const days = this.daysOf(plan).map((day) => ({ label: day.label, place: day.place, items: items.filter((row) => row.day === day.n).map(({ time, title: name }) => ({ time, title: name })) }));
     return { found: true, html: publicTripPage({ code: plan.inviteCode, title, dateRange, places, owner, days }) };

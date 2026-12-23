@@ -727,6 +727,75 @@ describe('trip planner over HTTP', () => {
     expect((await call('dev', 'POST', '/plans', { mode: 'ai', answers: { destination: 'Indonesia', dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-15', who: 'Solo', budget: 'Comfort' } })).body.stops.map((row: any) => row.place)).toEqual(['Ubud', 'Gili Trawangan', 'Seminyak']);
   });
 
+  it('starts a trip with the arrival and ends it with the way home', async () => {
+    const answers = { destination: 'Kerala', areas: ['Kochi', 'Munnar'], dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-12', who: 'Couple', budget: 'Comfort' };
+    const getting = { from: 'Bengaluru', mode: 'Train', arrive: 'Morning', leave: 'Evening' };
+    expect((await call('', 'GET', '/planner/areas?destination=Kerala')).body.modes).toEqual(['Flight', 'Train', 'Bus', 'Drive', 'Taxi']);
+    expect((await call('', 'GET', '/planner/areas?destination=Thailand')).body.modes).toEqual(['Flight']);
+    // Apps that do not ask get the draft they know.
+    expect((await call('', 'POST', '/planner/drafts', { answers })).body.there).toBeUndefined();
+    const draft = (await call('', 'POST', '/planner/drafts', { answers: { ...answers, getting } })).body;
+    expect(draft.there).toMatchObject({ mode: 'Train' });
+    expect(draft.there.ways.map((row: any) => [row.mode, row.kind, row.title])).toEqual([
+      ['Flight', 'Flight', 'Bengaluru to Kochi'], ['Train', 'Train', 'Bengaluru to Kochi by train'], ['Bus', 'Commute', 'Bengaluru to Kochi by bus'], ['Drive', 'Commute', 'Bengaluru to Kochi by car'], ['Taxi', 'Commute', 'Bengaluru to Kochi by taxi'],
+    ]);
+    expect(draft.home.ways[1]).toMatchObject({ title: 'Munnar to Bengaluru by train', sub: 'Look up trains and times before you book, leave in the evening' });
+    const abroad = (await call('', 'POST', '/planner/drafts', { answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'], getting } })).body;
+    expect(abroad.there.ways.map((row: any) => row.title)).toEqual(['Bengaluru to Bangkok']);
+    expect((await call('', 'POST', '/planner/drafts', { answers: { ...answers, getting: { mode: 'Rocket' } } })).status).toBe(400);
+
+    const journey = { there: { mode: 'Train', ways: [{ mode: 'Train', about: 'About 11 h' }] }, home: { mode: 'Drive', ways: [] } };
+    const plan = (await call('dev', 'POST', '/plans', { mode: 'ai', answers: { ...answers, getting }, route: draft.stops, journey, items: [{ day: 1, kind: 'Sight', title: 'Fort Kochi', source: 'ai' }, { day: 4, kind: 'Food', title: 'Last lunch', source: 'ai' }] })).body;
+    const at = `/plans/${plan.id}`;
+    const titles = (view: any, n: number) => view.days[n - 1].items.map((row: any) => row.title);
+    expect(titles(plan, 1)).toEqual(['Bengaluru to Kochi by train', 'Fort Kochi']);
+    expect(titles(plan, 4)).toEqual(['Last lunch', 'Munnar to Bengaluru by car']);
+    expect(plan.days[0].items[0]).toMatchObject({ kind: 'Train', booking: 'none', sub: 'About 11 h, arrive in the morning', details: { leg: 'there', mode: 'Train' } });
+    expect(plan.days[0].items[0].mapUrl).toContain('travelmode=transit');
+    // The train is still to book; their own car is not.
+    const travel = (view: any) => view.todo.filter((row: any) => row.kind === 'Flight').map((row: any) => [row.leg, row.mode, row.modes.length]);
+    expect(travel(plan)).toEqual([['there', 'Train', 5]]);
+    const open = plan.bookings.total;
+
+    // Another way, then booked.
+    const taxi = (await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Taxi' })).body;
+    expect(titles(taxi, 1)[0]).toBe('Bengaluru to Kochi by taxi');
+    expect(taxi.days[0].items[0].bookAt).toMatchObject([{ partner: 'Savaari', go: { from: 'BLR', words: 'outstation' } }]);
+    expect(taxi.bookings.total).toBe(open);
+    const booked = (await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Taxi', booked: true })).body;
+    expect(travel(booked)).toEqual([]);
+    expect(booked.bookings).toMatchObject({ total: open, done: 1 });
+    expect(booked.checks.find((row: any) => row.key === 'flights')).toMatchObject({ done: true, sub: 'Sorted, there and back' });
+    expect((await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Bus' })).status).toBe(409);
+    await call('dev', 'PATCH', `${at}/items/${booked.days[0].items[0].id}`, { booking: 'to_book' });
+    expect(travel((await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Train' })).body)).toEqual([['there', 'Train', 5]]);
+
+    // The ticket takes its place, and removing it brings the plan back.
+    const ticket = (await call('dev', 'POST', `${at}/items`, { day: 1, kind: 'Train', title: 'Kanyakumari Express', booking: 'attached' })).body;
+    expect(titles(ticket, 1)).toEqual(['Fort Kochi', 'Kanyakumari Express']);
+    expect(travel(ticket)).toEqual([]);
+    const gone = (await call('dev', 'DELETE', `${at}/items/${ticket.days[0].items[1].id}`)).body;
+    expect(titles(gone, 1)).toEqual(['Bengaluru to Kochi by train', 'Fort Kochi']);
+
+    // Both follow the route.
+    const [kochi, munnar] = gone.stops;
+    const turned = (await call('dev', 'PUT', `${at}/route`, { stops: [munnar, { ...kochi, nights: kochi.nights + 1 }].map(({ id, place, nights }: any) => ({ id, place, nights })) })).body;
+    expect(titles(turned, 1)[0]).toBe('Bengaluru to Munnar by train');
+    expect(titles(turned, 5).at(-1)).toBe('Kochi to Bengaluru by car');
+    expect((await call('meera', 'PUT', `${at}/journey/there`, { mode: 'Bus' })).status).toBe(403);
+    expect((await call('dev', 'PUT', `${at}/journey/sideways`, { mode: 'Bus' })).status).toBe(404);
+
+    // Filling the days themselves: only a way they picked goes on the trip, and it can be picked later.
+    const empty = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, getting: { from: 'Mumbai' } } })).body;
+    expect(empty.homeAirport).toBe('BOM');
+    expect(travel(empty)).toEqual([['there', '', 5], ['home', '', 5]]);
+    const later = (await call('dev', 'PUT', `/plans/${empty.id}/journey/home`, { mode: 'Bus' })).body;
+    expect(titles(later, 4)).toEqual([expect.stringMatching(/bus/i)]);
+    const far = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'] } })).body;
+    expect((await call('dev', 'PUT', `/plans/${far.id}/journey/there`, { mode: 'Drive' })).status).toBe(400);
+    for (const row of [plan, empty, far]) await call('dev', 'DELETE', `/plans/${row.id}`);
+  });
+
   it('gives a cost guide and the visa-free card with each destination', async () => {
     const rows = (await call('', 'GET', '/planner/destinations')).body;
     const of = (name: string) => rows.find((row: any) => row.name === name);

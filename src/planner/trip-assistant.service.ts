@@ -75,9 +75,9 @@ export class TripAssistantService {
       return { me: row.me === true, text: text(row.text, 'Message', 1000) };
     });
     const view = this.plans.view(user, id);
-    const missing = view.todo.map((row) => (row.kind === 'Flight' ? (row.place === 'home' ? 'flight home' : `flight to ${row.place}`) : row.kind === 'Stay' ? `stay in ${row.place}, ${row.nights} ${row.nights > 1 ? 'nights' : 'night'} from day ${row.day}` : `way from ${row.from} to ${row.place} on day ${row.day}`));
+    const missing = view.todo.map((row) => (row.kind === 'Flight' ? `${row.modes && row.modes.length > 1 ? (row.mode ? `${row.mode.toLowerCase()} ` : 'way ') : 'flight '}${row.place === 'home' ? 'home' : `to ${row.place}`}` : row.kind === 'Stay' ? `stay in ${row.place}, ${row.nights} ${row.nights > 1 ? 'nights' : 'night'} from day ${row.day}` : `way from ${row.from} to ${row.place} on day ${row.day}`));
     // Already on a day but not paid for: as open as what is missing altogether.
-    const toBook = this.plans.itemsOf(id).filter((row) => row.booking === 'to_book').map((row) => `book ${row.title} on day ${row.day}`);
+    const toBook = this.plans.itemsOf(id).filter((row) => row.booking === 'to_book' && !row.details?.leg).map((row) => `book ${row.title} on day ${row.day}`);
     const open = [...missing, ...toBook];
     if (this.ai.configured()) {
       this.limit.take(`ai-ask:${user.id}`, 10, undefined, slowDown);

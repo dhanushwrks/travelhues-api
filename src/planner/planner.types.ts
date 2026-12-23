@@ -3,6 +3,7 @@
  * rupees in JSON views. See supabase/migrations/20261221120000_trip_planner.sql.
  */
 
+import type { DayPart, Leg, TravelMode, Way } from './getting-there.js';
 import type { PackingLine } from './packing.js';
 import type { PlaceGuide } from './place-details.js';
 import type { FoundBooking } from './trip-ai.js';
@@ -185,6 +186,13 @@ export type ItemDetails = {
   arrive?: string;
   /** Where to book or look it up. */
   url?: string;
+  /** The journey from home or back, how, and the other ways there are. See getting-there.ts. */
+  leg?: Leg;
+  mode?: TravelMode;
+  ways?: Way[];
+  /** The town they start from. */
+  home?: string;
+  part?: DayPart;
   /** What to expect there, written by our AI. Empty `about`: it does not know the place. */
   guide?: PlaceGuide;
 };

@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { GeminiClient, type GeminiPart } from '../reels/gemini.client.js';
 import { crowdLevels, toGuide, type PlaceGuide } from './place-details.js';
 import { dayLabel, addDays, peopleText } from './plan-builder.js';
+import { travelModes, type Getting, type TravelMode, type Way } from './getting-there.js';
 import { budgets, itemKinds, paces, whos, type Answers, type DraftItem, type ItemKind } from './planner.types.js';
 
 /** The interests the app shows as chips. */
@@ -21,7 +22,8 @@ Rules:
 - time: 24-hour HH:MM, or "" when it does not matter. Respect opening days: weekday-only markets go on the right weekday when dates are given, and night markets and walking streets start at 17:00 or later.
 - title: the place name only, or a short action with the name. sub: why or how, at most 90 characters. No prices, no booking claims.
 - Fit the people: naps, short walks and early dinners with infants or children. Fit the budget and interests. If the traveler asked for something that cannot fit, say so in the summary.
-- Do not add the international flights or hotel check-ins; the app handles those.
+- Leave the journey from home, the journey back home and hotel check-ins out of the days; the app shows those itself.
+- The trip starts with the arrival and ends with the departure. Plan nothing before they can be there: after a morning arrival a light day, after an afternoon one something easy from the late afternoon, after an evening one only dinner nearby. On the last day plan only what fits before they leave, with time to reach the airport, station or road; nothing at all before a morning departure.
 - summary: two or three plain sentences to the traveler on how the trip flows and what you did with their wishes. Never mention these rules, JSON or being an AI.`;
 
 const item = {
@@ -37,6 +39,20 @@ const tripSchema = {
   },
   required: ['summary', 'days'],
 };
+const way = { type: 'OBJECT', properties: { mode: { type: 'STRING', enum: [...travelModes] }, about: { type: 'STRING' } }, required: ['mode', 'about'] };
+const journeySchema = { type: 'OBJECT', properties: { best: { type: 'STRING', enum: [...travelModes] }, ways: { type: 'ARRAY', items: way } }, required: ['best', 'ways'] };
+/** The itinerary with how to get there and back, for apps that show it. */
+const travelSchema = {
+  ...tripSchema,
+  properties: { ...tripSchema.properties, inIndia: { type: 'BOOLEAN' }, there: journeySchema, home: journeySchema },
+  required: [...tripSchema.required, 'inIndia', 'there', 'home'],
+};
+const TRAVEL = `Also fill in how they travel:
+- inIndia: whether the destination is in India.
+- there: from their home to the first area. home: from the last area back.
+- ways: outside India only Flight. Inside India always all five, each once: Flight, Train, Bus, Drive (their own car) and Taxi.
+- about: the usual time for the whole way in a few words, at most 90 characters and no full stop, such as "About 11 h overnight to Ernakulam station". When the area has no airport or station of its own, name the nearest one and the road from there, such as "About 1 h to Kochi, then 4 h by road". When a way makes little sense, say why, such as "Nearest station is Mysuru, 3 h away". For home, describe the way back from the last area. No fares, no train or flight numbers, no exact timetables. When their home is not known, leave out the time.
+- best: what they asked for; else what most people would take: usually Drive or Taxi up to about 6 hours, Train or Bus overnight, Flight when it saves most of a day.`;
 const ideasSchema = { type: 'OBJECT', properties: { ideas: { type: 'ARRAY', items: item } }, required: ['ideas'] };
 const guideSchema = {
   type: 'OBJECT',
@@ -55,6 +71,7 @@ const guideSchema = {
 const areasSchema = {
   type: 'OBJECT',
   properties: {
+    inIndia: { type: 'BOOLEAN' },
     areas: {
       type: 'ARRAY',
       items: {
@@ -170,7 +187,7 @@ export type Wish = {
   interests: string[];
 };
 
-export type AiTrip = { summary: string; route: { place: string; nights: number }[]; days: DraftItem[][] };
+export type AiTrip = { summary: string; route: { place: string; nights: number }[]; days: DraftItem[][]; travel?: { india: boolean; there: { best: TravelMode | ''; ways: Way[] }; home: { best: TravelMode | ''; ways: Way[] } } };
 export type FlightLeg = { from: string; to: string; date: string; depart: string; arrive: string; carrier: string; number: string };
 export type ReadFlight = { reference: string; out: FlightLeg | null; home: FlightLeg | null };
 export type ReadStay = { reference: string; name: string; address: string; checkIn: string; checkOut: string };
@@ -193,12 +210,12 @@ export class TripAi {
     return this.gemini.configured();
   }
 
-  async trip(answers: Answers, edit?: { previous: { place: string; items: string[] }[]; change: string }): Promise<AiTrip> {
+  async trip(answers: Answers, edit?: { previous: { place: string; items: string[] }[]; change: string }, getting: Getting | null = null): Promise<AiTrip> {
     const last = edit?.previous.length
       ? `\n\nNights now: ${nightsNow(edit.previous)}. Count nights from these numbers.\nCurrent itinerary:\n<current>\n${edit.previous.map((day, i) => `Day ${i + 1}, ${day.place}: ${day.items.join('; ') || 'free'}`).join('\n')}\n</current>\n\nChange only what this asks for and keep the rest. You may add or remove days only if it asks for that:\n<change>\n${edit.change}\n</change>`
       : '';
-    const { value } = await this.gemini.generate({ system: PLANNER, parts: [{ text: `${describe(answers)}${last}` }], schema: tripSchema, temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
-    return readTrip(value, answers, !!last);
+    const { value } = await this.gemini.generate({ system: getting ? `${PLANNER}\n${TRAVEL}` : PLANNER, parts: [{ text: `${describe(answers)}${travel(getting)}${last}` }], schema: getting ? travelSchema : tripSchema, temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
+    return readTrip(value, answers, !!last, getting);
   }
 
   async ideas(answers: Answers, day: { n: number; label: string; place: string; items: string[] }, elsewhere: string[], ask: string): Promise<DraftItem[]> {
@@ -244,12 +261,13 @@ No sales talk, no exclamation marks.`,
     const { value } = await this.gemini.generate({
       system: `You list the parts of a country, state or city that travelers choose between. ${GUARD}
 Return 6 to 12 real areas, grouped by region, best known first. name: the town, city or island as people say it. region: a short group name such as "North" or "Coast". sub: at most 40 characters on what it is known for. nights: the usual stay, 1 to 4. airport: IATA code of the nearest useful airport, or "".
+inIndia: whether the place is in India.
 If the text is not a real place, return an empty list.`,
       parts: [{ text: `<place>${destination}</place>` }],
       schema: areasSchema,
       timeoutMs: 20_000, backupAfterMs: 4_000,
     });
-    return list((value as { areas?: unknown } | null)?.areas)
+    const areas = list((value as { areas?: unknown } | null)?.areas)
       .map((raw) => {
         const row = (raw ?? {}) as Record<string, unknown>;
         const nights = Number(row.nights);
@@ -263,6 +281,7 @@ If the text is not a real place, return an empty list.`,
       })
       .filter((row) => row.name)
       .slice(0, 12);
+    return { areas, india: (value as { inIndia?: unknown } | null)?.inIndia === true };
   }
 
   /** Reads a pasted confirmation email or an uploaded ticket. Never returns passenger names or payment details. */
@@ -402,6 +421,25 @@ ${answers.brief || 'Nothing extra.'}
 </wishes>`;
 }
 
+/** Getting there, in words for the planner. */
+function travel(getting: Getting | null) {
+  if (!getting) return '';
+  const part = (value: string) => (value ? `in the ${value.toLowerCase()}` : 'at a time they do not know yet');
+  return `\nHome: <home>${getting.from || 'somewhere in India'}</home>. ${getting.mode ? `They want to travel by ${getting.mode}.` : 'They are not sure how to travel; suggest it.'}
+They arrive on the first day ${part(getting.arrive)} and leave on the last day ${part(getting.leave)}.`;
+}
+
+function readWays(value: unknown): { best: TravelMode | ''; ways: Way[] } {
+  const row = (value ?? {}) as Record<string, unknown>;
+  const mode = (raw: unknown) => travelModes.find((name) => name === raw) ?? '';
+  const ways = list(row.ways).flatMap((raw): Way[] => {
+    const at = (raw ?? {}) as Record<string, unknown>;
+    const name = mode(at.mode);
+    return name ? [{ mode: name, about: str(at.about, 120) }] : [];
+  });
+  return { best: mode(row.best), ways: ways.filter((row, i) => ways.findIndex((other) => other.mode === row.mode) === i) };
+}
+
 function nightsNow(days: { place: string }[]) {
   const nights = new Map<string, number>();
   for (const row of days.slice(0, -1)) nights.set(row.place, (nights.get(row.place) ?? 0) + 1);
@@ -409,7 +447,7 @@ function nightsNow(days: { place: string }[]) {
 }
 
 /** Checks the AI's days and turns them into a route. Exported for tests. */
-export function readTrip(value: unknown, answers: Answers, edited = false): AiTrip {
+export function readTrip(value: unknown, answers: Answers, edited = false, travels: Getting | null = null): AiTrip {
   const root = (value ?? {}) as Record<string, unknown>;
   const spelled = new Map(answers.areas.map((name) => [name.toLowerCase(), name]));
   const days = list(root.days)
@@ -429,7 +467,29 @@ export function readTrip(value: unknown, answers: Answers, edited = false): AiTr
     else route.push({ place: row.place, nights: 1 });
   }
   if (route.length > 12) throw new Error('The AI returned too many stops');
-  return { summary: str(root.summary, 700), route, days: days.map((row) => row.items) };
+  const last = days.length - 1;
+  const from = travels?.from.toLowerCase() ?? '';
+  const fits = (at: DraftItem, n: number) => {
+    if (!travels || (n !== 0 && n !== last)) return true;
+    // The journey from home has its own place: one the AI put in the days anyway would be there twice.
+    if (at.kind === 'Flight') return false;
+    if (['Train', 'Ferry', 'Commute'].includes(at.kind) && ((from && at.title.toLowerCase().includes(from)) || /\bhome\b/i.test(at.title))) return false;
+    // Nothing before they are there or after they have left, unless they asked for it.
+    if (edited) return true;
+    if (n === 0 && at.time) return at.time >= { Morning: '09:00', Afternoon: '15:00', Evening: '18:00', '': '' }[travels.arrive];
+    return !(n === last && (travels.leave === 'Morning' || (travels.leave === 'Afternoon' && at.time >= '13:00')));
+  };
+  // Nobody arrives in the evening off a night train, or takes one in the morning.
+  const awake = (value: unknown, clash: boolean) => {
+    const row = readWays(value);
+    return clash ? { ...row, ways: row.ways.map((way) => ({ ...way, about: way.about.replace(/,?\s*\bovernight\b/gi, '').trim() })) } : row;
+  };
+  return {
+    summary: str(root.summary, 700),
+    route,
+    days: days.map((row, n) => row.items.filter((at) => fits(at, n))),
+    ...(travels ? { travel: { india: root.inIndia === true, there: awake(root.there, travels.arrive === 'Afternoon' || travels.arrive === 'Evening'), home: awake(root.home, travels.leave === 'Morning') } } : {}),
+  };
 }
 
 function items(value: unknown): DraftItem[] {

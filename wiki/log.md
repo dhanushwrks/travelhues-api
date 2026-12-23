@@ -149,3 +149,7 @@ People forward confirmations to `reservations@travelhues.in`; they are read, mat
 ## [2026-12-23] fix | Plans from our own trips
 
 "Use this trip" failed with a server error for the six trips by Travelhues: they live in the code, not in `trip_templates`, and the plan pointed to a row that is not there. Only a plan from a creator's trip keeps `templateId` now.
+
+## [2026-12-23] feature | Arrival and departure
+
+A planned trip starts with the way there and ends with the way home. Inside India people choose between flight, train, bus, their own car and a taxi. New `getting-there.ts`, `answers.getting`, `there` and `home` in a draft, `modes` in `GET /planner/areas`, `PUT /plans/:id/journey/:leg`. No migration: a leg is a plan item with `details.leg`. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

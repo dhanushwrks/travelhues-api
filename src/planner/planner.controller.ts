@@ -105,6 +105,13 @@ export class PlannerController {
     return this.assistant.saveBookings(request.user, id, body);
   }
 
+  /** How they get there (`there`) or back (`home`). */
+  @Put('plans/:id/journey/:leg')
+  @UseGuards(UserGuard)
+  journey(@Req() request: AuthedRequest, @Param('id') id: string, @Param('leg') leg: string, @Body() body: unknown) {
+    return this.planner.setJourney(request.user, id, leg, body);
+  }
+
   @Put('plans/:id/days/:day/order')
   @UseGuards(UserGuard)
   order(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string, @Body() body: unknown) {

@@ -211,7 +211,7 @@ export const partners: Record<PartnerKey, Partner> = {
   // An ordinary page too, until ATLYS_AFFILIATE_LINK is set.
   atlys: { name: 'Atlys', env: 'ATLYS', verticals: ['visa'], page: (s) => (visaPages[key(s.destination)] ? `https://www.atlys.com/en-IN/visa/${visaPages[key(s.destination)]}-visa` : '') },
   // Rides to the airport. Ordinary pages until we have an account with them.
-  savaari: { name: 'Savaari', env: 'SAVAARI', verticals: ['transfer'], page: (s) => (savaariCities[s.from ?? ''] ? `https://www.savaari.com/${savaariCities[s.from!]}/airport-taxi` : '') },
+  savaari: { name: 'Savaari', env: 'SAVAARI', verticals: ['transfer'], page: (s) => (savaariCities[s.from ?? ''] ? `https://www.savaari.com/${savaariCities[s.from!]}/${s.words === 'outstation' ? 'outstation-taxi' : 'airport-taxi'}` : '') },
   bookingtaxi: { name: 'Booking.com Taxi', env: 'BOOKING_TAXI', verticals: ['transfer'], page: () => 'https://www.booking.com/taxi/index.html' },
 };
 
