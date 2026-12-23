@@ -169,3 +169,7 @@ A weekly job chooses up to 12 places for the coming month and writes a guide to 
 ## [2026-12-23] feature | Save any place for later
 
 `POST /me/saved/places` keeps any stay, food, activity or sight in the list reels already used. No migration, no new setting. Google ratings, photos and partner prices are not stored. Not deployed. Details: [concepts/reel-places.md](concepts/reel-places.md).
+
+## [2026-12-23] feature | Trips picked for the website
+
+`GET /website/trips` gives app.travelhues.in only the creators' trips an admin picked: trips made in the app and trips in stories. `GET` and `POST /admin/website-trips` (`{id, on}`) list and pick them. Kept in `admin_controls` under `website`, so no migration. A picked trip drops out by itself while it is taken down, paid or incomplete. Not deployed. Details: [concepts/admin-desk.md](concepts/admin-desk.md).
