@@ -9,6 +9,7 @@ import { UserGuard } from '../auth/user.guard.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { ReferralsStore } from '../referrals/referrals.store.js';
 import { ReelsStore } from '../reels/reels.store.js';
 import { StoreService } from '../store/store.service.js';
 import { TripsStore } from '../trips/trips.store.js';
@@ -92,7 +93,7 @@ describe('deleting an account', () => {
       }));
       draft.stories = [];
     });
-    for (const kind of ['plans', 'items', 'files', 'members', 'templates', 'unlocks', 'groups', 'signups'] as const) await planner.remove(kind, () => true);
+    for (const kind of ['plans', 'items', 'files', 'members', 'templates', 'unlocks', 'groups', 'signups', 'travelers', 'packing', 'links', 'reviews', 'bookingEmails', 'bookingSenders', 'notifications', 'videos'] as const) await planner.remove(kind, () => true);
     for (const kind of ['orders', 'messages', 'services', 'kits'] as const) await commerce.remove(kind, () => true);
     for (const kind of ['members', 'expenses', 'messages', 'attachments'] as const) await trips.remove(kind, () => true);
   });
@@ -124,6 +125,33 @@ describe('deleting an account', () => {
     expect(JSON.stringify(row)).not.toMatch(/asha/i);
     expect((await remove('asha')).status).toBe(401);
     expect(store.getProfiles().find((profile) => profile.id === people.ben.id)?.displayName).toBe('Ben');
+  });
+
+  it('leaves nothing about them in what was added later: travellers, forwarded emails, lists, reviews, notices, referrals', async () => {
+    const { asha, ben } = people;
+    const mail = (name: string) => join(dir, 'files', 'booking-emails', `${name}.eml`);
+    mkdirSync(join(dir, 'files', 'booking-emails'), { recursive: true });
+    for (const name of ['e1', 'e2']) writeFileSync(mail(name), 'email');
+    await planner.put('plans', [plan('mine', 'asha'), plan('theirs', 'ben')]);
+    await planner.put('travelers', [{ id: 't1', ownerId: asha.id, name: 'Asha Rao', passportExpiry: '2030-01-01' } as never, { id: 't2', ownerId: ben.id, name: 'Ben' } as never]);
+    await planner.put('packing', [{ id: 'k1', planId: 'theirs', ownerId: asha.id } as never, { id: 'k2', planId: 'mine', ownerId: ben.id } as never, { id: 'k3', planId: 'theirs', ownerId: ben.id } as never]);
+    await planner.put('links', [{ id: 'l1', planId: 'theirs', addedBy: asha.id } as never, { id: 'l2', planId: 'theirs', addedBy: ben.id } as never]);
+    await planner.put('reviews', [{ id: 'r1', templateId: 'x', userId: asha.id } as never, { id: 'r2', templateId: 'x', userId: ben.id } as never]);
+    await planner.put('bookingEmails', [{ id: 'e1', userId: asha.id, hasRaw: true, status: 'ready', bookings: [], receivedAt: at } as never, { id: 'e2', userId: ben.id, hasRaw: true, status: 'ready', bookings: [], receivedAt: at } as never]);
+    await planner.put('bookingSenders', [{ id: 's1', userId: asha.id, address: 'asha@x.test', createdAt: at }, { id: 's2', userId: ben.id, address: 'ben@x.test', createdAt: at }]);
+    await planner.put('notifications', [{ id: 'n1', userId: asha.id, actorId: null } as never, { id: 'n2', userId: ben.id, actorId: asha.id, title: 'Asha Rao joined' } as never, { id: 'n3', userId: ben.id, actorId: null } as never]);
+    const referrals = app.get(ReferralsStore);
+    for (const [key, who] of [['a', asha.id], ['b', ben.id]]) await referrals.add({ id: key, userId: who, linkKey: key, createdAt: at } as never);
+
+    expect((await remove('asha')).status).toBe(204);
+
+    const kinds = ['templates', 'unlocks', 'plans', 'members', 'stops', 'items', 'checks', 'files', 'links', 'travelers', 'packing', 'videos', 'reviews', 'bookingEmails', 'bookingSenders', 'monthGuides', 'notifications', 'groups', 'signups', 'products', 'offers', 'layouts'] as const;
+    // A kind added to the store has to be thought of here and in the removal.
+    expect([...kinds].sort()).toEqual(Object.keys((planner as unknown as { data: object }).data).sort());
+    for (const kind of kinds) expect(JSON.stringify(planner.all(kind)), kind).not.toMatch(new RegExp(`${asha.id}|asha`, 'i'));
+    expect(['travelers', 'packing', 'links', 'reviews', 'bookingEmails', 'bookingSenders', 'notifications'].map((kind) => planner.all(kind as 'links').map((row) => row.id))).toEqual([['t2'], ['k3'], ['l2'], ['r2'], ['e2'], ['s2'], ['n3']]);
+    expect([existsSync(mail('e1')), existsSync(mail('e2'))]).toEqual([false, true]);
+    expect((await referrals.list()).map((row) => row.id)).toEqual(['b']);
   });
 
   it('waits for paid orders, for the buyer and the creator', async () => {

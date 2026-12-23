@@ -1,9 +1,10 @@
-import { Body, Controller, Get, Header, HttpCode, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, NotFoundException, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { AdminGuard } from '../admin/admin.guard.js';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { clientAddress } from '../maps/rate-limit.js';
 import { PartnersService } from './partners.service.js';
+import { priceCardPage } from './price-card.js';
 
 const robots = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless/i;
 
@@ -26,6 +27,17 @@ export class PartnersController {
   async go(@Param('partner') partner: string, @Query() query: Record<string, unknown>, @Req() request: MaybeAuthedRequest, @Res() response: Response) {
     const { url } = await this.partners.open({ ...query, partner }, clientAddress(request), undefined, !robots.test(request.header('user-agent') ?? ''));
     response.redirect(302, url);
+  }
+
+  /** GetYourGuide's live price for one of our suggestions, shown inside the app. */
+  @Get('partners/price-card/:tour')
+  @Header('Content-Type', 'text/html; charset=utf-8')
+  @Header('Cache-Control', 'public, max-age=300')
+  @Header('X-Robots-Tag', 'noindex, nofollow')
+  priceCard(@Param('tour') tour: string) {
+    const page = priceCardPage(tour);
+    if (!page) throw new NotFoundException('No price card for that');
+    return page;
   }
 }
 

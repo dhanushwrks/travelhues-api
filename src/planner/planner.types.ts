@@ -1,7 +1,15 @@
+import type { MonthGuide } from '../month-guides/month-guides.types.js';
+import type { Notification } from '../notifications/notifications.types.js';
 /**
  * Trip planner and creator studio rows. Money is integer paise in rows and
  * rupees in JSON views. See supabase/migrations/20261221120000_trip_planner.sql.
  */
+
+import type { Early } from './trip-route.js';
+import type { DayPart, Leg, TravelMode, Way } from './getting-there.js';
+import type { PackingLine } from './packing.js';
+import type { PlaceGuide } from './place-details.js';
+import type { FoundBooking } from './trip-ai.js';
 
 export const itemKinds = ['Flight', 'Train', 'Ferry', 'Stay', 'Activity', 'Food', 'Sight', 'Commute', 'Note'] as const;
 export type ItemKind = (typeof itemKinds)[number];
@@ -53,7 +61,7 @@ export type TripTemplate = {
   title: string;
   country: string;
   places: string[];
-  /** A stock cover key (see stock.ts) or a URL. */
+  /** A drawing bundled in the app (its key) or a URL, such as one from trip-art.ts. */
   cover: string;
   mood: (typeof moods)[number];
   who: string;
@@ -67,6 +75,7 @@ export type TripTemplate = {
   status: 'draft' | 'live' | 'archived';
   views: number;
   buyers: number;
+  /** Not used: the cards show the reviews' own average. */
   rating: number | null;
   saves: number;
   createdAt: string;
@@ -136,6 +145,12 @@ export type PlanStop = {
   nights: number;
   stayName: string;
   nightlyPaise: number;
+  /** Our name of the country. Missing or empty on trips from before 2027: the trip's own. */
+  country?: string;
+  /** The night before this place is spent travelling to it. */
+  overnight?: boolean;
+  /** What they do when they land long before check-in. */
+  early?: Early;
 };
 
 export type PlanItem = {
@@ -178,15 +193,31 @@ export type ItemDetails = {
   carrier?: string;
   number?: string;
   arrive?: string;
+  /** Days after it leaves. Missing: the next day when it lands at an earlier hour than it leaves. */
+  arriveDay?: number;
+  /** The way there takes the night: they land on day 2. */
+  overnight?: boolean;
   /** Where to book or look it up. */
   url?: string;
+  /** The journey from home or back, how, and the other ways there are. See getting-there.ts. */
+  leg?: Leg;
+  mode?: TravelMode;
+  ways?: Way[];
+  /** The town they start from. */
+  home?: string;
+  part?: DayPart;
+  /** What to expect there, written by our AI. Empty `about`: it does not know the place. */
+  guide?: PlaceGuide;
 };
 
 /** A ticket, voucher or confirmation attached to a plan item. Stored under TRIP_FILES_DIR/plans. */
 export type PlanFile = {
   id: string;
   planId: string;
-  itemId: string;
+  /** On a booking, or null on a line of the before-you-go list. */
+  itemId: string | null;
+  /** The line it is on, or empty. */
+  checkKey?: string;
   fileName: string;
   mimeType: string;
   sizeBytes: number;
@@ -205,7 +236,119 @@ export type PlanCheck = {
   sub: string;
   urgent: boolean;
   done: boolean;
+  /** How it was settled, for lines with choices. */
+  choice?: string;
+  /** Whose passports this trip checks; on the passport line only. */
+  travelers?: string[];
 };
+
+/** A link kept instead of a file: a ticket, a policy, an e-visa page. */
+export type PlanLink = {
+  id: string;
+  planId: string;
+  itemId: string | null;
+  checkKey: string;
+  url: string;
+  label: string;
+  addedBy: string;
+  createdAt: string;
+};
+
+/** A visa someone holds. Never its number. */
+export type Visa = {
+  /** Two letters, or EU for the Schengen area. */
+  country: string;
+  entries: 'single' | 'multiple';
+  /** The dates printed on it, YYYY-MM-DD. */
+  validFrom: string | null;
+  validUntil: string;
+};
+
+/** Someone a traveler goes with, or the traveler. No passport number: only what the dates need. */
+export type Traveler = {
+  id: string;
+  ownerId: string;
+  name: string;
+  isMe: boolean;
+  passportCountry: string;
+  passportExpiry: string | null;
+  /** Missing on rows from before visas were kept. */
+  visas?: Visa[];
+  createdAt: string;
+  updatedAt: string;
+};
+
+/** One thing one person packs for a trip. */
+/** A short video a creator put on one of their trips. */
+export type TripVideo = {
+  id: string;
+  creatorId: string;
+  templateId: string;
+  source: 'upload' | 'youtube' | 'instagram';
+  /** `/media/...` for an upload, otherwise the public page. */
+  url: string;
+  poster: string;
+  caption: string;
+  /** Made by us to show how it looks. */
+  sample: boolean;
+  /** Taken off by TravelHues. */
+  hidden: boolean;
+  promoted: boolean;
+  plays: number;
+  opens: number;
+  createdAt: string;
+};
+
+/** What a traveler who used a creator's trip thought of it. One each. */
+export type TripReview = {
+  id: string;
+  templateId: string;
+  userId: string;
+  rating: number;
+  text: string;
+  /** Taken off by TravelHues. */
+  hidden: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type PackingItem = PackingLine & {
+  id: string;
+  planId: string;
+  ownerId: string;
+  packed: boolean;
+  position: number;
+  createdAt: string;
+};
+
+/** One booking read from a forwarded email. */
+export type MailBooking = FoundBooking & { country: string };
+
+/** A confirmation someone forwarded to us, until they confirm what is in it. */
+export type BookingEmail = {
+  id: string;
+  userId: string;
+  /** Hash of the email's own id, so the same one twice counts once. */
+  messageKey: string;
+  sender: string;
+  /**
+   * `unproven`: the address is not known to be this person's yet, nothing is read.
+   * `waiting`: to be read. `ready`, `unreadable`: shown. `empty`: nothing new in it.
+   */
+  status: 'unproven' | 'waiting' | 'ready' | 'unreadable' | 'empty' | 'added' | 'dismissed';
+  change: '' | 'changed' | 'cancelled';
+  bookings: MailBooking[];
+  /** The ticket that came with it, '' when none did. */
+  fileName: string;
+  hasRaw: boolean;
+  attempts: number;
+  nextTryAt: string | null;
+  receivedAt: string;
+  closedAt: string | null;
+};
+
+/** An address someone has proven is theirs. */
+export type BookingSender = { id: string; userId: string; address: string; createdAt: string };
 
 export type GroupTrip = {
   id: string;
@@ -284,6 +427,15 @@ export type PlannerData = {
   items: PlanItem[];
   checks: PlanCheck[];
   files: PlanFile[];
+  links: PlanLink[];
+  travelers: Traveler[];
+  packing: PackingItem[];
+  videos: TripVideo[];
+  reviews: TripReview[];
+  bookingEmails: BookingEmail[];
+  bookingSenders: BookingSender[];
+  monthGuides: MonthGuide[];
+  notifications: Notification[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];
@@ -293,11 +445,18 @@ export type PlannerData = {
 
 export type PlannerKind = keyof PlannerData;
 
+/** A place they picked. `nights` null: not said, so we choose. 0: a day trip. */
+export type AnswerPlace = { place: string; country: string; nights: number | null; overnight: boolean };
+
 /** The questions, as the app sends them; dates and people are resolved by `parseAnswers`. */
 export type Answers = {
   destination: string;
   /** Parts of the country, in the order the traveler picked them. Empty: not sure yet. */
   areas: string[];
+  /** The same places with their country and nights. Missing from apps before 2027. */
+  places?: AnswerPlace[];
+  /** Every country of the trip. Missing or one: `destination`. */
+  countries?: string[];
   dateMode: (typeof dateModes)[number];
   month: string;
   startDate: string;

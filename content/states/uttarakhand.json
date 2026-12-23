@@ -1,0 +1,318 @@
+{
+ "id": "uttarakhand",
+ "name": "Uttarakhand",
+ "region": "North",
+ "capital": "Dehradun",
+ "languages": "Hindi, Garhwali and Kumaoni",
+ "culture": "River aarti, pilgrim shrines and yoga",
+ "tagline": "The Ganges, high shrines and Himalayan valleys",
+ "intro": "Pilgrim towns on the Ganges, hill stations and the high Himalaya. Come for yoga and rafting, a tiger safari, or the four shrines of the Char Dham.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Uttarakhand",
+ "lat": 30.09,
+ "lng": 78.27,
+ "best": [
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "climate": {
+  "rain": [
+   1.1,
+   1.4,
+   1.1,
+   0.9,
+   1.4,
+   5.3,
+   12.3,
+   11.7,
+   5.9,
+   0.6,
+   0.2,
+   0.3
+  ],
+  "high": [
+   18.8,
+   22.4,
+   28.4,
+   35.1,
+   39.1,
+   38.4,
+   32.7,
+   30.2,
+   29.4,
+   27.8,
+   23.9,
+   20.0
+  ],
+  "low": [
+   7.1,
+   9.7,
+   14.2,
+   19.9,
+   24.5,
+   26.4,
+   25.2,
+   24.0,
+   21.8,
+   17.2,
+   12.4,
+   8.5
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trayambakeshwar_Temple_VK.jpg/500px-Trayambakeshwar_Temple_VK.jpg",
+  "by": "VK1983",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trayambakeshwar_Temple_VK.jpg"
+ },
+ "sights": [
+  {
+   "type": "Town",
+   "name": "Rishikesh",
+   "area": "Dehradun",
+   "text": "Yoga schools, river rafting and evening aarti on the Ganges.",
+   "lat": 30.10833,
+   "lng": 78.29722,
+   "wiki": "Rishikesh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trayambakeshwar_Temple_VK.jpg/500px-Trayambakeshwar_Temple_VK.jpg",
+    "by": "VK1983",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Trayambakeshwar_Temple_VK.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Haridwar",
+   "area": "Haridwar",
+   "text": "Where the Ganges reaches the plains, with aarti at Har Ki Pauri.",
+   "lat": 29.945,
+   "lng": 78.163,
+   "wiki": "Haridwar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Ganga_aarti_haridwar_01.jpg/500px-Ganga_aarti_haridwar_01.jpg",
+    "by": "pavankunar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ganga_aarti_haridwar_01.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Valley of Flowers",
+   "area": "Chamoli",
+   "text": "A high alpine valley that blooms in the monsoon.",
+   "lat": 30.73,
+   "lng": 79.6175,
+   "wiki": "Valley of Flowers National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Valley_of_flowers_national_park%2C_Uttarakhand%2C_India_03_%28edit%29.jpg/500px-Valley_of_flowers_national_park%2C_Uttarakhand%2C_India_03_%28edit%29.jpg",
+    "by": "Original: Rohit Sharma Derivative work: UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Jim Corbett National Park",
+   "area": "Nainital",
+   "text": "India's first national park, from 1936, and a place to look for tigers.",
+   "lat": 29.54861,
+   "lng": 78.93528,
+   "wiki": "Jim Corbett National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg/500px-Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg",
+    "by": "Soumyajit Nandy",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Kedarnath",
+   "area": "Rudraprayag",
+   "text": "A stone Shiva temple at 3,583 metres, closed in winter.",
+   "lat": 30.7327,
+   "lng": 79.06659,
+   "wiki": "Kedarnath Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Kedarnath_Temple_in_Rainy_season.jpg/500px-Kedarnath_Temple_in_Rainy_season.jpg",
+    "by": "Shivam Kumar 766",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kedarnath_Temple_in_Rainy_season.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Nainital",
+   "area": "Nainital",
+   "text": "A hill town around a lake in Kumaon.",
+   "lat": 29.39194,
+   "lng": 79.45417,
+   "wiki": "Nainital",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Nainital_metro.jpg/500px-Nainital_metro.jpg",
+    "by": "Skalvanov",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nainital_metro.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Auli",
+   "area": "Chamoli",
+   "text": "Ski slopes in winter, with a wide view of the high peaks.",
+   "lat": 30.52892,
+   "lng": 79.57026,
+   "wiki": "Auli, India",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Auli_Himalayas.jpg/500px-Auli_Himalayas.jpg",
+    "by": "Vaibhav 369",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Auli_Himalayas.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Bhatt ki churkani",
+   "veg": true,
+   "text": "Black soybean curry of Kumaon.",
+   "wiki": "Uttarakhand"
+  },
+  {
+   "name": "Bal mithai",
+   "veg": true,
+   "text": "Brown fudge of roasted milk with white sugar balls, from Almora.",
+   "wiki": "Bal mithai",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Bal_mithai.jpg/500px-Bal_mithai.jpg",
+    "by": "vkumar",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bal_mithai.jpg"
+   }
+  },
+  {
+   "name": "Singori",
+   "veg": true,
+   "text": "Milk sweet wrapped in a maalu leaf.",
+   "wiki": "Singori",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Singori.jpg/500px-Singori.jpg",
+    "by": "Vinaysharmahbd",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Singori.jpg"
+   }
+  },
+  {
+   "name": "Jhangora kheer",
+   "veg": true,
+   "text": "Pudding of barnyard millet.",
+   "wiki": "Echinochloa frumentacea"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Kumbh Mela",
+   "when": "Every 12 years, a smaller one after 6",
+   "months": [],
+   "text": "Haridwar is one of the four towns of the great bathing fair.",
+   "wiki": "Haridwar Kumbh Mela",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Third_Shahi_Snan_in_Hari_Ki_Pauri.jpg/500px-Third_Shahi_Snan_in_Hari_Ki_Pauri.jpg",
+    "by": "Coupdoeil / Philipp Eyer",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Third_Shahi_Snan_in_Hari_Ki_Pauri.jpg"
+   }
+  },
+  {
+   "title": "Harela",
+   "when": "July",
+   "months": [
+    7
+   ],
+   "text": "Kumaon welcomes the monsoon by sowing and planting.",
+   "wiki": "Harela",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Harela_festival.jpg/500px-Harela_festival.jpg",
+    "by": "Shivikaso",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harela_festival.jpg"
+   }
+  },
+  {
+   "title": "International Yoga Festival",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "A week of teachers from many countries in Rishikesh.",
+   "wiki": "Rishikesh"
+  },
+  {
+   "title": "Nanda Devi Raj Jat",
+   "when": "Every 12 years",
+   "months": [],
+   "text": "A three-week walk with the goddess into the mountains.",
+   "wiki": "Nanda Devi Raj Jat",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_grand_welcome_to_Maa_Nanda_%28Badhaan%2CDasholi%2C_Band%29_%26_Jwalpa_Devi_Lwani_in_Wan_village_during_Nanda_Badijaat_2026.jpg/500px-A_grand_welcome_to_Maa_Nanda_%28Badhaan%2CDasholi%2C_Band%29_%26_Jwalpa_Devi_Lwani_in_Wan_village_during_Nanda_Badijaat_2026.jpg",
+    "by": "Rajat7878",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_grand_welcome_to_Maa_Nanda_(Badhaan,Dasholi,_Band)_%26_Jwalpa_Devi_Lwani_in_Wan_village_during_Nanda_Badijaat_2026.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "After the Gurkhas",
+   "when": "1815",
+   "text": "The British took Kumaon and part of Garhwal at the end of Gurkha rule.",
+   "wiki": "Uttarakhand"
+  },
+  {
+   "title": "The Chipko movement",
+   "when": "1973",
+   "text": "Villagers hugged trees to stop them being felled.",
+   "wiki": "Chipko movement",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Chipko_2004.jpg/500px-Chipko_2004.jpg",
+    "by": "Ceti at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chipko_2004.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "2000",
+   "text": "Uttarakhand was formed from Uttar Pradesh on 9 November.",
+   "wiki": "Uttarakhand"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Aipan",
+   "text": "White rice-paste patterns on red floors and walls of Kumaon.",
+   "wiki": "Aipan art",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Aipan_design_.jpg/500px-Aipan_design_.jpg",
+    "by": "KapilAgrawal2110",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aipan_design_.jpg"
+   }
+  },
+  {
+   "title": "Choliya",
+   "text": "A sword dance at Kumaoni weddings.",
+   "wiki": "Chholiya",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Cholliyar.jpg/500px-Cholliyar.jpg",
+    "by": "Amitsah8888",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cholliyar.jpg"
+   }
+  }
+ ]
+}

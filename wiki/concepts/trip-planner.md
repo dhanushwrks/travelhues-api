@@ -2,7 +2,7 @@
 title: Trip planner and creator studio
 tags: [api, planner, studio]
 sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Trip planner and creator studio
@@ -19,6 +19,32 @@ A traveler answers a few questions (place, areas, dates, who, budget / pace / in
 | `ai` | The answers plus the traveler's own words (`brief`) go to the trip agent (`trip-ai.ts`, Gemini). `POST /planner/drafts` returns the draft; the same route takes `{current, change}` to edit it. Without the agent it returns the built-in draft with `source: catalog`; a `change` then answers 503. |
 | `self` | Empty days to fill. Bookings are added later in the trip (older app versions still send flights and stays here). |
 
+### Arrival and departure
+
+`getting-there.ts`. Day 1 starts with the way there and the last day ends with the way home. The app sends `answers.getting = {from, mode, arrive, leave}`, all optional; without it (older apps) nothing changes.
+
+- **Ways**: abroad only a flight. Inside India Flight, Train, Bus, Drive and Taxi, always all five; the islands (Andaman, Lakshadweep) only a flight. The agent adds the usual time of each in words and says which fits best. No fares, train numbers or timetables. The way home follows the way there, so a car they drove comes back.
+- **Saved** as a plan item with `details {leg, mode, ways, home, part}` and booking `none`. No own table or column. It moves with the route and the last day.
+- **A ticket takes its place**: a flight on that day (inside India also a train or a booked bus) hides it when the trip is read, so removing the ticket brings it back.
+- **To do**: open legs are `todo` rows with kind `Flight`, as older apps know it, plus `leg`, `mode` and `modes`. Their own car needs no booking.
+- Before the arrival and after the departure the agent's days stay empty.
+- `mapUrl` opens the route on Google Maps; a taxi gets the Savaari outstation page. The public page of a trip leaves the journey out.
+
+### Several countries, repeats, nights on the way
+
+`trip-route.ts` holds the shape of a route, `trip-entry.ts` the countries on it. Migration `20270103120000_multi_city_trips.sql` adds `country`, `overnight` and `early` to `trip_plan_stops` and allows 0 nights. **Apply it before deploying.** Old rows need no change: an empty country is the trip's own.
+
+- **Asking**: `answers.countries` (up to 8) and `answers.places` (up to 12, in order): `{place, country, nights, overnight}`. A place may come again, as in Seoul, Busan, Seoul; the same one twice in a row is one stay. `nights: null` is open, `0` is a day trip from the place before it. A country may stand in for a place nobody chose yet: its nights are kept and the agent picks the town. Older apps send `destination` and `areas`, which still work.
+- **Days**: each stop takes its nights, plus one for `overnight`. A trip that starts with a night on the way has Day 1 at home (`home: true`), and the landing is on Day 2. The last day sleeps nowhere.
+- **Overnight** needs no hotel: `todo` has no stay for that night, `days[].overnight` names where they are going, `days[].arrivals` what lands that morning. `days[].trips` are the day trips.
+- **The agent** gets the day-by-day route as fixed (`schedule` in `trip-ai.ts`) when every place has its nights. Without it, it moved nights the traveller had set.
+- **A flight in a draft** is saved as `to_book`, so it counts under Bookings.
+- **Between countries**, the `todo` row of kind `Move` has `bookAt`: flights for that hop on its date.
+- **Questions** (`nudges`, not for viewers): `overnight` (a ticket lands the next day: take that hotel night out), `sameday` (it does not: add the night) and `early` (lands before 09:00: book the night before, or leave the bags). Each action is a body for `PATCH /plans/:id/stops/:stopId`. A journey lands the next day when the ticket says so (`arriveDay`) or it arrives earlier than it leaves.
+- `early: before` makes the open stay `nightBefore`, and partner searches start a day earlier.
+
+Left out: one search for a whole multi-city ticket (the flight sheet says to search multi-city when the trip ends near another airport), driving across a border from India, creators' trips over several countries.
+
 ### Answers
 
 - **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
@@ -33,7 +59,11 @@ Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`,
 
 Every stop in a plan response has `lat` / `lng`, so the app's map always has somewhere to open. Known areas have fixed positions in `planner.areas.ts`; places the traveler typed are looked up on Google when the plan is created, opened or its route changes, and remembered in memory (null when Google has no confident match). AI and creator-template places are also looked up when a plan is saved, up to 20 per plan.
 
-A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. Flight out and home are booked together.
+A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day (`trip_plan_items`: kind, time, price, booking state `none / to_book / booked / attached`, partner, confirmation, source) and **checks** (`trip_plan_checks`: visa, passports, flights, insurance, forex). Changing a stop's nights reflows stay, move and flight-home items. A creator's stay (`ref` = `stay-N`) is sent with `details.nights` of its stop and its name without the nights, so every stay in a plan answers the same way. Flight out and home are booked together.
+
+### The ride to the airport
+
+`src/planner/airport-ride.ts`. Every flight in a plan carries `ride` for people who can edit: the airport it leaves from, when to be there (3 hours before a flight abroad, 2 inside a country; `dayBefore` for the evening before), Google Maps directions (from where the phone is at home, from the stay on the way back), the ride already on the day (`itemId`) and partners to book one with. The airport comes from the ticket (`details.from`), then the title ("BLR to BKK", "Mumbai to Phuket"), then the trip: home airport on the first day, the last stop's on the last. `sure: false` says it was a guess. Airports without a name in the file get no ride. A ride is an ordinary `Commute` item with `details.to` set to the airport code.
 
 ### Planning together
 
@@ -44,9 +74,9 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 - `GET /trip/:code` is a public page for phones without the app: title, dates, days and place names only. Flights, stays, codes, notes and tickets are never on it. It sends `noindex`.
 - `trip_plan_items.added_by` says who added an item; the app shows it on shared trips.
 
-### Assistant in a trip
+### Niya, the assistant in a trip
 
-`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
+`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`, `addPlace`, `removePlace`, `overnight`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
 
 `POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen.
 
@@ -60,6 +90,20 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 All links are explained in [partner-links.md](partner-links.md).
 
+### About a place
+
+Two halves that are never mixed (`src/planner/place-details.ts`):
+
+- **A picture for a card**, `POST /planner/photo` with the same body → `{ photo: { name, by, byUrl } }` or `null`. `src/planner/place-photos.ts`. Asking Google for photos alone is free, a search is not: the place id found for a name is kept in `photo-places.json` next to `STORE_PATH`, the photo itself for 12 hours in memory. "Hong islands by speedboat" is also looked up as "Hong islands"; words that name no place ("Lunch", "Free morning") and unsure matches get no picture. Loading the picture (`/places/photo`) is billed by Google per photo and size, once in 12 hours for everyone. The photographer's name goes next to it.
+- **Google's**, `POST /planner/place` `{ placeId?, name, place, destination, kind }` → `{ google }`: rating, week of hours, phone, website, up to 6 photos and 5 reviews with their authors, in Google's order. Read live and never stored: Google's terms let us keep the place id only. Reviews make it the dearest Place Details tier (Enterprise + Atmosphere), so it is only called when a place is opened. `google: null` when Google does not answer.
+- **Ours**, `POST /planner/place-guide` → `{ guide }`: what it is, what to expect, usual crowds, best time, time needed, tips. Written by the AI from its own knowledge; nothing from Google is given to it. Google has no crowd data, so `crowd` is an estimate and is labelled so. Empty when the AI does not know the place.
+
+The guide is saved in `plan_items.details.guide` when a Sight, Activity or Food item is added (after the answer is sent), and `POST /plans/:id/items/:itemId/guide` fills it in for older items. Written once per place and shared between plans. A new title drops it.
+
+### AI requests in a day
+
+`src/planner/ai-allowance.ts`. `AI_DAILY_LIMIT` (40) for members, `AI_GUEST_DAILY_LIMIT` (15) by address; place guides are counted apart (`AI_DAILY_GUIDES` 60, `AI_GUEST_DAILY_GUIDES` 20). A day ends at midnight in India. Only answers count, not failures. Used up: 429 with words for the traveler; a new trip still gets our own draft. `GET /planner/ai-allowance` → `{ limit, used, left, resetsAt }`. Kept in `ai-usage.json` next to `STORE_PATH`, guests hashed: right for one API process, not for several. The limits per minute still apply, and reels keep their own.
+
 ### Where to book an activity
 
 `activity-partners.ts` gives every open Activity, Sight and bookable Food item a `bookAt` list for Klook, GetYourGuide and Viator; open flights and stays get theirs from `travel-options.ts`. It is left out once the item is booked.
@@ -67,25 +111,86 @@ All links are explained in [partner-links.md](partner-links.md).
 - **Klook** and **Viator** open their search with the place and a few key words. Whole titles find nothing on Klook, so the words are cut down (`searches` holds the ones that needed picking by hand).
 - **GetYourGuide** opens the place's own page, or the country's.
 
-The before-you-go list carries `partners` on the eSIM, money and insurance lines, and `spending` on the money line: our rough amount a day by budget, days and people, which the traveler can change.
+The before-you-go list carries `partners` on the eSIM, money and insurance lines, and `spending` on the money line: our rough amount a day by country, budget, days and people, which the traveler can change.
+
+### What a trip costs
+
+`trip-budget.ts`: rupees for one person for a day, sharing a room, at Budget, Comfort and Luxury: stay, food, getting around and tickets, without flights and visas. **Our own rough guide**, set on 2026-12-22 by comparing published daily averages (budgetyourtrip.com, travel guides and operators), which differ by up to two times from each other. The app must say it is a rough guide. The least certain are Macao and the Budget and Luxury figures of Bhutan, Mauritius and Fiji. The money line of a trip uses half of it (`dailySpending`).
+
+### Seasons on Home
+
+`seasons.ts`: reasons to go now, such as cherry blossoms or Songkran. `GET /planner/seasons` gives those a traveler can still plan for, starting 21 to 160 days from today, at most eight, best known first: title, when it happens, picture, suggested start and end, and `from`, the Budget total of `tripBudget` for one person without flights. It is our rough guide, never a quoted price. A season already running starts 21 days out. Festivals on a lunar calendar are listed year by year, only once a date is published, and say it can move: **add the next year when it is out** (Paro Tshechu, Onam, Loy Krathong).
+
+Read on 22 December 2026:
+
+| Season | Source |
+|---|---|
+| Japan blossoms | [The Star, 2027 forecast](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/17/cherry-blossoms-expected-to-bloom-earlier-across-japan-in-2027-tokyo-to-kick-off-season-on-march-19) |
+| Songkran | [Office Holidays](https://www.officeholidays.com/holidays/thailand/songkran-festival) |
+| Paro Tshechu, tentative | [Little Bhutan](https://littlebhutan.com/travel-guide/paro-tshechu/) |
+| Rhododendrons | [Hop Nepal](https://www.hopnepal.com/blog/best-rhododendron-treks-nepal-spring-blooms) |
+| Seoul blossoms | [Klook](https://www.klook.com/blog/best-time-to-visit-seoul) |
+| Tulips | [Kazakhstan.travel](https://kazakhstan.travel/en/publications/18/when-and-where-to-enjoy-the-blossoming-of-tulips-in-kazakhstan) |
+| Onam | [Drik Panchang](https://www.drikpanchang.com/festivals/onam/onam-thiruvonam-date.html?year=2027) |
+| Loy Krathong, provisional | [Thai Holiday Guide](https://www.thaiholidayguide.com/events-calendar/) |
+| Kyoto maples | [Japan Specialist](https://japanspecialist.com/w/the-official-japan-autumn-leaves-forecast) |
+| Nepal, clear months | [Rough Guides](https://www.roughguides.com/nepal/when-to-go/november/) |
+| Bali | [Lonely Planet](https://www.lonelyplanet.com/articles/best-time-to-visit-bali) |
+| Andaman | [PADI](https://www.padi.com/diving-in/india/havelock-island-swaraj-dweep/) |
+| El Nido | [Girl on a Zebra](https://girlonazebra.com/the-best-time-to-visit-el-nido/) |
+
+The Korean autumn dates are our own estimate, without a source yet.
+
+### Trip videos
+
+`trip-videos.service.ts`, table `trip_videos` (migration `20261229120000_trip_videos.sql`). A creator's short video that always opens one of their trips. Three sources:
+
+- **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `src/http/mp4-start.ts` then moves the file's index to the front, so a phone plays it from the first bytes. When the creator adds it to a trip, `trip-video-files.ts` moves the video and its picture to the public `trip-videos` storage bucket (`<creator id>/<name>`, cached for a year) and saves the bucket's address. If storage refuses, the file stays under `GET /media/:name`. Both answer byte ranges, which iPhones need. A file is only deleted when no video, profile or story still shows it.
+- **youtube**: kept only when YouTube's oEmbed says it is public and may be embedded.
+- **instagram**: link only. Instagram does not let other apps autoplay reels, so the app shows a picture that opens Instagram.
+
+Home gets ten at most: promoted first, then creators take turns, newest first. A video shows while its trip is live and it is not hidden. Plays and opens count once a day for each person, never the creator's own, and only the creator and TravelHues see them. Thirty videos per creator. Rows and files go with the video, the trip or the account.
+
+`scripts/seed-trip-videos.mjs` puts five clips in the bucket, drawn by us, to the test creators' trips. They are marked `sample` and the app labels them. `--remove` takes them away.
+
+### Between two stops
+
+Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones.
+
+### Packing list
+
+`packing.ts` (ideas worked out from country, days, month and children), `packing.service.ts`, table `trip_packing_items` (migration `20261228120000_packing_lists.sql`). Each person on a trip has a list of their own; nobody else sees it, viewers included can keep one. Up to 150 things, no two alike. Removed with the trip, with the account, and when someone leaves the trip.
 
 ### Routes
 
 | Route | Auth | Purpose |
 |-------|------|---------|
-| `GET /planner/destinations` | guest | Destination presets with stops and airports |
+| `GET /planner/destinations` | guest | Destination presets with stops and airports, `budget` (what a trip costs) and `visaFree` (for Indian passports, or null) |
+| `GET /planner/seasons` | anyone | Season cards for Home |
+| `GET /planner/videos` | anyone | Trip videos for Home |
+| `POST /planner/videos/:id/seen` | anyone | `{what: 'play' or 'open'}` |
+| `GET`, `POST /me/studio/videos` | creator | Own videos with counts; `{tripId, url, caption?, poster?}` adds an upload or a public link |
+| `POST /me/studio/videos/file` | creator | The video's bytes as the body; answers `{url}` |
+| `PATCH`, `DELETE /me/studio/videos/:id` | creator | `{tripId?, caption?}` |
+| `GET /admin/trip-videos`, `PATCH .../:id` | admin | `{hidden?, promoted?}` |
+| `GET`, `POST /plans/:id/packing` | anyone on the trip | Their own packing list, ideas for this trip and lists of earlier trips; `{items: [{title, group, packed?}]}` adds |
+| `POST /plans/:id/packing/copy`, `POST .../unpack` | anyone on the trip | `{from}` another trip's list of theirs; untick everything |
+| `PATCH`, `DELETE /plans/:id/packing/:itemId` | anyone on the trip | `{title?, group?, packed?}` |
 | `GET /planner/catalog?country&source&mood&q` | guest | Template cards; `source` All / TravelHues / Creators |
 | `GET /planner/templates/:id` | optional | Detail; days after `freeDays` locked until unlocked |
 | `POST /planner/templates/:id/unlock` | user | Mock unlock |
-| `GET /planner/areas?destination` | guest | Parts of a country to choose from |
-| `POST /planner/drafts` | guest | Draft from `{answers}`; `{answers, current, change}` edits it |
+| `GET /planner/areas?destination` | guest | Parts of a country to choose from, and `modes`: the ways to get there (more than one means inside India) |
+| `POST /planner/drafts` | guest | Draft from `{answers}`; `{answers, current, change}` edits it. With `answers.getting` it also returns `there` and `home` |
+| `PUT /plans/:id/journey/:leg` | user | `there` or `home`: `{mode, booked?}` picks how they travel, or marks it booked. 400 for a way that does not go there, 409 once booked |
 | `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Partner links for the route, or for the nights |
 | `POST /planner/read-booking` | user | `{kind: flight\|stay, text?, dataUrl?}` → booking facts to check |
 | `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |
+| `POST /planner/deals` | guest | Tours with a partner's own prices: [partner-links.md](partner-links.md) |
 | `POST /planner/nearby` | guest | Real places around what is on screen, with where to book each: [partner-links.md](partner-links.md) |
+| `POST /plans/:id/items` | user | Adds to a day. `at` is the place in the day (0 is first; left out, by its time). `replaces` is the id of a stay nobody booked, which goes; a booked one is a 400. Notes and commutes may repeat |
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
 | `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
-| `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | Change places and nights; set the first date |
+| `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | The whole route, `stops: [{id?, place, nights, country?, overnight?, early?}]`, what is left out stays as it is; set the first date |
 | `GET /planner/places?place&q` | guest | Built-in places (fallback list) |
 | `GET /plans/:id/places?day&q` | user | Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
@@ -95,17 +200,18 @@ The before-you-go list carries `partners` on the eSIM, money and insurance lines
 | `POST /planner/wish` | guest | A sentence about the trip → answers |
 | `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
 | `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |
-| `PUT /plans/:id/days/:day/order` | user | Order of a day's items |
+| `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
+| `PUT /plans/:id/days/:day/order` | user | `{ids, moved}`: the whole day in its new order. `moved` may come from another day. Its time is dropped when it no longer fits, a booking's never. A stay cannot change day (400); a day that changed meanwhile is a 409 |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
 | `PATCH/DELETE /plans/:id/people/:userId` | owner (or yourself, to leave) | Change a partner's role, remove, leave |
 | `GET /plan-invites/:code`, `POST /plan-invites/:code/join` | guest / user | Look at an invite, join |
 | `GET /trip/:code` | public | Invite page |
 | `GET /me/plans`, `POST /plans`, `GET/DELETE /plans/:id` | user | Plans |
-| `PATCH /plans/:id/stops/:stopId` | user | Nights |
+| `PATCH /plans/:id/stops/:stopId` | user | One of `{nights}` (0 is a day trip), `{overnight, takes}` (whose night the journey takes: `here` or `before`) or `{early}` (`before`, `bags` or empty) |
 | `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
 | `GET /plans/:id/items/:itemId/quotes` | user | Always empty; kept for older apps |
 | `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
-| `PATCH /plans/:id/checks/:checkId` | user | Before-you-go list |
+| `PATCH /plans/:id/checks/:key`, `.../files`, `.../links`, `PUT /plans/:id/travelers` | user | Before-you-go list: [entry-rules.md](entry-rules.md) |
 | `GET /creators/:username/page` | guest | Public storefront in the creator's section order |
 | `GET /group-trips/:slug`, `POST /group-trips/:slug/join` | guest / user | Group trip and mock deposit |
 
@@ -114,6 +220,10 @@ The detail response for a template spreads the card and then sets `days` to the 
 ## Thailand launch seed
 
 `scripts/seed-thailand-creators.mjs` (run on the API box with `node --env-file=.env`, then `pm2 reload`) creates the test creators `ploy-suwan` and `rohan-iyer` (`@seed.travelhues.app`, random unsaved passwords; not real people) and upserts five free, live Thailand trips with stable ids for them and `arun-patel`. Trips are free because paid unlocks need `MOCK_PAYMENTS=on` until real payments exist.
+
+## Countries
+
+Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working.
 
 ## Creator studio
 
@@ -133,15 +243,38 @@ The detail response for a template spreads the card and then sets `days` to the 
 
 Public page: `GET /creators/:username/page` returns the storefront in the creator's section order with `services` (live creators only), `nextCall`, `stats`, `paymentsOpen`, trips, group trips and `gear`. Gear carries `openPath` (`GET /r/products/:id`, a 302 that counts a click), never the raw link. Hidden creators return 404. The app uses these studio products and layout as the storefront; the commerce kits and shelves are not used by the mobile app.
 
+## Reviews
+
+`trip-reviews.ts`, table `trip_reviews` (migration `20261231120000_reviews_and_video_storage.sql`, which also makes the `trip-videos` bucket). One review per traveler and creator trip, 1 to 5 stars and up to 600 characters, only from someone who has a plan made from that trip. Never the creator. Trip cards (`rating`, `reviews`) and `GET /creators` (`trips`, `rating`, `reviews`, `instagram`) show the average of real reviews only; without any, `rating` is null.
+
+| Route | Who | Purpose |
+|---|---|---|
+| `GET /planner/templates/:id/reviews` | anyone | `{rating, reviews, items, mine, canReview}` |
+| `PUT`, `DELETE /planner/templates/:id/review` | user | `{rating, text}`: write, change or remove your own |
+| `GET /admin/trip-reviews`, `PATCH .../:id` | admin | `{hidden}` takes one off; writing it again does not bring it back |
+
 All new tables have RLS on with no policies; only the API's service key reads them.
 
 ## Tests
 
 `src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (flexible and dated plans, drafts, booking reader, self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
 
-`src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
+A new trip's cover is the drawing of the place with the most nights (`src/planner/trip-art.ts`, public `trip-art` bucket). Other places keep the destination's bundled drawing, and a creator trip keeps its own cover. Saved trips are not changed.
+
+`src/planner/trip-route.spec.ts` covers routes, days and the agent's schedule; `src/planner/multi-city.http.spec.ts` trips over several countries, repeats, nights on the way, day trips and early landings.
+
+`src/planner/trip-art.spec.ts` covers the picture choice; `src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
 
 ## Related
 
 - [creator-commerce.md](creator-commerce.md) — orders behind calls, DMs and custom plans
 - Mobile screens: `travelhues-mapp/wiki/concepts/planner-screens.md`
+
+## Weather of a trip
+
+`GET /plans/:id/weather` (`trip-weather.ts`) gives each dated day its weather, for everyone on the trip: `{days: [{n, place, kind, sky, high, low, words, rainChance, month}], sources}`.
+
+- `forecast`: Google's Weather API, up to ten days ahead, with `GOOGLE_MAPS_SERVER_KEY`. The Weather API must be on in the Google project, and allowed for the key. Kept three hours (Google allows a day). When the key is refused we ask again after an hour. None for Vietnam and China (no coverage) or Indonesia (Google allows no public use there). Japan and Korea need the supplier's name shown: it is in `sources`.
+- `usual`: NASA POWER's averages for that month, for any other day, and whenever there is no forecast. An average, so the app must say "usual".
+
+A place we cannot put on the map, and a trip without dates, has no weather. We do not use Open-Meteo: its free service is not for commercial apps.

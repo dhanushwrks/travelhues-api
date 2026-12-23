@@ -1,9 +1,14 @@
 import { Module } from '@nestjs/common';
+import { StoreModule } from '../store/store.module.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { PlannerStore } from './planner.store.js';
+import { TripReviews } from './trip-reviews.js';
+import { TripVideoFiles } from './trip-video-files.js';
 
-/** Just the store, so orders can hand over a creator's trip without a cycle. */
+/** The store and what works on it alone, so orders, accounts and content can use them without a cycle. */
 @Module({
-  providers: [PlannerStore],
-  exports: [PlannerStore],
+  imports: [StoreModule],
+  providers: [PlannerStore, NotificationsService, TripReviews, TripVideoFiles],
+  exports: [PlannerStore, NotificationsService, TripReviews, TripVideoFiles],
 })
 export class PlannerCoreModule {}

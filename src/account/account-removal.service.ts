@@ -6,11 +6,13 @@ import type { AuthUser } from '../auth/auth.user.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
 import type { OrderStatus } from '../commerce/commerce.types.js';
 import type { Story } from '../content/content.types.js';
-import { filesDir } from '../http/uploads.js';
+import { filesDir, mediaDir } from '../http/uploads.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import type { Profile } from '../people/people.types.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { TripVideoFiles } from '../planner/trip-video-files.js';
 import { ReelsStore } from '../reels/reels.store.js';
+import { ReferralsStore } from '../referrals/referrals.store.js';
 import { StoreService } from '../store/store.service.js';
 import { TripsStore } from '../trips/trips.store.js';
 
@@ -35,6 +37,8 @@ export class AccountRemovalService {
     private readonly reels: ReelsStore,
     private readonly trips: TripsStore,
     private readonly partners: PartnersStore,
+    private readonly referrals: ReferralsStore,
+    private readonly videoFiles: TripVideoFiles,
   ) {}
 
   async remove(user: AuthUser) {
@@ -47,8 +51,13 @@ export class AccountRemovalService {
     await this.commerce.remove('prefills', (row) => profile.role === 'tcc' && row.handle === profile.username);
     await this.removePlans(user.id, files);
     await this.removeSaved(user.id);
+    await this.removeMail(user.id, files);
     const stories = await this.removeTrips(profile, files);
     await this.partners.forgetUser(user.id);
+    await this.referrals.forgetUser(user.id);
+    await this.videoFiles.forget((row) => row.creatorId === user.id);
+    // Last of the data: their name is in what others were told, too.
+    await this.planner.remove('notifications', (row) => row.userId === user.id || row.actorId === user.id);
     const media = await this.store.eraseContent(profile, stories);
 
     await this.auth.deleteAccount(user.id);
@@ -57,7 +66,7 @@ export class AccountRemovalService {
       if (current) Object.assign(current, emptyProfile(current));
     });
 
-    const paths = [...files, ...media.map((name) => join(process.cwd(), 'data', 'media', name))];
+    const paths = [...files, ...media.map((name) => join(mediaDir(), name))];
     await Promise.all(paths.map((path) => unlink(path).catch(() => undefined)));
   }
 
@@ -127,6 +136,8 @@ export class AccountRemovalService {
     files.push(...doomed.map((row) => join(filesDir(), 'plans', row.storageName)));
     const fileIds = new Set(doomed.map((row) => row.id));
     await planner.remove('files', (row) => fileIds.has(row.id));
+    await planner.remove('links', (row) => plans.has(row.planId) || row.addedBy === id);
+    await planner.remove('packing', (row) => plans.has(row.planId) || row.ownerId === id);
     await planner.remove('checks', (row) => plans.has(row.planId));
     await planner.remove('items', (row) => plans.has(row.planId));
     await planner.remove('stops', (row) => plans.has(row.planId));
@@ -135,6 +146,9 @@ export class AccountRemovalService {
     const added = planner.filter('items', (row) => row.addedBy === id);
     if (added.length) await planner.put('items', added.map((row) => ({ ...row, addedBy: null })));
 
+    // Names, passport dates and visas of the people they travel with.
+    await planner.remove('travelers', (row) => row.ownerId === id);
+    await planner.remove('reviews', (row) => row.userId === id);
     await planner.remove('unlocks', (row) => row.userId === id);
     await planner.remove('signups', (row) => row.userId === id && row.paidPaise === 0);
     const seats = planner.filter('signups', (row) => row.userId === id);
@@ -159,12 +173,20 @@ export class AccountRemovalService {
     const copies = planner.filter('plans', (row) => row.templateId !== null && templates.has(row.templateId));
     if (copies.length) await planner.put('plans', copies.map((row) => ({ ...row, templateId: null })));
     await planner.remove('unlocks', (row) => templates.has(row.templateId));
+    await planner.remove('reviews', (row) => templates.has(row.templateId));
     await planner.remove('templates', (row) => templates.has(row.id));
   }
 
   private async removeSaved(id: string) {
     await this.reels.remove('places', (row) => row.userId === id);
     await this.reels.remove('reels', (row) => row.userId === id);
+  }
+
+  /** Confirmations they forwarded, the emails themselves, and the addresses they send from. */
+  private async removeMail(id: string, files: string[]) {
+    files.push(...this.planner.filter('bookingEmails', (row) => row.userId === id).map((row) => join(filesDir(), 'booking-emails', `${row.id}.eml`)));
+    await this.planner.remove('bookingEmails', (row) => row.userId === id);
+    await this.planner.remove('bookingSenders', (row) => row.userId === id);
   }
 
   /** Their stories and trips go. On other people's trips only what they sent goes. */

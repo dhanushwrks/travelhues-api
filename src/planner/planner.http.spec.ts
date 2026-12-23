@@ -8,6 +8,8 @@ import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { parseInviteAccount } from '../people/people.parse.js';
 import type { Profile } from '../people/people.types.js';
+import { systemTemplates } from './planner.catalog.js';
+import { PlannerStore } from './planner.store.js';
 import { PlacesSearch } from '../reels/places-search.js';
 import { StoreService } from '../store/store.service.js';
 
@@ -15,6 +17,7 @@ process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-planner-')), 'store
 process.env.TRIP_FILES_DIR = mkdtempSync(join(tmpdir(), 'th-plan-files-'));
 delete process.env.GOOGLE_MAPS_SERVER_KEY;
 delete process.env.GEMINI_API_KEY;
+process.env.ADMIN_TOKEN = 'test-admin';
 delete process.env.SUPABASE_URL;
 delete process.env.SUPABASE_SECRET_KEY;
 
@@ -122,6 +125,27 @@ describe('trip planner over HTTP', () => {
     expect(ideas.body.source).toBe('builtin');
     expect(ideas.body.ideas.map((i: any) => i.title)).not.toContain('Wat Pho');
 
+    // Dragged within a day, then onto another one.
+    const order = (day: number, ids: string[], moved: string, who = 'dev') => call(who, 'PUT', `/plans/${plan.id}/days/${day}/order`, { ids, moved });
+    const on = (day: number) => view.body.days[day - 1].items as any[];
+    const [china, pho, cash] = on(2);
+    view = await order(2, [cash.id, china.id, pho.id], cash.id);
+    expect(on(2).map((i) => [i.title, i.time])).toEqual([['Carry cash', ''], ['Chinatown', '19:00'], ['Wat Pho', '20:30']]);
+    const three = on(3).map((i) => i.id);
+    view = await order(3, [pho.id, ...three], pho.id);
+    expect(on(2).map((i) => i.title)).toEqual(['Carry cash', 'Chinatown']);
+    expect(on(3)[0]).toMatchObject({ id: pho.id, day: 3 });
+    // A time that no longer fits is dropped, a booking's never.
+    view = await order(3, [pho.id, china.id, ...three], china.id);
+    expect(on(3).slice(0, 2).map((i) => [i.title, i.time])).toEqual([['Wat Pho', '20:30'], ['Chinatown', '']]);
+    expect((await order(3, [cash.id], cash.id)).status).toBe(409);
+    expect((await order(9, [cash.id], cash.id)).status).toBe(404);
+    expect((await order(2, [cash.id], cash.id, 'meera')).status).toBe(403);
+    // Back as it was, for the rest of this test.
+    view = await order(2, [cash.id, pho.id], pho.id);
+    view = await order(2, [china.id, pho.id, cash.id], china.id);
+    expect(on(2).map((i) => i.title)).toEqual(['Chinatown', 'Wat Pho', 'Carry cash']);
+
     const move = plan.stops[0].nights + 1;
     const ways = await call('dev', 'GET', `/plans/${plan.id}/days/${move}/commutes`);
     expect(ways.body.groups[0]).toMatchObject({ from: 'Bangkok', to: 'Krabi' });
@@ -144,6 +168,46 @@ describe('trip planner over HTTP', () => {
     const list = await call('dev', 'GET', '/me/plans');
     expect(list.body).toHaveLength(1);
     expect((await call('dev', 'DELETE', `/plans/${plan.id}`)).status).toBe(200);
+  });
+
+  it('puts notes between stops, says how to get along, and swaps a stay nobody booked', async () => {
+    const plan = (await call('dev', 'POST', '/plans', { answers: { destination: 'Thailand', areas: ['Bangkok'], dateMode: 'flexible', days: 3, month: 'Mar 2027', who: 'Couple' }, mode: 'self' })).body;
+    const add = (item: object, who = 'dev') => call(who, 'POST', `/plans/${plan.id}/items`, { day: 1, ...item });
+    const pin = (placeId: string, lat: number, lng: number) => ({ placeId, lat, lng, address: 'Bangkok', mapsUrl: '', photoName: '' });
+    await add({ kind: 'Sight', title: 'Wat Pho', place: pin('pho', 13.7465, 100.4927) });
+    let view = await add({ kind: 'Sight', title: 'Wat Arun', place: pin('arun', 13.7437, 100.4889) });
+    const titles = () => view.body.days[0].items.map((i: any) => i.title);
+    const [pho, arun] = view.body.days[0].items;
+    // Close by: walking comes first.
+    expect(view.body.days[0].hops).toEqual([{ from: pho.id, to: arun.id, options: [expect.objectContaining({ mode: 'Walk' }), expect.objectContaining({ mode: 'Taxi or tuk-tuk' })] }]);
+
+    // A note between the two does not break the way from one to the other.
+    view = await add({ kind: 'Note', title: 'Cover your knees', source: 'note', at: 1 });
+    expect(titles()).toEqual(['Wat Pho', 'Cover your knees', 'Wat Arun']);
+    expect(view.body.days[0].hops).toHaveLength(1);
+    expect((await add({ kind: 'Note', title: 'Cover your knees', source: 'note' })).status).toBe(201);
+    expect((await add({ kind: 'Sight', title: 'Wat Arun' })).status).toBe(400);
+    // Their own way of getting there takes the place of ours.
+    view = await add({ kind: 'Commute', title: 'Ferry across the river', at: 2 });
+    expect(titles().slice(0, 4)).toEqual(['Wat Pho', 'Cover your knees', 'Ferry across the river', 'Wat Arun']);
+    expect(view.body.days[0].hops).toEqual([]);
+    expect((await add({ kind: 'Note', title: 'x', at: -1 })).status).toBe(400);
+
+    // A stay from the cards covers its nights, and another one can take its place.
+    const stay = (title: string, more = {}) => add({ kind: 'Stay', title, booking: 'to_book', details: { nights: 2 }, place: pin('hotel', 13.74, 100.51), ...more });
+    view = await stay('Riverside');
+    expect(view.body.todo.filter((t: any) => t.kind === 'Stay')).toEqual([]);
+    const first = view.body.days[0].items.find((i: any) => i.title === 'Riverside');
+    expect(first.bookAt[0].note).toContain('Riverside');
+    view = await stay('Old town house', { replaces: first.id });
+    expect(titles()).not.toContain('Riverside');
+    expect(view.body.days.map((d: any) => d.stay)).toEqual(['Old town house', 'Old town house', 'None, flying home']);
+    const second = view.body.days[0].items.find((i: any) => i.kind === 'Stay');
+    await call('dev', 'PATCH', `/plans/${plan.id}/items/${second.id}`, { booking: 'attached', confirmation: '88' });
+    expect((await stay('Third', { replaces: second.id })).status).toBe(400);
+    expect((await stay('Third', { replaces: pho.id })).status).toBe(400);
+    expect((await add({ kind: 'Note', title: 'Mine' }, 'meera')).status).toBe(403);
+    await call('dev', 'DELETE', `/plans/${plan.id}`);
   });
 
   it('answers guests before they sign in, and reads bookings only after', async () => {
@@ -173,6 +237,12 @@ describe('trip planner over HTTP', () => {
     expect(entry.body.maxVisaFreeDays).toBe(30);
     expect(entry.body.sources.some((s: any) => s.url.includes('tdac.immigration.go.th'))).toBe(true);
     expect((await call('', 'GET', '/planner/entry?destination=Thailand&passport=GB')).body.specific).toBe(false);
+    // Before there is a trip: who can help with the visa, and where to get the apps.
+    const japan = (await call('', 'GET', '/planner/entry?destination=Japan&passport=IN')).body.rules;
+    const rule = (rules: any[], key: string) => rules.find((row) => row.key === key);
+    expect(rule(japan, 'visa')).toMatchObject({ partnersTitle: 'Get visa support', partners: [{ partner: 'Atlys', affiliate: false }] });
+    expect(rule(japan, 'apps').apps.map((app: any) => app.android || app.ios).every((url: string) => url.startsWith('https://'))).toBe(true);
+    expect(rule(entry.body.rules, 'visa').partners).toEqual([]);
     expect((await call('', 'GET', '/planner/entry?destination=Kerala')).body.headline).toBe('No visa needed');
 
     const created = await call('dev', 'POST', '/plans', { answers: thai, mode: 'ai' });
@@ -180,7 +250,7 @@ describe('trip planner over HTTP', () => {
     const plan = created.body;
     expect(plan.entry.headline).toBe('No visa for up to 30 days');
     const keys = plan.checks.map((c: any) => c.key);
-    expect(keys).toEqual(expect.arrayContaining(['visa', 'passport', 'tdac', 'funds', 'tickets']));
+    expect(keys).toEqual(expect.arrayContaining(['visa', 'passport', 'tdac', 'funds', 'flights', 'stay']));
     const tdac = plan.checks.find((c: any) => c.key === 'tdac');
     expect(tdac.dueOn).toBe(plan.startDate);
     expect(tdac.steps.length).toBeGreaterThan(2);
@@ -280,9 +350,56 @@ describe('trip planner over HTTP', () => {
 
     const open = await call('dev', 'POST', `/planner/templates/${built.body.id}/unlock`);
     expect(open.body.unlocked).toBe(true);
+    expect((await call('dev', 'GET', '/me/bought-trips')).body).toMatchObject([{ id: built.body.id, creator: { username: 'aarav' }, boughtAt: expect.any(String) }]);
+    expect((await call('meera', 'GET', '/me/bought-trips')).body).toEqual([]);
     const plan = await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: built.body.id });
     expect(plan.status).toBe(201);
     expect(plan.body.days).toHaveLength(4);
+
+    // The plan points to a creator's trip. Ours are not in that table, so a plan from one must not point to it.
+    const saved = (id: string) => app.get(PlannerStore).find('plans', (row) => row.id === id)?.templateId;
+    expect(saved(plan.body.id)).toBe(built.body.id);
+    for (const ours of systemTemplates) {
+      const own = await call('dev', 'POST', '/plans', { answers: { ...answers, destination: ours.country }, mode: 'creator', templateId: ours.id });
+      expect(own.status).toBe(201);
+      expect(saved(own.body.id)).toBeNull();
+      await call('dev', 'DELETE', `/plans/${own.body.id}`);
+    }
+
+    // A creator's stay says how many nights it covers, and still does when the stop gets longer.
+    const stays = (body: any) => body.days.flatMap((d: any) => d.items).filter((i: any) => i.kind === 'Stay').map((i: any) => [i.title, i.day, i.details.nights]);
+    expect(stays(plan.body)).toEqual([['Old Quarter boutique hotel', 1, 2], ['My linked stay', 3, 1]]);
+    const longer = await call('dev', 'PATCH', `/plans/${plan.body.id}/stops/${plan.body.stops[0].id}`, { nights: 3 });
+    expect(stays(longer.body)).toEqual([['Old Quarter boutique hotel', 1, 3], ['My linked stay', 4, 1]]);
+    // A booked one stays in the trip for its nights when its stop goes.
+    const hotel = longer.body.days[0].items.find((i: any) => i.kind === 'Stay');
+    await call('dev', 'PATCH', `/plans/${plan.body.id}/items/${hotel.id}`, { booking: 'attached', confirmation: '4821' });
+    const sapa = longer.body.stops[1];
+    const shorter = await call('dev', 'PUT', `/plans/${plan.body.id}/route`, { stops: [{ id: sapa.id, place: 'Sapa', nights: 4 }] });
+    expect(stays(shorter.body)).toEqual(expect.arrayContaining([['Old Quarter boutique hotel', 1, 3], ['My linked stay', 1, 4]]));
+
+    // Only someone who planned with the trip can review it, once.
+    const reviews = (who: string, method = 'GET', body?: unknown) => call(who, method, `/planner/templates/${built.body.id}/review${method === 'GET' ? 's' : ''}`, body);
+    expect((await reviews('')).body).toEqual({ rating: null, reviews: 0, items: [], mine: null, canReview: false });
+    expect((await reviews('meera', 'PUT', { rating: 5 })).status).toBe(403);
+    expect((await reviews('aarav', 'PUT', { rating: 5 })).status).toBe(403);
+    expect((await reviews('dev')).body.canReview).toBe(true);
+    expect((await reviews('dev', 'PUT', { rating: 6 })).status).toBe(400);
+    expect((await reviews('dev', 'PUT', { rating: 5, text: 'Easy to follow' })).status).toBe(200);
+    expect((await reviews('dev', 'PUT', { rating: 4, text: 'Easy to follow' })).body).toMatchObject({ rating: 4, reviews: 1, mine: { rating: 4 }, items: [{ by: 'Dev', text: 'Easy to follow' }] });
+    expect((await call('', 'GET', `/planner/templates/${built.body.id}`)).body).toMatchObject({ rating: 4, reviews: 1 });
+    const listed = async () => (await call('', 'GET', '/creators?limit=24')).body.items.find((row: any) => row.username === 'aarav');
+    expect(await listed()).toMatchObject({ trips: 1, rating: 4, reviews: 1, instagram: '' });
+    // TravelHues can take one off, and writing it again does not bring it back.
+    const admin = (method: string, path = '', body?: unknown) =>
+      fetch(`${base}/admin/trip-reviews${path}`, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.ADMIN_TOKEN}` }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json() as any);
+    const [row] = await admin('GET');
+    expect(row).toMatchObject({ by: 'de***', rating: 4 });
+    await admin('PATCH', `/${row.id}`, { hidden: true });
+    await reviews('dev', 'PUT', { rating: 5 });
+    expect((await reviews('')).body.reviews).toBe(0);
+    await admin('PATCH', `/${row.id}`, { hidden: false });
+    expect((await reviews('dev', 'DELETE')).body).toMatchObject({ reviews: 0, mine: null });
 
     // Host it as a group trip; a traveler pays a deposit.
     const group = await call('aarav', 'POST', '/me/studio/groups', {
@@ -422,6 +539,38 @@ describe('trip planner over HTTP', () => {
     }
   });
 
+  it('finds a picture of a place, and who took it', async () => {
+    const google = app.get(PlacesSearch);
+    const place = (id: string, name: string) => ({ googlePlaceId: id, name, address: '', city: '', country: 'TH', lat: 8, lng: 98, rating: null, ratingCount: null, mapsUrl: '', photoName: '', types: [] });
+    const search = vi.spyOn(google, 'search').mockImplementation(async (words) => (words.startsWith('Hong islands, ') ? [place('hong', 'Hong Islands')] : [place('other', 'Somewhere Else')]));
+    const details = vi.spyOn(google, 'details').mockResolvedValue({ photos: [{ name: 'places/hong/photos/a', authorAttributions: [{ displayName: 'Somchai', uri: '//maps.google.com/somchai' }] }] });
+    const photo = async (name: string, more: object = {}) => (await call('', 'POST', '/planner/photo', { name, place: 'Krabi', destination: 'Thailand', kind: 'Activity', ...more })).body.photo;
+    expect(await photo('Hong islands by speedboat')).toBeNull();
+    process.env.GOOGLE_MAPS_SERVER_KEY = 'test';
+    try {
+      const found = { name: 'places/hong/photos/a', by: 'Somchai', byUrl: 'https://maps.google.com/somchai' };
+      expect(await photo('Hong islands by speedboat')).toEqual(found);
+      expect(await photo('Hong islands by speedboat')).toEqual(found);
+      // Only the photos are asked for, once, and the same words are not searched again.
+      expect(details.mock.calls).toEqual([['hong', 'photos']]);
+      expect(search).toHaveBeenCalledTimes(2);
+      // Lunch is nowhere in particular, and an unsure match shows nothing.
+      expect(await photo('Lunch and a free afternoon')).toBeNull();
+      expect(search).toHaveBeenCalledTimes(2);
+      expect(await photo('Tiger Cave Temple')).toBeNull();
+      search.mockImplementation(async (words) => [place('short', words.startsWith('Thipsamai') ? 'Thipsamai' : 'Krabi')]);
+      expect(await photo('Thipsamai Pad Thai')).toEqual(found);
+      expect(await photo('Krabi street food')).toBeNull();
+      expect(await photo('Anything', { placeId: 'known' })).toEqual(found);
+      details.mockRejectedValue(new Error('down'));
+      expect(await photo('Anything', { placeId: 'new' })).toBeNull();
+    } finally {
+      delete process.env.GOOGLE_MAPS_SERVER_KEY;
+      search.mockRestore();
+      details.mockRestore();
+    }
+  });
+
   it('shows stays and things to do around what is on screen', async () => {
     const google = app.get(PlacesSearch);
     const asked: { types: string[]; radius: number }[] = [];
@@ -476,5 +625,249 @@ describe('trip planner over HTTP', () => {
     const things = await call('', 'GET', '/planner/activities?destination=Thailand');
     expect(things.body.items[0]).toMatchObject({ place: 'Bangkok', title: 'Floating market morning trip' });
     expect(things.body.items.every((row: any) => row.bookAt.length === 3)).toBe(true);
+  });
+
+  it('settles the before-you-go list: files, links, choices, passports and tickets', async () => {
+    const trip = { destination: 'Malaysia', areas: ['Kuala Lumpur'], dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-12', who: 'Couple', budget: 'Comfort' };
+    const made = (await call('dev', 'POST', '/plans', { mode: 'self', answers: trip, items: [] })).body;
+    const at = `/plans/${made.id}`;
+    const line = (body: any, key: string) => body.checks.find((row: any) => row.key === key);
+    expect(made.entry.headline).toBe('eVISA needed from 1 January 2027');
+    const pdf = `data:application/pdf;base64,${Buffer.from('%PDF-1.4 visa').toString('base64')}`;
+
+    const visa = line((await call('dev', 'POST', `${at}/checks/visa/files`, { fileName: 'evisa.pdf', dataUrl: pdf })).body, 'visa');
+    expect(visa).toMatchObject({ done: true, auto: false, urgent: false, files: [{ fileName: 'evisa.pdf' }], savedLinks: [] });
+    const opened = await call('dev', 'GET', `${at}/files/${visa.files[0].id}/link`);
+    expect((await fetch(`${base}${opened.body.url}`)).status).toBe(200);
+    const linked = line((await call('dev', 'POST', `${at}/checks/insurance/links`, { url: 'https://insurer.example/p/1', label: 'Policy' })).body, 'insurance');
+    expect(linked).toMatchObject({ done: true, choice: 'have', partners: [], savedLinks: [{ label: 'Policy', url: 'https://insurer.example/p/1' }] });
+    expect((await call('dev', 'POST', `${at}/checks/insurance/links`, { url: 'http://insurer.example' })).status).toBe(400);
+    expect((await call('dev', 'POST', `${at}/checks/passport/files`, { fileName: 'p.pdf', dataUrl: pdf })).status).toBe(400);
+    expect((await call('dev', 'DELETE', `${at}/checks/visa/links/${linked.savedLinks[0].id}`)).status).toBe(404);
+    expect(line((await call('dev', 'DELETE', `${at}/checks/insurance/links/${linked.savedLinks[0].id}`)).body, 'insurance')).toMatchObject({ done: true, savedLinks: [] });
+    expect(line((await call('dev', 'DELETE', `${at}/checks/visa/files/${visa.files[0].id}`)).body, 'visa').files).toEqual([]);
+    expect((await fetch(`${base}${opened.body.url}`)).status).toBe(404);
+
+    expect(line((await call('dev', 'PATCH', `${at}/checks/esim`, { choice: 'airport' })).body, 'esim')).toMatchObject({ done: true, choice: 'airport' });
+    expect(line((await call('dev', 'PATCH', `${at}/checks/esim`, { choice: '' })).body, 'esim')).toMatchObject({ done: false, choice: '' });
+    expect((await call('dev', 'PATCH', `${at}/checks/esim`, { choice: 'pigeon' })).status).toBe(400);
+
+    // Passports: two people travel, so one good passport is not enough.
+    const me = (await call('dev', 'POST', '/me/travelers', { name: 'Dev', passportCountry: 'IN', passportExpiry: '2031-01-01', isMe: true })).body;
+    const mum = (await call('dev', 'POST', '/me/travelers', { name: 'Mum', passportCountry: 'IN', passportExpiry: '2027-08-01' })).body;
+    expect(line((await call('dev', 'GET', at)).body, 'passport')).toMatchObject({ done: false, sub: '1 of 2 travellers checked', passports: { neededUntil: '2027-09-09', people: 2, lines: [{ name: 'Dev', state: 'ok' }] } });
+    expect(line((await call('dev', 'PUT', `${at}/travelers`, { ids: [me.id, mum.id] })).body, 'passport')).toMatchObject({ done: false, urgent: true, sub: "Mum's passport runs out too soon" });
+    expect((await call('dev', 'PUT', `/me/travelers/${mum.id}`, { name: 'Mum', passportCountry: 'IN', passportExpiry: '2036-08-01' })).body.travelers).toHaveLength(2);
+    expect(line((await call('dev', 'GET', at)).body, 'passport')).toMatchObject({ done: true, auto: true, urgent: false });
+    expect((await call('meera', 'GET', '/me/travelers')).body.travelers).toEqual([]);
+    expect((await call('meera', 'PUT', `/me/travelers/${mum.id}`, { name: 'X', passportCountry: 'IN' })).status).toBe(404);
+    expect((await call('meera', 'DELETE', `/me/travelers/${mum.id}`)).status).toBe(404);
+
+    // Visas they hold already. One that ends too soon stays open; an older app never wipes them.
+    const visa1 = { country: 'MY', entries: 'multiple', validFrom: '2027-01-01', validUntil: '2027-03-10' };
+    expect((await call('dev', 'PUT', `/me/travelers/${mum.id}`, { name: 'Mum', passportCountry: 'IN', passportExpiry: '2036-08-01', visas: [{ ...visa1, country: 'Malaysia' }] })).status).toBe(400);
+    expect((await call('dev', 'PUT', `/me/travelers/${mum.id}`, { name: 'Mum', passportCountry: 'IN', passportExpiry: '2036-08-01', visas: [{ ...visa1, validUntil: '2026-01-01' }] })).status).toBe(400);
+    await call('dev', 'PUT', `/me/travelers/${mum.id}`, { name: 'Mum', passportCountry: 'IN', passportExpiry: '2036-08-01', visas: [visa1, { country: 'EU', entries: 'single', validFrom: '', validUntil: '2028-01-01' }] });
+    const kept = (await call('dev', 'PUT', `/me/travelers/${mum.id}`, { name: 'Mum', passportCountry: 'IN', passportExpiry: '2036-08-01' })).body.travelers.find((row: any) => row.id === mum.id);
+    expect(kept.visas.map((row: any) => [row.country, row.validFrom])).toEqual([['EU', null], ['MY', '2027-01-01']]);
+    expect(line((await call('dev', 'GET', at)).body, 'visa')).toMatchObject({ done: false, sub: "Mum's visa does not cover every day of this trip. It is valid until 10 March 2027.", visas: { country: 'MY', people: 2, lines: [{ name: 'Dev', state: 'none' }, { name: 'Mum', state: 'short' }] } });
+    await call('dev', 'PUT', `/me/travelers/${mum.id}`, { name: 'Mum', passportCountry: 'IN', passportExpiry: '2036-08-01', visas: [{ ...visa1, validUntil: '2027-06-30' }] });
+    await call('dev', 'PATCH', `${at}/checks/visa`, { done: false });
+    expect(line((await call('dev', 'GET', at)).body, 'visa')).toMatchObject({ done: false, sub: '1 of 2 travellers have a visa saved' });
+    await call('dev', 'PUT', `/me/travelers/${me.id}`, { name: 'Dev', passportCountry: 'IN', passportExpiry: '2031-01-01', isMe: true, visas: [{ ...visa1, validUntil: '2027-03-12' }] });
+    expect(line((await call('dev', 'GET', at)).body, 'visa')).toMatchObject({ done: true, auto: true, partners: [], sub: 'All 2 visas cover this trip' });
+
+    // Someone planning along adds their own; dates stay with the person who typed them.
+    await app.get(PlannerStore).put('members', { id: '00000000-0000-4000-8000-00000000ab01', planId: made.id, userId: people.meera.id, role: 'editor', createdAt: new Date().toISOString() } as any);
+    const hers = (await call('meera', 'POST', '/me/travelers', { name: 'Meera', passportCountry: 'IN', passportExpiry: '2033-01-01' })).body;
+    expect((await call('meera', 'PUT', `${at}/travelers`, { ids: [mum.id] })).status).toBe(400);
+    const both = line((await call('meera', 'PUT', `${at}/travelers`, { ids: [hers.id] })).body, 'passport').passports.lines;
+    expect(both.map((row: any) => [row.name, row.mine, row.passportExpiry])).toEqual([['Dev', false, null], ['Mum', false, null], ['Meera', true, '2033-01-01']]);
+    await app.get(PlannerStore).put('members', { id: '00000000-0000-4000-8000-00000000ab01', planId: made.id, userId: people.meera.id, role: 'viewer', createdAt: new Date().toISOString() } as any);
+    const seen = (await call('meera', 'GET', at)).body;
+    expect(line(seen, 'passport').passports).toBeUndefined();
+    expect(seen.checks.every((row: any) => !row.files.length && !row.savedLinks.length && !row.choice)).toBe(true);
+    expect((await call('meera', 'POST', `${at}/checks/visa/links`, { url: 'https://a.example' })).status).toBe(403);
+
+    // Someone to get the visa for you, only where one is needed.
+    expect(line(made, 'visa')).toMatchObject({ partnersTitle: 'Get visa support', partners: [{ partner: 'Atlys', affiliate: false, go: { vertical: 'visa', destination: 'Malaysia' } }] });
+    expect(visa.partners).toEqual([]);
+    expect(line(made, 'apps').apps.map((row: any) => row.name)).toContain('Grab');
+
+    // Tickets: something to book until both flights are held.
+    expect(line(made, 'flights')).toMatchObject({ done: false, partnersTitle: 'Book now' });
+    expect(line(made, 'flights').partners[0].go).toMatchObject({ vertical: 'flight', to: 'KUL', start: '2027-03-09', end: '2027-03-12' });
+    expect(line(made, 'stay').partners[0].go).toMatchObject({ vertical: 'stay', place: 'Kuala Lumpur', start: '2027-03-09', end: '2027-03-12' });
+    const there = (await call('dev', 'POST', `${at}/items`, { day: 1, kind: 'Flight', title: 'BLR to KUL', booking: 'attached' })).body;
+    expect(line(there, 'flights')).toMatchObject({ done: false, sub: 'The flight home is missing' });
+    // And a way to the airport it leaves from.
+    const out = there.days[0].items.find((row: any) => row.kind === 'Flight');
+    expect(out.ride).toMatchObject({ airport: { code: 'BLR', name: 'Bengaluru' }, hoursBefore: 3, sure: true, itemId: null, bookAt: [{ partner: 'Savaari' }, { partner: 'Booking.com Taxi' }] });
+    const riding = (await call('dev', 'POST', `${at}/items`, { day: 1, kind: 'Commute', title: 'Ride to Bengaluru airport', at: 0, booking: 'to_book', details: { to: 'BLR' } })).body.days[0].items;
+    expect(riding[0]).toMatchObject({ kind: 'Commute', bookAt: [{ partner: 'Savaari' }, { partner: 'Booking.com Taxi' }] });
+    expect(riding.find((row: any) => row.id === out.id).ride.itemId).toBe(riding[0].id);
+    const back = (await call('dev', 'POST', `${at}/items`, { day: 4, kind: 'Flight', title: 'KUL to BLR', booking: 'to_book' })).body;
+    expect(line(back, 'flights')).toMatchObject({ done: false, sub: '1 on your trip still to book' });
+    const item = back.days[3].items.find((row: any) => row.title === 'KUL to BLR');
+    const held = (await call('dev', 'POST', `${at}/items/${item.id}/links`, { url: 'https://air.example/t/1' })).body;
+    expect(held.days[3].items.find((row: any) => row.id === item.id)).toMatchObject({ booking: 'attached', savedLinks: [{ label: 'air.example' }] });
+    expect(line(held, 'flights')).toMatchObject({ done: true, auto: true, partners: [] });
+    expect((await call('dev', 'DELETE', at)).status).toBe(200);
+    expect(app.get(PlannerStore).all('links').filter((row) => row.planId === made.id)).toEqual([]);
+  });
+
+  it('offers Indonesia and Malaysia, and keeps Bali working', async () => {
+    const names = (await call('', 'GET', '/planner/destinations')).body.map((row: any) => row.name);
+    expect(names.slice(0, 3)).toEqual(['Thailand', 'Indonesia', 'Malaysia']);
+    expect(names).not.toContain('Bali');
+    const bali = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination: 'Bali', areas: ['Ubud'], dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-12', who: 'Solo', budget: 'Comfort' }, items: [] })).body;
+    expect(bali.entry.countryName).toBe('Indonesia');
+    expect(bali.checks.map((row: any) => row.key)).toContain('bali-levy');
+    expect(bali.checks.find((row: any) => row.key === 'esim').partners[0].go.destination).toBe('Bali');
+    expect((await call('dev', 'POST', '/plans', { mode: 'ai', answers: { destination: 'Indonesia', dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-15', who: 'Solo', budget: 'Comfort' } })).body.stops.map((row: any) => row.place)).toEqual(['Ubud', 'Gili Trawangan', 'Seminyak']);
+  });
+
+  it('starts a trip with the arrival and ends it with the way home', async () => {
+    const answers = { destination: 'Kerala', areas: ['Kochi', 'Munnar'], dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-12', who: 'Couple', budget: 'Comfort' };
+    const getting = { from: 'Bengaluru', mode: 'Train', arrive: 'Morning', leave: 'Evening' };
+    expect((await call('', 'GET', '/planner/areas?destination=Kerala')).body.modes).toEqual(['Flight', 'Train', 'Bus', 'Drive', 'Taxi']);
+    expect((await call('', 'GET', '/planner/areas?destination=Thailand')).body.modes).toEqual(['Flight']);
+    // Apps that do not ask get the draft they know.
+    expect((await call('', 'POST', '/planner/drafts', { answers })).body.there).toBeUndefined();
+    const draft = (await call('', 'POST', '/planner/drafts', { answers: { ...answers, getting } })).body;
+    expect(draft.there).toMatchObject({ mode: 'Train' });
+    expect(draft.there.ways.map((row: any) => [row.mode, row.kind, row.title])).toEqual([
+      ['Flight', 'Flight', 'Bengaluru to Kochi'], ['Train', 'Train', 'Bengaluru to Kochi by train'], ['Bus', 'Commute', 'Bengaluru to Kochi by bus'], ['Drive', 'Commute', 'Bengaluru to Kochi by car'], ['Taxi', 'Commute', 'Bengaluru to Kochi by taxi'],
+    ]);
+    expect(draft.home.ways[1]).toMatchObject({ title: 'Munnar to Bengaluru by train', sub: 'Look up trains and times before you book, leave in the evening' });
+    const abroad = (await call('', 'POST', '/planner/drafts', { answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'], getting } })).body;
+    expect(abroad.there.ways.map((row: any) => row.title)).toEqual(['Bengaluru to Bangkok']);
+    expect((await call('', 'POST', '/planner/drafts', { answers: { ...answers, getting: { mode: 'Rocket' } } })).status).toBe(400);
+
+    const journey = { there: { mode: 'Train', ways: [{ mode: 'Train', about: 'About 11 h' }] }, home: { mode: 'Drive', ways: [] } };
+    const plan = (await call('dev', 'POST', '/plans', { mode: 'ai', answers: { ...answers, getting }, route: draft.stops, journey, items: [{ day: 1, kind: 'Sight', title: 'Fort Kochi', source: 'ai' }, { day: 4, kind: 'Food', title: 'Last lunch', source: 'ai' }] })).body;
+    const at = `/plans/${plan.id}`;
+    const titles = (view: any, n: number) => view.days[n - 1].items.map((row: any) => row.title);
+    expect(titles(plan, 1)).toEqual(['Bengaluru to Kochi by train', 'Fort Kochi']);
+    expect(titles(plan, 4)).toEqual(['Last lunch', 'Munnar to Bengaluru by car']);
+    expect(plan.days[0].items[0]).toMatchObject({ kind: 'Train', booking: 'none', sub: 'About 11 h, arrive in the morning', details: { leg: 'there', mode: 'Train' } });
+    expect(plan.days[0].items[0].mapUrl).toContain('travelmode=transit');
+    // The train is still to book; their own car is not.
+    const travel = (view: any) => view.todo.filter((row: any) => row.kind === 'Flight').map((row: any) => [row.leg, row.mode, row.modes.length]);
+    expect(travel(plan)).toEqual([['there', 'Train', 5]]);
+    const open = plan.bookings.total;
+
+    // Another way, then booked.
+    const taxi = (await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Taxi' })).body;
+    expect(titles(taxi, 1)[0]).toBe('Bengaluru to Kochi by taxi');
+    expect(taxi.days[0].items[0].bookAt).toMatchObject([{ partner: 'Savaari', go: { from: 'BLR', words: 'outstation' } }]);
+    expect(taxi.bookings.total).toBe(open);
+    const booked = (await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Taxi', booked: true })).body;
+    expect(travel(booked)).toEqual([]);
+    expect(booked.bookings).toMatchObject({ total: open, done: 1 });
+    expect(booked.checks.find((row: any) => row.key === 'flights')).toMatchObject({ done: true, sub: 'Sorted, there and back' });
+    expect((await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Bus' })).status).toBe(409);
+    await call('dev', 'PATCH', `${at}/items/${booked.days[0].items[0].id}`, { booking: 'to_book' });
+    expect(travel((await call('dev', 'PUT', `${at}/journey/there`, { mode: 'Train' })).body)).toEqual([['there', 'Train', 5]]);
+
+    // The ticket takes its place, and removing it brings the plan back.
+    const ticket = (await call('dev', 'POST', `${at}/items`, { day: 1, kind: 'Train', title: 'Kanyakumari Express', booking: 'attached' })).body;
+    expect(titles(ticket, 1)).toEqual(['Fort Kochi', 'Kanyakumari Express']);
+    expect(travel(ticket)).toEqual([]);
+    const gone = (await call('dev', 'DELETE', `${at}/items/${ticket.days[0].items[1].id}`)).body;
+    expect(titles(gone, 1)).toEqual(['Bengaluru to Kochi by train', 'Fort Kochi']);
+
+    // Both follow the route.
+    const [kochi, munnar] = gone.stops;
+    const turned = (await call('dev', 'PUT', `${at}/route`, { stops: [munnar, { ...kochi, nights: kochi.nights + 1 }].map(({ id, place, nights }: any) => ({ id, place, nights })) })).body;
+    expect(titles(turned, 1)[0]).toBe('Bengaluru to Munnar by train');
+    expect(titles(turned, 5).at(-1)).toBe('Kochi to Bengaluru by car');
+    expect((await call('meera', 'PUT', `${at}/journey/there`, { mode: 'Bus' })).status).toBe(403);
+    expect((await call('dev', 'PUT', `${at}/journey/sideways`, { mode: 'Bus' })).status).toBe(404);
+
+    // Filling the days themselves: only a way they picked goes on the trip, and it can be picked later.
+    const empty = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, getting: { from: 'Mumbai' } } })).body;
+    expect(empty.homeAirport).toBe('BOM');
+    expect(travel(empty)).toEqual([['there', '', 5], ['home', '', 5]]);
+    const later = (await call('dev', 'PUT', `/plans/${empty.id}/journey/home`, { mode: 'Bus' })).body;
+    expect(titles(later, 4)).toEqual([expect.stringMatching(/bus/i)]);
+    const far = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...answers, destination: 'Thailand', areas: ['Bangkok'] } })).body;
+    expect((await call('dev', 'PUT', `/plans/${far.id}/journey/there`, { mode: 'Drive' })).status).toBe(400);
+    for (const row of [plan, empty, far]) await call('dev', 'DELETE', `/plans/${row.id}`);
+  });
+
+  it('gives a cost guide and the visa-free card with each destination', async () => {
+    const rows = (await call('', 'GET', '/planner/destinations')).body;
+    const of = (name: string) => rows.find((row: any) => row.name === name);
+    expect(of('Japan')).toMatchObject({ visaFree: null, budget: { days: 8 } });
+    expect(of('Kazakhstan')).toMatchObject({ sub: 'Almaty, Saty', visaFree: { label: 'No visa', days: 14 } });
+  });
+
+  it('counts the passport from the last day where the country does', async () => {
+    const made = async (destination: string) => (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination, dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-15', who: 'Solo', budget: 'Comfort' }, items: [] })).body;
+    const until = (plan: any) => plan.checks.find((row: any) => row.key === 'passport').passports.neededUntil;
+    const [there, thai] = [await made('Philippines'), await made('Thailand')];
+    expect(until(there)).toBe('2027-09-15');
+    expect(until(thai)).toBe('2027-09-09');
+    // No visa to get is nothing to do; a longer trip is.
+    const visa = (plan: any) => plan.checks.find((row: any) => row.key === 'visa');
+    expect(visa(thai)).toMatchObject({ done: true, auto: true, partners: [] });
+    const long = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination: 'Philippines', dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-29', who: 'Solo', budget: 'Comfort' }, items: [] })).body;
+    expect(visa(long)).toMatchObject({ done: false, auto: false });
+    for (const plan of [there, thai, long]) await call('dev', 'DELETE', `/plans/${plan.id}`);
+  });
+
+  it('counts the days to go by the date in India', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-10T19:00:00Z') });
+    try {
+      const plan = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination: 'Japan', dateMode: 'specific', startDate: '2027-01-12', endDate: '2027-01-15', who: 'Solo', budget: 'Comfort' }, items: [] })).body;
+      expect(plan.daysToGo).toBe(1);
+      await call('dev', 'DELETE', `/plans/${plan.id}`);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps a packing list for each person', async () => {
+    const make = async (destination: string) => (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination, dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-12', who: 'Couple', budget: 'Comfort' }, items: [] })).body;
+    const plan = await make('Thailand');
+    const at = `/plans/${plan.id}/packing`;
+    const empty = (await call('dev', 'GET', at)).body;
+    expect(empty).toMatchObject({ items: [], others: [] });
+    expect(empty.ideas.map((row: any) => row.title)).toEqual(expect.arrayContaining(['Passport', 'Tops (4)']));
+
+    const added = (await call('dev', 'POST', at, { items: [{ title: ' passport ', group: 'Documents' }, { title: 'Camera' }, { title: 'camera' }] })).body;
+    expect(added.items.map((row: any) => [row.title, row.group, row.packed])).toEqual([['passport', 'Documents', false], ['Camera', 'Other', false]]);
+    expect(added.ideas.map((row: any) => row.title)).not.toContain('Passport');
+    expect((await call('dev', 'POST', at, { items: [{ title: 'CAMERA' }] })).status).toBe(400);
+
+    const [first, camera] = added.items;
+    expect((await call('dev', 'PATCH', `${at}/${camera.id}`, { packed: true, title: 'Camera and charger' })).body.items[1]).toMatchObject({ title: 'Camera and charger', packed: true });
+    expect((await call('dev', 'PATCH', `${at}/${camera.id}`, { title: 'Passport' })).status).toBe(400);
+    expect((await call('dev', 'POST', `${at}/unpack`)).body.items.every((row: any) => !row.packed)).toBe(true);
+
+    // Strangers cannot look. Someone who joins, even only to look, gets a list of their own.
+    expect((await call('meera', 'GET', at)).status).toBe(403);
+    const { code } = (await call('dev', 'PUT', `/plans/${plan.id}/invite`, { role: 'viewer' })).body.share.invite;
+    expect((await call('meera', 'POST', `/plan-invites/${code}/join`)).status).toBe(200);
+    expect((await call('meera', 'GET', at)).body.items).toEqual([]);
+    expect((await call('meera', 'POST', at, { items: [{ title: 'Hat', group: 'Clothes' }] })).body.items).toHaveLength(1);
+    expect((await call('meera', 'PATCH', `${at}/${first.id}`, { packed: true })).status).toBe(404);
+    expect((await call('dev', 'GET', at)).body.items).toHaveLength(2);
+
+    // The next trip can start from this list, but not from someone else's.
+    const next = await make('Japan');
+    const there = `/plans/${next.id}/packing`;
+    expect((await call('dev', 'GET', there)).body.others).toEqual([{ planId: plan.id, title: plan.title, count: 2 }]);
+    expect((await call('dev', 'POST', `${there}/copy`, { from: plan.id })).body.items.map((row: any) => [row.title, row.packed])).toEqual([['passport', false], ['Camera and charger', false]]);
+    const hers = (await call('meera', 'POST', '/plans', { mode: 'self', answers: { destination: 'Japan', dateMode: 'specific', startDate: '2027-04-09', endDate: '2027-04-12', who: 'Solo', budget: 'Comfort' }, items: [] })).body;
+    expect((await call('meera', 'POST', `/plans/${hers.id}/packing/copy`, { from: next.id })).status).toBe(404);
+
+    expect((await call('dev', 'DELETE', `${at}/${camera.id}`)).body.items).toHaveLength(1);
+    const store = app.get(PlannerStore);
+    await call('meera', 'DELETE', `/plans/${plan.id}/people/${people.meera.id}`);
+    expect(store.all('packing').filter((row) => row.planId === plan.id && row.ownerId === people.meera.id)).toEqual([]);
+    for (const [who, id] of [['dev', plan.id], ['dev', next.id], ['meera', hers.id]]) expect((await call(who, 'DELETE', `/plans/${id}`)).status).toBe(200);
+    expect(store.all('packing')).toEqual([]);
   });
 });

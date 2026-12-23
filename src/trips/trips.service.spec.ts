@@ -164,14 +164,14 @@ describe('reservations and attachments', () => {
     const url = new URL(link.url, 'http://x');
     const exp = url.searchParams.get('exp') ?? '';
     const sig = url.searchParams.get('sig') ?? '';
-    expect(service.openAttachment(file.id, exp, sig).mimeType).toBe('image/png');
-    expect(() => service.openAttachment(file.id, exp, 'bad')).toThrow(/expired/);
-    expect(() => service.openAttachment(file.id, '1', sig)).toThrow(/expired/);
+    expect((await service.openAttachment(file.id, exp, sig)).mimeType).toBe('image/png');
+    await expect(service.openAttachment(file.id, exp, 'bad')).rejects.toThrow(/expired/);
+    await expect(service.openAttachment(file.id, '1', sig)).rejects.toThrow(/expired/);
     expect(() => service.attachmentLink(stranger, trip.slug, file.id)).toThrow(/not on this trip/);
 
     await service.removeAttachment(asha, trip.slug, booking.id, file.id);
     expect(service.reservations(asha, trip.slug)[0].attachments).toHaveLength(0);
-    expect(() => service.openAttachment(file.id, exp, sig)).toThrow();
+    await expect(service.openAttachment(file.id, exp, sig)).rejects.toThrow();
   });
 });
 

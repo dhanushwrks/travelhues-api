@@ -1,4 +1,5 @@
 import { guidePlace, partnerLink, type PartnerLink } from '../partners/partner-links.js';
+import { priceCardFor } from '../partners/price-card.js';
 import type { ItemKind } from './planner.types.js';
 
 /** Where to book an activity: Klook, GetYourGuide and Viator, searched for this activity in this place. */
@@ -31,10 +32,11 @@ export function searchWords(title: string, place: string): string {
 
 export function activityLinks(title: string, place: string, destination: string): PartnerLink[] {
   const search = { words: searchWords(title, place || destination), place, destination };
+  const card = priceCardFor(title);
   const results = `Results for “${search.words}”`;
   return [
     ...partnerLink('klook', 'activity', results, search),
-    ...partnerLink('getyourguide', 'activity', `Tours and tickets in ${guidePlace(search)}`, search),
+    ...partnerLink('getyourguide', 'activity', `Tours and tickets in ${guidePlace(search)}`, search).map((link) => (card ? { ...link, card } : link)),
     ...partnerLink('viator', 'activity', results, search),
   ];
 }

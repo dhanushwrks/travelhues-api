@@ -20,7 +20,7 @@ import type { Response } from 'express';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
 import { ReelsService } from './reels.service.js';
 
-/** Saved from reels: any signed-in user. */
+/** Reels and places people save for later: any signed-in user. */
 @Controller()
 export class ReelsController {
   private photoCache = new Map<string, { at: number; uri: string }>();
@@ -80,6 +80,14 @@ export class ReelsController {
   @Header('Cache-Control', 'private, no-store')
   savedPlaces(@Req() request: AuthedRequest, @Query('country') country?: string) {
     return this.reels.savedPlaces(request.user, country);
+  }
+
+  /** Any place for later: a stay, food, an activity or a sight. */
+  @Post('me/saved/places')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  savePlace(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.reels.savePlace(request.user, body);
   }
 
   @Patch('me/saved/places/:id')

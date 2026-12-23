@@ -144,20 +144,20 @@ export class TripsController {
 
   /** Opened from the signed link above, so it needs no bearer token. */
   @Get('trip-files/:id')
-  openFile(
+  async openFile(
     @Param('id') id: string,
     @Query('exp') exp: string,
     @Query('sig') sig: string,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const file = this.trips.openAttachment(id, exp, sig);
+    const file = await this.trips.openAttachment(id, exp, sig);
     response.set({
       'Content-Type': file.mimeType,
       'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
     });
-    return new StreamableFile(file.stream);
+    return new StreamableFile(file.stream, { length: file.size });
   }
 
   // ── Expenses ──

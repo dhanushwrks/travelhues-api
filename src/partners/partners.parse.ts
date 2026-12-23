@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { partnerKeys, partners, type PartnerKey, type Search, type Vertical } from './partner-links.js';
+import { partnerKeys, partners, tourPath, type PartnerKey, type Search, type Vertical } from './partner-links.js';
 import { commissionStates, type CommissionState } from './partners.types.js';
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -50,6 +50,8 @@ export function parseOpen(input: unknown) {
     children: count(row.children, 11),
     infants: count(row.infants, 11),
     business: row.business === true || row.business === 'true' || undefined,
+    product: partner === 'viator' && typeof row.product === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(row.product) ? row.product : undefined,
+    tour: typeof row.tour === 'string' ? tourPath(partner, row.tour.slice(0, 200)) || undefined : undefined,
   };
   return {
     partner,

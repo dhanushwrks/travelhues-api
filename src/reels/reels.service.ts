@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ConflictException,
   HttpException,
   HttpStatus,
   Injectable,
@@ -8,14 +7,16 @@ import {
   NotFoundException,
   OnModuleDestroy,
   OnModuleInit,
-  ServiceUnavailableException,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { GeminiClient, GeminiError } from './gemini.client.js';
 import { PlacesSearch, confidentMatch } from './places-search.js';
 import { ReelsStore } from './reels.store.js';
-import type { MentionedPlace, ReelAnalysis, ReelPlatform, ReelSource, SavedPlace, SavedReel } from './reels.types.js';
+import { placeCategories, type MentionedPlace, type PlaceCategory, type ReelAnalysis, type ReelPlatform, type ReelSource, type SavedPlace, type SavedReel } from './reels.types.js';
+import { ourName } from '../planner/country-names.js';
+import { codeOf } from '../planner/entry-rules.js';
 import { SupadataClient, SupadataError } from './supadata.client.js';
 
 const CONCURRENCY = 3;
@@ -23,7 +24,19 @@ const MAX_ATTEMPTS = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CACHE_MS = 30 * DAY_MS;
 
-/** Daily new-reel limits (re-opening a reel you already saved is free). */
+/** Links one person can keep in a day, read or not. */
+const maxKept = 100;
+
+/** Places one person can keep, and add in a day: each new one may cost a search on Google. */
+const maxPlaces = 1000;
+const maxPlacesADay = 150;
+
+/** Starts the id of a place that Google does not know. It keeps one per person, as Google's id does. */
+const ownId = 'own:';
+/** The same, when we only know the town it is in: a boat tour, a cooking class. */
+const townId = 'town:';
+
+/** Reels whose places are looked for in a day (re-opening a reel you already saved is free). */
 const dailyLimit = (user: AuthUser) => (user.role === 'tcc' ? 30 : 10);
 
 const progress: Record<ReelSource['status'], { stage: string; percent: number }> = {
@@ -56,6 +69,7 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     private readonly supadata: SupadataClient,
     private readonly gemini: GeminiClient,
     private readonly places: PlacesSearch,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async onModuleInit() {
@@ -77,23 +91,17 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     const raw = typeof (body as { url?: unknown })?.url === 'string' ? ((body as { url: string }).url).trim() : '';
     if (!raw) throw new BadRequestException('Paste a reel link');
     const { platform, url, urlKey } = normalizeReelUrl(raw);
-    if (!this.supadata.configured() || !this.gemini.configured()) {
-      throw new ServiceUnavailableException('Saving places from reels is not set up yet');
-    }
     let source = this.store.find('sources', (row) => row.urlKey === urlKey);
     const existing = source && this.store.find('reels', (row) => row.userId === user.id && row.sourceId === source!.id);
     if (existing) {
-      if (existing.status === 'failed' && source && this.retryable(source)) await this.requeue(source);
-      return this.reelView(existing);
+      if (existing.status === 'failed' && source && this.retryable(source) && !this.unread(user)) await this.requeue(source);
+      return this.reelView(this.own(user, existing.id));
     }
 
-    const today = Date.now() - DAY_MS;
-    const recent = this.store.filter('reels', (row) => row.userId === user.id && Date.parse(row.createdAt) > today).length;
-    if (recent >= dailyLimit(user)) {
-      throw new HttpException(`You can save up to ${dailyLimit(user)} new reels a day`, HttpStatus.TOO_MANY_REQUESTS);
-    }
-    const busy = this.store.filter('reels', (row) => row.userId === user.id && row.status === 'processing').length;
-    if (busy >= 3) throw new ConflictException('Wait for your current reels to finish');
+    const since = Date.now() - DAY_MS;
+    if (this.store.filter('reels', (row) => row.userId === user.id && Date.parse(row.createdAt) > since).length >= maxKept) throw new HttpException(`You can save up to ${maxKept} reels a day`, HttpStatus.TOO_MANY_REQUESTS);
+    // The link is kept either way. This is why its places are not looked for now.
+    const unread = this.unread(user);
 
     const now = new Date().toISOString();
     if (!source) {
@@ -108,20 +116,21 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
         durationS: null,
         transcript: null,
         analysis: null,
-        status: 'queued',
-        error: '',
+        status: unread ? 'failed' : 'queued',
+        error: unread,
         attempts: 0,
         cost: {},
         createdAt: now,
         updatedAt: now,
       };
       await this.store.put('sources', source);
-      this.enqueue(source.id);
-    } else if (source.status === 'ready' && Date.now() - Date.parse(source.updatedAt) > CACHE_MS) {
+      if (!unread) this.enqueue(source.id);
+    } else if (!unread && source.status === 'ready' && Date.now() - Date.parse(source.updatedAt) > CACHE_MS) {
       await this.requeue(source, true);
-    } else if (source.status === 'failed' && this.retryable(source)) {
+    } else if (!unread && source.status === 'failed' && this.retryable(source)) {
       await this.requeue(source);
     }
+    source = this.store.find('sources', (row) => row.id === source!.id)!;
     const ready = source.status === 'ready';
     const reel: SavedReel = {
       id: randomUUID(),
@@ -135,6 +144,22 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     };
     await this.store.put('reels', reel);
     return this.reelView(reel);
+  }
+
+  /** This person's reels being read now, or read in the last day. A second try counts too. */
+  private readToday(user: AuthUser) {
+    const since = Date.now() - DAY_MS;
+    return this.store.filter('reels', (row) => {
+      if (row.userId !== user.id) return false;
+      const { status, attempts, updatedAt } = this.source(row);
+      return !['ready', 'failed'].includes(status) || (attempts > 0 && Date.parse(updatedAt) > since);
+    }).length;
+  }
+
+  /** Why a new reel's places cannot be looked for right now; empty when they can. */
+  private unread(user: AuthUser) {
+    if (!this.supadata.configured() || !this.gemini.configured()) return 'Finding the places in reels is not switched on yet';
+    return this.readToday(user) >= dailyLimit(user) ? `Places are found in ${dailyLimit(user)} new reels a day. Try this one again tomorrow` : '';
   }
 
   list(user: AuthUser) {
@@ -244,6 +269,65 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       .filter('places', (row) => row.userId === user.id && (!country || row.country === country.toUpperCase()))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .map(placeView);
+  }
+
+  /**
+   * Keeps any place for later. Saving it again gives the one already kept.
+   * Google's photo and rating are not stored: the app reads them live.
+   */
+  async savePlace(user: AuthUser, body: unknown) {
+    const row = (body ?? {}) as Record<string, unknown>;
+    const text = (key: string, max: number) => (typeof row[key] === 'string' ? (row[key] as string).replace(/\s+/g, ' ').trim().slice(0, max) : '');
+    const name = text('name', 160);
+    const category = row.category as PlaceCategory;
+    const town = text('place', 100);
+    const destination = ourName(text('destination', 80));
+    if (!name) throw new BadRequestException('A place needs a name');
+    if (!placeCategories.includes(category)) throw new BadRequestException('Unknown kind of place');
+    const placeId = /^[A-Za-z0-9_-]{10,300}$/.test(text('placeId', 301)) ? text('placeId', 300) : '';
+    const mine = this.store.filter('places', (item) => item.userId === user.id);
+    const kept = mine.find((item) => (placeId ? item.googlePlaceId === placeId : same(item.name, name) && (!town || same(item.city, town))));
+    if (kept) return placeView(kept);
+    if (mine.length >= maxPlaces) throw new BadRequestException(`You can save up to ${maxPlaces} places. Remove some first`);
+    const since = Date.now() - DAY_MS;
+    if (mine.filter((item) => !item.savedReelId && Date.parse(item.createdAt) > since).length >= maxPlacesADay) throw new HttpException(`You can save up to ${maxPlacesADay} places a day`, HttpStatus.TOO_MANY_REQUESTS);
+
+    const country = codeOf(destination);
+    const known = point(row.lat, row.lng);
+    let match = null;
+    if (!placeId || !known) {
+      const found = await this.places.search([name, town, destination].filter((part, i, all) => part && all.indexOf(part) === i).join(', '), country, known).catch(() => []);
+      match = found.find((option) => option.googlePlaceId === placeId) ?? found.find((option) => confidentMatch(name, option, country)) ?? null;
+    }
+    const spot = known ?? (match && { lat: match.lat, lng: match.lng });
+    const at = spot ?? (town || destination ? await this.places.center(town || destination, country).catch(() => null) : null);
+    if (!at) throw new BadRequestException(`We could not find ${name} on the map, so it is not saved`);
+    const googlePlaceId = placeId || match?.googlePlaceId || `${spot ? ownId : townId}${[country, town, name].join('|').toLowerCase()}`.slice(0, 300);
+    const again = this.store.find('places', (item) => item.userId === user.id && item.googlePlaceId === googlePlaceId);
+    if (again) return placeView(again);
+    const mapsUrl = text('mapsUrl', 500);
+    const place: SavedPlace = {
+      id: randomUUID(),
+      userId: user.id,
+      googlePlaceId,
+      name,
+      category,
+      ...at,
+      address: text('address', 300) || (match?.address ?? ''),
+      city: town || (match?.city ?? ''),
+      country: country || (match?.country ?? ''),
+      rating: null,
+      mapsUrl: /^https:\/\/(www\.|maps\.)?google\.com\//.test(mapsUrl) ? mapsUrl : (match?.mapsUrl ?? ''),
+      photoName: '',
+      savedReelId: null,
+      day: null,
+      quote: '',
+      tip: '',
+      note: '',
+      createdAt: new Date().toISOString(),
+    };
+    await this.store.put('places', place);
+    return placeView(place);
   }
 
   async updatePlace(user: AuthUser, id: string, body: unknown) {
@@ -368,6 +452,13 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       'reels',
       rows.map((row) => ({ ...row, status, country: source.analysis?.country ?? '', destination: source.analysis?.destination ?? '', updatedAt: now })),
     );
+    const found = source.analysis?.destination || source.analysis?.country;
+    for (const row of rows) {
+      await this.notifications.tell(row.userId, {
+        kind: 'reel', topic: `reel:${row.id}`, go: `/account/reels/${row.id}`,
+        ...(status === 'review' ? { title: found ? `Your reel about ${source.analysis?.destination || 'a trip'} is ready` : 'Your reel is ready', body: 'Pick the places to save' } : { title: 'We could not read a reel you saved', body: 'The link is kept. You can still watch it' }),
+      });
+    }
   }
 
   private retryable(source: ReelSource) {
@@ -398,6 +489,7 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
 
   private reelView(reel: SavedReel, detail = false) {
     const source = this.source(reel);
+    const saved = new Set(detail ? this.store.filter('places', (row) => row.userId === reel.userId).map((row) => row.googlePlaceId) : []);
     // A processing reel follows its source's live status.
     return {
       id: reel.id,
@@ -411,10 +503,14 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       country: reel.country,
       destination: reel.destination,
       createdAt: reel.createdAt,
+      caption: source.caption,
+      /** Places found in it, and how many of them this person saved. */
+      found: source.analysis?.days.reduce((total, day) => total + day.places.length, 0) ?? 0,
+      kept: this.store.filter('places', (row) => row.savedReelId === reel.id).length,
+      canRetry: reel.status === 'failed' && this.retryable(source),
       ...(detail && source.analysis
         ? {
             summary: source.analysis.summary,
-            caption: source.caption,
             days: source.analysis.days.map((day) => ({
               day: day.day,
               title: day.title,
@@ -430,6 +526,8 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
                 options: place.options.map(matchView),
                 needsChoice: !place.match && place.options.length > 0,
                 notFound: place.options.length === 0,
+                /** The one of these this person already saved. */
+                savedPlaceId: [place.match, ...place.options].find((option) => option && saved.has(option.googlePlaceId))?.googlePlaceId ?? '',
               })),
             })),
           }
@@ -455,8 +553,25 @@ function matchView(match: NonNullable<MentionedPlace['match']>) {
 }
 
 function placeView(row: SavedPlace) {
-  const { userId: _userId, photoName, ...rest } = row;
-  return { ...rest, photoPath: photoName ? `/places/photo?name=${encodeURIComponent(photoName)}` : '' };
+  const { userId: _userId, photoName, googlePlaceId, ...rest } = row;
+  // The middle of a town is not where the place is.
+  const at = googlePlaceId.startsWith(townId) ? { lat: null, lng: null } : {};
+  return { ...rest, ...at, googlePlaceId: /^(own|town):/.test(googlePlaceId) ? '' : googlePlaceId, countryName: countryName(row.country), photoPath: photoName ? `/places/photo?name=${encodeURIComponent(photoName)}` : '' };
+}
+
+const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const regions = new Intl.DisplayNames(['en'], { type: 'region' });
+
+/** Our name of a country from its code: "Korea", not "South Korea". */
+function countryName(code: string) {
+  if (!/^[A-Z]{2}$/.test(code)) return '';
+  return ourName(regions.of(code) ?? '').replace(/ SAR China$/, '');
+}
+
+function point(lat: unknown, lng: unknown) {
+  if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat, lng };
 }
 
 function mostCommon(values: string[]) {

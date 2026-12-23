@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { TripReviews } from '../planner/trip-reviews.js';
 import { StoreService } from '../store/store.service.js';
 import { TripAccessService } from '../trips/trip-access.service.js';
 import type { PublicSettings } from '../store/store.types.js';
@@ -22,6 +23,7 @@ export class ContentService {
   constructor(
     private readonly store: StoreService,
     private readonly trips: TripAccessService,
+    private readonly reviews: TripReviews,
   ) {}
 
   getPublicSettings(): PublicSettings {
@@ -105,6 +107,7 @@ export class ContentService {
       this.publishedStories(),
       this.store.getProfiles(),
       this.likeCounts(),
+      this.reviews.creators(),
     );
   }
 

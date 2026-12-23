@@ -48,7 +48,7 @@ Found testing on a phone. `POST /plans/:id/items` refused places whose Google ph
 
 ## [2026-12-22] feature | Creator setup and public storefront
 
-Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username/page` now carries services, next call, stats and `paymentsOpen`. Services show only for live creators; going live with calls on needs hours. Orders are refused while payments are closed. Custom plans can be delivered as a studio trip. Bio is optional when redeeming an invite. No migration. Not deployed.
+Added `GET /me/studio/setup` and `GET /r/products/:id`; `GET /creators/:username/page` now carries services, next call, stats and `paymentsOpen`. Services show only for live creators; going live with calls on needs hours. Orders are refused while payments are closed. Custom plans can be delivered as a studio trip. Bio is optional when redeeming an invite. No migration. Deployed 22 December.
 
 ## [2026-12-22] feature | Easier trip planning
 
@@ -89,3 +89,99 @@ New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILI
 ## [2026-12-22] feature | Delete account really deletes
 
 `DELETE /me` used to mark the profile as deleted and kept everything, and the email could not be used again. It now removes the person's data, files and sign-in, and refuses while a paid order or group trip is unfinished. No migration. Details: [concepts/account-deletion.md](concepts/account-deletion.md). Not deployed.
+
+## [2026-12-22] feature | Tours with prices
+
+`POST /planner/deals` (Viator, needs `VIATOR_API_KEY`) and `GET /partners/price-card/:tour` (GetYourGuide's own card). Partner links gain `card`, and a link can name one Viator tour (`product`). No migration. Checked on a phone against a local server; Viator only with made-up answers. The click numbers, Trip.com and nearby cards above were deployed on 2026-12-22; this is not deployed. Details: [concepts/partner-links.md](concepts/partner-links.md).
+
+## [2026-12-22] feature | Place details, daily AI allowance, creator referrals
+
+`POST /planner/place`, `POST /planner/place-guide`, `POST /plans/:id/items/:itemId/guide`, `GET /planner/ai-allowance`: [concepts/trip-planner.md](concepts/trip-planner.md). `/me/referrals` and `/admin/referrals`, with migration `20261226120000_creator_referrals.sql`: [concepts/creator-commerce.md](concepts/creator-commerce.md).
+
+## [2026-12-22] feature | Place drawings on new trips
+
+New trips and drafts use the `trip-art` bucket for 16 places. No migration. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-22] feature | Before you go, Indonesia and Malaysia
+
+Lines of the list can be settled with a choice, a PDF, a picture or a link; partners sit where the thing is needed; `/me/travelers` keeps passport expiry dates and trips check them. Entry rules, areas, activities and a starter trip for Indonesia and Malaysia. Malaysia asks Indian passports for an eVISA from 1 January 2027. Migration `20261227120000_before_you_go.sql`, to apply before deploying. Details: [concepts/entry-rules.md](concepts/entry-rules.md).
+
+## [2026-12-22] feature | Trip costs, visa-free countries and packing lists
+
+`GET /planner/destinations` carries a rough cost at three comfort levels and, for Indian passports, a visa-free card with official sources. Eight more countries with areas, routes and entry rules. A packing list for each person on a trip under `/plans/:id/packing`, with migration `20261228120000_packing_lists.sql`, to apply before deploying. A visa line with nothing to get is done on its own. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/entry-rules.md](concepts/entry-rules.md).
+
+## [2026-12-22] feature | Season cards and trip videos
+
+`GET /planner/seasons` for Home's "Plan your trip to…" cards. Trip videos: creators upload one or paste a YouTube or Instagram link under `/me/studio/videos`, Home reads `/planner/videos`, admins promote or hide under `/admin/trip-videos`. Migration `20261229120000_trip_videos.sql`, to apply before deploying. `GET /media/:name` answers byte ranges. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Reviews, items across days, videos from storage
+
+`PUT /plans/:id/days/:day/order` takes an item from another day. Travelers review creators' trips they planned with; trip cards and `GET /creators` carry real trip counts and averages. Uploaded trip videos start from their first bytes and move to the public `trip-videos` bucket. A shared reel is always kept, even when its places cannot be read. Migration `20261231120000_reviews_and_video_storage.sql`, to apply before deploying; then run `scripts/seed-trip-videos.mjs` to move the samples. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/reel-places.md](concepts/reel-places.md).
+
+## [2026-12-22] feature | Admin desk
+
+`/admin/desk`: accounts, creator content, trip costs, visa rule dates, AI limits, payouts owed and a history: [concepts/admin-desk.md](concepts/admin-desk.md). Migration `20261230120000_admin_controls.sql`, to apply before deploying. Not deployed.
+
+## [2026-12-23] feature | Admin sign-in with email and password
+
+`POST /admin/login` with `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (made by `scripts/admin-password.mjs`): `src/admin/admin-session.ts`. `ADMIN_TOKEN` still works for scripts. Set both on the server before deploying the admin site. Not deployed.
+
+## [2026-12-23] feature | Me page
+
+`GET /me/bought-trips` lists the trips a traveler bought from creators. `PATCH /me` accepts an empty `bio`; creators still need one. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Visas for Japan, Korea and Vietnam, apps, ways between stops
+
+Written entry rules for Japan, South Korea and Vietnam (Indian passport). Apps to download per country. Atlys as a stand-in for visa support. Days carry `hops`; items take `at` and `replaces`. No migration. Details: [concepts/entry-rules.md](concepts/entry-rules.md), [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] fix | Nights of a creator's stay
+
+A plan now sends a creator's stay with the nights of its stop in `details.nights`, and its name without them. Before, swapping it for a nearby stay offered 1 night, and partner searches for it asked for 1 night. A booked one that outlives its stop keeps its nights. See [[concepts/trip-planner]]
+
+## [2026-12-23] feature | Encrypted files, hidden personal data, visas, rides to the airport
+
+Uploads are encrypted on disk, and older ones are locked at the next start (`FILE_KEY`, or a key the server makes). Admins see personal data partly hidden and can open it with a reason that is kept. A traveller's public page no longer has their country, home airport or countries visited. Travellers keep the visas they hold, which settle the visa line of a trip (migration `20270102120000_traveler_visas.sql`, apply before the deploy). Flights carry the way to their airport, with Savaari and Booking.com Taxi as stand-ins for transfers. See [[concepts/personal-data]], [[concepts/entry-rules]], [[concepts/trip-planner]], [[concepts/partner-links]].
+
+## [2026-12-23] feature | Photos on the itinerary, Niya
+
+`POST /planner/photo` finds one picture of a place and who took it, for the cards of an itinerary. The trip assistant is called Niya and says it is an AI when asked. See [[concepts/trip-planner]].
+
+## [2026-12-23] feature | Bookings by email
+
+People forward confirmations to `reservations@travelhues.in`; they are read, matched to a trip and confirmed under `/me/found-bookings`. Worker in `cloudflare/booking-mail`. Migration `20270101120000_booking_emails.sql`, to apply before deploying; set `BOOKING_MAIL_ADDRESS` and `BOOKING_MAIL_SECRET`. Not deployed. Details: [concepts/booking-emails.md](concepts/booking-emails.md).
+
+## [2026-12-23] fix | Plans from our own trips
+
+"Use this trip" failed with a server error for the six trips by Travelhues: they live in the code, not in `trip_templates`, and the plan pointed to a row that is not there. Only a plan from a creator's trip keeps `templateId` now.
+
+## [2026-12-23] feature | Arrival and departure
+
+A planned trip starts with the way there and ends with the way home. Inside India people choose between flight, train, bus, their own car and a taxi. New `getting-there.ts`, `answers.getting`, `there` and `home` in a draft, `modes` in `GET /planner/areas`, `PUT /plans/:id/journey/:leg`. No migration: a leg is a plan item with `details.leg`. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Several countries, going back, nights on the way
+
+A trip can cross countries, come back to a city, spend a night travelling and have day trips. New `trip-route.ts`, `trip-entry.ts`, `country-names.ts`; `answers.countries` and `answers.places`; `entries`, `nudges` and day fields in a plan; `PATCH /plans/:id/stops/:stopId` takes `overnight` and `early`. Rules for Hong Kong registration and the Schengen visa. Migration `20270103120000_multi_city_trips.sql`, to apply before deploying. Not deployed. See [[concepts/trip-planner]], [[concepts/entry-rules]], [[concepts/booking-emails]].
+
+## [2026-12-23] feature | Best places of the month
+
+A weekly job chooses up to 12 places for the coming month and writes a guide to each from open sources: map, when to visit, need to know, festivals, transport and how easy it is, scams, trending places, food. New module `src/month-guides/`, table `month_guides` (migration `20270104120000_month_guides.sql`), settings `MONTH_GUIDES` and `GUIDES_USER_AGENT`. `POST /planner/nearby` also takes `want: 'eat'`. Not deployed. Details: [concepts/month-guides.md](concepts/month-guides.md).
+
+## [2026-12-23] feature | Weather of a trip
+
+`GET /plans/:id/weather`: Google's forecast up to ten days ahead, otherwise what the month is usually like (NASA). No migration, no new setting; the forecast needs the Weather API switched on for the Google key. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Save any place for later
+
+`POST /me/saved/places` keeps any stay, food, activity or sight in the list reels already used. No migration, no new setting. Google ratings, photos and partner prices are not stored. Not deployed. Details: [concepts/reel-places.md](concepts/reel-places.md).
+
+## [2026-12-23] feature | Pages about places and countries
+
+`src/places/` serves researched guides from `content/`: 19 places for January to March 2027 and the 12 countries, each line with its source, and tours by name on GetYourGuide and Viator. Best months, and Niya about a place without a trip. The three months show on Home; the weekly run only adds what is trending. A partner link can open one tour (`tour`). No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).
+
+## [2026-12-23] feature | Notifications inbox
+
+Added `src/notifications`: one inbox a person, told by trips (joined, changed, left, deleted), orders (paid, answered, delivered, refunded, deadlines, calls), reels, forwarded emails and reviews, plus reminders by the dates of a trip (`trip-reminders.ts`). Migration `20270105120000_notifications.sql`. Routes `GET /me/notifications` and `POST /me/notifications/read`. Push is planned, not built. Details: [concepts/notifications.md](concepts/notifications.md). Not deployed.
+
+## [2026-12-23] feature | Explore India
+
+A page for each of the 28 states and 8 union territories: places to visit, food, festivals, arts and history, checked against Wikipedia, with free photos. `content/states/`, `src/places/states.ts`, `GET /planner/guide/states`, `/states/:id`, `/india/places`. Kerala and Andaman places now lead to their state. Named places to eat are on the map too. No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).

@@ -1,3 +1,4 @@
+import { ourName } from './country-names.js';
 import type { ItemKind } from './planner.types.js';
 
 /**
@@ -9,6 +10,16 @@ import type { ItemKind } from './planner.types.js';
 export type Area = { name: string; region: string; sub: string; nights: number; airport: string; lat: number; lng: number };
 
 const area = (region: string, name: string, sub: string, nights: number, airport: string, lat: number, lng: number): Area => ({ name, region, sub, nights, airport, lat, lng });
+
+const bali: Area[] = [
+  area('Inland', 'Ubud', 'Jungle, temples, yoga', 3, 'DPS', -8.5069, 115.2625),
+  area('Inland', 'Sidemen', 'Rice fields, quiet', 2, 'DPS', -8.466, 115.444),
+  area('South coast', 'Canggu', 'Surf and cafés', 3, 'DPS', -8.6478, 115.1385),
+  area('South coast', 'Seminyak', 'Beach clubs, dining', 2, 'DPS', -8.6913, 115.1682),
+  area('South coast', 'Uluwatu', 'Cliffs and surf', 2, 'DPS', -8.8291, 115.0849),
+  area('East and islands', 'Amed', 'Snorkelling, volcano views', 2, 'DPS', -8.336, 115.65),
+  area('East and islands', 'Nusa Penida', 'Cliff viewpoints, manta rays', 2, 'DPS', -8.7278, 115.5444),
+];
 
 export const areas: Record<string, Area[]> = {
   Thailand: [
@@ -46,14 +57,29 @@ export const areas: Record<string, Area[]> = {
     area('Further out', 'Hiroshima', 'Peace park, Miyajima', 1, 'HIJ', 34.3853, 132.4553),
     area('Further out', 'Sapporo', 'Snow, beer, seafood', 3, 'CTS', 43.0618, 141.3545),
   ],
-  Bali: [
-    area('Inland', 'Ubud', 'Jungle, temples, yoga', 3, 'DPS', -8.5069, 115.2625),
-    area('Inland', 'Sidemen', 'Rice fields, quiet', 2, 'DPS', -8.466, 115.444),
-    area('South coast', 'Canggu', 'Surf and cafés', 3, 'DPS', -8.6478, 115.1385),
-    area('South coast', 'Seminyak', 'Beach clubs, dining', 2, 'DPS', -8.6913, 115.1682),
-    area('South coast', 'Uluwatu', 'Cliffs and surf', 2, 'DPS', -8.8291, 115.0849),
-    area('East and islands', 'Amed', 'Snorkelling, volcano views', 2, 'DPS', -8.336, 115.65),
-    area('East and islands', 'Nusa Penida', 'Cliff viewpoints, manta rays', 2, 'DPS', -8.7278, 115.5444),
+  Bali: bali,
+  // Bali is one island here, so its parts share a region.
+  Indonesia: [
+    ...bali.map((row) => ({ ...row, region: 'Bali' })),
+    area('Java', 'Yogyakarta', 'Borobudur, Prambanan, batik', 3, 'YIA', -7.7956, 110.3695),
+    area('Java', 'Mount Bromo', 'Volcano sunrise', 1, 'SUB', -7.9425, 112.953),
+    area('Java', 'Jakarta', 'Big city, old town, food', 1, 'CGK', -6.2088, 106.8456),
+    area('Lombok and the Gilis', 'Gili Trawangan', 'Snorkelling with turtles, no cars', 2, 'LOP', -8.351, 116.038),
+    area('Lombok and the Gilis', 'Kuta Lombok', 'Empty beaches, surf', 2, 'LOP', -8.8917, 116.2792),
+    area('Flores', 'Labuan Bajo', 'Komodo dragons, boat trips', 3, 'LBJ', -8.4964, 119.8877),
+  ],
+  Malaysia: [
+    area('Kuala Lumpur and around', 'Kuala Lumpur', 'Petronas Towers, Batu Caves, food', 3, 'KUL', 3.139, 101.6869),
+    area('Kuala Lumpur and around', 'Genting Highlands', 'Cable car, theme parks, cool air', 1, 'KUL', 3.4236, 101.7932),
+    area('Kuala Lumpur and around', 'Malacca', 'Old port town, Jonker Street', 1, 'KUL', 2.1896, 102.2501),
+    area('North', 'Penang', 'George Town, street art, hawker food', 3, 'PEN', 5.4141, 100.3288),
+    area('North', 'Langkawi', 'Beaches, cable car, easy with family', 3, 'LGK', 6.35, 99.8),
+    area('North', 'Cameron Highlands', 'Tea hills, strawberry farms', 2, 'KUL', 4.4718, 101.3767),
+    area('North', 'Ipoh', 'Cave temples, white coffee', 1, 'KUL', 4.5975, 101.0901),
+    area('South', 'Johor Bahru', 'Legoland, next to Singapore', 1, 'JHB', 1.4927, 103.7414),
+    area('East coast', 'Perhentian Islands', 'Snorkelling; most stays close November to February', 3, 'KBR', 5.903, 102.74),
+    area('Borneo', 'Kota Kinabalu', 'Islands, Mount Kinabalu', 3, 'BKI', 5.9804, 116.0735),
+    area('Borneo', 'Kuching', 'Orangutans, riverside city', 2, 'KCH', 1.5535, 110.3593),
   ],
   Andaman: [
     area('South Andaman', 'Port Blair', 'Cellular Jail, arrival town', 1, 'IXZ', 11.6234, 92.7265),
@@ -75,16 +101,80 @@ export const areas: Record<string, Area[]> = {
     area('South', 'Gyeongju', 'Royal tombs, temples', 1, 'PUS', 35.8562, 129.2247),
     area('South', 'Jeju', 'Volcanic island', 3, 'CJU', 33.4, 126.55),
   ],
+  Nepal: [
+    area('Kathmandu valley', 'Kathmandu', 'Temples, old squares, momos', 2, 'KTM', 27.7172, 85.324),
+    area('Kathmandu valley', 'Nagarkot', 'Himalaya sunrise', 1, 'KTM', 27.7153, 85.5207),
+    area('West', 'Pokhara', 'Lake, Annapurna views, paragliding', 3, 'PKR', 28.2096, 83.9856),
+    area('South', 'Chitwan', 'Jungle safaris, rhinos', 2, 'BHR', 27.5787, 84.4937),
+    area('South', 'Lumbini', 'Birthplace of the Buddha', 1, 'BWA', 27.484, 83.276),
+  ],
+  Bhutan: [
+    area('West', 'Paro', 'Tiger\'s Nest, airport town', 2, 'PBH', 27.4287, 89.4164),
+    area('West', 'Thimphu', 'Small capital, markets', 2, 'PBH', 27.4728, 89.639),
+    area('West', 'Haa', 'Quiet valley', 1, 'PBH', 27.3868, 89.2807),
+    area('Centre', 'Punakha', 'River fortress, warmer valley', 2, 'PBH', 27.5921, 89.8797),
+    area('Centre', 'Phobjikha', 'Wide valley, winter cranes', 1, 'PBH', 27.459, 90.18),
+  ],
+  Maldives: [
+    area('Near Malé', 'Malé', 'Capital, arrival city', 1, 'MLE', 4.1755, 73.5093),
+    area('Near Malé', 'Maafushi', 'Guesthouses, boat trips', 3, 'MLE', 3.9402, 73.4893),
+    area('Near Malé', 'Thulusdhoo', 'Surf, quiet beach', 2, 'MLE', 4.3742, 73.6511),
+    area('Further out', 'Dhigurah', 'Whale sharks, long beach', 3, 'MLE', 3.53, 72.925),
+    area('Further out', 'Ukulhas', 'Clean, calm island', 2, 'MLE', 4.215, 72.864),
+  ],
+  Mauritius: [
+    area('North', 'Grand Baie', 'Beaches, boats, dinners', 3, 'MRU', -20.0089, 57.5812),
+    area('North', 'Port Louis', 'Market, waterfront', 1, 'MRU', -20.1609, 57.5012),
+    area('East', 'Belle Mare', 'Long white beach', 2, 'MRU', -20.192, 57.772),
+    area('West', 'Flic en Flac', 'Sunsets, dolphins', 2, 'MRU', -20.2747, 57.3633),
+    area('West', 'Le Morne', 'Mountain, kitesurfing', 2, 'MRU', -20.45, 57.32),
+  ],
+  Philippines: [
+    area('Luzon', 'Manila', 'Old walls, bay sunsets', 1, 'MNL', 14.5995, 120.9842),
+    area('Palawan', 'El Nido', 'Lagoons, limestone cliffs', 3, 'ENI', 11.1949, 119.4013),
+    area('Palawan', 'Coron', 'Shipwreck dives, lakes', 3, 'USU', 11.9986, 120.2043),
+    area('Visayas', 'Cebu', 'Waterfalls, arrival city', 2, 'CEB', 10.3157, 123.8854),
+    area('Visayas', 'Bohol', 'Chocolate Hills, Panglao beach', 3, 'TAG', 9.578, 123.744),
+    area('Visayas', 'Boracay', 'White Beach', 3, 'MPH', 11.9674, 121.9248),
+    area('Mindanao', 'Siargao', 'Surf, palm roads', 3, 'IAO', 9.8482, 126.0458),
+  ],
+  Kazakhstan: [
+    area('Almaty and around', 'Almaty', 'Mountains, cafés, bazaars', 3, 'ALA', 43.238, 76.945),
+    area('Almaty and around', 'Shymbulak', 'Ski slopes, cable car', 1, 'ALA', 43.1283, 77.0808),
+    area('Almaty and around', 'Saty', 'Kolsai and Kaindy lakes', 1, 'ALA', 43.055, 78.408),
+    area('North', 'Astana', 'Modern capital', 2, 'NQZ', 51.1694, 71.4491),
+    area('South', 'Turkistan', 'Blue-domed mausoleum', 1, 'HSA', 43.2973, 68.2517),
+  ],
+  Fiji: [
+    area('Viti Levu', 'Nadi', 'Arrival town, temple, markets', 1, 'NAN', -17.7765, 177.4356),
+    area('Viti Levu', 'Coral Coast', 'Reef beaches, villages', 3, 'NAN', -18.15, 177.5),
+    area('Viti Levu', 'Suva', 'Capital, museum', 1, 'SUV', -18.1416, 178.4419),
+    area('Islands', 'Mamanuca Islands', 'Close islands, snorkelling', 3, 'NAN', -17.67, 177.1),
+    area('Islands', 'Yasawa Islands', 'Remote beaches', 3, 'NAN', -16.93, 177.35),
+  ],
+  'Hong Kong': [
+    area('Harbour', 'Kowloon', 'Markets, neon streets, harbour lights', 2, 'HKG', 22.2988, 114.1722),
+    area('Harbour', 'Hong Kong Island', 'Peak views, trams, dim sum', 2, 'HKG', 22.2793, 114.1628),
+    area('Islands', 'Lantau', 'Big Buddha, Disneyland, beaches', 1, 'HKG', 22.2665, 113.9418),
+  ],
+  Macao: [
+    area('Macao', 'Macao Peninsula', 'Old town, Ruins of St Paul', 2, 'MFM', 22.1987, 113.5439),
+    area('Islands', 'Taipa', 'Village lanes, big resorts', 1, 'MFM', 22.156, 113.558),
+    area('Islands', 'Coloane', 'Egg tarts, quiet coast', 1, 'MFM', 22.118, 113.556),
+  ],
 };
 
 export function areasFor(destination: string): Area[] {
-  const key = Object.keys(areas).find((name) => name.toLowerCase() === destination.trim().toLowerCase());
+  const wanted = ourName(destination).toLowerCase();
+  const key = Object.keys(areas).find((name) => name.toLowerCase() === wanted);
   return key ? areas[key] : [];
 }
 
-export function areaNamed(place: string): Area | undefined {
+/** With a country we hold places for, only its own: Kochi is a town in Japan too. */
+export function areaNamed(place: string, country = ''): Area | undefined {
   const name = place.trim().toLowerCase();
-  return Object.values(areas).flat().find((row) => row.name.toLowerCase() === name);
+  const own = areasFor(country);
+  return (own.length ? own : Object.values(areas).flat()).find((row) => row.name.toLowerCase() === name);
 }
 
 export type CommuteOption = { mode: string; kind: ItemKind; title: string; sub: string; url: string };
@@ -124,42 +214,96 @@ const legs: Record<string, Way[]> = {
   'Neil island|Port Blair': [['Ferry', 'Ferry', 'About 1 h 30 min to 2 h']],
   'Sidemen|Ubud': [['Private car', 'Commute', 'About 1 h 30 min']],
   'Amed|Sidemen': [['Private car', 'Commute', 'About 1 h 30 min']],
+  'Amed|Ubud': [['Private car', 'Commute', 'About 2 h 30 min']],
+  'Canggu|Ubud': [['Private car', 'Commute', 'About 1 h 30 min, longer in traffic']],
+  'Seminyak|Ubud': [['Private car', 'Commute', 'About 1 h 30 min, longer in traffic']],
+  'Ubud|Uluwatu': [['Private car', 'Commute', 'About 2 h, longer in traffic']],
+  'Canggu|Seminyak': [['Private car', 'Commute', 'About 30 to 45 min']],
+  'Canggu|Uluwatu': [['Private car', 'Commute', 'About 1 h 30 min']],
+  'Seminyak|Uluwatu': [['Private car', 'Commute', 'About 1 h']],
+  'Nusa Penida|Ubud': [['Car to Sanur, then fast boat', 'Ferry', 'About 2 h in all']],
+  'Nusa Penida|Seminyak': [['Car to Sanur, then fast boat', 'Ferry', 'About 1 h 30 min to 2 h in all']],
+  'Canggu|Nusa Penida': [['Car to Sanur, then fast boat', 'Ferry', 'About 2 h in all']],
+  'Gili Trawangan|Ubud': [['Car to Padang Bai, then fast boat', 'Ferry', 'About 4 h in all, depends on the sea']],
+  'Gili Trawangan|Seminyak': [['Fast boat, then car', 'Ferry', 'About 5 h in all, depends on the sea']],
+  'Amed|Gili Trawangan': [['Fast boat', 'Ferry', 'About 1 h to 1 h 30 min, depends on the sea']],
+  'Gili Trawangan|Kuta Lombok': [['Boat, then car', 'Commute', 'About 2 h 30 min in all']],
+  'Labuan Bajo|Ubud': [['Flight from Bali airport', 'Flight', 'About 1 h 10 min in the air']],
+  'Labuan Bajo|Seminyak': [['Flight from Bali airport', 'Flight', 'About 1 h 10 min in the air']],
+  'Ubud|Yogyakarta': [['Flight from Bali airport', 'Flight', 'About 1 h 30 min in the air']],
+  'Jakarta|Yogyakarta': [['Flight', 'Flight', 'About 1 h 15 min in the air'], ['Train', 'Train', 'About 6 h 30 min to 8 h']],
+  'Genting Highlands|Kuala Lumpur': [['Bus, then cable car', 'Commute', 'About 1 h 30 min to 2 h'], ['Private car', 'Commute', 'About 1 h']],
+  'Kuala Lumpur|Malacca': [['Bus', 'Commute', 'About 2 h'], ['Private car', 'Commute', 'About 2 h']],
+  'Ipoh|Kuala Lumpur': [['ETS train', 'Train', 'About 2 h 30 min'], ['Bus', 'Commute', 'About 3 h']],
+  'Cameron Highlands|Kuala Lumpur': [['Bus', 'Commute', 'About 4 to 5 h, a winding road'], ['Private car', 'Commute', 'About 3 h 30 min']],
+  'Cameron Highlands|Penang': [['Bus', 'Commute', 'About 4 to 5 h']],
+  'Cameron Highlands|Ipoh': [['Bus', 'Commute', 'About 2 h']],
+  'Kuala Lumpur|Penang': [['Flight', 'Flight', 'About 1 h in the air'], ['ETS train to Butterworth, then ferry', 'Train', 'About 5 h in all'], ['Bus', 'Commute', 'About 5 h']],
+  'Kuala Lumpur|Langkawi': [['Flight', 'Flight', 'About 1 h 5 min in the air']],
+  'Langkawi|Penang': [['Flight', 'Flight', 'About 40 min in the air']],
+  'Ipoh|Penang': [['ETS train to Butterworth, then ferry', 'Train', 'About 2 h 30 min in all'], ['Bus', 'Commute', 'About 2 h 30 min']],
+  'Johor Bahru|Kuala Lumpur': [['Flight', 'Flight', 'About 1 h in the air'], ['Bus', 'Commute', 'About 4 to 5 h']],
+  'Kuala Lumpur|Perhentian Islands': [['Flight to Kota Bharu, then car and boat', 'Flight', 'Most of a day']],
+  'Kota Kinabalu|Kuala Lumpur': [['Flight', 'Flight', 'About 2 h 40 min in the air']],
+  'Kuala Lumpur|Kuching': [['Flight', 'Flight', 'About 1 h 45 min in the air']],
+  'Kota Kinabalu|Kuching': [['Flight', 'Flight', 'About 1 h 25 min in the air']],
+  'Hong Kong Island|Kowloon': [['Metro', 'Commute', 'About 10 min under the harbour'], ['Star Ferry', 'Ferry', 'About 10 min across the harbour']],
+  'Hong Kong Island|Lantau': [['Metro', 'Commute', 'About 45 min to Tung Chung']],
+  'Kowloon|Lantau': [['Metro', 'Commute', 'About 40 min to Tung Chung']],
+  'Macao Peninsula|Taipa': [['Bus or taxi', 'Commute', 'About 15 min over the bridge']],
+};
+
+/** Between two countries, whatever the towns. */
+const borders: Record<string, Way[]> = {
+  'Hong Kong|Macao': [['Ferry', 'Ferry', 'About 1 h on the water, bring your passport'], ['Bridge bus', 'Commute', 'About 40 min over the bridge, plus both borders']],
+  'Malaysia|Singapore': [['Flight', 'Flight', 'About 1 h from Kuala Lumpur'], ['Bus', 'Commute', 'About 6 h from Kuala Lumpur with the border']],
 };
 
 type Point = { name: string; lat: number | null; lng: number | null };
 
 export function directionsUrl(from: string, to: string, mode?: 'walking' | 'transit' | 'driving') {
-  const query = new URLSearchParams({ api: '1', origin: from, destination: to, ...(mode ? { travelmode: mode } : {}) });
+  // Without a start, Google Maps begins where the phone is.
+  const query = new URLSearchParams({ api: '1', ...(from ? { origin: from } : {}), destination: to, ...(mode ? { travelmode: mode } : {}) });
   return `https://www.google.com/maps/dir/?${query}`;
 }
 
-/** Ways to get from one part of the country to the next. */
-export function movesBetween(from: string, to: string, country = ''): CommuteOption[] {
-  const full = (name: string) => (country && country !== name ? `${name}, ${country}` : name);
-  const known = legs[[from, to].sort().join('|')];
-  const ways: Way[] = known ?? [
+/** Ways to get from one place to the next, in the same country or the one after it. */
+export function movesBetween(from: string, to: string, country = '', next = country): CommuteOption[] {
+  const full = (name: string, land: string) => (land && land !== name ? `${name}, ${land}` : name);
+  const abroad = !!country && !!next && country !== next;
+  const known = legs[[from, to].sort().join('|')] ?? (abroad ? borders[[country, next].sort().join('|')] : undefined);
+  const ways: Way[] = known ?? (abroad ? [
+    ['Flight', 'Flight', 'Compare times before you book'],
+    ['Train, bus or ferry', 'Commute', 'Check the way and the border on Google Maps'],
+  ] : [
     ['Train or bus', 'Train', 'Check times on Google Maps'],
     ['Private car', 'Commute', 'Check the drive on Google Maps'],
     ['Flight', 'Flight', 'Worth a look for long distances'],
-  ];
+  ]);
   return ways.map(([mode, kind, about]) => ({
     mode,
     kind,
     title: `${from} to ${to}: ${mode.charAt(0).toLowerCase()}${mode.slice(1)}`,
     sub: about,
-    url: directionsUrl(full(from), full(to)),
+    url: directionsUrl(full(from, country), full(to, next)),
   }));
 }
 
-/** Ways between two pinned places on a day, estimated from the distance. */
-export function hopBetween(from: Point, to: Point): CommuteOption[] {
-  if (from.lat === null || from.lng === null || to.lat === null || to.lng === null) return [];
+/** Kilometres by street between two places, or null when one is not on the map. */
+function streetKm(from: Point, to: Point) {
+  if (from.lat === null || from.lng === null || to.lat === null || to.lng === null) return null;
   const rad = Math.PI / 180;
   const a =
     Math.sin(((to.lat - from.lat) * rad) / 2) ** 2 +
     Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(((to.lng - from.lng) * rad) / 2) ** 2;
   // Streets are longer than the straight line.
-  const km = 2 * 6371 * Math.asin(Math.sqrt(a)) * 1.3;
+  return 2 * 6371 * Math.asin(Math.sqrt(a)) * 1.3;
+}
+
+/** Ways between two pinned places on a day, estimated from the distance. The first is what most people would do. */
+export function hopBetween(from: Point, to: Point, country = 'Thailand'): CommuteOption[] {
+  const km = streetKm(from, to);
+  if (km === null) return [];
   const minutes = (speed: number) => Math.max(2, Math.round((km / speed) * 60));
   const say = (n: number) => (n < 60 ? `about ${n} min` : `about ${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}`);
   const far = `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
@@ -172,9 +316,10 @@ export function hopBetween(from: Point, to: Point): CommuteOption[] {
     sub,
     url: directionsUrl(origin, end, travel),
   });
+  const walk = option('Walk', `${far}, ${say(minutes(4.5))}`, 'walking');
+  const ride = option(country === 'Thailand' ? 'Taxi or tuk-tuk' : 'Taxi', `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`, 'driving');
   return [
-    ...(km <= 3 ? [option('Walk', `${far}, ${say(minutes(4.5))}`, 'walking')] : []),
-    option('Taxi or tuk-tuk', `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`, 'driving'),
+    ...(km <= 1.5 ? [walk, ride] : km <= 3 ? [ride, walk] : [ride]),
     ...(km > 1 ? [option('Public transport', `${far}, check times on Google Maps`, 'transit')] : []),
   ];
 }

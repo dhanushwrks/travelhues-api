@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { AccountModule } from './account/account.module.js';
 import { AdminModule } from './admin/admin.module.js';
+import { DeskModule } from './controls/desk.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
@@ -17,7 +18,11 @@ import { PurchasesModule } from './purchases/purchases.module.js';
 import { FlightDealsModule } from './flight-deals/flight-deals.module.js';
 import { TripsModule } from './trips/trips.module.js';
 import { PartnersModule } from './partners/partners.module.js';
+import { ReferralsModule } from './referrals/referrals.module.js';
 import { PlannerModule } from './planner/planner.module.js';
+import { BookingMailModule } from './booking-mail/booking-mail.module.js';
+import { MonthGuidesModule } from './month-guides/month-guides.module.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
 
 @Module({
   imports: [
@@ -36,8 +41,13 @@ import { PlannerModule } from './planner/planner.module.js';
     CommerceModule,
     ReelsModule,
     PlannerModule,
+    BookingMailModule,
+    MonthGuidesModule,
+    NotificationsModule,
     PartnersModule,
     AccountModule,
+    ReferralsModule,
+    DeskModule,
   ],
   controllers: [AppController],
   providers: [AppService],

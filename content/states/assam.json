@@ -1,0 +1,305 @@
+{
+ "id": "assam",
+ "name": "Assam",
+ "region": "Northeast",
+ "capital": "Dispur",
+ "languages": "Assamese, Bodo and Bengali",
+ "culture": "Bihu, tea and one-horned rhinos",
+ "tagline": "Rhinos, tea gardens and the Brahmaputra",
+ "intro": "The wide valley of the Brahmaputra, with rhinos in Kaziranga and tea on every side. It is also the way in to the rest of the Northeast.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Assam",
+ "lat": 26.17,
+ "lng": 91.75,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.2,
+   0.8,
+   1.9,
+   7.7,
+   9.2,
+   12.5,
+   11.7,
+   9.2,
+   7.6,
+   4.4,
+   0.5,
+   0.3
+  ],
+  "high": [
+   21.1,
+   24.3,
+   28.8,
+   31.2,
+   32.0,
+   32.2,
+   31.8,
+   31.6,
+   30.4,
+   28.5,
+   25.2,
+   22.0
+  ],
+  "low": [
+   8.2,
+   10.4,
+   14.4,
+   19.0,
+   21.5,
+   23.5,
+   24.0,
+   23.9,
+   22.7,
+   19.2,
+   14.2,
+   10.3
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Bihu-Dance-assam.jpg/500px-Bihu-Dance-assam.jpg",
+  "by": "Musta firoj ahmed",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bihu-Dance-assam.jpg"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Kaziranga National Park",
+   "area": "Golaghat",
+   "text": "The best known home of the one-horned rhino, and a World Heritage site.",
+   "lat": 26.66667,
+   "lng": 93.35,
+   "wiki": "Kaziranga National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/500px-Beauty_of_Kaziranga_National_Park.jpg",
+    "by": "Diganta Talukdar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Kamakhya Temple",
+   "area": "Guwahati",
+   "text": "A great Shakti temple on Nilachal hill.",
+   "lat": 26.16643,
+   "lng": 91.70551,
+   "wiki": "Kamakhya Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Kamakhya_Temple_-_DEV_8829.jpg/500px-Kamakhya_Temple_-_DEV_8829.jpg",
+    "by": "Devkmaravi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple_-_DEV_8829.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Majuli",
+   "area": "Majuli",
+   "text": "A large river island with Vaishnava monasteries.",
+   "lat": 27,
+   "lng": 94.21667,
+   "wiki": "Majuli",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Doriya_River_of_Majuli.jpg/500px-Doriya_River_of_Majuli.jpg",
+    "by": "Dhrubazaan Photography",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Doriya_River_of_Majuli.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Rang Ghar",
+   "area": "Sivasagar",
+   "text": "An Ahom royal pavilion for watching games.",
+   "lat": 26.967,
+   "lng": 94.619,
+   "wiki": "Rang Ghar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Ranghar_-_Assam.jpg/500px-Ranghar_-_Assam.jpg",
+    "by": "anas shaikh",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ranghar_-_Assam.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Manas National Park",
+   "area": "Chirang",
+   "text": "A World Heritage park at the foot of Bhutan.",
+   "lat": 26.71667,
+   "lng": 90.93333,
+   "wiki": "Manas National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Manas_landscape_rhino.jpg/500px-Manas_landscape_rhino.jpg",
+    "by": "AmAnand",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manas_landscape_rhino.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Haflong",
+   "area": "Dima Hasao",
+   "text": "The hill station of the state.",
+   "lat": 25.169,
+   "lng": 93.016,
+   "wiki": "Haflong",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Synod_view_point%2C_Haflong.jpg/500px-Synod_view_point%2C_Haflong.jpg",
+    "by": "JyotiPN",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Synod_view_point,_Haflong.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Masor tenga",
+   "veg": false,
+   "text": "A light, sour fish curry.",
+   "wiki": "Assamese cuisine"
+  },
+  {
+   "name": "Khar",
+   "veg": true,
+   "text": "A dish made with the ash of banana peel, eaten first.",
+   "wiki": "Assamese cuisine"
+  },
+  {
+   "name": "Pitha",
+   "veg": true,
+   "text": "Rice cakes, sweet or plain, for Bihu.",
+   "wiki": "Pitha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pitha_for_Wedding-_Pakan%2C_Patishapta%2C_Bharandash.jpg/500px-Pitha_for_Wedding-_Pakan%2C_Patishapta%2C_Bharandash.jpg",
+    "by": "Mohammed Tawsif Salam",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pitha_for_Wedding-_Pakan,_Patishapta,_Bharandash.jpg"
+   }
+  },
+  {
+   "name": "Assam tea",
+   "veg": true,
+   "text": "Strong, malty black tea grown by the Brahmaputra.",
+   "wiki": "Assam tea",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Assam-Tee_SFTGFOP1.jpg/500px-Assam-Tee_SFTGFOP1.jpg",
+    "by": "soultea.de /André Helbig",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Assam-Tee_SFTGFOP1.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Rongali Bihu",
+   "when": "April",
+   "months": [
+    4
+   ],
+   "text": "The Assamese new year, with seven days of dance and food.",
+   "wiki": "Bohag Bihu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bihu_dance_%E0%A6%B9%E0%A7%81%E0%A6%81%E0%A6%9A%E0%A7%B0%E0%A6%BF.jpg/500px-Bihu_dance_%E0%A6%B9%E0%A7%81%E0%A6%81%E0%A6%9A%E0%A7%B0%E0%A6%BF.jpg",
+    "by": "নয়ন জ্যোতি নাথ",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bihu_dance_%E0%A6%B9%E0%A7%81%E0%A6%81%E0%A6%9A%E0%A7%B0%E0%A6%BF.jpg"
+   }
+  },
+  {
+   "title": "Ambubachi Mela",
+   "when": "June",
+   "months": [
+    6
+   ],
+   "text": "Tantric pilgrims gather at Kamakhya while the temple rests.",
+   "wiki": "Ambubachi Mela",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Kamakhya_Temple%2C_Guwahati.jpg/500px-Kamakhya_Temple%2C_Guwahati.jpg",
+    "by": "Kunal Dalui",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kamakhya_Temple,_Guwahati.jpg"
+   }
+  },
+  {
+   "title": "Raas on Majuli",
+   "when": "November",
+   "months": [
+    11
+   ],
+   "text": "Plays of Krishna's life in the island's monasteries.",
+   "wiki": "Majuli",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Doriya_River_of_Majuli.jpg/500px-Doriya_River_of_Majuli.jpg",
+    "by": "Dhrubazaan Photography",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Doriya_River_of_Majuli.jpg"
+   }
+  },
+  {
+   "title": "Magh Bihu",
+   "when": "January",
+   "months": [
+    1
+   ],
+   "text": "Harvest feasts and bonfires at dawn.",
+   "wiki": "Magh Bihu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Buffalo_fight.jpg/500px-Buffalo_fight.jpg",
+    "by": "Diganta Talukdar",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Buffalo_fight.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Ahoms",
+   "when": "1228",
+   "text": "Sukaphaa crossed the hills and began 600 years of Ahom rule.",
+   "wiki": "Ahom kingdom"
+  },
+  {
+   "title": "Battle of Saraighat",
+   "when": "1671",
+   "text": "Lachit Borphukan held back the Mughals on the river.",
+   "wiki": "Battle of Saraighat"
+  },
+  {
+   "title": "The British",
+   "when": "1826",
+   "text": "The Treaty of Yandabo ended Burmese rule.",
+   "wiki": "Treaty of Yandabo"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Bihu dance",
+   "text": "Quick steps and hand moves to dhol and pepa.",
+   "wiki": "Bihu dance",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Bihu-Dance-assam.jpg/500px-Bihu-Dance-assam.jpg",
+    "by": "Musta firoj ahmed",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bihu-Dance-assam.jpg"
+   }
+  },
+  {
+   "title": "Muga silk",
+   "text": "A golden silk made only in Assam.",
+   "wiki": "Assam silk"
+  },
+  {
+   "title": "Sattriya",
+   "text": "A classical dance born in the monasteries.",
+   "wiki": "Sattriya"
+  }
+ ]
+}

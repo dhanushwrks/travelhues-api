@@ -21,6 +21,7 @@ import {
   type OrderStatus,
   type Payment,
 } from './commerce.types.js';
+import { NotificationsService, type News } from '../notifications/notifications.service.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { CreatorsService } from './creators.service.js';
 import { requireMockPayments } from './payments.js';
@@ -28,6 +29,11 @@ import { requireMockPayments } from './payments.js';
 const HOLD_MS = 30 * 60 * 1000;
 const AUTO_COMPLETE_MS = 3 * 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
+
+/** In a sentence: "sent you a ...". */
+const called: Record<OrderKind, string> = { content: 'guide', dm: 'Priority DM', call: 'call', custom_plan: 'custom plan', plan_review: 'plan review' };
+/** A creator is reminded this long before the buyer is refunded. */
+const DUE_SOON_MS = 6 * HOUR_MS;
 
 /** Orders a creator still has to act on. */
 const needsCreator: OrderStatus[] = ['paid', 'in_progress'];
@@ -52,6 +58,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     private readonly creators: CreatorsService,
     private readonly store: StoreService,
     private readonly planner: PlannerStore,
+    private readonly notifications: NotificationsService,
   ) {}
 
   onModuleInit() {
@@ -199,6 +206,10 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       next.dueAt = new Date(now.getTime() + hours * HOUR_MS).toISOString();
     }
     await this.commerce.put('orders', next);
+    const buyer = this.notifications.nameOf(order.buyerId);
+    const title = { content: `${buyer} bought your guide`, dm: `${buyer} sent you a Priority DM`, call: `${buyer} booked a call`, custom_plan: `${buyer} wants a plan from you`, plan_review: `${buyer} wants their plan checked` }[order.kind];
+    const body = { content: '', dm: 'Reply before the deadline', call: 'Add a meeting link before it starts', custom_plan: 'Deliver it before the deadline', plan_review: 'Look at it before the deadline' }[order.kind];
+    await this.tell(next, order.creatorId, order.kind === 'content' ? { kind: 'sale', title, body, go: '/creator/earn' } : { title, body });
     return this.view(next, order.buyerId);
   }
 
@@ -247,6 +258,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     if (order.status !== 'paid') throw new BadRequestException('Only new paid requests can be accepted');
     const next = { ...order, status: 'in_progress' as const, updatedAt: new Date().toISOString() };
     await this.commerce.put('orders', next);
+    await this.tell(next, order.buyerId, { title: `${this.notifications.nameOf(user.id)} accepted your ${called[order.kind]}` });
     return this.view(next, user.id);
   }
 
@@ -285,10 +297,13 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       if (booking) await this.commerce.put('bookings', { ...booking, status: 'done' });
     }
     const note = text(record.message, 'Message', 4000);
-    if (note) await this.addMessage(order, user.id, note, []);
+    if (note) await this.addMessage(order, user.id, note, [], false);
     const now = new Date().toISOString();
     const next: Order = { ...order, details, status: 'delivered', deliveredAt: now, updatedAt: now };
     await this.commerce.put('orders', next);
+    const creator = this.notifications.nameOf(user.id);
+    if (order.kind !== 'call') await this.tell(next, order.buyerId, { title: order.kind === 'custom_plan' ? `Your plan from ${creator} is ready` : `${creator} answered your ${called[order.kind]}`, body: details.deliverable ? 'Open it and start your trip from it' : '' });
+    await this.notifications.settle(user.id, `order:${order.id}`);
     return this.view(next, user.id);
   }
 
@@ -316,6 +331,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const raw = text(obj(body).meetingUrl, 'Meeting link', 500);
     if (raw && !raw.startsWith('https://')) throw new BadRequestException('Meeting link must start with https://');
     await this.commerce.put('bookings', { ...booking, meetingUrl: raw });
+    if (raw && raw !== booking.meetingUrl) await this.tell(order, order.buyerId, { title: `The link for your call with ${this.notifications.nameOf(user.id)} is ready`, body: when(booking.startsAt) });
     return this.view(order, user.id);
   }
 
@@ -347,12 +363,23 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       const now = new Date().toISOString();
       await this.commerce.put('orders', { ...order, status: 'delivered', deliveredAt: now, updatedAt: now });
     }
+    // They have seen what they answer.
+    await this.notifications.settle(user.id, `order:${order.id}`);
     return saved;
   }
 
-  private async addMessage(order: Order, senderId: string, body: string, attachments: { name: string; url: string }[]) {
+  /** One line for the other side of an order. */
+  private tell(order: Order, to: string, news: Pick<News, 'title'> & Partial<News>) {
+    const from = to === order.buyerId ? order.creatorId : order.buyerId;
+    return this.notifications.tell(to, { kind: 'order', topic: `order:${order.id}`, go: `/orders/${order.id}`, actorId: from, ...news });
+  }
+
+  private async addMessage(order: Order, senderId: string, body: string, attachments: { name: string; url: string }[], tell = true) {
     const row = { id: randomUUID(), orderId: order.id, senderId, body, attachments, createdAt: new Date().toISOString() };
     await this.commerce.put('messages', row);
+    const name = this.notifications.nameOf(senderId);
+    const first = order.kind === 'dm' && senderId === order.creatorId && needsCreator.includes(order.status);
+    if (tell) await this.tell(order, senderId === order.buyerId ? order.creatorId : order.buyerId, { kind: 'order_message', title: first ? `${name} answered your Priority DM` : `${name} sent you a message`, joined: (count) => ({ title: `${name} sent you ${count} messages` }) });
     return row;
   }
 
@@ -455,6 +482,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
   async sweep(now = new Date()) {
     const time = now.getTime();
     for (const order of this.commerce.all('orders').slice()) {
+      await this.remind(order, time);
       if (order.status === 'pending_payment' && order.expiresAt && Date.parse(order.expiresAt) <= time) {
         await this.expire(order);
       } else if (
@@ -473,6 +501,24 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       } else if (order.status === 'delivered' && order.deliveredAt && Date.parse(order.deliveredAt) + AUTO_COMPLETE_MS <= time) {
         await this.commerce.put('orders', { ...order, status: 'completed', completedAt: now.toISOString(), updatedAt: now.toISOString() });
       }
+    }
+  }
+
+  /** A deadline or a call that is close. */
+  private async remind(order: Order, time: number) {
+    if (!needsCreator.includes(order.status)) return;
+    const left = (at: string | null) => (at ? Date.parse(at) - time : -1);
+    const soon = (at: string | null, ms: number) => left(at) > 0 && left(at) <= ms;
+    if (order.kind !== 'call') {
+      if (soon(order.dueAt, DUE_SOON_MS)) await this.tell(order, order.creatorId, { kind: 'order_reminder', title: `${this.notifications.nameOf(order.buyerId)} is waiting for your answer`, body: `Answer by ${when(order.dueAt!)}, or they are refunded`, once: `due:${order.id}` });
+      return;
+    }
+    const booking = this.booking(order.id);
+    if (booking?.status !== 'booked') return;
+    if (!booking.meetingUrl && soon(booking.startsAt, 24 * HOUR_MS)) await this.tell(order, order.creatorId, { kind: 'order_reminder', title: `Add a link for your call with ${this.notifications.nameOf(order.buyerId)}`, body: `It starts ${when(booking.startsAt)}`, once: `link:${booking.id}` });
+    if (!soon(booking.startsAt, HOUR_MS)) return;
+    for (const [to, from] of [[order.buyerId, order.creatorId], [order.creatorId, order.buyerId]]) {
+      await this.tell(order, to, { kind: 'order_reminder', title: `Your call with ${this.notifications.nameOf(from)} starts soon`, body: when(booking.startsAt), once: `call:${booking.id}` });
     }
   }
 
@@ -506,6 +552,10 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     if (booking && booking.status !== 'cancelled') await this.commerce.put('bookings', { ...booking, status: 'cancelled' });
     const next: Order = { ...order, status: 'refunded', refundReason: reason, updatedAt: now };
     await this.commerce.put('orders', next);
+    const creator = this.notifications.nameOf(order.creatorId);
+    await this.notifications.settle(order.creatorId, `order:${order.id}`);
+    await this.tell(next, order.buyerId, { title: reason === 'missed_deadline' ? `${creator} did not answer in time` : `${creator} cannot do your ${called[order.kind]}`, body: 'You get all of it back' });
+    if (reason === 'missed_deadline') await this.tell(next, order.creatorId, { title: `You missed the deadline for ${this.notifications.nameOf(order.buyerId)}`, body: 'They were refunded' });
     return next;
   }
 
@@ -631,4 +681,9 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       createdAt: order.createdAt,
     };
   }
+}
+
+/** Most people here are in India, so times are said that way. */
+function when(at: string) {
+  return `${new Date(at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })} India time`;
 }

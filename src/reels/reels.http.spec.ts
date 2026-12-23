@@ -7,7 +7,7 @@ import { AppModule } from '../app.module.js';
 import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { normalize } from './gemini.client.js';
-import { confidentMatch } from './places-search.js';
+import { confidentMatch, officialName } from './places-search.js';
 import { normalizeReelUrl, ReelsService } from './reels.service.js';
 import { SupadataClient } from './supadata.client.js';
 
@@ -49,6 +49,8 @@ const placesByQuery: Record<string, unknown[]> = {
   'Jungle Cafe, Ao Nang': [place('jc1', 'Ao Nang Jungle Bar', 8.03, 98.82), place('jc2', 'Jungle Kitchen', 8.04, 98.83)],
   'Phi Phi Viewpoint, Koh Phi Phi': [place('pp', 'Phi Phi Viewpoint', 7.74, 98.77)],
   'Nowhere Shack, Krabi': [],
+  'Seoul, KR': [place('seoul00000000', 'Seoul', 37.56, 126.97, 'KR', 'Seoul')],
+  'Gwangjang Market, Seoul, Korea': [place('gwangjang0000', 'Gwangjang Market', 37.57, 126.99, 'KR', 'Seoul')],
 };
 
 const geminiOutput = {
@@ -184,6 +186,9 @@ describe('saved from reels', () => {
     expect(confidentMatch('Tiger Cave Temple', match, 'TH')).toBe(true);
     expect(confidentMatch('Jungle Cafe', { name: 'Ao Nang Jungle Bar', country: 'TH' } as never, 'TH')).toBe(false);
     expect(confidentMatch('Tiger Cave Temple', match, 'VN')).toBe(false);
+    const pho = { name: 'Wat Phra Chetuphon Wimon Mangkhalaram Rajwaramahawihan', country: 'TH' } as never;
+    expect(confidentMatch(officialName('Wat Pho and the reclining Buddha'), pho, 'TH')).toBe(true);
+    expect(officialName('Wat Phoem')).toBe('Wat Phoem');
     const cleaned = normalize({ country: 'th', days: [{ day: 0, places: [{ name: 'X', category: 'nonsense' }, { name: '' }] }] });
     expect(cleaned).toMatchObject({ country: 'TH', days: [{ day: 1, places: [{ name: 'X', category: 'sightseeing' }] }] });
   });
@@ -199,6 +204,7 @@ describe('saved from reels', () => {
 
     const review = await call('tara', 'GET', `/me/reels/${added.body.id}`);
     expect(review.body).toMatchObject({ status: 'review', country: 'TH', destination: 'Krabi', authorHandle: 'aarav.wanders' });
+    expect((await call('tara', 'GET', '/me/notifications')).body.items).toMatchObject([{ kind: 'reel', title: 'Your reel about Krabi is ready', go: `/account/reels/${added.body.id}` }]);
     const [day1, day2] = review.body.days;
     expect(day1.places[0]).toMatchObject({ name: 'Railay Beach', needsChoice: false, match: { placeId: 'railay', photoPath: expect.stringContaining('/places/photo?name=') } });
     expect(day1.places[1]).toMatchObject({ name: 'Jungle Cafe', needsChoice: true, match: null });
@@ -209,6 +215,8 @@ describe('saved from reels', () => {
     const placesCalls = calls.places;
     const other = await call('vik', 'POST', '/me/reels', { url: 'https://instagram.com/reel/KRABI3D' });
     expect(other.body.status).toBe('review');
+    // It was ready at once: there is nothing to tell.
+    expect((await call('vik', 'GET', '/me/notifications')).body.items).toEqual([]);
     expect(calls).toMatchObject({ metadata: 1, gemini: 1, places: placesCalls });
 
     // Tara picks the right Jungle Cafe and skips the viewpoint.
@@ -249,6 +257,40 @@ describe('saved from reels', () => {
     expect((await call('tara', 'GET', '/me/saved/countries')).body).toEqual([]);
   });
 
+  it('keeps any place for later, once, and finds it on the map when needed', async () => {
+    const card = { name: 'Hotel Skypark', category: 'stay', placeId: 'ChIJ_skypark_1', lat: 37.56, lng: 126.98, address: 'Myeongdong, Seoul', mapsUrl: 'https://maps.google.com/?cid=1', place: 'Seoul', destination: 'South Korea' };
+    const before = (await call('vik', 'GET', '/me/saved/places')).body.length;
+    const saved = await call('vik', 'POST', '/me/saved/places', card);
+    expect(saved.status).toBe(200);
+    expect(saved.body).toMatchObject({ name: 'Hotel Skypark', category: 'stay', city: 'Seoul', country: 'KR', countryName: 'Korea', googlePlaceId: 'ChIJ_skypark_1', savedReelId: null, photoPath: '' });
+    expect((await call('vik', 'POST', '/me/saved/places', card)).body.id).toBe(saved.body.id);
+
+    const market = await call('vik', 'POST', '/me/saved/places', { name: 'Gwangjang Market', category: 'food', place: 'Seoul', destination: 'Korea' });
+    expect(market.body).toMatchObject({ googlePlaceId: 'gwangjang0000', lat: 37.57, city: 'Seoul' });
+    // Known by its name too, when the card has no Google id.
+    expect((await call('vik', 'POST', '/me/saved/places', { name: 'gwangjang market', category: 'food', place: 'Seoul', destination: 'Korea' })).body.id).toBe(market.body.id);
+
+    const own = await call('vik', 'POST', '/me/saved/places', { name: 'A bench we like', category: 'sightseeing', lat: 37.5, lng: 127, place: 'Seoul', destination: 'Korea', mapsUrl: 'https://evil.test/' });
+    expect(own.body).toMatchObject({ googlePlaceId: '', mapsUrl: '' });
+    expect((await call('vik', 'GET', '/me/saved/places')).body).toHaveLength(before + 3);
+    expect((await call('tara', 'GET', '/me/saved/places')).body).toHaveLength(0);
+    expect((await call('vik', 'DELETE', `/me/saved/places/${own.body.id}`)).status).toBe(204);
+  });
+
+  it('keeps a tour under its town, without a made-up spot on the map', async () => {
+    const tour = await call('vik', 'POST', '/me/saved/places', { name: 'Kimchi class with lunch', category: 'activity', place: 'Seoul', destination: 'Korea' });
+    expect(tour.body).toMatchObject({ name: 'Kimchi class with lunch', city: 'Seoul', country: 'KR', lat: null, lng: null, googlePlaceId: '' });
+  });
+
+  it('refuses a place it cannot put on the map, or without a name or kind', async () => {
+    const lost = await call('vik', 'POST', '/me/saved/places', { name: 'Zzyzx Nowhere', category: 'food', place: 'Qwxyz', destination: 'Korea' });
+    expect(lost.status).toBe(400);
+    expect(lost.body.message).toContain('not saved');
+    expect((await call('vik', 'POST', '/me/saved/places', { category: 'food' })).status).toBe(400);
+    expect((await call('vik', 'POST', '/me/saved/places', { name: 'X', category: 'casino', lat: 1, lng: 1 })).status).toBe(400);
+    expect((await call('', 'POST', '/me/saved/places', { name: 'X', category: 'food', lat: 1, lng: 1 })).status).toBeGreaterThan(400);
+  });
+
   it('fails a private reel with a clear message and does not retry', async () => {
     metadataStatus = 403;
     const added = await call('tara', 'POST', '/me/reels', { url: 'https://www.instagram.com/reel/PRIVATE1/' });
@@ -256,6 +298,27 @@ describe('saved from reels', () => {
     const failed = await call('tara', 'GET', `/me/reels/${added.body.id}`);
     expect(failed.body).toMatchObject({ status: 'failed', error: 'This reel is private or restricted' });
     metadataStatus = 200;
+  });
+
+  it('keeps every shared reel, even when its places cannot be looked for', async () => {
+    const add = (who: string, id: string) => call(who, 'POST', '/me/reels', { url: `https://www.instagram.com/reel/${id}/` });
+    const key = process.env.SUPADATA_API_KEY;
+    delete process.env.SUPADATA_API_KEY;
+    const kept = await add('vik', 'KEPT1');
+    process.env.SUPADATA_API_KEY = key;
+    expect(kept.status).toBe(201);
+    expect(kept.body).toMatchObject({ status: 'failed', canRetry: true, found: 0, error: expect.stringContaining('not switched on') });
+    // Sharing it again once it can be read finds the places.
+    expect((await add('vik', 'KEPT1')).body.status).toBe('processing');
+    await reels.drain();
+    expect((await call('vik', 'GET', `/me/reels/${kept.body.id}`)).body).toMatchObject({ status: 'review', found: 5, kept: 0 });
+
+    // Past the day's limit the link is still kept, and costs nothing.
+    for (let i = 0; i < 12; i++) expect((await add('vik', `MANY${i}`)).status).toBe(201);
+    const list = (await call('vik', 'GET', '/me/reels')).body as any[];
+    expect(list.filter((row) => row.error?.includes('Try this one again tomorrow')).length).toBeGreaterThanOrEqual(2);
+    expect((await call('vik', 'POST', '/me/reels', { url: list.find((row) => row.error?.includes('tomorrow')).url })).body.status).toBe('failed');
+    await reels.drain();
   });
 
   it('rejects links that are not reels', async () => {

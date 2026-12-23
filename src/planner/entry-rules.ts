@@ -7,6 +7,11 @@
  * text, the date and the wiki page `concepts/entry-rules.md`.
  */
 
+import { otherCountries, ourName, schengen } from './country-names.js';
+import { localApps, type LocalApp } from './local-apps.js';
+import { areaNamed, areas } from './planner.areas.js';
+import { visaFree, visaFreeCheckedOn, type VisaFree } from './visa-free.js';
+
 export type EntryLink = { label: string; url: string };
 
 export type EntryRule = {
@@ -23,7 +28,22 @@ export type EntryRule = {
   dueDaysBefore?: number;
   /** Optional, not an entry requirement. */
   optional?: boolean;
+  /** What to keep with this line, e.g. "Visa or e-visa". Empty: nothing to attach. */
+  attach?: string;
+  /** No visa for a short stay: a document is only asked for on a longer trip. */
+  visaFree?: boolean;
+  /** One of these is good for every visit, so coming back needs no second one. */
+  everyVisit?: boolean;
+  /** Ways to settle it, for lines where people do different things. */
+  choices?: Choice[];
+  /** Only for trips that go to one of these places. */
+  places?: string[];
+  /** What to install. The steps say the same for apps from before this. */
+  apps?: LocalApp[];
 };
+
+/** `keeps`: attaching a document means this one. */
+export type Choice = { key: string; label: string; sub: string; keeps?: boolean };
 
 export type EntryGuide = {
   country: string;
@@ -33,6 +53,10 @@ export type EntryGuide = {
   headline: string;
   summary: string;
   maxVisaFreeDays: number | null;
+  /** The longest stay the visa line covers, and what to do for a longer trip. */
+  stay?: { days: number; over: string };
+  /** The six months of the passport line count from the last day of the trip. */
+  passportAfterStay?: boolean;
   checkedOn: string;
   sources: EntryLink[];
   /** True when we hold rules written for this passport; false means general advice and official links. */
@@ -42,16 +66,21 @@ export type EntryGuide = {
 
 /** Destination names used by the planner, mapped to ISO country codes. */
 export const destinationCountry: Record<string, string> = {
+  ...otherCountries,
   Thailand: 'TH',
   Vietnam: 'VN',
   Japan: 'JP',
   Bali: 'ID',
+  Indonesia: 'ID',
+  Malaysia: 'MY',
   Korea: 'KR',
+  'South Korea': 'KR',
   Andaman: 'IN',
   Kerala: 'IN',
+  ...Object.fromEntries(visaFree.map((row) => [row.name, row.country])),
 };
 
-const countryNames: Record<string, string> = { TH: 'Thailand', VN: 'Vietnam', JP: 'Japan', ID: 'Indonesia', KR: 'South Korea', IN: 'India' };
+const countryNames: Record<string, string> = { ...Object.fromEntries(Object.entries(otherCountries).reverse().map(([name, code]) => [code, name])), TH: 'Thailand', VN: 'Vietnam', JP: 'Japan', ID: 'Indonesia', MY: 'Malaysia', KR: 'South Korea', IN: 'India', ...Object.fromEntries(visaFree.map((row) => [row.country, row.name])) };
 
 const TH_SOURCES: EntryLink[] = [
   { label: 'Royal Thai Embassy, New Delhi: visa exemption', url: 'https://newdelhi.thaiembassy.org/en/visa-exemption-en/' },
@@ -66,11 +95,16 @@ const insurance: EntryRule = {
   steps: [
     'Pick a plan that covers medical care and evacuation for every traveller.',
     'Add adventure cover if you plan to dive, ride a scooter or trek.',
-    'Save the policy PDF to this trip so it is with you offline.',
+    'Keep the policy PDF here, with the emergency number on it.',
   ],
   links: [],
   urgent: false,
   optional: true,
+  attach: 'Policy',
+  choices: [
+    { key: 'have', label: 'I have it', sub: 'Add the policy PDF or its link', keeps: true },
+    { key: 'skip', label: 'Go without', sub: 'You pay any hospital bill yourself' },
+  ],
 };
 
 // The key is older than the split from the eSIM below; plans have it saved as done.
@@ -83,6 +117,12 @@ function money(currency: string, cash: string): EntryRule {
     links: [],
     urgent: false,
     optional: true,
+    attach: 'Forex order',
+    choices: [
+      { key: 'ordered', label: 'Ordered forex', sub: 'Cash or a card is on its way', keeps: true },
+      { key: 'card', label: 'I have a card', sub: 'A forex or travel card that works abroad' },
+      { key: 'there', label: 'Get cash there', sub: 'From an ATM or a money changer' },
+    ],
   };
 }
 
@@ -98,7 +138,50 @@ const esim: EntryRule = {
   links: [],
   urgent: false,
   optional: true,
+  attach: 'eSIM QR code',
+  choices: [
+    { key: 'esim', label: 'I have an eSIM', sub: 'Keep its QR code here', keeps: true },
+    { key: 'roaming', label: 'Recharged roaming', sub: 'An international pack on my own number' },
+    { key: 'airport', label: 'Buy at the airport', sub: 'A tourist SIM after landing' },
+  ],
 };
+
+const seva: EntryLink = { label: 'Passport Seva', url: 'https://www.passportindia.gov.in' };
+
+function passportRule(countryName: string, link: EntryLink[] = [seva]): EntryRule {
+  return {
+    key: 'passport',
+    title: 'Passport valid for 6 months',
+    sub: `Counted from the day you land in ${countryName}`,
+    steps: ["Add every traveller, children included, and we check each passport against your dates.", 'If one expires within 6 months of landing, renew it before you book flights.'],
+    links: link,
+    urgent: true,
+    dueDaysBefore: 30,
+  };
+}
+
+/** Worked out from the trip itself; see `beforeYouGo` in planner.service.ts. */
+const flights: EntryRule = {
+  key: 'flights',
+  title: 'Flight tickets',
+  sub: 'Immigration can ask for your ticket home',
+  steps: ['Book there and back: officers can ask how you are leaving.', 'Add the tickets to this trip, and keep a copy on your phone.'],
+  links: [],
+  urgent: false,
+  attach: 'Ticket',
+};
+const firstStay: EntryRule = {
+  key: 'stay',
+  title: 'A place to stay',
+  sub: 'You need the first address for the arrival card',
+  steps: ['Book at least your first nights: the arrival card and the officer ask for the address.', 'Add the booking to this trip so everyone has it.'],
+  links: [],
+  urgent: false,
+  attach: 'Booking',
+};
+const booked = [flights, firstStay];
+/** For a country without an arrival card to write the address on. */
+const firstStayNoCard: EntryRule = { ...firstStay, sub: 'Officers can ask where you are staying', steps: ['Book at least your first nights and keep the address with you.', 'Add the booking to this trip so everyone has it.'] };
 
 const thailandForIndia: EntryGuide = {
   country: 'TH',
@@ -108,6 +191,7 @@ const thailandForIndia: EntryGuide = {
   summary:
     'Indian passport holders can visit Thailand for tourism without a visa for up to 30 days (from 15 September 2026; it was 60 days before). Every traveller also files a free Thailand Digital Arrival Card in the 3 days before landing.',
   maxVisaFreeDays: 30,
+  stay: { days: 30, over: 'apply for an e-Visa' },
   checkedOn: '2026-12-21',
   sources: TH_SOURCES,
   specific: true,
@@ -115,6 +199,7 @@ const thailandForIndia: EntryGuide = {
     {
       key: 'visa',
       title: 'Visa-free for up to 30 days',
+      visaFree: true,
       sub: 'Tourism stays of 30 days or less need no visa',
       steps: [
         'Make sure your whole stay in Thailand is 30 days or less.',
@@ -123,19 +208,9 @@ const thailandForIndia: EntryGuide = {
       ],
       links: [TH_SOURCES[0], TH_SOURCES[2]],
       urgent: true,
+      attach: 'Visa or e-visa',
     },
-    {
-      key: 'passport',
-      title: 'Passport valid for 6 months',
-      sub: 'Counted from the day you land in Thailand',
-      steps: [
-        'Check the expiry date on every traveller\'s passport, children included.',
-        'If any expires within 6 months of landing, renew it before you book flights.',
-      ],
-      links: [{ label: 'Passport Seva', url: 'https://www.passportindia.gov.in' }],
-      urgent: true,
-      dueDaysBefore: 30,
-    },
+    passportRule('Thailand'),
     {
       key: 'tdac',
       title: 'Thailand Digital Arrival Card',
@@ -151,6 +226,7 @@ const thailandForIndia: EntryGuide = {
       urgent: true,
       opensDaysBefore: 3,
       dueDaysBefore: 0,
+      attach: 'Arrival card',
     },
     {
       key: 'funds',
@@ -162,27 +238,508 @@ const thailandForIndia: EntryGuide = {
       ],
       links: [TH_SOURCES[0]],
       urgent: false,
+      attach: 'Bank statement',
     },
-    {
-      key: 'tickets',
-      title: 'Return ticket and first stay',
-      sub: 'Keep both ready to show at immigration',
-      steps: [
-        'Attach your flight tickets and your first hotel booking to this trip.',
-        'Download them for offline use before you fly.',
-      ],
-      links: [],
-      urgent: false,
-    },
+    ...booked,
     insurance,
     money('baht', 'street food, markets, tuk-tuks and boats are cash-first.'),
     esim,
   ],
 };
 
+const ID_SOURCES: EntryLink[] = [
+  { label: 'Indonesia e-Visa (official)', url: 'https://evisa.imigrasi.go.id' },
+  { label: 'All Indonesia arrival card (official, free)', url: 'https://allindonesia.imigrasi.go.id' },
+  { label: 'Love Bali: tourist levy (official)', url: 'https://lovebali.baliprov.go.id' },
+];
+const baliPlaces = ['Bali', ...areas.Bali.map((row) => row.name)];
+
+const indonesiaForIndia: EntryGuide = {
+  country: 'ID',
+  countryName: 'Indonesia',
+  passport: 'IN',
+  headline: 'Visa online or on arrival, 30 days',
+  summary:
+    'Indian passport holders need a visa for Indonesia. The e-VOA costs IDR 500,000 a person, covers 30 days and is done online from 14 days before you travel; the same visa is sold at the main airports. Every traveller also files the free All Indonesia arrival card, and Bali charges visitors a levy of IDR 150,000.',
+  maxVisaFreeDays: null,
+  stay: { days: 30, over: 'extend the visa at an immigration office there, or pick a longer one' },
+  checkedOn: '2026-12-22',
+  sources: ID_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Visa on arrival, bought online',
+      sub: 'IDR 500,000 a person, 30 days, children too',
+      steps: [
+        'Apply on evisa.imigrasi.go.id from 14 days to 48 hours before you travel.',
+        'You need the passport photo page, a passport photo, an email address and a card that works abroad.',
+        'Each traveller needs their own, babies included. The details must match the passport exactly: a wrong one is not refunded.',
+        'Save it here and keep a copy on your phone. It is for one entry.',
+        'Not done in time? You can buy the visa on arrival at the main airports. Expect a queue.',
+        'Many lookalike sites charge extra. The official address ends in imigrasi.go.id.',
+      ],
+      links: [ID_SOURCES[0]],
+      urgent: true,
+      opensDaysBefore: 14,
+      dueDaysBefore: 2,
+      attach: 'Visa or e-visa',
+    },
+    passportRule('Indonesia'),
+    {
+      key: 'arrival-card',
+      title: 'All Indonesia arrival card',
+      sub: 'Free, filed in the 3 days before you land',
+      steps: [
+        'Open allindonesia.imigrasi.go.id or the All Indonesia app up to 3 days before you arrive. It is free: ignore sites that charge.',
+        'It covers immigration, customs and health in one form. Families can file as a group.',
+        'Have your passports, the flight and your first address ready.',
+        'Save the QR code and show it when you land.',
+      ],
+      links: [ID_SOURCES[1]],
+      urgent: true,
+      opensDaysBefore: 3,
+      dueDaysBefore: 0,
+      attach: 'Arrival card QR code',
+    },
+    {
+      key: 'bali-levy',
+      title: 'Bali tourist levy',
+      sub: 'IDR 150,000 a person, once a trip',
+      steps: ['Pay on lovebali.baliprov.go.id before you fly, by card. You can also pay at the airport in Bali, without cash.', 'Save the voucher with the QR code: it can be checked at sights.'],
+      links: [ID_SOURCES[2]],
+      urgent: false,
+      dueDaysBefore: 1,
+      attach: 'Levy voucher',
+      places: baliPlaces,
+    },
+    ...booked,
+    insurance,
+    money('rupiah', 'warungs, markets, parking and temple gates are cash-first.'),
+    esim,
+  ],
+};
+
+const MY_SOURCES: EntryLink[] = [
+  { label: 'High Commission of Malaysia, New Delhi', url: 'https://www.kln.gov.my/web/ind_new-delhi/requirement_foreigner' },
+  { label: 'Malaysia eVISA (official)', url: 'https://malaysiavisa.imi.gov.my' },
+  { label: 'Malaysia arrival card, MDAC (official)', url: 'https://imigresen-online.imi.gov.my/mdac/main' },
+  { label: 'Immigration Department of Malaysia', url: 'https://www.imi.gov.my' },
+];
+/** Indian passports need a visa for Malaysia from this day. */
+const malaysiaVisaFrom = '2027-01-01';
+
+function malaysiaForIndia(landing: string): EntryGuide {
+  const free = !!landing && landing < malaysiaVisaFrom;
+  const visa: EntryRule = free
+    ? {
+        key: 'visa',
+        title: 'Visa-free for up to 30 days',
+        visaFree: true,
+        sub: 'Only for landing by 31 December 2026',
+        steps: ['You need no visa when you land by 31 December 2026 and stay 30 days or less.', 'Any delay into January means you need an eVISA first.', 'Staying past 31 December? We found no official word on that, so ask the High Commission before you fly.'],
+        links: [MY_SOURCES[0]],
+        urgent: true,
+        attach: 'Visa or e-visa',
+      }
+    : {
+        key: 'visa',
+        title: 'Malaysia eVISA',
+        sub: 'Needed from 1 January 2027, up to 30 days',
+        steps: [
+          'Apply on malaysiavisa.imi.gov.my from outside Malaysia. Allow two weeks: the High Commission asks for at least 7 working days before you leave.',
+          'You need the passport, a photo, your return ticket and your hotel booking.',
+          'There is a processing fee of RM 105 on top of the visa fee. Neither is refunded.',
+          'Save it here and print it on A4 paper: you show the paper copy when you enter.',
+        ],
+        links: [MY_SOURCES[1], MY_SOURCES[0]],
+        urgent: true,
+        opensDaysBefore: 60,
+        dueDaysBefore: 14,
+        attach: 'Visa or e-visa',
+      };
+  return {
+    country: 'MY',
+    countryName: 'Malaysia',
+    passport: 'IN',
+    headline: free ? 'No visa for up to 30 days' : 'eVISA needed from 1 January 2027',
+    summary: free
+      ? 'Indian passport holders who land by 31 December 2026 can visit Malaysia without a visa for up to 30 days. From 1 January 2027 everyone needs an eVISA. Every traveller also files the Malaysia Digital Arrival Card in the 3 days before landing.'
+      : 'From 1 January 2027 Indian passport holders need an eVISA before travelling to Malaysia; visa-free visits end on 31 December 2026. Every traveller also files the Malaysia Digital Arrival Card in the 3 days before landing.',
+    maxVisaFreeDays: free ? 30 : null,
+    stay: { days: 30, over: 'ask the High Commission which visa you need' },
+    checkedOn: '2026-12-22',
+    sources: MY_SOURCES,
+    specific: true,
+    rules: [
+      visa,
+      passportRule('Malaysia'),
+      {
+        key: 'arrival-card',
+        title: 'Malaysia Digital Arrival Card',
+        sub: 'One per traveller, filed in the 3 days before you land',
+        steps: [
+          'Fill it in up to 3 days before you arrive, for every traveller, children included.',
+          ...(free ? [] : ['From 1 January 2027 it moves to the MyNIISe app and the NIISe portal, with a short health declaration. Start from the Immigration Department site to find the right form.']),
+          'Have your passport, the flight and your first address ready.',
+          'Save the confirmation. Leaving and coming back? File a new one for each entry.',
+        ],
+        links: free ? [MY_SOURCES[2]] : [MY_SOURCES[3], MY_SOURCES[2]],
+        urgent: true,
+        opensDaysBefore: 3,
+        dueDaysBefore: 0,
+        attach: 'Arrival card',
+      },
+      {
+        key: 'funds',
+        title: 'Proof of funds',
+        sub: 'You may be asked to show you can pay for your stay',
+        steps: ['No official amount is published.', 'Carry a card, some cash or a recent bank statement on your phone.'],
+        links: [MY_SOURCES[0]],
+        urgent: false,
+        attach: 'Bank statement',
+      },
+      ...booked,
+      insurance,
+      money('ringgit', 'hawker stalls, night markets and small towns prefer cash.'),
+      esim,
+    ],
+  };
+}
+
+const JP_SOURCES: EntryLink[] = [
+  { label: 'Embassy of Japan in India: visa', url: 'https://www.in.emb-japan.go.jp/itpr_en/Visa.html' },
+  { label: 'Japan eVISA: who can apply', url: 'https://www.mofa.go.jp/j_info/visit/visa/visaonline.html' },
+  { label: 'Visit Japan Web (official)', url: 'https://services.digital.go.jp/en/visit-japan-web/' },
+];
+
+const japanForIndia: EntryGuide = {
+  country: 'JP',
+  countryName: 'Japan',
+  passport: 'IN',
+  headline: 'Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Japan. You apply through VFS, up to 3 months before you travel. For tourism it comes as an eVISA: one entry, up to 90 days. The visa fee is ₹500, and VFS adds its service charge.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'ask the Embassy of Japan which visa you need' },
+  checkedOn: '2026-12-23',
+  sources: JP_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Japan tourist visa',
+      sub: '₹500 and the VFS charge, apply up to 3 months before',
+      steps: [
+        'Apply through VFS in India, from 3 months before you travel. You need no appointment.',
+        'Apply early: the embassy says processing times vary a lot and it cannot rush one.',
+        'The visa fee for Indians is ₹500 since 1 July 2026. VFS charges its service fee on top.',
+        'A tourist visa comes as an eVISA, for one entry and up to 90 days. There is no sticker in your passport.',
+        'At the airport you open the "visa issuance notice" live on your phone. A PDF, a screenshot or a print is not accepted, so have internet when you check in.',
+      ],
+      links: [JP_SOURCES[0], JP_SOURCES[1]],
+      urgent: true,
+      opensDaysBefore: 90,
+      dueDaysBefore: 30,
+      attach: 'Visa papers',
+    },
+    { ...passportRule('Japan'), sub: 'Japan asks for a valid one; 6 months is the safe choice' },
+    {
+      key: 'arrival-card',
+      title: 'Visit Japan Web',
+      sub: 'Immigration and customs, filled in before you land',
+      steps: [
+        'Fill in immigration and customs online, and show the code when you land. You need your passport, your ticket and an email address.',
+        'It is not required: without it you fill in the forms on arrival.',
+      ],
+      links: [JP_SOURCES[2]],
+      urgent: false,
+      optional: true,
+      dueDaysBefore: 1,
+      attach: 'Entry code',
+    },
+    ...booked,
+    insurance,
+    money('yen', 'small restaurants, temples and buses are often cash-only.'),
+    esim,
+  ],
+};
+
+const KR_SOURCES: EntryLink[] = [
+  { label: 'Embassy of Korea in India: visa', url: 'https://overseas.mofa.go.kr/in-en/wpge/m_2660/contents.do' },
+  { label: 'Embassy of Korea in India: visa fees', url: 'https://overseas.mofa.go.kr/in-en/brd/m_20446/view.do?seq=748829' },
+  { label: 'Korea e-Arrival card (official, free)', url: 'https://www.e-arrivalcard.go.kr' },
+];
+/** The online card is closed for maintenance up to and including this day, says its own site. */
+const koreaCardClosedUntil = '2027-01-06';
+
+function koreaForIndia(landing: string): EntryGuide {
+  const paper = !!landing && landing <= koreaCardClosedUntil;
+  return {
+    country: 'KR',
+    countryName: 'South Korea',
+    passport: 'IN',
+    headline: 'Visa needed before you fly',
+    summary:
+      'Indian passport holders need a visa for South Korea. A single entry of up to 90 days costs ₹3,600 at the embassy, plus the visa centre\'s charge. Where you apply depends on the state you live in. Every visitor with a visa also fills in the free arrival card.',
+    maxVisaFreeDays: null,
+    stay: { days: 90, over: 'ask the Embassy of Korea which visa you need' },
+    checkedOn: '2026-12-23',
+    sources: KR_SOURCES,
+    specific: true,
+    rules: [
+      {
+        key: 'visa',
+        title: 'Korea tourist visa',
+        sub: '₹3,600 for one entry, up to 90 days',
+        steps: [
+          'North and east India apply at the Korean Visa Application Centre (VFS) in New Delhi or Kolkata.',
+          'Maharashtra, Gujarat, Goa, Madhya Pradesh and Telangana belong to the consulate in Mumbai. Karnataka, Kerala, Tamil Nadu and Andhra Pradesh belong to Chennai.',
+          'The embassy asks for proof of your job or business, tax returns for 2 years and bank statements for 6 months. It can ask for more.',
+          'The fee is ₹3,600 for one entry of up to 90 days, or ₹8,100 for many entries, since 1 August 2026. The visa centre adds its own charge.',
+          'No processing time is published, so apply at least a month before you fly.',
+          'K-ETA is only for passports that need no visa. It does not replace this.',
+        ],
+        links: [KR_SOURCES[0], KR_SOURCES[1]],
+        urgent: true,
+        dueDaysBefore: 30,
+        attach: 'Visa',
+      },
+      { ...passportRule('South Korea'), sub: '6 months from landing is the safe choice' },
+      paper
+        ? {
+            key: 'arrival-card',
+            title: 'Arrival card, on paper',
+            sub: 'The online form is closed until 6 January 2027',
+            steps: ['Fill in the paper card on the plane or when you land. It is free.', 'Have your passport, your flight and your first address ready.', 'The date can change, so look at the official site before you fly.'],
+            links: [KR_SOURCES[2]],
+            urgent: false,
+            dueDaysBefore: 0,
+          }
+        : {
+            key: 'arrival-card',
+            title: 'Korea e-Arrival card',
+            sub: 'Free, filed in the 3 days before you land',
+            steps: [
+              'Fill it in on e-arrivalcard.go.kr up to 3 days before you land, by the date in Korea. It is free: ignore sites that charge.',
+              'You need it with a visa too.',
+              'Have your passport, your flight and your first address ready.',
+              'The site is closed for maintenance until about 6 January 2027. If it is still closed, fill in the paper card on the plane.',
+            ],
+            links: [KR_SOURCES[2]],
+            urgent: true,
+            opensDaysBefore: 3,
+            dueDaysBefore: 0,
+            attach: 'Arrival card',
+          },
+      ...booked,
+      insurance,
+      money('won', 'markets, street food and topping up a transport card need cash.'),
+      esim,
+    ],
+  };
+}
+
+const VN_SOURCES: EntryLink[] = [
+  { label: 'Vietnam e-visa (official)', url: 'https://evisa.gov.vn' },
+  { label: 'Vietnam Tourism: visa requirements', url: 'https://vietnam.travel/plan-your-trip/visa-requirements' },
+  { label: 'Vietnam pre-arrival form (official)', url: 'https://prearrival.immigration.gov.vn' },
+];
+
+const vietnamForIndia: EntryGuide = {
+  country: 'VN',
+  countryName: 'Vietnam',
+  passport: 'IN',
+  headline: 'e-Visa online, up to 90 days',
+  summary:
+    'Indian passport holders need a visa for Vietnam. The e-visa is done online: US$25 for one entry or US$50 for many, for up to 90 days. Immigration also asks visitors to send their details online before they land.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'ask the Embassy of Vietnam which visa you need' },
+  checkedOn: '2026-12-23',
+  sources: VN_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Vietnam e-visa',
+      sub: 'US$25 for one entry, up to 90 days',
+      steps: [
+        'Apply on evisa.gov.vn. Many lookalike sites charge extra: the official address ends in .gov.vn.',
+        'It is US$25 for one entry and US$50 for many. It is not refunded if the visa is refused.',
+        'Allow two weeks. The portal says 3 working days, the tourist board 3 to 5, and mistakes mean starting again.',
+        'Leaving Vietnam and coming back, for Cambodia or Laos? Pick many entries.',
+        'You choose the airport or border you come in by. Check that yours is on the list.',
+        'Only going to Phu Quoc, on a flight straight from abroad? The tourist board says stays of up to 30 days there need no visa.',
+      ],
+      links: [VN_SOURCES[0], VN_SOURCES[1]],
+      urgent: true,
+      dueDaysBefore: 14,
+      attach: 'Visa or e-visa',
+    },
+    { ...passportRule('Vietnam'), sub: 'From the day you land, with 2 blank pages' },
+    {
+      key: 'arrival-card',
+      title: 'Pre-arrival form',
+      sub: 'Your details for immigration, sent before you land',
+      steps: [
+        'Fill it in on prearrival.immigration.gov.vn in the last 3 days before you land. It is a government form: do not pay another site for it.',
+        'We found no official list of the airports that need it, so fill it in wherever you land.',
+        'It does not replace the e-visa.',
+      ],
+      links: [VN_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 3,
+      dueDaysBefore: 0,
+      attach: 'Confirmation',
+    },
+    ...booked,
+    insurance,
+    money('dong', 'street food, markets and small towns are cash-first.'),
+    esim,
+  ],
+};
+
+/** The guide for a country where Indians need no visa to arrange: its card, plus the lines every trip has. */
+function visaFreeGuide(row: VisaFree): EntryGuide {
+  const [currency, why] = row.cash;
+  const permit = row.country === 'BT';
+  const visa: EntryRule = {
+    key: 'visa',
+    title: permit ? 'Entry permit' : row.before ? row.before.title : row.label === 'No visa' ? 'No visa needed' : row.label,
+    sub: row.before?.sub ?? row.stay,
+    steps: row.steps,
+    links: row.before ? [row.before.link, ...row.sources] : row.sources,
+    urgent: permit || !!row.before,
+    visaFree: !permit && !row.before,
+    ...(row.before ? { everyVisit: true } : {}),
+    attach: permit ? 'Entry permit' : (row.before?.attach ?? 'Visa or e-visa'),
+    ...(permit || row.before ? { dueDaysBefore: 7 } : {}),
+  };
+  const id: EntryRule = {
+    key: 'id',
+    title: 'Passport or voter ID',
+    sub: 'The original, for every adult',
+    steps: ['Carry the original, not a copy or a photo on your phone.', 'The name on it must match your ticket.'],
+    links: [],
+    urgent: true,
+    dueDaysBefore: 7,
+  };
+  return {
+    country: row.country,
+    countryName: row.name,
+    passport: 'IN',
+    headline: row.days ? `${row.before ? 'Register online, no visa' : row.label}, ${row.stay.charAt(0).toLowerCase()}${row.stay.slice(1)}` : row.label,
+    summary: `For Indian passport holders. ${row.steps[0]}`,
+    maxVisaFreeDays: row.days,
+    ...(row.days ? { stay: { days: row.days, over: row.over } } : {}),
+    ...(row.passportAfterStay ? { passportAfterStay: true } : {}),
+    checkedOn: visaFreeCheckedOn,
+    sources: row.sources,
+    specific: true,
+    rules: [
+      visa,
+      row.passport === null ? id : { ...passportRule(row.name), sub: row.passport },
+      ...(row.arrival
+        ? [{ key: 'arrival-card', title: row.arrival.title, sub: row.arrival.sub, steps: row.arrival.steps, links: [row.arrival.link], urgent: true, dueDaysBefore: 0, attach: 'Confirmation', ...(row.arrival.opensDaysBefore ? { opensDaysBefore: row.arrival.opensDaysBefore } : {}) }]
+        : []),
+      flights,
+      row.arrival ? firstStay : firstStayNoCard,
+      insurance,
+      money(currency, why),
+      esim,
+    ],
+  };
+}
+
+const visaFreeGuides = new Map(visaFree.filter((row) => row.country !== 'TH').map((row) => [row.country, visaFreeGuide(row)]));
+
+/** Our Indian-passport guide for a country, or null. The day of landing matters where rules are about to change. */
+const writtenForIndia: Record<string, (landing: string) => EntryGuide> = {
+  TH: () => thailandForIndia,
+  ID: () => indonesiaForIndia,
+  MY: malaysiaForIndia,
+  JP: () => japanForIndia,
+  KR: koreaForIndia,
+  VN: () => vietnamForIndia,
+};
+const forIndia = (country: string, landing: string) => writtenForIndia[country]?.(landing) ?? visaFreeGuides.get(country) ?? null;
+
+/** Where any passport can look itself up. */
+const visaSites: Record<string, EntryLink> = { TH: { label: 'Thai e-Visa (official)', url: 'https://www.thaievisa.go.th' }, ID: ID_SOURCES[0], MY: MY_SOURCES[1] };
+
+/** The apps line, for a country we know apps for. */
+function appsRule(destination: string, country: string): EntryRule[] {
+  const apps = localApps(destination, country);
+  if (!apps.length) return [];
+  return [
+    {
+      key: 'apps',
+      title: 'Apps to download',
+      sub: apps.map((row) => row.name).join(', '),
+      steps: apps.map((row) => `${row.name}: ${row.why.charAt(0).toLowerCase()}${row.why.slice(1)}.`),
+      links: [],
+      urgent: false,
+      optional: true,
+      apps,
+    },
+  ];
+}
+
 /** Rules for a passport and destination; general advice and official links when we hold none for that passport. */
-export function entryGuide(destination: string, passport: string): EntryGuide | null {
-  const country = destinationCountry[destination] ?? (destination.length === 2 ? destination.toUpperCase() : '');
+export function entryGuide(destination: string, passport: string, landing = ''): EntryGuide | null {
+  const guide = rulesFor(destination, passport, landing);
+  return guide && { ...guide, rules: [...guide.rules, ...appsRule(destination, guide.country)] };
+}
+
+/** The code of a country by any name people give it, or ''. */
+export const codeOf = (name: string) => destinationCountry[name] ?? destinationCountry[ourName(name)] ?? '';
+
+/** The code its visa goes by: one for all of the Schengen area. */
+export const visaArea = (code: string) => (schengen.has(code) ? 'EU' : code);
+
+const SCHENGEN: EntryLink = { label: 'European Commission: applying for a Schengen visa', url: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en' };
+
+/** One visa for all 29 countries. Written for Indian passports; the page was read on 23 December 2026. */
+const schengenForIndia: EntryGuide = {
+  country: 'EU',
+  countryName: 'Schengen area',
+  passport: 'IN',
+  headline: 'Schengen visa needed before you fly',
+  summary: 'Indian passport holders need a Schengen visa. One visa covers all 29 countries of the area, for up to 90 days in any 180.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'ask the embassy about a national visa' },
+  passportAfterStay: true,
+  checkedOn: '2026-12-23',
+  sources: [SCHENGEN],
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Schengen visa',
+      sub: 'One visa for every Schengen country on your trip',
+      steps: [
+        'Apply to the country where you spend the most nights. Equal nights? Then the first one you visit.',
+        'Apply from 6 months to 15 days before you travel. You may need an appointment first, so start early.',
+        'It costs €90 for an adult and €45 for a child aged 6 to 12. A visa centre can add its own charge.',
+        'You need medical insurance that covers emergency care, hospital and the journey home.',
+        'A single-entry visa lets you in once. Leaving the area and coming back needs a multiple-entry visa.',
+      ],
+      links: [SCHENGEN],
+      urgent: true,
+      dueDaysBefore: 30,
+      attach: 'Visa',
+    },
+    { ...passportRule('Schengen area'), sub: 'Europe asks for 3 months after you leave; 6 months is the safe choice' },
+    flights,
+    firstStayNoCard,
+    { ...insurance, sub: 'You need it for the visa', optional: false },
+    money('euros', 'most places take cards, but not every country uses the euro.'),
+    esim,
+  ],
+};
+
+function rulesFor(destination: string, passport: string, landing: string): EntryGuide | null {
+  const country = codeOf(destination) || (destination.length === 2 ? destination.toUpperCase() : '');
   const pass = (passport || 'IN').toUpperCase();
   if (!country) return null;
   const countryName = countryNames[country] ?? destination;
@@ -200,31 +757,40 @@ export function entryGuide(destination: string, passport: string): EntryGuide | 
       specific: true,
       rules: [
         { key: 'id', title: 'Photo ID', sub: 'For flights, trains and hotel check-in', steps: ['Carry a government photo ID for every adult.'], links: [], urgent: false },
+        { ...flights, title: 'Tickets', sub: 'Flights or trains, there and back', steps: ['Add them to this trip so everyone has them.'], optional: true },
+        { ...firstStay, sub: 'Somewhere for every night', steps: ['Add the booking to this trip so everyone has it.'], optional: true },
         insurance,
       ],
     };
   }
-  if (country === 'TH' && pass === 'IN') return thailandForIndia;
-  if (country === 'TH') {
+  if (pass === 'IN' && schengen.has(country)) return schengenForIndia;
+  const own = forIndia(country, landing);
+  if (own && pass === 'IN') return own;
+  // Who else needs a visa is only written down where we know the site to look it up on.
+  if (own && visaSites[country]) {
+    // The visa and the money officers ask for depend on the passport; the rest is for everyone.
+    const site = visaSites[country];
     return {
-      ...thailandForIndia,
+      ...own,
       passport: pass,
       headline: 'Check your passport\'s rules',
-      summary:
-        'Thailand\'s visa rules depend on your passport. Every non-Thai traveller files the free Thailand Digital Arrival Card in the 3 days before landing.',
+      summary: `${countryName}'s visa rules depend on your passport. Every visitor files the free arrival card in the 3 days before landing.`,
       maxVisaFreeDays: null,
+      stay: undefined,
       specific: false,
-      sources: [{ label: 'Thai e-Visa: who needs a visa', url: 'https://www.thaievisa.go.th' }, TH_SOURCES[1]],
+      sources: [site, ...own.sources.filter((row) => row.url !== site.url && !row.label.includes('New Delhi'))],
       rules: [
         {
           key: 'visa',
           title: 'Visa for your passport',
           sub: 'Check before you book',
-          steps: ['Look up your passport on the official Thai e-Visa site, or ask the Thai embassy where you live.'],
-          links: [{ label: 'Thai e-Visa (official)', url: 'https://www.thaievisa.go.th' }],
+          steps: [`Look up your passport on the official site, or ask the ${countryName} embassy where you live.`],
+          links: [site],
           urgent: true,
+          attach: 'Visa or e-visa',
         },
-        ...thailandForIndia.rules.filter((rule) => rule.key !== 'visa' && rule.key !== 'funds'),
+        passportRule(countryName, []),
+        ...own.rules.filter((rule) => rule.key !== 'visa' && rule.key !== 'funds' && rule.key !== 'passport'),
       ],
     };
   }
@@ -239,7 +805,9 @@ export function entryGuide(destination: string, passport: string): EntryGuide | 
     sources: [],
     specific: false,
     rules: [
-      { key: 'visa', title: `${countryName} visa and entry`, sub: 'Check the embassy site for your passport', steps: ['Look up your passport on the official embassy or e-Visa site.', 'Passports usually need 6 months of validity.'], links: [], urgent: true },
+      { key: 'visa', title: `${countryName} visa and entry`, sub: 'Check the embassy site for your passport', steps: ['Look up your passport on the official embassy or e-Visa site.'], links: [], urgent: true, attach: 'Visa or e-visa' },
+      { ...passportRule(countryName, pass === 'IN' ? [seva] : []), sub: 'What most countries ask for, from the day you land' },
+      ...booked,
       insurance,
       money('local currency', 'small shops and transport often take cash only.'),
       esim,
@@ -253,28 +821,52 @@ function addDays(date: string, days: number) {
   return value.toISOString().slice(0, 10);
 }
 
-/** The before-you-go list for one plan, with dates worked out from the first day. */
-export function planChecks(guide: EntryGuide | null, startDate: string, nights: number, done: Set<string>) {
+/** The before-you-go list for one plan, with dates worked out from the first day. `places` are its stops. */
+/** The apps of a rule with their page in each store; empty where they are not in it. */
+export function storeApps(rule: EntryRule) {
+  return (rule.apps ?? []).map((row) => ({
+    name: row.name,
+    why: row.why,
+    android: row.android ? `https://play.google.com/store/apps/details?id=${row.android}` : '',
+    ios: row.ios ? `https://apps.apple.com/app/id${row.ios}` : '',
+  }));
+}
+
+export function planChecks(guide: EntryGuide | null, startDate: string, nights: number, places: string[]) {
   if (!guide) return [];
-  return guide.rules.map((rule) => {
-    let urgent = rule.urgent;
-    let sub = rule.sub;
-    if (rule.key === 'visa' && guide.maxVisaFreeDays && nights + 1 > guide.maxVisaFreeDays) {
-      urgent = true;
-      sub = `Your trip is ${nights + 1} days, more than ${guide.maxVisaFreeDays}: apply for an e-Visa`;
-    }
-    return {
+  // A stop we do not know may well be there, so only a trip made of other places drops a local rule.
+  const elsewhere = (rule: EntryRule) => rule.places && places.length > 0 && places.every((place) => !rule.places!.includes(place) && !!areaNamed(place));
+  const tooLong = !!guide.stay && nights + 1 > guide.stay.days;
+  return guide.rules
+    .filter((rule) => !elsewhere(rule))
+    .map((rule) => ({
       id: rule.key,
       key: rule.key,
       title: rule.title,
-      sub,
+      sub: rule.key === 'visa' && guide.stay && tooLong ? `Your trip is ${nights + 1} days, more than ${guide.stay.days}: ${guide.stay.over}` : rule.sub,
       steps: rule.steps,
       links: rule.links,
-      urgent: urgent && !done.has(rule.key),
+      urgent: rule.urgent,
       optional: rule.optional ?? false,
+      attach: rule.visaFree && !tooLong ? '' : (rule.attach ?? ''),
+      choices: (rule.choices ?? []).map(({ key, label, sub }) => ({ key, label, sub })),
+      apps: storeApps(rule),
       opensOn: startDate && rule.opensDaysBefore !== undefined ? addDays(startDate, -rule.opensDaysBefore) : null,
       dueOn: startDate && rule.dueDaysBefore !== undefined ? addDays(startDate, -rule.dueDaysBefore) : null,
-      done: done.has(rule.key),
-    };
-  });
+    }));
+}
+
+export type PassportState = 'ok' | 'renew' | 'missing';
+
+/** The last day a passport has to be valid for: six months after landing. */
+export function passportNeededUntil(landing: string) {
+  const [year, month, day] = landing.split('-').map(Number);
+  // 31 August plus six months is the end of February, not early March.
+  const last = new Date(Date.UTC(year, month + 6, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month + 5, Math.min(day, last))).toISOString().slice(0, 10);
+}
+
+export function passportState(expiry: string | null, landing: string): PassportState {
+  if (!expiry) return 'missing';
+  return expiry >= passportNeededUntil(landing) ? 'ok' : 'renew';
 }

@@ -1,0 +1,371 @@
+{
+ "id": "rajasthan",
+ "name": "Rajasthan",
+ "region": "West",
+ "capital": "Jaipur",
+ "languages": "Rajasthani and Hindi",
+ "culture": "Ghoomar, desert forts and Pushkar's camels",
+ "tagline": "Hill forts, painted towns and the Thar Desert",
+ "intro": "Forts on every hill, palaces turned into hotels and a real desert. Cities are a few hours apart by train or road, so a loop of a week or more works well.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Rajasthan",
+ "lat": 26.91,
+ "lng": 75.82,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.2,
+   0.3,
+   0.3,
+   0.3,
+   0.6,
+   2.0,
+   5.1,
+   5.5,
+   2.1,
+   0.3,
+   0.1,
+   0.1
+  ],
+  "high": [
+   22.3,
+   26.3,
+   32.3,
+   38.3,
+   41.6,
+   40.5,
+   35.8,
+   33.1,
+   33.7,
+   33.1,
+   28.5,
+   23.9
+  ],
+  "low": [
+   6.8,
+   9.8,
+   15.5,
+   21.9,
+   26.8,
+   28.7,
+   26.5,
+   24.5,
+   22.5,
+   18.5,
+   13.7,
+   8.7
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Ghoomar_dancers_%28Rajasthan%2C_India%2C_2023%29.jpg/500px-Ghoomar_dancers_%28Rajasthan%2C_India%2C_2023%29.jpg",
+  "by": "Aali Jain",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ghoomar_dancers_(Rajasthan,_India,_2023).jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Amber Fort",
+   "area": "Jaipur",
+   "text": "A hilltop palace fort of sandstone and marble, with a hall of mirrors.",
+   "lat": 26.9859,
+   "lng": 75.8507,
+   "wiki": "Amber Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/500px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg",
+    "by": "Jakub Hałun",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Hawa Mahal",
+   "area": "Jaipur",
+   "text": "The five-storey front of small windows on the old city's main street.",
+   "lat": 26.9239,
+   "lng": 75.8267,
+   "wiki": "Hawa Mahal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/500px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+    "by": "Chainwit.",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Mehrangarh",
+   "area": "Jodhpur",
+   "text": "A great fort on a cliff above the blue houses of Jodhpur.",
+   "lat": 26.29806,
+   "lng": 73.01889,
+   "wiki": "Mehrangarh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mehrangarh_Fort_sanhita.jpg/500px-Mehrangarh_Fort_sanhita.jpg",
+    "by": "Sanhitasinha",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Jaisalmer Fort",
+   "area": "Jaisalmer",
+   "text": "A yellow sandstone fort where people still live.",
+   "lat": 26.9127,
+   "lng": 70.9126,
+   "wiki": "Jaisalmer Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jaisalmer_forteresse.jpg/500px-Jaisalmer_forteresse.jpg",
+    "by": "Gérard Janot",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_forteresse.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "City Palace",
+   "area": "Udaipur",
+   "text": "Palaces built over nearly 400 years on the shore of Lake Pichola.",
+   "lat": 24.57606,
+   "lng": 73.68357,
+   "wiki": "City Palace, Udaipur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Udaipur_City_Palace.jpg/500px-Udaipur_City_Palace.jpg",
+    "by": "Henrik Bennetsen",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Udaipur_City_Palace.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Pushkar",
+   "area": "Ajmer",
+   "text": "A lake town with a rare Brahma temple and a famous camel fair.",
+   "lat": 26.48765,
+   "lng": 74.55592,
+   "wiki": "Pushkar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Pushkar.jpg/500px-Pushkar.jpg",
+    "by": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pushkar.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Ranthambore National Park",
+   "area": "Sawai Madhopur",
+   "text": "Tigers among the ruins of an old fort.",
+   "lat": 26.01733,
+   "lng": 76.50257,
+   "wiki": "Ranthambore National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ranthambore_National_Park.JPG/500px-Ranthambore_National_Park.JPG",
+    "by": "THerrington",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ranthambore_National_Park.JPG"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Dal baati churma",
+   "veg": true,
+   "text": "Baked wheat balls with lentils and a sweet crumble.",
+   "wiki": "Dal bati",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/DalBati.jpg/500px-DalBati.jpg",
+    "by": "Niranjan.gohane",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DalBati.jpg"
+   }
+  },
+  {
+   "name": "Laal maans",
+   "veg": false,
+   "text": "Mutton in a fiery red chilli gravy.",
+   "wiki": "Laal maas"
+  },
+  {
+   "name": "Ker sangri",
+   "veg": true,
+   "text": "Desert berries and beans cooked with spices.",
+   "wiki": "Ker sangri",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ker_Sangri.jpg/500px-Ker_Sangri.jpg",
+    "by": "AKSHRAJJODHA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ker_Sangri.jpg"
+   }
+  },
+  {
+   "name": "Ghevar",
+   "veg": true,
+   "text": "A honeycomb sweet disc soaked in syrup, for Teej.",
+   "wiki": "Ghevar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ghevar_with_Malai_Topping.jpg/500px-Ghevar_with_Malai_Topping.jpg",
+    "by": "Pradeep717",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ghevar_with_Malai_Topping.jpg"
+   }
+  },
+  {
+   "name": "Pyaaz kachori",
+   "veg": true,
+   "text": "Fried pastry filled with spiced onion.",
+   "wiki": "Kachori",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Rajasthani_Raj_Kachori.jpg/500px-Rajasthani_Raj_Kachori.jpg",
+    "by": "Jaipuriamanasi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rajasthani_Raj_Kachori.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Pushkar Camel Fair",
+   "when": "October or November",
+   "months": [
+    10,
+    11
+   ],
+   "text": "Camel and horse trading, races and a full moon bath in the lake.",
+   "wiki": "Pushkar Fair",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%28A%29_Camel_Pushkar_fair.jpg/500px-%28A%29_Camel_Pushkar_fair.jpg",
+    "by": "sheetal saini",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:(A)_Camel_Pushkar_fair.jpg"
+   }
+  },
+  {
+   "title": "Gangaur",
+   "when": "March or April",
+   "months": [
+    3,
+    4
+   ],
+   "text": "Women worship Gauri for 18 days, with processions in Jaipur and Udaipur.",
+   "wiki": "Gangaur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Gangore_Nritya_Malwa_India.jpg/500px-Gangore_Nritya_Malwa_India.jpg",
+    "by": "Suyash Dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gangore_Nritya_Malwa_India.jpg"
+   }
+  },
+  {
+   "title": "Jaisalmer Desert Festival",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "Three days of music, turbans and camels on the dunes.",
+   "wiki": "Jaisalmer",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Jaisalmer_Fort.jpg/500px-Jaisalmer_Fort.jpg",
+    "by": "Adrian Sulc",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort.jpg"
+   }
+  },
+  {
+   "title": "Teej",
+   "when": "July or August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "Swings and processions for the monsoon in Jaipur.",
+   "wiki": "Teej",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Teej.jpg/500px-Teej.jpg",
+    "by": "Ganesh Paudel at ne.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Teej.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Jaisalmer",
+   "when": "1156",
+   "text": "Rawal Jaisal founded the fort on the desert trade route.",
+   "wiki": "Jaisalmer Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Jaisalmer_forteresse.jpg/500px-Jaisalmer_forteresse.jpg",
+    "by": "Gérard Janot",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_forteresse.jpg"
+   }
+  },
+  {
+   "title": "Chittor falls",
+   "when": "1568",
+   "text": "Akbar took the great fort of Mewar after a long siege.",
+   "wiki": "Siege of Chittorgarh (1567–1568)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/1567-A_mine_explodes_during_the_siege_of_Chitor-right-Akbarnama-large.jpg/500px-1567-A_mine_explodes_during_the_siege_of_Chitor-right-Akbarnama-large.jpg",
+    "by": "Composition designed by the Mughal court artist Miskina,…",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:1567-A_mine_explodes_during_the_siege_of_Chitor-right-Akbarnama-large.jpg"
+   }
+  },
+  {
+   "title": "Jaipur",
+   "when": "1727",
+   "text": "Jai Singh II laid out his new capital on a grid.",
+   "wiki": "Jaipur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/500px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+    "by": "Chainwit.",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Ghoomar",
+   "text": "Women whirl in wide skirts, first danced by the Bhils.",
+   "wiki": "Ghoomar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Ghoomar_dancers_%28Rajasthan%2C_India%2C_2023%29.jpg/500px-Ghoomar_dancers_%28Rajasthan%2C_India%2C_2023%29.jpg",
+    "by": "Aali Jain",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ghoomar_dancers_(Rajasthan,_India,_2023).jpg"
+   }
+  },
+  {
+   "title": "Blue pottery",
+   "text": "Turquoise glazed ware from Jaipur.",
+   "wiki": "Blue pottery of Jaipur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Dr._Bhau_Daji_Lad_Museum_JEG1715.JPG/500px-Dr._Bhau_Daji_Lad_Museum_JEG1715.JPG",
+    "by": "PJeganathan",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dr._Bhau_Daji_Lad_Museum_JEG1715.JPG"
+   }
+  },
+  {
+   "title": "Kathputli",
+   "text": "String puppets that tell tales of kings.",
+   "wiki": "Kathputli (puppetry)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/India_Mandawa_marionetas_01_ni.JPG/500px-India_Mandawa_marionetas_01_ni.JPG",
+    "by": "Nicolás Pérez",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:India_Mandawa_marionetas_01_ni.JPG"
+   }
+  }
+ ]
+}

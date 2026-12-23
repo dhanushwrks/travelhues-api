@@ -14,7 +14,7 @@ Typical checkout layout: sibling folders under the same parent directory.
 ## Integration
 
 - App and admin call this API via `NEXT_PUBLIC_API_URL`.
-- Admin routes require `Authorization: Bearer <ADMIN_TOKEN>`.
+- Admin routes require `Authorization: Bearer` with a pass from `POST /admin/login` (email and password, 12 hours, 5 tries a minute) or `ADMIN_TOKEN` for scripts. The server keeps only `ADMIN_EMAIL` and a scrypt `ADMIN_PASSWORD_HASH`; changing either signs everyone out.
 - Public routes: see [overview.md](overview.md) and repo `README.md`.
 - Content schema: `supabase/migrations/`.
 

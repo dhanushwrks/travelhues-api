@@ -6,7 +6,8 @@ import type { PlannerData, PlannerKind } from './planner.types.js';
 
 type RowOf<K extends PlannerKind> = PlannerData[K][number];
 
-const tables: Record<PlannerKind, { table: string; key: string }> = {
+/** `later`: added after launch. Missing, it is only empty; the planner keeps working. */
+const tables: Record<PlannerKind, { table: string; key: string; later?: boolean }> = {
   templates: { table: 'trip_templates', key: 'id' },
   unlocks: { table: 'template_unlocks', key: 'id' },
   plans: { table: 'trip_plans', key: 'id' },
@@ -15,6 +16,15 @@ const tables: Record<PlannerKind, { table: string; key: string }> = {
   items: { table: 'trip_plan_items', key: 'id' },
   checks: { table: 'trip_plan_checks', key: 'id' },
   files: { table: 'trip_plan_files', key: 'id' },
+  links: { table: 'trip_plan_links', key: 'id', later: true },
+  travelers: { table: 'travelers', key: 'id', later: true },
+  packing: { table: 'trip_packing_items', key: 'id', later: true },
+  videos: { table: 'trip_videos', key: 'id', later: true },
+  reviews: { table: 'trip_reviews', key: 'id', later: true },
+  bookingEmails: { table: 'booking_emails', key: 'id', later: true },
+  bookingSenders: { table: 'booking_senders', key: 'id', later: true },
+  monthGuides: { table: 'month_guides', key: 'id', later: true },
+  notifications: { table: 'notifications', key: 'id', later: true },
   groups: { table: 'group_trips', key: 'id' },
   signups: { table: 'group_trip_signups', key: 'id' },
   products: { table: 'creator_products', key: 'id' },
@@ -32,6 +42,15 @@ function blank(): PlannerData {
     items: [],
     checks: [],
     files: [],
+    links: [],
+    travelers: [],
+    packing: [],
+    videos: [],
+    reviews: [],
+    bookingEmails: [],
+    bookingSenders: [],
+    monthGuides: [],
+    notifications: [],
     groups: [],
     signups: [],
     products: [],
@@ -136,12 +155,16 @@ export class PlannerStore implements OnModuleInit {
   private async loadDatabase(client: SupabaseClient): Promise<boolean> {
     const next = blank();
     for (const kind of Object.keys(tables) as PlannerKind[]) {
-      const { table } = tables[kind];
+      const { table, later } = tables[kind];
       const rows: Record<string, unknown>[] = [];
       for (let from = 0; ; from += 1000) {
         const result = await client.from(table).select('*').range(from, from + 999);
         if (result.error) {
           if (/does not exist|schema cache/.test(result.error.message)) {
+            if (later) {
+              console.error(`public.${table} does not exist yet. Apply the migrations in supabase/migrations, then restart the API.`);
+              break;
+            }
             console.error(
               `Supabase is connected, but public.${table} does not exist yet. Apply the planner migrations in supabase/migrations (20261221120000 to 20261224120000), then restart the API. The trip planner uses a local JSON file until then.`,
             );

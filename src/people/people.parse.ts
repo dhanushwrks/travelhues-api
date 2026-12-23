@@ -41,7 +41,8 @@ export function parseProfilePatch(body: unknown) {
   if ('displayName' in record) patch.displayName = asText(record.displayName, 'Name', 80);
   if ('username' in record) patch.username = asHandle(record.username);
   if ('headline' in record) patch.headline = asHeadline(record.headline);
-  if ('bio' in record) patch.bio = asBio(record.bio);
+  // A traveler may empty it. A creator needs one, which the service checks.
+  if ('bio' in record) patch.bio = record.bio === '' ? '' : asBio(record.bio);
   if ('dateOfBirth' in record) patch.dateOfBirth = asDateOfBirth(record.dateOfBirth);
   if ('country' in record) patch.country = asCountry(record.country);
   if ('homeAirport' in record) {

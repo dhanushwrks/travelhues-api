@@ -13,7 +13,10 @@ The message says which, and nothing is changed.
 
 - Trip plans with their days, checks and tickets (rows and files on disk), and files they put on other people's plans.
 - Saved reels and places, likes, comments, saves, content purchases, unlocks, phone tokens.
-- Creator page: stories, short videos, services, hours, kits, templates, products, offers, storefront, extraction jobs, the application and its invite.
+- Travellers with their passport dates and visas, packing lists, links they added, reviews they wrote, and notifications to them or about them.
+- Forwarded confirmations, the raw emails on disk, and the addresses they send from.
+- Creators they referred.
+- Creator page: stories, short videos, trip videos (also in storage), trips and their reviews, services, hours, kits, templates, products, offers, storefront, extraction jobs, the application and its invite.
 - Personal trips, also for the people they were shared with.
 - Uploaded photos and videos that nothing else uses.
 - The sign-in: sessions, password, Google link. The email can sign up again as a new person.
@@ -25,7 +28,8 @@ The message says which, and nothing is changed.
 - Shared expenses on someone else's trip, so they still add up.
 - Partner clicks without the person, so commissions still match.
 - Trips travelers copied from a creator's template.
+- Lines in the admin history that name the account (the last 300 only).
 
 ## Order of steps
 
-Data, then sign-in, then profile. Each step can run twice, so a failure half way leaves an account that can try again. New tables that hold personal data need a line in the removal service and in this page.
+Data, then sign-in, then profile. Each step can run twice, so a failure half way leaves an account that can try again. New tables that hold personal data need a line in the removal service and in this page. `account-removal.http.spec.ts` fails when a kind is added to the planner store and not thought of here.

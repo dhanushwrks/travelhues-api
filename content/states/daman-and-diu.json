@@ -1,0 +1,233 @@
+{
+ "id": "daman-and-diu",
+ "name": "Dadra and Nagar Haveli and Daman and Diu",
+ "region": "West",
+ "capital": "Daman",
+ "languages": "Gujarati, Hindi, Marathi and English",
+ "culture": "Portuguese forts and a quiet shore",
+ "tagline": "Two Portuguese ports and green tribal hills",
+ "intro": "Small pieces of old Portuguese India on the Gujarat coast, with the forests of Silvassa inland. Good for a calm weekend by the sea.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Dadra and Nagar Haveli and Daman and Diu",
+ "lat": 20.41,
+ "lng": 72.83,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.0,
+   0.1,
+   0.1,
+   0.1,
+   0.3,
+   13.8,
+   21.9,
+   16.5,
+   10.8,
+   1.9,
+   0.4,
+   0.1
+  ],
+  "high": [
+   31.5,
+   33.7,
+   36.8,
+   39.0,
+   37.8,
+   32.4,
+   28.7,
+   28.1,
+   29.1,
+   31.4,
+   32.5,
+   32.0
+  ],
+  "low": [
+   14.9,
+   16.7,
+   19.7,
+   22.5,
+   25.0,
+   25.8,
+   24.8,
+   24.0,
+   23.3,
+   21.0,
+   18.2,
+   16.2
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Diu%2CGujarat%2CIndia_%2837%29.jpg/500px-Diu%2CGujarat%2CIndia_%2837%29.jpg",
+  "by": "Srinath G M",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Diu,Gujarat,India_(37).jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Diu Fort",
+   "area": "Diu",
+   "text": "A Portuguese fort on the sea, built in the 16th century.",
+   "lat": 20.71542,
+   "lng": 70.99377,
+   "wiki": "Diu Fortress",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Diu%2CGujarat%2CIndia_%2837%29.jpg/500px-Diu%2CGujarat%2CIndia_%2837%29.jpg",
+    "by": "Srinath G M",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diu,Gujarat,India_(37).jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Diu Island",
+   "area": "Diu",
+   "text": "An island across a tidal creek from Gujarat, with a fishing town.",
+   "lat": 20.71497,
+   "lng": 70.99058,
+   "wiki": "Diu Island",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Diu_fort%2C_India.JPG/500px-Diu_fort%2C_India.JPG",
+    "by": "Aditya Mahar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diu_fort,_India.JPG"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "St Paul's Church",
+   "area": "Diu",
+   "text": "A Portuguese baroque church, finished in 1610.",
+   "lat": 20.7149,
+   "lng": 70.9906,
+   "wiki": "St. Paul's Church, Diu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Eglise_St_Paul.jpg/500px-Eglise_St_Paul.jpg",
+    "by": "Shakti",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Eglise_St_Paul.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Moti Daman Fort",
+   "area": "Daman",
+   "text": "A walled Portuguese quarter with old churches.",
+   "lat": 20.41688,
+   "lng": 72.83828,
+   "wiki": "Daman, India",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Evening_View_at_Devka_Beach%2C_Daman_-_panoramio.jpg/500px-Evening_View_at_Devka_Beach%2C_Daman_-_panoramio.jpg",
+    "by": "Raman Patel",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Evening_View_at_Devka_Beach,_Daman_-_panoramio.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Silvassa",
+   "area": "Dadra and Nagar Haveli",
+   "text": "A green town with a Portuguese past.",
+   "lat": 20.27082,
+   "lng": 73.00495,
+   "wiki": "Silvassa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Dadra_and_Nagar_Haveli_Silvassa_3.jpg/500px-Dadra_and_Nagar_Haveli_Silvassa_3.jpg",
+    "by": "Sharada Prasad CS from Berkeley, India",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dadra_and_Nagar_Haveli_Silvassa_3.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Ubadiyu",
+   "veg": true,
+   "text": "Beans and tubers cooked in an upside down clay pot.",
+   "wiki": "Umbadiyu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Umbadiyu_at_home.jpg/500px-Umbadiyu_at_home.jpg",
+    "by": "WikiEdits2003",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Umbadiyu_at_home.jpg"
+   }
+  },
+  {
+   "name": "Fafda",
+   "veg": true,
+   "text": "Crisp gram flour strips from next-door Gujarat.",
+   "wiki": "Fafda"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Garba at Navratri",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Nine nights of dance, as in Gujarat.",
+   "wiki": "Garba (dance)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Garba_%28dance%29.jpg/500px-Garba_%28dance%29.jpg",
+    "by": "AKS.9955",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Garba_(dance).jpg"
+   }
+  },
+  {
+   "title": "Nariyali Purnima",
+   "when": "August",
+   "months": [
+    8
+   ],
+   "text": "Fishermen offer coconuts to the sea as the season opens.",
+   "wiki": "Raksha Bandhan"
+  }
+ ],
+ "history": [
+  {
+   "title": "The Portuguese at Diu",
+   "when": "1535",
+   "text": "Bahadur Shah of Gujarat let the Portuguese build a fort.",
+   "wiki": "Diu Fortress",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Diu%2CGujarat%2CIndia_%2837%29.jpg/500px-Diu%2CGujarat%2CIndia_%2837%29.jpg",
+    "by": "Srinath G M",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diu,Gujarat,India_(37).jpg"
+   }
+  },
+  {
+   "title": "Part of India",
+   "when": "1961",
+   "text": "The Portuguese lost Daman and Diu along with Goa.",
+   "wiki": "Indian annexation of Goa"
+  },
+  {
+   "title": "One territory",
+   "when": "2020",
+   "text": "Two union territories were joined on 26 January.",
+   "wiki": "Dadra and Nagar Haveli and Daman and Diu"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Warli painting",
+   "text": "White figures on mud walls, by the Warli people.",
+   "wiki": "Warli painting",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Painted_prayers%2C_Warli_paintings%2C_at_Sanskriti_Kendra%2C_Anandagram%2C_New_Delhi.jpg/500px-Painted_prayers%2C_Warli_paintings%2C_at_Sanskriti_Kendra%2C_Anandagram%2C_New_Delhi.jpg",
+    "by": "Abhishekjoshi",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Painted_prayers,_Warli_paintings,_at_Sanskriti_Kendra,_Anandagram,_New_Delhi.jpg"
+   }
+  }
+ ]
+}

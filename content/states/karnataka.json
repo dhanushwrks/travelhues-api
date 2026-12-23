@@ -1,0 +1,363 @@
+{
+ "id": "karnataka",
+ "name": "Karnataka",
+ "region": "South",
+ "capital": "Bengaluru",
+ "languages": "Kannada",
+ "culture": "Yakshagana, Hampi and Mysuru Dasara",
+ "tagline": "Ruined capitals, coffee hills and a long coast",
+ "intro": "Hampi's ruins, Mysuru's palace, coffee hills and a quiet coast, all within a night's travel of Bengaluru.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Karnataka",
+ "lat": 12.98,
+ "lng": 77.59,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.1,
+   0.2,
+   0.5,
+   1.9,
+   3.5,
+   2.5,
+   3.2,
+   3.6,
+   5.0,
+   4.5,
+   1.9,
+   0.5
+  ],
+  "high": [
+   28.7,
+   32.0,
+   35.0,
+   35.4,
+   32.8,
+   29.0,
+   28.1,
+   27.8,
+   27.6,
+   27.1,
+   26.3,
+   26.5
+  ],
+  "low": [
+   13.5,
+   15.0,
+   18.6,
+   21.3,
+   21.2,
+   19.6,
+   19.0,
+   18.8,
+   18.7,
+   18.0,
+   15.9,
+   13.9
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Yakshaganads.jpg/500px-Yakshaganads.jpg",
+  "by": "The original uploader was Raguks at English Wikipedia .",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yakshaganads.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Hampi",
+   "area": "Vijayanagara",
+   "text": "Ruins of the Vijayanagara capital among giant boulders.",
+   "lat": 15.33444,
+   "lng": 76.46222,
+   "wiki": "Hampi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/500px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple,_Hampi_(04)_(cropped).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Mysore Palace",
+   "area": "Mysuru",
+   "text": "The Wodeyar palace, lit by thousands of bulbs for the nights of Navaratri.",
+   "lat": 12.30389,
+   "lng": 76.65444,
+   "wiki": "Mysore Palace",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/500px-Mysore_Palace_Morning.jpg",
+    "by": "Muhammad Mahdi Karim",
+    "licence": "GFDL 1.2",
+    "page": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Morning.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Coorg",
+   "area": "Kodagu",
+   "text": "Coffee estates and forest in the Western Ghats.",
+   "lat": 12.4208,
+   "lng": 75.7397,
+   "wiki": "Kodagu district",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tadiandamol_Valley%2C_Western_Ghats.jpg/500px-Tadiandamol_Valley%2C_Western_Ghats.jpg",
+    "by": "Jyotirmoy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tadiandamol_Valley,_Western_Ghats.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Badami",
+   "area": "Bagalkot",
+   "text": "Cave temples in red cliffs above a lake.",
+   "lat": 15.91833,
+   "lng": 75.68417,
+   "wiki": "Badami cave temples",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Vishnu_image_inside_cave_number_3_in_Badami.jpg/500px-Vishnu_image_inside_cave_number_3_in_Badami.jpg",
+    "by": "Dineshkannambadi ( talk ) 03:35, 13 August 2008 (UTC)",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vishnu_image_inside_cave_number_3_in_Badami.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Gokarna",
+   "area": "Uttara Kannada",
+   "text": "A temple town with quiet beaches.",
+   "lat": 14.55,
+   "lng": 74.31667,
+   "wiki": "Gokarna, Karnataka",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Delight_india.jpg/500px-Delight_india.jpg",
+    "by": "Aleksriis",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Delight_india.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Belur",
+   "area": "Hassan",
+   "text": "The Hoysala temple of Chennakeshava, carved all over.",
+   "lat": 13.16293,
+   "lng": 75.86059,
+   "wiki": "Chennakeshava Temple, Belur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Courtyard_of_Chennakesava_Temple_-_Belur.jpg/500px-The_Courtyard_of_Chennakesava_Temple_-_Belur.jpg",
+    "by": "Bikashrd",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Courtyard_of_Chennakesava_Temple_-_Belur.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Bandipur National Park",
+   "area": "Chamarajanagar",
+   "text": "A tiger reserve since 1973, with elephants and gaur.",
+   "lat": 11.66167,
+   "lng": 76.62722,
+   "wiki": "Bandipur National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Prince_in_the_Jungle_crop.jpg/500px-Prince_in_the_Jungle_crop.jpg",
+    "by": "User:Prasadchangarath",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Prince_in_the_Jungle_crop.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Bisi bele bath",
+   "veg": true,
+   "text": "Rice, lentils and vegetables cooked in one hot pot.",
+   "wiki": "Bisi Bele Bhat",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Bisi_Bele_Bath_%28Bisibelebath%29.JPG/500px-Bisi_Bele_Bath_%28Bisibelebath%29.JPG",
+    "by": "Food and Remedy, LLC",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bisi_Bele_Bath_(Bisibelebath).JPG"
+   }
+  },
+  {
+   "name": "Mysore pak",
+   "veg": true,
+   "text": "A rich sweet of gram flour, ghee and sugar.",
+   "wiki": "Mysore pak",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Mysore_pak.jpg/500px-Mysore_pak.jpg",
+    "by": "Charles Haynes",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mysore_pak.jpg"
+   }
+  },
+  {
+   "name": "Ragi mudde",
+   "veg": true,
+   "text": "Balls of finger millet, swallowed with a hot gravy.",
+   "wiki": "Ragi mudde",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/RAGI_MUDDE.JPG/500px-RAGI_MUDDE.JPG",
+    "by": "Vsigamany",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RAGI_MUDDE.JPG"
+   }
+  },
+  {
+   "name": "Neer dosa",
+   "veg": true,
+   "text": "Thin, soft rice crepes from the coast.",
+   "wiki": "Neer dosa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Neer-dosa.jpg/500px-Neer-dosa.jpg",
+    "by": "Kannadavegrecipes",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neer-dosa.jpg"
+   }
+  },
+  {
+   "name": "Pandi curry",
+   "veg": false,
+   "text": "Dark, sour pork curry of the Kodavas.",
+   "wiki": "Kodava people"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Mysuru Dasara",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Ten days ending with a parade of elephants.",
+   "wiki": "Mysore Dasara",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mysore_Palace_Dussera_%2829633564994%29.jpg/500px-Mysore_Palace_Dussera_%2829633564994%29.jpg",
+    "by": "Ashwin Kumar from Bangalore, India",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Dussera_(29633564994).jpg"
+   }
+  },
+  {
+   "title": "Hampi Utsav",
+   "when": "November or January",
+   "months": [
+    11,
+    1
+   ],
+   "text": "Music and light among the ruins.",
+   "wiki": "Hampi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/500px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple,_Hampi_(04)_(cropped).jpg"
+   }
+  },
+  {
+   "title": "Kambala",
+   "when": "November to March",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "text": "Buffalo races through muddy fields near the coast.",
+   "wiki": "Kambala",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Kadri_Kambala.jpg/500px-Kadri_Kambala.jpg",
+    "by": "wildxplorer from India",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kadri_Kambala.jpg"
+   }
+  },
+  {
+   "title": "Ugadi",
+   "when": "March or April",
+   "months": [
+    3,
+    4
+   ],
+   "text": "The Kannada and Telugu new year, with a mix of six tastes.",
+   "wiki": "Ugadi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg/500px-A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg",
+    "by": "Kalyan Kanuri",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Chalukyas",
+   "when": "543",
+   "text": "Pulakeshin I made Badami his capital.",
+   "wiki": "Chalukya dynasty"
+  },
+  {
+   "title": "The Vijayanagara Empire",
+   "when": "1336",
+   "text": "Harihara and Bukka founded an empire that lasted over three centuries.",
+   "wiki": "Vijayanagara Empire"
+  },
+  {
+   "title": "Tipu Sultan falls",
+   "when": "1799",
+   "text": "The British took Srirangapatna in the fourth Mysore war.",
+   "wiki": "Siege of Seringapatam (1799)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Tipu_death.jpg/500px-Tipu_death.jpg",
+    "by": "Henry Singleton (1766–1839)",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Tipu_death.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Yakshagana",
+   "text": "Night-long folk theatre with bright costumes.",
+   "wiki": "Yakshagana",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Yakshaganads.jpg/500px-Yakshaganads.jpg",
+    "by": "The original uploader was Raguks at English Wikipedia .",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yakshaganads.jpg"
+   }
+  },
+  {
+   "title": "Mysore silk",
+   "text": "Pure silk saris with gold borders.",
+   "wiki": "Mysore silk",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Mysore_Silk_Saree.jpg/500px-Mysore_Silk_Saree.jpg",
+    "by": "Kiranravikumar",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mysore_Silk_Saree.jpg"
+   }
+  },
+  {
+   "title": "Channapatna toys",
+   "text": "Lacquered wooden toys in bright colours.",
+   "wiki": "Channapatna toys",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Wooden_toys.JPG/500px-Wooden_toys.JPG",
+    "by": "Pratheepps",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wooden_toys.JPG"
+   }
+  }
+ ]
+}

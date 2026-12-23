@@ -1,4 +1,4 @@
-import { createReadStream, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   Body,
@@ -13,14 +13,17 @@ import {
   Patch,
   Post,
   Req,
-  StreamableFile,
+  Res,
   UseGuards,
 } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { AdminGuard } from '../admin/admin.guard.js';
 import { AuthService } from '../auth/auth.service.js';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
 import { listCountries } from './countries.js';
+import { sendFile } from '../http/sealed-files.js';
+import { mediaDir, mediaTypes } from '../http/uploads.js';
 import { publicJsonCacheHeader } from '../http/public-cache.js';
 import { PeopleService } from './people.service.js';
 
@@ -62,25 +65,11 @@ export class PeopleController {
   }
 
   @Get('media/:name')
-  @Header('Cache-Control', 'public, max-age=86400')
-  media(@Param('name') name: string) {
-    if (!/^[a-f0-9]{16}\.(jpg|png|webp|mp4|webm|mov)$/.test(name)) {
+  async media(@Param('name') name: string, @Req() request: Request, @Res() response: Response) {
+    if (!/^[a-f0-9]{16}\.(jpg|png|webp|mp4|webm|mov)$/.test(name) || !existsSync(join(mediaDir(), name))) {
       throw new NotFoundException('Media was not found');
     }
-    const path = join(process.cwd(), 'data', 'media', name);
-    if (!existsSync(path)) throw new NotFoundException('Media was not found');
-    const type = name.endsWith('.png')
-      ? 'image/png'
-      : name.endsWith('.webp')
-        ? 'image/webp'
-        : name.endsWith('.mp4')
-          ? 'video/mp4'
-          : name.endsWith('.webm')
-            ? 'video/webm'
-            : name.endsWith('.mov')
-              ? 'video/quicktime'
-              : 'image/jpeg';
-    return new StreamableFile(createReadStream(path), { type });
+    await sendFile(request, response, join(mediaDir(), name), mediaTypes[name.split('.')[1]]);
   }
 
   @Post('auth/session')

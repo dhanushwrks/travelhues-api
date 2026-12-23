@@ -59,3 +59,17 @@ export function fileSignatureOk(id: string, exp: string, sig: string) {
   const wanted = Buffer.from(signFile(id, expires), 'utf8');
   return given.length === wanted.length && timingSafeEqual(given, wanted);
 }
+
+/** Public pictures and videos, served under `/media/`. */
+export function mediaDir() {
+  return process.env.MEDIA_DIR ?? join(process.cwd(), 'data', 'media');
+}
+
+export const mediaTypes: Record<string, string> = {
+  mp4: 'video/mp4',
+  mov: 'video/quicktime',
+  webm: 'video/webm',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};

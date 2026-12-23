@@ -1,0 +1,303 @@
+{
+ "id": "haryana",
+ "name": "Haryana",
+ "region": "North",
+ "capital": "Chandigarh",
+ "languages": "Hindi and Haryanvi",
+ "culture": "Epic battlefields, crafts and wrestling",
+ "tagline": "The country of the Mahabharata, just outside Delhi",
+ "intro": "Farmland around Delhi with the battlefield of the Mahabharata, quiet forts and a famous crafts fair. Most of it works as a day trip from the capital.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Haryana",
+ "lat": 29.97,
+ "lng": 76.88,
+ "best": [
+  2,
+  3
+ ],
+ "climate": {
+  "rain": [
+   0.9,
+   1.1,
+   0.9,
+   0.7,
+   1.1,
+   3.9,
+   8.0,
+   7.8,
+   4.7,
+   0.3,
+   0.1,
+   0.3
+  ],
+  "high": [
+   20.2,
+   24.2,
+   30.7,
+   37.6,
+   42.0,
+   41.6,
+   36.6,
+   33.7,
+   32.8,
+   31.2,
+   26.4,
+   21.8
+  ],
+  "low": [
+   5.9,
+   9.1,
+   14.5,
+   21.0,
+   26.5,
+   28.7,
+   27.3,
+   25.6,
+   22.6,
+   17.5,
+   12.0,
+   7.5
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/500px-Holy_pic_kkr.jpg",
+  "by": "Sid Sharma5911",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Holy_pic_kkr.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Brahma Sarovar",
+   "area": "Kurukshetra",
+   "text": "A vast bathing tank with steps, at its best in the evening.",
+   "lat": 29.96,
+   "lng": 76.83,
+   "wiki": "Brahma Sarovar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Holy_pic_kkr.jpg/500px-Holy_pic_kkr.jpg",
+    "by": "Sid Sharma5911",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Holy_pic_kkr.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Jyotisar",
+   "area": "Kurukshetra",
+   "text": "Where Krishna is said to have taught Arjuna the Bhagavad Gita.",
+   "lat": 29.96139,
+   "lng": 76.77111,
+   "wiki": "Jyotisar"
+  },
+  {
+   "type": "Nature",
+   "name": "Sultanpur National Park",
+   "area": "Gurugram",
+   "text": "A small wetland with migrating birds in winter, close to Delhi.",
+   "lat": 28.4623,
+   "lng": 76.8899,
+   "wiki": "Sultanpur National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sultanpur_Bird_Sanctuary%2C_Gurgaon.jpg/500px-Sultanpur_Bird_Sanctuary%2C_Gurgaon.jpg",
+    "by": "Vishalbhatia93",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sultanpur_Bird_Sanctuary,_Gurgaon.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Pinjore Gardens",
+   "area": "Pinjore",
+   "text": "A 17th-century Mughal garden in seven terraces.",
+   "lat": 30.79331,
+   "lng": 76.91329,
+   "wiki": "Yadavindra Gardens",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Pinjore_Garden_Panchkula.jpg/500px-Pinjore_Garden_Panchkula.jpg",
+    "by": "Unpetitprole",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pinjore_Garden_Panchkula.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Morni",
+   "area": "Panchkula",
+   "text": "Green hills with two lakes and an old fort.",
+   "lat": 30.7,
+   "lng": 77.08333,
+   "wiki": "Morni",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Mornihills.jpg/500px-Mornihills.jpg",
+    "by": "Sid Sharma5911",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mornihills.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Rakhigarhi",
+   "area": "Hisar",
+   "text": "One of the largest sites of the Indus Valley civilisation.",
+   "lat": 29.29306,
+   "lng": 76.11417,
+   "wiki": "Rakhigarhi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Rakhigarhi_Harappan_civilization.jpg/500px-Rakhigarhi_Harappan_civilization.jpg",
+    "by": "Durgeshkushvaha",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rakhigarhi_Harappan_civilization.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Bajra khichdi",
+   "veg": true,
+   "text": "Pearl millet cooked soft with lentils, for winter.",
+   "wiki": "Khichdi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Dall_Khichdi.jpg/500px-Dall_Khichdi.jpg",
+    "by": "Rpande",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+   }
+  },
+  {
+   "name": "Kadhi",
+   "veg": true,
+   "text": "Gram flour and yogurt gravy with fritters.",
+   "wiki": "Kadhi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Kadhi_Pakora.jpg/500px-Kadhi_Pakora.jpg",
+    "by": "Ams4wiki",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kadhi_Pakora.jpg"
+   }
+  },
+  {
+   "name": "Churma",
+   "veg": true,
+   "text": "Crushed wheat bread with ghee and sugar.",
+   "wiki": "Churma",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Dal_bati_churma.jpg/500px-Dal_bati_churma.jpg",
+    "by": "Munnaramgurjar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dal_bati_churma.jpg"
+   }
+  },
+  {
+   "name": "Singri ki sabzi",
+   "veg": true,
+   "text": "Dried pods of the desert khejri tree, cooked with spices.",
+   "wiki": "Prosopis cineraria"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Surajkund Mela",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "Two weeks of weavers, potters and folk music near Faridabad.",
+   "wiki": "Surajkund",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Suraj_Kund.jpg/500px-Suraj_Kund.jpg",
+    "by": "Jyoti Prakash Bhattacharjee",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suraj_Kund.jpg"
+   }
+  },
+  {
+   "title": "Gita Mahotsav",
+   "when": "November or December",
+   "months": [
+    11,
+    12
+   ],
+   "text": "Kurukshetra celebrates the Bhagavad Gita with lamps on the water.",
+   "wiki": "Gita Mahotsav",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter_1.20.21.jpg/500px-BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter_1.20.21.jpg",
+    "by": "Unknown artist Unknown artist",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:BhagavadGita-19th-century-Illustrated-Sanskrit-Chapter_1.20.21.jpg"
+   }
+  },
+  {
+   "title": "Teej",
+   "when": "July or August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "Swings, green clothes and songs for the monsoon.",
+   "wiki": "Teej",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Teej.jpg/500px-Teej.jpg",
+    "by": "Ganesh Paudel at ne.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Teej.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Indus Valley towns",
+   "when": "Around 2600 BCE",
+   "text": "Rakhigarhi was a large planned town of the Indus Valley civilisation.",
+   "wiki": "Rakhigarhi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Rakhigarhi_Harappan_civilization.jpg/500px-Rakhigarhi_Harappan_civilization.jpg",
+    "by": "Durgeshkushvaha",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rakhigarhi_Harappan_civilization.jpg"
+   }
+  },
+  {
+   "title": "Babur at Panipat",
+   "when": "1526",
+   "text": "The first battle of Panipat opened the way for the Mughal Empire.",
+   "wiki": "First Battle of Panipat",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/The_battle_of_Panipat_and_the_death_of_Sultan_Ibr%C4%81h%C4%ABm%2C_the_last_of_the_L%C5%8Dd%C4%AB_Sultans_of_Delhi.jpg/500px-The_battle_of_Panipat_and_the_death_of_Sultan_Ibr%C4%81h%C4%ABm%2C_the_last_of_the_L%C5%8Dd%C4%AB_Sultans_of_Delhi.jpg",
+    "by": "Ẓahīr ud-Dīn Muḥammad Bābur (1483-1530) It contains 30…",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:The_battle_of_Panipat_and_the_death_of_Sultan_Ibr%C4%81h%C4%ABm,_the_last_of_the_L%C5%8Dd%C4%AB_Sultans_of_Delhi.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1966",
+   "text": "Haryana was carved out of Punjab on 1 November.",
+   "wiki": "Haryana"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Kushti",
+   "text": "Wrestling in earth pits, with training and diet as strict as ever.",
+   "wiki": "Pehlwani",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Davangere_Wrestlers.jpg/500px-Davangere_Wrestlers.jpg",
+    "by": "Prasanna Revan aka. Prasannare at en.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Davangere_Wrestlers.jpg"
+   }
+  },
+  {
+   "title": "Durrie",
+   "text": "Flat-woven cotton rugs, a famous craft of Haryana.",
+   "wiki": "Dhurrie",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Durries.jpg/500px-Durries.jpg",
+    "by": "vipin goyal",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Durries.jpg"
+   }
+  }
+ ]
+}

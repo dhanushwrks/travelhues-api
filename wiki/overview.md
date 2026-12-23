@@ -16,7 +16,7 @@ Listens on **port 4000** on all interfaces. Copy `.env.example` → `.env` (`ADM
 | Module | Path |
 |--------|------|
 | Content | `src/content/` |
-| Admin | `src/admin/` |
+| Admin | `src/admin/`, and the admin desk in `src/controls/` |
 | Glimpses | `src/glimpses/` |
 | People / creators | `src/people/` |
 | Auth | `src/auth/` |

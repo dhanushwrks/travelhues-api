@@ -3,10 +3,17 @@ import type { Response } from 'express';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
 import { clientAddress } from '../maps/rate-limit.js';
+import { AiAllowance } from './ai-allowance.js';
 import { CreatorGuard } from './creator.guard.js';
 import { PlannerService } from './planner.service.js';
 import { StudioService } from './studio.service.js';
+import { PackingService } from './packing.service.js';
+import { TravelersService } from './travelers.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripReviews } from './trip-reviews.js';
+import { TripVideosService } from './trip-videos.service.js';
+import { seasonCards } from './seasons.js';
+import { AdminGuard } from '../admin/admin.guard.js';
 
 /** Who to count requests for: the person, or the address for guests. */
 function caller(request: MaybeAuthedRequest) {
@@ -20,7 +27,39 @@ export class PlannerController {
     private readonly planner: PlannerService,
     private readonly studio: StudioService,
     private readonly assistant: TripAssistantService,
+    private readonly allowance: AiAllowance,
+    private readonly videos: TripVideosService,
+    private readonly reviews: TripReviews,
   ) {}
+
+  /** Reasons to go now, for Home. */
+  @Get('planner/seasons')
+  @Header('Cache-Control', 'public, max-age=600')
+  seasons() {
+    return seasonCards();
+  }
+
+  /** Creators' short videos for Home. Each opens a trip. */
+  @Get('planner/videos')
+  @Header('Cache-Control', 'public, max-age=60')
+  homeVideos() {
+    return this.videos.home();
+  }
+
+  @Post('planner/videos/:id/seen')
+  @HttpCode(204)
+  @UseGuards(OptionalUserGuard)
+  async videoSeen(@Req() request: MaybeAuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    await this.videos.seen(caller(request), id, body);
+  }
+
+  /** How many AI requests are left today. */
+  @Get('planner/ai-allowance')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  aiAllowance(@Req() request: MaybeAuthedRequest) {
+    return this.allowance.view(caller(request));
+  }
 
   /** Fills in the trip questions from one sentence. */
   @Post('planner/wish')
@@ -64,6 +103,13 @@ export class PlannerController {
   @UseGuards(UserGuard)
   saveBookings(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.assistant.saveBookings(request.user, id, body);
+  }
+
+  /** How they get there (`there`) or back (`home`). */
+  @Put('plans/:id/journey/:leg')
+  @UseGuards(UserGuard)
+  journey(@Req() request: AuthedRequest, @Param('id') id: string, @Param('leg') leg: string, @Body() body: unknown) {
+    return this.planner.setJourney(request.user, id, leg, body);
   }
 
   @Put('plans/:id/days/:day/order')
@@ -151,6 +197,27 @@ export class PlannerController {
     return this.planner.unlock(request.user, id);
   }
 
+  /** What travelers thought of a creator's trip, and whether the caller may add to it. */
+  @Get('planner/templates/:id/reviews')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  tripReviews(@Param('id') id: string, @Req() request: MaybeAuthedRequest) {
+    return this.reviews.list(id, request.user?.id);
+  }
+
+  /** `{rating, text}`: writes the caller's review, or replaces it. */
+  @Put('planner/templates/:id/review')
+  @UseGuards(UserGuard)
+  review(@Param('id') id: string, @Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.reviews.save(request.user, id, body);
+  }
+
+  @Delete('planner/templates/:id/review')
+  @UseGuards(UserGuard)
+  removeReview(@Param('id') id: string, @Req() request: AuthedRequest) {
+    return this.reviews.remove(request.user, id);
+  }
+
   /** Parts of a country to choose from. Guests answer the questions too, so these routes need no sign-in. */
   @Get('planner/areas')
   @UseGuards(OptionalUserGuard)
@@ -186,6 +253,48 @@ export class PlannerController {
   @UseGuards(OptionalUserGuard)
   nearby(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
     return this.planner.nearby(body, caller(request));
+  }
+
+  /** Tours with today's prices for what is on screen. */
+  @Post('planner/deals')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  deals(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.deals(body, caller(request));
+  }
+
+  /** Hours, rating and reviews of one place, live from Google. */
+  @Post('planner/place')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  placeDetails(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.placeDetails(body, caller(request));
+  }
+
+  /** One picture of a place, with who took it. Null when there is none. */
+  @Post('planner/photo')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  placePhoto(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.placePhoto(body, caller(request));
+  }
+
+  /** What to expect there: our own guide. */
+  @Post('planner/place-guide')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  placeGuide(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.placeGuide(body, caller(request));
+  }
+
+  /** Writes the guide for something on the plan if it has none, and answers with the plan. */
+  @Post('plans/:id/items/:itemId/guide')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  itemGuide(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string) {
+    return this.planner.itemGuide(request.user, id, itemId);
   }
 
   @Get('planner/search')
@@ -243,6 +352,13 @@ export class PlannerController {
   }
 
   /** Google places for a day of the plan, biased to that day's stop. */
+  @Get('plans/:id/weather')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  planWeather(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.planner.weatherOf(request.user, id);
+  }
+
   @Get('plans/:id/places')
   @UseGuards(UserGuard)
   @Header('Cache-Control', 'private, no-store')
@@ -253,13 +369,57 @@ export class PlannerController {
   @Post('plans/:id/items/:itemId/files')
   @UseGuards(UserGuard)
   addFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Body() body: unknown) {
-    return this.planner.addFile(request.user, id, itemId, body);
+    return this.planner.addFile(request.user, id, { itemId }, body);
   }
 
   @Delete('plans/:id/items/:itemId/files/:fileId')
   @UseGuards(UserGuard)
   removeFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Param('fileId') fileId: string) {
-    return this.planner.removeFile(request.user, id, itemId, fileId);
+    return this.planner.removeFile(request.user, id, { itemId }, fileId);
+  }
+
+  @Post('plans/:id/items/:itemId/links')
+  @UseGuards(UserGuard)
+  addLink(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Body() body: unknown) {
+    return this.planner.addLink(request.user, id, { itemId }, body);
+  }
+
+  @Delete('plans/:id/items/:itemId/links/:linkId')
+  @UseGuards(UserGuard)
+  removeLink(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Param('linkId') linkId: string) {
+    return this.planner.removeLink(request.user, id, { itemId }, linkId);
+  }
+
+  // The same for a line of the before-you-go list: a visa, a policy, an arrival card.
+  @Post('plans/:id/checks/:key/files')
+  @UseGuards(UserGuard)
+  addCheckFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('key') checkKey: string, @Body() body: unknown) {
+    return this.planner.addFile(request.user, id, { checkKey }, body);
+  }
+
+  @Delete('plans/:id/checks/:key/files/:fileId')
+  @UseGuards(UserGuard)
+  removeCheckFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('key') checkKey: string, @Param('fileId') fileId: string) {
+    return this.planner.removeFile(request.user, id, { checkKey }, fileId);
+  }
+
+  @Post('plans/:id/checks/:key/links')
+  @UseGuards(UserGuard)
+  addCheckLink(@Req() request: AuthedRequest, @Param('id') id: string, @Param('key') checkKey: string, @Body() body: unknown) {
+    return this.planner.addLink(request.user, id, { checkKey }, body);
+  }
+
+  @Delete('plans/:id/checks/:key/links/:linkId')
+  @UseGuards(UserGuard)
+  removeCheckLink(@Req() request: AuthedRequest, @Param('id') id: string, @Param('key') checkKey: string, @Param('linkId') linkId: string) {
+    return this.planner.removeLink(request.user, id, { checkKey }, linkId);
+  }
+
+  /** Whose passports this trip checks. */
+  @Put('plans/:id/travelers')
+  @UseGuards(UserGuard)
+  setTravelers(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.setTravelers(request.user, id, body);
   }
 
   @Get('plans/:id/files/:fileId/link')
@@ -271,15 +431,23 @@ export class PlannerController {
 
   /** Opened from the signed link above, so it needs no bearer token. */
   @Get('plan-files/:id')
-  openFile(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
-    const file = this.planner.openFile(id, exp, sig);
+  async openFile(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
+    const file = await this.planner.openFile(id, exp, sig);
     response.set({
       'Content-Type': file.mimeType,
       'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
     });
-    return new StreamableFile(file.stream);
+    return new StreamableFile(file.stream, { length: file.size });
+  }
+
+  /** Creators' trips this person paid for or had made for them. */
+  @Get('me/bought-trips')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  boughtTrips(@Req() request: AuthedRequest) {
+    return this.planner.bought(request.user);
   }
 
   @Get('me/plans')
@@ -311,7 +479,7 @@ export class PlannerController {
   @Patch('plans/:id/stops/:stopId')
   @UseGuards(UserGuard)
   nights(@Req() request: AuthedRequest, @Param('id') id: string, @Param('stopId') stopId: string, @Body() body: unknown) {
-    return this.planner.setNights(request.user, id, stopId, body);
+    return this.planner.setStop(request.user, id, stopId, body);
   }
 
   @Post('plans/:id/items')
@@ -377,7 +545,72 @@ export class PlannerController {
   }
 }
 
-/** Creator studio: build, host, sell and see what needs you. */
+/** What each person packs for a trip: their own list. */
+@Controller('plans/:id/packing')
+@UseGuards(UserGuard)
+export class PackingController {
+  constructor(private readonly packing: PackingService) {}
+
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  view(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.packing.view(request.user, id);
+  }
+
+  @Post()
+  add(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.packing.add(request.user, id, body);
+  }
+
+  @Post('copy')
+  copy(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.packing.copy(request.user, id, body);
+  }
+
+  @Post('unpack')
+  unpack(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.packing.unpack(request.user, id);
+  }
+
+  @Patch(':itemId')
+  edit(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Body() body: unknown) {
+    return this.packing.edit(request.user, id, itemId, body);
+  }
+
+  @Delete(':itemId')
+  remove(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string) {
+    return this.packing.remove(request.user, id, itemId);
+  }
+}
+
+/** The people someone travels with. */
+@Controller('me/travelers')
+@UseGuards(UserGuard)
+export class TravelersController {
+  constructor(private readonly travelers: TravelersService) {}
+
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  list(@Req() request: AuthedRequest) {
+    return this.travelers.list(request.user);
+  }
+
+  @Post()
+  add(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.travelers.add(request.user, body);
+  }
+
+  @Put(':id')
+  edit(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.travelers.edit(request.user, id, body);
+  }
+
+  @Delete(':id')
+  remove(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.travelers.remove(request.user, id);
+  }
+}
+
 @Controller('me/studio')
 @UseGuards(UserGuard, CreatorGuard)
 export class StudioController {
@@ -498,5 +731,74 @@ export class StudioController {
   @Put('storefront')
   saveLayout(@Req() request: AuthedRequest, @Body() body: unknown) {
     return this.studio.saveLayout(request.user, body);
+  }
+}
+
+/** A creator's short videos. */
+@Controller('me/studio/videos')
+@UseGuards(UserGuard, CreatorGuard)
+export class StudioVideosController {
+  constructor(private readonly videos: TripVideosService) {}
+
+  @Get()
+  @Header('Cache-Control', 'private, no-store')
+  mine(@Req() request: AuthedRequest) {
+    return this.videos.mine(request.user);
+  }
+
+  @Post()
+  add(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.videos.add(request.user, body);
+  }
+
+  /** The file itself as the request body, `Content-Type: video/mp4`. */
+  @Post('file')
+  upload(@Req() request: AuthedRequest) {
+    return this.videos.upload(request.user, request);
+  }
+
+  @Patch(':id')
+  edit(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.videos.edit(request.user, id, body);
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  async remove(@Req() request: AuthedRequest, @Param('id') id: string) {
+    await this.videos.remove(request.user, id);
+  }
+}
+
+@Controller('admin/trip-videos')
+@UseGuards(AdminGuard)
+export class TripVideosAdminController {
+  constructor(private readonly videos: TripVideosService) {}
+
+  @Get()
+  all() {
+    return this.videos.all();
+  }
+
+  /** `{hidden}` takes one off Home, `{promoted}` puts it first. */
+  @Patch(':id')
+  moderate(@Param('id') id: string, @Body() body: unknown) {
+    return this.videos.moderate(id, body);
+  }
+}
+
+@Controller('admin/trip-reviews')
+@UseGuards(AdminGuard)
+export class TripReviewsAdminController {
+  constructor(private readonly reviews: TripReviews) {}
+
+  @Get()
+  all() {
+    return this.reviews.all();
+  }
+
+  /** `{hidden}` takes one off the trip and out of its average. */
+  @Patch(':id')
+  hide(@Param('id') id: string, @Body() body: unknown) {
+    return this.reviews.hide(id, body);
   }
 }

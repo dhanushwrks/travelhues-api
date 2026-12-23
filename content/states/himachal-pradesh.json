@@ -1,0 +1,307 @@
+{
+ "id": "himachal-pradesh",
+ "name": "Himachal Pradesh",
+ "region": "North",
+ "capital": "Shimla",
+ "languages": "Hindi and Pahari languages",
+ "culture": "Hill towns, woven shawls and Kullu Dussehra",
+ "tagline": "Cedar forests, apple valleys and snow a day away",
+ "intro": "Hill towns from the time of the Raj, Tibetan monasteries and high desert valleys. It suits families in summer, trekkers, and anyone who wants to see snow.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Himachal Pradesh",
+ "lat": 31.1,
+ "lng": 77.17,
+ "best": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "climate": {
+  "rain": [
+   1.3,
+   1.6,
+   1.4,
+   1.1,
+   1.4,
+   4.7,
+   9.1,
+   9.1,
+   5.2,
+   0.4,
+   0.2,
+   0.4
+  ],
+  "high": [
+   16.8,
+   19.8,
+   25.3,
+   31.6,
+   36.2,
+   36.2,
+   31.7,
+   29.1,
+   28.0,
+   26.4,
+   22.4,
+   18.6
+  ],
+  "low": [
+   4.7,
+   7.1,
+   11.5,
+   17.2,
+   22.0,
+   24.3,
+   23.6,
+   22.4,
+   19.8,
+   15.1,
+   10.4,
+   6.5
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/1000_Year_loop.jpg/500px-1000_Year_loop.jpg",
+  "by": "Pranav perspective",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1000_Year_loop.jpg"
+ },
+ "sights": [
+  {
+   "type": "Town",
+   "name": "Shimla",
+   "area": "Shimla",
+   "text": "The summer capital of British India, with a ridge to stroll and old churches.",
+   "lat": 31.10333,
+   "lng": 77.17222,
+   "wiki": "Shimla",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg/500px-Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg",
+    "by": "Navneet Sharma",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Shimla_,_Himachal_Pradesh.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Manali",
+   "area": "Kullu",
+   "text": "A mountain resort on the Beas River and the gateway to Lahaul and Spiti.",
+   "lat": 32.24318,
+   "lng": 77.18925,
+   "wiki": "Manali, Himachal Pradesh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Manali_City.jpg/500px-Manali_City.jpg",
+    "by": "Neerajsinghazm",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manali_City.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "McLeod Ganj",
+   "area": "Dharamshala",
+   "text": "Home of the Dalai Lama and a large Tibetan community.",
+   "lat": 32.23861,
+   "lng": 76.32361,
+   "wiki": "McLeod Ganj",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg/500px-McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg",
+    "by": "Rignam Wangkhang",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Spiti Valley",
+   "area": "Lahaul and Spiti",
+   "text": "A cold desert valley with villages and monasteries high above the river.",
+   "lat": 32.24694,
+   "lng": 78.05222,
+   "wiki": "Spiti",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg/500px-Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg",
+    "by": "This Photo was taken by Timothy A. Gonsalves . Feel free…",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Khajjiar",
+   "area": "Chamba",
+   "text": "A round meadow and small lake ringed by cedar forest.",
+   "lat": 32.54623,
+   "lng": 76.05809,
+   "wiki": "Khajjiar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Nature_of_Khajjiar.jpg/500px-Nature_of_Khajjiar.jpg",
+    "by": "7018412375",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nature_of_Khajjiar.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Key Monastery",
+   "area": "Spiti",
+   "text": "A Tibetan Buddhist monastery stacked on a hill above the Spiti River.",
+   "lat": 32.29778,
+   "lng": 78.01194,
+   "wiki": "Key Monastery",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/1000_Year_loop.jpg/500px-1000_Year_loop.jpg",
+    "by": "Pranav perspective",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1000_Year_loop.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Kalka to Shimla Railway",
+   "area": "Shimla",
+   "text": "A narrow-gauge mountain railway and World Heritage site.",
+   "lat": 30.85222,
+   "lng": 76.9375,
+   "wiki": "Kalka–Shimla Railway",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/KSR_Steam_special_at_Taradevi_05-02-13_56.jpeg/500px-KSR_Steam_special_at_Taradevi_05-02-13_56.jpeg",
+    "by": "No machine-readable author provided.…",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:KSR_Steam_special_at_Taradevi_05-02-13_56.jpeg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Himachali dham",
+   "veg": true,
+   "text": "A festive meal of rice, lentils and curd dishes served on leaf plates.",
+   "wiki": "Dham"
+  },
+  {
+   "name": "Siddu",
+   "veg": true,
+   "text": "Steamed stuffed wheat bread, eaten with ghee.",
+   "wiki": "Himachal Pradesh"
+  },
+  {
+   "name": "Chana madra",
+   "veg": true,
+   "text": "Chickpeas in a slow yogurt gravy.",
+   "wiki": "Dham"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Kullu Dussehra",
+   "when": "October",
+   "months": [
+    10
+   ],
+   "text": "Hundreds of village gods are carried to Kullu for a week.",
+   "wiki": "Kullu Dussehra",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Raghunath_Ji_and_Mata_Sita.jpg/500px-Raghunath_Ji_and_Mata_Sita.jpg",
+    "by": "Meerah Dhiman",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Raghunath_Ji_and_Mata_Sita.jpg"
+   }
+  },
+  {
+   "title": "Minjar Fair",
+   "when": "July or August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "A week-long fair in Chamba for the maize harvest.",
+   "wiki": "Minjar Mela",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Chamba_Chowgan_during_Minjar.jpg/500px-Chamba_Chowgan_during_Minjar.jpg",
+    "by": "Kalitgautam",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chamba_Chowgan_during_Minjar.jpg"
+   }
+  },
+  {
+   "title": "Losar",
+   "when": "February or March",
+   "months": [
+    2,
+    3
+   ],
+   "text": "The new year of the Tibetan calendar, kept in the Buddhist valleys.",
+   "wiki": "Losar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Getting_ready_for_Losar.jpg/500px-Getting_ready_for_Losar.jpg",
+    "by": "Ailiajameel",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Getting_ready_for_Losar.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Summer capital",
+   "when": "1864",
+   "text": "Shimla became the summer capital of British India.",
+   "wiki": "Shimla",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg/500px-Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg",
+    "by": "Navneet Sharma",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Landscape_of_Shimla_,_Himachal_Pradesh.jpg"
+   }
+  },
+  {
+   "title": "A home for Tibetans",
+   "when": "1960",
+   "text": "The Dalai Lama settled at Dharamshala after leaving Tibet.",
+   "wiki": "McLeod Ganj",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg/500px-McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg",
+    "by": "Rignam Wangkhang",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:McLeod_Ganj_Dharamkot_Dharmsala_Himachal_Pradesh_India_April_2014.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1971",
+   "text": "Himachal Pradesh became the 18th state of India.",
+   "wiki": "Himachal Pradesh"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Kullu shawl",
+   "text": "Woollen shawls with bright geometric borders.",
+   "wiki": "Kullu shawl"
+  },
+  {
+   "title": "Chamba Rumal",
+   "text": "Handkerchiefs embroidered alike on both sides.",
+   "wiki": "Chamba Rumal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Chamba_Rumal_.jpg/500px-Chamba_Rumal_.jpg",
+    "by": "LACMA textile collection",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Chamba_Rumal_.jpg"
+   }
+  },
+  {
+   "title": "Kangra painting",
+   "text": "Delicate court paintings of love and landscape.",
+   "wiki": "Kangra painting",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Attributed_to_Khushala%2C_Indian%2C_active_late_18th_century_-_The_Gods_Sing_and_Dance_for_Shiva_and_Parvati_-_Google_Art_Project.jpg/500px-Attributed_to_Khushala%2C_Indian%2C_active_late_18th_century_-_The_Gods_Sing_and_Dance_for_Shiva_and_Parvati_-_Google_Art_Project.jpg",
+    "by": "Attributed to Khushala, Indian, active late 18th century…",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Attributed_to_Khushala,_Indian,_active_late_18th_century_-_The_Gods_Sing_and_Dance_for_Shiva_and_Parvati_-_Google_Art_Project.jpg"
+   }
+  }
+ ]
+}

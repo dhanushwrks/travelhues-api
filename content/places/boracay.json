@@ -1,0 +1,583 @@
+{
+  "id": "boracay",
+  "place": "Boracay",
+  "land": "Philippines",
+  "checkedOn": "2026-12-23",
+  "tagline": "A small Philippine island famous for White Beach, sunsets and water sports",
+  "intro": "A compact resort island with a long pale sand beach split into stations, sail boats at sunset and plenty of water sports. It suits couples, families and friends who want an easy beach holiday with things to do.",
+  "days": {
+    "from": 4,
+    "to": 5,
+    "text": "Four nights allow arrival, a beach day, one main water activity, a trip to the north or east shore and a spare day.",
+    "source": "https://suroy.ph/boracay-travel-guide/"
+  },
+  "sights": [
+    {
+      "name": "White Beach",
+      "text": "The long west facing beach that is the heart of the island, at its loveliest at sunset.",
+      "area": "Stations 1 to 3",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/",
+      "lat": 11.9594,
+      "lng": 121.925
+    },
+    {
+      "name": "Willy's Rock",
+      "text": "A small rock with a shrine just offshore, reached on foot at low tide.",
+      "area": "Station 1",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://destinationlesstravel.com/where-to-stay-on-boracay-the-philippines/",
+      "lat": 11.96813,
+      "lng": 121.91857
+    },
+    {
+      "name": "Puka Shell Beach",
+      "text": "A quieter northern beach, good for a break from White Beach.",
+      "area": "North",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "name": "Bulabog Beach",
+      "text": "The east side beach for kitesurfing, windsurfing and sunrise.",
+      "area": "East coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/",
+      "lat": 11.9638,
+      "lng": 121.9302
+    },
+    {
+      "name": "Diniwid Beach",
+      "text": "A calm cove for sunset, a walk or short ride north of Station 1.",
+      "area": "North of Station 1",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911",
+      "lat": 11.97633,
+      "lng": 121.9118
+    },
+    {
+      "name": "Ilig-Iligan Beach",
+      "text": "A quiet beach with snorkelling and a few places to eat.",
+      "area": "North east",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911",
+      "lat": 11.99425,
+      "lng": 121.9253
+    },
+    {
+      "name": "D'Mall",
+      "text": "An open air lane of shops and places to eat in the middle of White Beach.",
+      "area": "Station 2",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911",
+      "lat": 11.9628,
+      "lng": 121.926
+    },
+    {
+      "name": "Crocodile Island",
+      "text": "A snorkelling spot with clear water and coral, visited on boat trips.",
+      "area": "Offshore",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911",
+      "lat": 11.9499,
+      "lng": 121.95134
+    },
+    {
+      "name": "Magic Island",
+      "text": "An islet with cliff diving platforms from 3 to 9 metres.",
+      "area": "Offshore",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "name": "Motag Living Museum",
+      "text": "Local crafts, snacks and performances on a cultural visit.",
+      "area": "",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911",
+      "lat": 11.90182,
+      "lng": 121.92382
+    }
+  ],
+  "areas": [
+    {
+      "name": "Station 1",
+      "text": "The northern end of White Beach: wide sand, quieter evenings and mostly upmarket stays.",
+      "goodFor": "Couples, families",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "name": "Station 2",
+      "text": "The busy middle with D'Mall, most restaurants, nightlife and the widest choice of rooms.",
+      "goodFor": "First visits, food",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "name": "Station 3",
+      "text": "The calmer southern end with narrower sand and cheaper inns and hostels.",
+      "goodFor": "Budget, slower pace",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "name": "Bulabog and inland",
+      "text": "Guesthouses between the two coasts, close to water sports.",
+      "goodFor": "Water sports, value",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "name": "Diniwid and the north",
+      "text": "Resort pockets away from the crowds, where transfers matter more.",
+      "goodFor": "Privacy, resort stays",
+      "source": "https://suroy.ph/boracay-travel-guide/"
+    }
+  ],
+  "food": [
+    {
+      "name": "Chori burger",
+      "text": "The island's classic snack, a sausage burger in a soft bun.",
+      "veg": false,
+      "source": "https://myboracayguide.com/info/boracay-food-guide"
+    },
+    {
+      "name": "Seafood paluto",
+      "text": "Pick seafood at the market and have it cooked the way you like.",
+      "veg": false,
+      "source": "https://myboracayguide.com/info/boracay-food-guide"
+    },
+    {
+      "name": "Tofu sisig",
+      "text": "Sizzling tofu and mushroom with onion, chilli and soy. Ask if the mayonnaise has egg.",
+      "veg": true,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "name": "Adobong tokwa",
+      "text": "Tofu simmered in a salty, sour soy and vinegar sauce.",
+      "veg": true,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "name": "Ensaladang talong",
+      "text": "Roasted aubergine salad with vinegar, onion and tomato.",
+      "veg": true,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "name": "Pinakbet",
+      "text": "Mixed vegetable stew. Ask for it without fish or shrimp paste.",
+      "veg": false,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "name": "Laing",
+      "text": "Taro leaves in coconut milk. Ask for a version without shrimp paste or fish.",
+      "veg": false,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "name": "Turon",
+      "text": "Fried banana and jackfruit rolls dusted with sugar.",
+      "veg": true,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "name": "Halo-halo",
+      "text": "Shaved ice with beans, fruit, milk and often flan or ice cream.",
+      "veg": true,
+      "source": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "D'Talipapa",
+      "text": "The market for seafood cooked to order.",
+      "source": "https://myboracayguide.com/info/boracay-food-guide",
+      "lat": 11.95796,
+      "lng": 121.92861
+    },
+    {
+      "name": "D'Mall",
+      "text": "Many places to eat in one spot, including evening seafood barbecue.",
+      "source": "https://tripcabinet.com/blog/boracay-from-india-white-beach-island-guide",
+      "lat": 11.96304,
+      "lng": 121.92618
+    },
+    {
+      "name": "Little Taj",
+      "text": "Indian kitchen in D'Mall with dosas, chaat, paneer curry and biryani. Ask which dishes are vegetarian.",
+      "source": "https://www.sunstar.com.ph/cebu/lifestyle/little-taj-bringing-modern-india-to-life-in-boracay"
+    },
+    {
+      "name": "Spicebird",
+      "text": "Grilled peri peri chicken, with vegetarian options too.",
+      "source": "https://myboracayguide.com/info/boracay-food-guide",
+      "lat": 11.96185,
+      "lng": 121.92477
+    },
+    {
+      "name": "Coco Mama",
+      "text": "Coconut ice cream served in the shell.",
+      "source": "https://myboracayguide.com/info/boracay-food-guide"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Sunset paraw sailing",
+      "text": "Glide off White Beach on a traditional outrigger sail boat.",
+      "takes": "About 30 minutes",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/boracay-l499/boracay-sunset-paraw-sailing-trip-with-photos-t553840/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Panay-Island/BORACAY-PARAW-SAILING-FOR-30-Minutes-PRIVATE-and-SUNSET-TIME-Good-for-4-pax/d50531-20200P339"
+        }
+      ],
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "name": "Island hopping and snorkelling",
+      "text": "Boat stops at coves and snorkel spots such as Crystal Cove and Crocodile Island, with lunch.",
+      "takes": "Most of a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Panay-Island/BORACAY-PRIVATE-ISLAND-HOPPING-TOUR/d50531-54950P6"
+        }
+      ],
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "name": "Helmet diving",
+      "text": "Walk on the seabed wearing an air fed helmet.",
+      "takes": "About 15 minutes",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Panay-Island/Boracay-Aquanaut-Helmet-Diving/d50531-54950P36"
+        }
+      ],
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "name": "Beginner scuba dive",
+      "text": "A guided first dive with a dive shop; many are around Station 3.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/boracay-l499/discover-scuba-diving-in-boracay-t553142/"
+        }
+      ],
+      "source": "https://destinationlesstravel.com/where-to-stay-on-boracay-the-philippines/"
+    },
+    {
+      "name": "ATV ride and kawa bath",
+      "text": "Cross to the mainland for off road riding and a soak in a large outdoor tub.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Boracay/ATV-WITH-ISLAND-TOUR-IN-BORACAY/d4821-54950P2"
+        }
+      ],
+      "source": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "name": "Ariel's Point cliff diving",
+      "text": "A boat day out with cliff jumps, snorkelling and lunch.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Boracay/Eco-Adventure-Day-Trip-at-Ariels-Point-in-Boracay/d4821-45443P1"
+        }
+      ],
+      "source": "https://suroy.ph/boracay-travel-guide/"
+    },
+    {
+      "name": "Parasailing and water rides",
+      "text": "Parasailing, banana boats and jet skis run from the beach in season.",
+      "takes": "Under an hour",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "name": "Kitesurfing at Bulabog",
+      "text": "Lessons and rentals on the windy side; the season is winding down by March.",
+      "takes": "A few hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://tripwis.com/best-time-to-visit-boracay/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Tuk-tuk",
+      "title": "E-trikes",
+      "text": "The main way to get about. Say you want a shared ride, or you may be charged for the whole vehicle.",
+      "when": "",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Hop-on hop-off shuttle",
+      "text": "Runs from the southern ports up to Puka Beach and needs a cashless pass.",
+      "when": "",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "mode": "Walking",
+      "title": "Along White Beach",
+      "text": "Stations 1 to 3 are linked by the beach, about 4 km long.",
+      "when": "",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly to Caticlan",
+      "text": "The closest airport, usually reached through Manila. From India, plan a connection.",
+      "when": "",
+      "source": "https://tripcabinet.com/blog/boracay-from-india-white-beach-island-guide"
+    },
+    {
+      "mode": "Flight",
+      "title": "Fly to Kalibo",
+      "text": "A second airport about two hours by road from the boat pier.",
+      "when": "About 2 to 2.5 hours to your hotel",
+      "source": "https://myboracayguide.com/info/boracay-airport-transfer-guide"
+    },
+    {
+      "mode": "Boat",
+      "title": "Caticlan to Boracay",
+      "text": "Pay the fees at the jetty, take the short boat to Cagban or Tambisaan, then an e-trike.",
+      "when": "About 5 am to 8 pm, later boats wait to fill",
+      "source": "https://myboracayguide.com/info/boracay-airport-transfer-guide"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "The island is small and e-trikes are everywhere. The fiddly part is arriving, with a flight, road, boat and e-trike, so a booked transfer helps.",
+    "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+  },
+  "know": [
+    {
+      "title": "Fees at the jetty",
+      "text": "Foreign visitors pay an environmental fee and a terminal fee plus the boat ticket. Carry cash.",
+      "source": "https://myboracayguide.com/info/boracay-airport-transfer-guide"
+    },
+    {
+      "title": "Hotel booking",
+      "text": "Port staff may ask to see a confirmed booking at an accredited hotel, so keep it handy.",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "title": "White Beach rules",
+      "text": "No smoking, drinking, pets, littering, loud music or beach beds on the sand.",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "title": "Leave the sand",
+      "text": "Taking sand off the island can mean a fine or jail, even if found at the airport.",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "title": "Drones",
+      "text": "Flying needs a government permit, and the whole island is close to Caticlan airport.",
+      "source": "https://suroy.ph/boracay-travel-guide/"
+    },
+    {
+      "title": "Cash",
+      "text": "Mostly a cash island, though some places take cards or the GCash wallet.",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Private ride by default",
+      "text": "An e-trike driver assumes you want the whole vehicle. State that you want a shared fare before boarding.",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "title": "Free meal sales pitch",
+      "text": "A free lunch or dinner offer leads to a long club membership talk. Just say no.",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "title": "Cheaper way to pay at the port",
+      "text": "Ignore people at the entrance who offer a cheaper route through the fees. Use the counters.",
+      "source": "https://tripwis.com/things-to-know-before-visiting-boracay-philippines"
+    },
+    {
+      "title": "Free bracelet",
+      "text": "Someone ties on a gift and then asks for money. Politely refuse it.",
+      "source": "https://www.smartertravel.com/tips-avoiding-boracay-island-tourist-traps/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Beach flags",
+      "text": "Green is safe, yellow is caution, red means no swimming and purple warns of harmful sea life.",
+      "source": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "title": "Life jackets",
+      "text": "Wear one when snorkelling and avoid deep water if you cannot swim.",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "title": "Sun",
+      "text": "Midday sun burns fast. Use sunscreen and cover up.",
+      "source": "https://tripwis.com/things-to-know-before-visiting-boracay-philippines"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Pick the exact spot",
+      "text": "Check where your hotel is, which road reaches it and how the transfer works, not just the station number.",
+      "source": "https://suroy.ph/boracay-travel-guide/"
+    },
+    {
+      "title": "Do not stack tours",
+      "text": "Choose one main water activity and keep a flexible day for weather.",
+      "source": "https://suroy.ph/boracay-travel-guide/"
+    },
+    {
+      "title": "Leave early for flights",
+      "text": "Night boats run less often and you pay the port fees again on the way out.",
+      "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "title": "Algae on the sand",
+      "text": "Green algae can show on parts of White Beach from February to April. Swim a little further out for clear water.",
+      "source": "https://tripwis.com/best-time-to-visit-boracay/"
+    },
+    {
+      "title": "Vegetarian meals",
+      "text": "Choices in local food are limited. Name what you avoid, including fish sauce and shrimp paste, or head to an Indian kitchen.",
+      "source": "https://tripcabinet.com/blog/boracay-from-india-white-beach-island-guide"
+    }
+  ],
+  "months": {
+    "3": {
+      "why": [
+        {
+          "title": "Warm, dry season",
+          "text": "Air is about 29°C and the sea about 27°C, with only a few rainy days.",
+          "source": "https://tripwis.com/best-time-to-visit-boracay/"
+        },
+        {
+          "title": "Calmer east side",
+          "text": "Wind is easing, so Bulabog becomes better for swimming while kitesurfing winds down.",
+          "source": "https://tripwis.com/best-time-to-visit-boracay/"
+        },
+        {
+          "title": "Algae and Easter crowds",
+          "text": "Some algae can appear on White Beach, and Holy Week at the end of March is a busy holiday. Early March is calmer.",
+          "source": "https://www.thepoortraveler.net/boracay-mistakes/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Boracay Dance Escape",
+          "when": "4 to 8 March 2027",
+          "text": "A salsa, bachata and kizomba festival at a resort in Station 3. Passes are sold by the organiser.",
+          "source": "https://www.salsavida.com/event/philippines/boracay/boracay-latin-dance-festival/"
+        },
+        {
+          "title": "Holy Week",
+          "when": "25 to 27 March 2027",
+          "text": "Maundy Thursday to Black Saturday are holidays in the Philippines, so book early if you come then.",
+          "source": "https://newsinfo.inquirer.net/2303491/list-holidays-special-non-working-days-for-2027"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Suroy: Boracay travel guide",
+      "url": "https://suroy.ph/boracay-travel-guide/"
+    },
+    {
+      "label": "The Poor Traveler: Boracay travel guide",
+      "url": "https://www.thepoortraveler.net/boracay-travel-guide/"
+    },
+    {
+      "label": "Destinationless Travel: where to stay on Boracay",
+      "url": "https://destinationlesstravel.com/where-to-stay-on-boracay-the-philippines/"
+    },
+    {
+      "label": "My Boracay Guide: things to do",
+      "url": "https://myboracayguide.com/info/things-to-do-in-boracay-6911"
+    },
+    {
+      "label": "My Boracay Guide: food guide",
+      "url": "https://myboracayguide.com/info/boracay-food-guide"
+    },
+    {
+      "label": "Moon and Spoon and Yum: vegetarian Filipino food",
+      "url": "https://moonandspoonandyum.com/vegetarian-filipino-food/"
+    },
+    {
+      "label": "Trip Cabinet: Boracay from India",
+      "url": "https://tripcabinet.com/blog/boracay-from-india-white-beach-island-guide"
+    },
+    {
+      "label": "SunStar: Little Taj in Boracay",
+      "url": "https://www.sunstar.com.ph/cebu/lifestyle/little-taj-bringing-modern-india-to-life-in-boracay"
+    },
+    {
+      "label": "Tripwis: best time to visit Boracay",
+      "url": "https://tripwis.com/best-time-to-visit-boracay/"
+    },
+    {
+      "label": "The Poor Traveler: Boracay mistakes",
+      "url": "https://www.thepoortraveler.net/boracay-mistakes/"
+    },
+    {
+      "label": "My Boracay Guide: airport transfers",
+      "url": "https://myboracayguide.com/info/boracay-airport-transfer-guide"
+    },
+    {
+      "label": "Tripwis: things to know about Boracay",
+      "url": "https://tripwis.com/things-to-know-before-visiting-boracay-philippines"
+    },
+    {
+      "label": "SmarterTravel: Boracay tourist traps",
+      "url": "https://www.smartertravel.com/tips-avoiding-boracay-island-tourist-traps/"
+    },
+    {
+      "label": "Salsa Vida: Boracay Dance Escape",
+      "url": "https://www.salsavida.com/event/philippines/boracay/boracay-latin-dance-festival/"
+    },
+    {
+      "label": "Inquirer: Philippine holidays for 2027",
+      "url": "https://newsinfo.inquirer.net/2303491/list-holidays-special-non-working-days-for-2027"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
