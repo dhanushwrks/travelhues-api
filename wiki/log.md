@@ -141,3 +141,7 @@ Uploads are encrypted on disk, and older ones are locked at the next start (`FIL
 ## [2026-12-23] feature | Photos on the itinerary, Niya
 
 `POST /planner/photo` finds one picture of a place and who took it, for the cards of an itinerary. The trip assistant is called Niya and says it is an AI when asked. See [[concepts/trip-planner]].
+
+## [2026-12-23] feature | Bookings by email
+
+People forward confirmations to `reservations@travelhues.in`; they are read, matched to a trip and confirmed under `/me/found-bookings`. Worker in `cloudflare/booking-mail`. Migration `20270101120000_booking_emails.sql`, to apply before deploying; set `BOOKING_MAIL_ADDRESS` and `BOOKING_MAIL_SECRET`. Not deployed. Details: [concepts/booking-emails.md](concepts/booking-emails.md).

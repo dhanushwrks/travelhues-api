@@ -25,6 +25,6 @@ import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule, ControlsModule],
   controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController, TripReviewsAdminController],
   providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck],
-  exports: [AiAllowance],
+  exports: [AiAllowance, PlannerService, TripAssistantService, TripAi],
 })
 export class PlannerModule {}

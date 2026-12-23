@@ -194,6 +194,19 @@ export class AuthService {
     if (updated.error) throw new BadRequestException(updated.error.message);
   }
 
+  /**
+   * Whether Google or Apple vouches for this address on this account. Signing
+   * up with a password proves nothing: we do not send a confirmation email.
+   */
+  async emailProven(id: string, address: string): Promise<boolean> {
+    const result = await this.adminClient().auth.admin.getUserById(id);
+    if (result.error) throw new ServiceUnavailableException('Could not look up the account');
+    return (result.data.user?.identities ?? []).some((row) => {
+      const data = row.identity_data ?? {};
+      return (row.provider === 'google' || row.provider === 'apple') && String(data.email ?? '').toLowerCase() === address && data.email_verified !== false;
+    });
+  }
+
   async authProviders(id: string): Promise<string[]> {
     const admin = this.adminClient();
     const result = await admin.auth.admin.getUserById(id);

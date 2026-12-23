@@ -206,15 +206,19 @@ export class TripAssistantService {
       }
     }
     if (source === 'text') found = plainBooking(said);
-    const days = this.plans.daysOf(plan);
+    return { source, ...this.placeFound(plan, found) };
+  }
+
+  /** Says which day of a trip each booking belongs on. Without a trip, every day is 0. */
+  placeFound(plan: TripPlan | null, found: FoundBooking[]) {
+    const days = plan ? this.plans.daysOf(plan) : [];
     const dates = found.map((row) => row.date).filter(Boolean).sort();
     const first = dates[0] ?? '';
-    const flexible = plan.dateMode === 'flexible';
+    const flexible = !plan || plan.dateMode === 'flexible';
     const today = new Date().toISOString().slice(0, 10);
     // Offer to move the trip when it has no dates yet, or when a booking starts before it does.
-    const startDate = first >= today && first && (flexible || first < plan.startDate) ? first : '';
+    const startDate = plan && first >= today && first && (flexible || first < plan.startDate) ? first : '';
     return {
-      source,
       startDate,
       startLabel: startDate ? dayLabel(startDate).label : '',
       bookings: found.map((row) => {
@@ -257,15 +261,17 @@ export class TripAssistantService {
       const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && plan.dateMode !== 'flexible' ? daysBetween(plan.startDate, row.date) + 1 : 0;
       const day = Number(row.day) >= 1 ? Number(row.day) : date;
       if (day < 1 || day > total) throw new BadRequestException(`Pick a day for ${typeof row.title === 'string' && row.title ? row.title.slice(0, 80) : 'each booking'}`);
-      return parseNewItem({ ...row, day, booking: 'attached', source: 'search' });
+      return { ...parseNewItem({ ...row, day, booking: 'attached', source: 'search' }), itemId: text(row.itemId, 'Item', 64) };
     });
     if (startDate) await this.plans.setDates(user, id, { startDate });
     const saved: string[] = [];
     for (const row of rows) {
-      const { booking: _booking, ...fields } = row;
-      const same = this.plans.itemsOf(id).find((item) => !saved.includes(item.id) && item.kind === row.kind && item.day === row.day && (item.booking === 'to_book' || (!!row.confirmation && item.confirmation === row.confirmation && item.title === row.title)));
+      const { booking: _booking, itemId, ...fields } = row;
+      const items = this.plans.itemsOf(id);
+      // A changed booking takes the place of the old one, whatever day that was on.
+      const same = items.find((item) => itemId && item.id === itemId && item.kind === row.kind && !saved.includes(item.id)) ?? items.find((item) => !saved.includes(item.id) && item.kind === row.kind && item.day === row.day && (item.booking === 'to_book' || (!!row.confirmation && item.confirmation === row.confirmation && item.title === row.title)));
       const item: PlanItem = same
-        ? { ...same, title: row.title, sub: row.sub || same.sub, time: row.time || same.time, confirmation: row.confirmation || same.confirmation, note: row.note || same.note, details: { ...same.details, ...row.details }, ref: row.kind === 'Stay' ? '' : same.ref, booking: 'attached', ...(row.placeId ? { placeId: row.placeId, lat: row.lat, lng: row.lng, address: row.address, mapsUrl: row.mapsUrl, photoName: row.photoName } : {}) }
+        ? { ...same, day: row.day, title: row.title, sub: row.sub || same.sub, time: row.time || same.time, confirmation: row.confirmation || same.confirmation, note: row.note || same.note, details: { ...same.details, ...row.details }, ref: row.kind === 'Stay' ? '' : same.ref, booking: 'attached', ...(row.placeId ? { placeId: row.placeId, lat: row.lat, lng: row.lng, address: row.address, mapsUrl: row.mapsUrl, photoName: row.photoName } : {}) }
         : { ...this.newItem(user, id, { ...fields, booking: 'attached' }) };
       await this.put(id, item);
       saved.push(item.id);
