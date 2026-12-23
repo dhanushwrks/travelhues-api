@@ -49,6 +49,8 @@ const placesByQuery: Record<string, unknown[]> = {
   'Jungle Cafe, Ao Nang': [place('jc1', 'Ao Nang Jungle Bar', 8.03, 98.82), place('jc2', 'Jungle Kitchen', 8.04, 98.83)],
   'Phi Phi Viewpoint, Koh Phi Phi': [place('pp', 'Phi Phi Viewpoint', 7.74, 98.77)],
   'Nowhere Shack, Krabi': [],
+  'Seoul, KR': [place('seoul00000000', 'Seoul', 37.56, 126.97, 'KR', 'Seoul')],
+  'Gwangjang Market, Seoul, Korea': [place('gwangjang0000', 'Gwangjang Market', 37.57, 126.99, 'KR', 'Seoul')],
 };
 
 const geminiOutput = {
@@ -250,6 +252,40 @@ describe('saved from reels', () => {
     // Removing the reel removes its places.
     expect((await call('tara', 'DELETE', `/me/reels/${added.body.id}`)).status).toBe(204);
     expect((await call('tara', 'GET', '/me/saved/countries')).body).toEqual([]);
+  });
+
+  it('keeps any place for later, once, and finds it on the map when needed', async () => {
+    const card = { name: 'Hotel Skypark', category: 'stay', placeId: 'ChIJ_skypark_1', lat: 37.56, lng: 126.98, address: 'Myeongdong, Seoul', mapsUrl: 'https://maps.google.com/?cid=1', place: 'Seoul', destination: 'South Korea' };
+    const before = (await call('vik', 'GET', '/me/saved/places')).body.length;
+    const saved = await call('vik', 'POST', '/me/saved/places', card);
+    expect(saved.status).toBe(200);
+    expect(saved.body).toMatchObject({ name: 'Hotel Skypark', category: 'stay', city: 'Seoul', country: 'KR', countryName: 'Korea', googlePlaceId: 'ChIJ_skypark_1', savedReelId: null, photoPath: '' });
+    expect((await call('vik', 'POST', '/me/saved/places', card)).body.id).toBe(saved.body.id);
+
+    const market = await call('vik', 'POST', '/me/saved/places', { name: 'Gwangjang Market', category: 'food', place: 'Seoul', destination: 'Korea' });
+    expect(market.body).toMatchObject({ googlePlaceId: 'gwangjang0000', lat: 37.57, city: 'Seoul' });
+    // Known by its name too, when the card has no Google id.
+    expect((await call('vik', 'POST', '/me/saved/places', { name: 'gwangjang market', category: 'food', place: 'Seoul', destination: 'Korea' })).body.id).toBe(market.body.id);
+
+    const own = await call('vik', 'POST', '/me/saved/places', { name: 'A bench we like', category: 'sightseeing', lat: 37.5, lng: 127, place: 'Seoul', destination: 'Korea', mapsUrl: 'https://evil.test/' });
+    expect(own.body).toMatchObject({ googlePlaceId: '', mapsUrl: '' });
+    expect((await call('vik', 'GET', '/me/saved/places')).body).toHaveLength(before + 3);
+    expect((await call('tara', 'GET', '/me/saved/places')).body).toHaveLength(0);
+    expect((await call('vik', 'DELETE', `/me/saved/places/${own.body.id}`)).status).toBe(204);
+  });
+
+  it('keeps a tour under its town, without a made-up spot on the map', async () => {
+    const tour = await call('vik', 'POST', '/me/saved/places', { name: 'Kimchi class with lunch', category: 'activity', place: 'Seoul', destination: 'Korea' });
+    expect(tour.body).toMatchObject({ name: 'Kimchi class with lunch', city: 'Seoul', country: 'KR', lat: null, lng: null, googlePlaceId: '' });
+  });
+
+  it('refuses a place it cannot put on the map, or without a name or kind', async () => {
+    const lost = await call('vik', 'POST', '/me/saved/places', { name: 'Zzyzx Nowhere', category: 'food', place: 'Qwxyz', destination: 'Korea' });
+    expect(lost.status).toBe(400);
+    expect(lost.body.message).toContain('not saved');
+    expect((await call('vik', 'POST', '/me/saved/places', { category: 'food' })).status).toBe(400);
+    expect((await call('vik', 'POST', '/me/saved/places', { name: 'X', category: 'casino', lat: 1, lng: 1 })).status).toBe(400);
+    expect((await call('', 'POST', '/me/saved/places', { name: 'X', category: 'food', lat: 1, lng: 1 })).status).toBeGreaterThan(400);
   });
 
   it('fails a private reel with a clear message and does not retry', async () => {
