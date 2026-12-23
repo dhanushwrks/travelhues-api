@@ -15,6 +15,8 @@ export type Controls = {
   takenDown: Record<ContentKind, Record<string, Mark>>;
   /** Trip ids shown first, in this order. */
   featured: string[];
+  /** Creators' trips picked for app.travelhues.in: a trip id, or `story/itinerary`. */
+  website: string[];
   /** Rupees a day for Budget, Comfort, Luxury, by country. Only the changed ones. */
   costs: Record<string, [number, number, number]>;
   /** null: the server's own settings. */

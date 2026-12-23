@@ -22,3 +22,7 @@
 **Taken down** content is gone from the catalog, its own page and the storefront. Travellers who already have the trip keep it. A creator who tries to make the trip live again is told the reason.
 
 Not covered: website stories (they have `/admin/stories`) and creator videos (`/admin/trip-videos`).
+
+## Trips on the website
+
+`src/website/`. app.travelhues.in always shows the trips Travelhues wrote (they live in travelhues-app, `src/lib/explore/trips.ts`). Creators' trips come from `GET /website/trips`, which holds only what an admin picked with `POST /admin/website-trips`. Ids are a trip id, or `story/itinerary`. Only free trips of two days or more whose places are on the map can be picked; the list says why others cannot. Each change goes in the history.

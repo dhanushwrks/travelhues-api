@@ -181,3 +181,7 @@ Added `src/notifications`: one inbox a person, told by trips (joined, changed, l
 ## [2026-12-23] feature | Explore India
 
 A page for each of the 28 states and 8 union territories: places to visit, food, festivals, arts and history, checked against Wikipedia, with free photos. `content/states/`, `src/places/states.ts`, `GET /planner/guide/states`, `/states/:id`, `/india/places`. Kerala and Andaman places now lead to their state. Named places to eat are on the map too. No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).
+
+## [2026-12-23] feature | Trips picked for the website
+
+`GET /website/trips` gives app.travelhues.in only the creators' trips an admin picked: trips made in the app and trips in stories. `GET` and `POST /admin/website-trips` (`{id, on}`) list and pick them. Kept in `admin_controls` under `website`, so no migration. A picked trip drops out by itself while it is taken down, paid or incomplete. Not deployed. Details: [concepts/admin-desk.md](concepts/admin-desk.md).
