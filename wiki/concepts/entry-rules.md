@@ -1,7 +1,7 @@
 ---
 title: Entry rules and the before-you-go list
-tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam]
-sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22. in.emb-japan.go.jp, mofa.go.jp, services.digital.go.jp, overseas.mofa.go.kr/in-en, e-arrivalcard.go.kr, evisa.gov.vn, vietnam.travel, prearrival.immigration.gov.vn; checked 2026-12-23]
+tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen]
+sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22. in.emb-japan.go.jp, mofa.go.jp, services.digital.go.jp, overseas.mofa.go.kr/in-en, e-arrivalcard.go.kr, evisa.gov.vn, vietnam.travel, prearrival.immigration.gov.vn; checked 2026-12-23. immd.gov.hk, gov.hk, home-affairs.ec.europa.eu; checked 2026-12-23]
 updated: 2026-12-23
 ---
 
@@ -34,6 +34,14 @@ Dates: `opensOn` / `dueOn` come from the plan's first day (TDAC opens 3 days bef
 The Malaysia rule depends on the landing date, so `entryGuide(destination, passport, landing)` takes one. Without a date it shows the eVISA rule from 2027.
 
 Not confirmed on an official page: the eVISA fee for Indian passports (we only name the RM 105 processing fee), and what applies to a stay that crosses 31 December 2026. Check both before changing the text. Nor these, read on 2026-12-23: how long a Japan or Korea visa takes (no official time is published), and when to file Vietnam's pre-arrival form or at which airports it is asked (the 3 days come from travel guides; the text says no airport list was found). After 6 January 2027 check that the Korea card is open again and drop the paper version.
+
+## Several countries on a trip
+
+`trip-entry.ts` makes one visit per country (one for all Schengen countries), with the day of landing. `entries` lists the guides in order; `entry` stays the first one, for older apps. Lines for the whole trip (passport, flights, stay, insurance) come once; visa, arrival card, money and eSIM come per country, with `country`, `name` and `rule` (the kind of line) and a key such as `visa@HK`. On a trip to one country the keys are as before. The trip's own country (its `destination`) keeps the plain keys, so ticks survive when a country is added.
+
+**Schengen** (`EU`, Indian passport): one visa for 29 countries, up to 90 days in 180, asked from the country with the most nights. European Commission page, checked 2026-12-23.
+
+**Hong Kong** needs no visa for 14 days, but Indian passport holders register online first (free, valid six months, more than one visit). It is the `before` part of a row in `visa-free.ts`, a line people tick themselves, and one registration covers coming back (`everyVisit`).
 
 ## Visa-free for Indian passports
 
@@ -98,7 +106,7 @@ The visa line is done on its own when every traveller's saved visa covers the tr
 | `PUT /plans/:id/travelers` | user | `{ids}` of your own travellers on this trip |
 | `GET`, `POST /me/travelers`, `PUT`, `DELETE /me/travelers/:id` | user | `{name, passportCountry, passportExpiry, isMe, visas?: [{country, entries, validFrom, validUntil}]}` |
 
-Plan views carry `entry` (headline, summary, passport, sources, checkedOn) and `checks`.
+Plan views carry `entry` (headline, summary, passport, sources, checkedOn), `entries` (one per country) and `checks`.
 
 ## Keeping it right
 

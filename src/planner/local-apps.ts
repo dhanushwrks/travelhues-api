@@ -72,6 +72,11 @@ const byCountry: Record<string, LocalApp[]> = {
     translate('Russian and Kazakh'),
   ],
   FJ: [{ name: 'eTransport Fiji', why: 'The card for buses, topped up on your phone', android: 'fj.com.vodafone.etransport' }, whatsapp('How resorts and boat transfers chat')],
+  HK: [
+    { name: 'MTR Mobile', why: 'The metro: routes, exits and last trains', android: 'com.mtr.mtrmobile', ios: 369295276 },
+    { name: 'Octopus', why: 'Pay for the metro, buses and shops', android: 'com.octopuscards.nfc_reader', ios: 1114430602 },
+    { name: 'Citymapper', why: 'Metro, buses, trams and ferries together', android: 'com.citymapper.app.release', ios: 469463298 },
+  ],
   MO: [{ name: 'Bus Traveling System', why: "Live buses, from Macao's transport office", android: 'mo.gov.dsat.bis', ios: 1122920020 }, translate('Chinese')],
   IN: [digiYatra, { name: 'IRCTC Rail Connect', why: 'Train tickets and live status', android: 'cris.org.in.prs.ima', ios: 1386197253 }, { name: 'Uber', why: 'Rides in the cities', android: 'com.ubercab', ios: 368677368 }],
 };

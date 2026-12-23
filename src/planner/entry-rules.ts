@@ -7,6 +7,7 @@
  * text, the date and the wiki page `concepts/entry-rules.md`.
  */
 
+import { otherCountries, ourName, schengen } from './country-names.js';
 import { localApps, type LocalApp } from './local-apps.js';
 import { areaNamed, areas } from './planner.areas.js';
 import { visaFree, visaFreeCheckedOn, type VisaFree } from './visa-free.js';
@@ -31,6 +32,8 @@ export type EntryRule = {
   attach?: string;
   /** No visa for a short stay: a document is only asked for on a longer trip. */
   visaFree?: boolean;
+  /** One of these is good for every visit, so coming back needs no second one. */
+  everyVisit?: boolean;
   /** Ways to settle it, for lines where people do different things. */
   choices?: Choice[];
   /** Only for trips that go to one of these places. */
@@ -63,6 +66,7 @@ export type EntryGuide = {
 
 /** Destination names used by the planner, mapped to ISO country codes. */
 export const destinationCountry: Record<string, string> = {
+  ...otherCountries,
   Thailand: 'TH',
   Vietnam: 'VN',
   Japan: 'JP',
@@ -76,7 +80,7 @@ export const destinationCountry: Record<string, string> = {
   ...Object.fromEntries(visaFree.map((row) => [row.name, row.country])),
 };
 
-const countryNames: Record<string, string> = { TH: 'Thailand', VN: 'Vietnam', JP: 'Japan', ID: 'Indonesia', MY: 'Malaysia', KR: 'South Korea', IN: 'India', ...Object.fromEntries(visaFree.map((row) => [row.country, row.name])) };
+const countryNames: Record<string, string> = { ...Object.fromEntries(Object.entries(otherCountries).reverse().map(([name, code]) => [code, name])), TH: 'Thailand', VN: 'Vietnam', JP: 'Japan', ID: 'Indonesia', MY: 'Malaysia', KR: 'South Korea', IN: 'India', ...Object.fromEntries(visaFree.map((row) => [row.country, row.name])) };
 
 const TH_SOURCES: EntryLink[] = [
   { label: 'Royal Thai Embassy, New Delhi: visa exemption', url: 'https://newdelhi.thaiembassy.org/en/visa-exemption-en/' },
@@ -601,14 +605,15 @@ function visaFreeGuide(row: VisaFree): EntryGuide {
   const permit = row.country === 'BT';
   const visa: EntryRule = {
     key: 'visa',
-    title: permit ? 'Entry permit' : row.label === 'No visa' ? 'No visa needed' : row.label,
-    sub: row.stay,
+    title: permit ? 'Entry permit' : row.before ? row.before.title : row.label === 'No visa' ? 'No visa needed' : row.label,
+    sub: row.before?.sub ?? row.stay,
     steps: row.steps,
-    links: row.sources,
-    urgent: permit,
-    visaFree: !permit,
-    attach: permit ? 'Entry permit' : 'Visa or e-visa',
-    ...(permit ? { dueDaysBefore: 7 } : {}),
+    links: row.before ? [row.before.link, ...row.sources] : row.sources,
+    urgent: permit || !!row.before,
+    visaFree: !permit && !row.before,
+    ...(row.before ? { everyVisit: true } : {}),
+    attach: permit ? 'Entry permit' : (row.before?.attach ?? 'Visa or e-visa'),
+    ...(permit || row.before ? { dueDaysBefore: 7 } : {}),
   };
   const id: EntryRule = {
     key: 'id',
@@ -623,7 +628,7 @@ function visaFreeGuide(row: VisaFree): EntryGuide {
     country: row.country,
     countryName: row.name,
     passport: 'IN',
-    headline: row.days ? `${row.label}, ${row.stay.charAt(0).toLowerCase()}${row.stay.slice(1)}` : row.label,
+    headline: row.days ? `${row.before ? 'Register online, no visa' : row.label}, ${row.stay.charAt(0).toLowerCase()}${row.stay.slice(1)}` : row.label,
     summary: `For Indian passport holders. ${row.steps[0]}`,
     maxVisaFreeDays: row.days,
     ...(row.days ? { stay: { days: row.days, over: row.over } } : {}),
@@ -686,8 +691,55 @@ export function entryGuide(destination: string, passport: string, landing = ''):
   return guide && { ...guide, rules: [...guide.rules, ...appsRule(destination, guide.country)] };
 }
 
+/** The code of a country by any name people give it, or ''. */
+export const codeOf = (name: string) => destinationCountry[name] ?? destinationCountry[ourName(name)] ?? '';
+
+/** The code its visa goes by: one for all of the Schengen area. */
+export const visaArea = (code: string) => (schengen.has(code) ? 'EU' : code);
+
+const SCHENGEN: EntryLink = { label: 'European Commission: applying for a Schengen visa', url: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en' };
+
+/** One visa for all 29 countries. Written for Indian passports; the page was read on 23 December 2026. */
+const schengenForIndia: EntryGuide = {
+  country: 'EU',
+  countryName: 'Schengen area',
+  passport: 'IN',
+  headline: 'Schengen visa needed before you fly',
+  summary: 'Indian passport holders need a Schengen visa. One visa covers all 29 countries of the area, for up to 90 days in any 180.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'ask the embassy about a national visa' },
+  passportAfterStay: true,
+  checkedOn: '2026-12-23',
+  sources: [SCHENGEN],
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Schengen visa',
+      sub: 'One visa for every Schengen country on your trip',
+      steps: [
+        'Apply to the country where you spend the most nights. Equal nights? Then the first one you visit.',
+        'Apply from 6 months to 15 days before you travel. You may need an appointment first, so start early.',
+        'It costs €90 for an adult and €45 for a child aged 6 to 12. A visa centre can add its own charge.',
+        'You need medical insurance that covers emergency care, hospital and the journey home.',
+        'A single-entry visa lets you in once. Leaving the area and coming back needs a multiple-entry visa.',
+      ],
+      links: [SCHENGEN],
+      urgent: true,
+      dueDaysBefore: 30,
+      attach: 'Visa',
+    },
+    { ...passportRule('Schengen area'), sub: 'Europe asks for 3 months after you leave; 6 months is the safe choice' },
+    flights,
+    firstStayNoCard,
+    { ...insurance, sub: 'You need it for the visa', optional: false },
+    money('euros', 'most places take cards, but not every country uses the euro.'),
+    esim,
+  ],
+};
+
 function rulesFor(destination: string, passport: string, landing: string): EntryGuide | null {
-  const country = destinationCountry[destination] ?? (destination.length === 2 ? destination.toUpperCase() : '');
+  const country = codeOf(destination) || (destination.length === 2 ? destination.toUpperCase() : '');
   const pass = (passport || 'IN').toUpperCase();
   if (!country) return null;
   const countryName = countryNames[country] ?? destination;
@@ -711,6 +763,7 @@ function rulesFor(destination: string, passport: string, landing: string): Entry
       ],
     };
   }
+  if (pass === 'IN' && schengen.has(country)) return schengenForIndia;
   const own = forIndia(country, landing);
   if (own && pass === 'IN') return own;
   // Who else needs a visa is only written down where we know the site to look it up on.

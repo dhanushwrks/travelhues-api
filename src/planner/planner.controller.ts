@@ -472,7 +472,7 @@ export class PlannerController {
   @Patch('plans/:id/stops/:stopId')
   @UseGuards(UserGuard)
   nights(@Req() request: AuthedRequest, @Param('id') id: string, @Param('stopId') stopId: string, @Body() body: unknown) {
-    return this.planner.setNights(request.user, id, stopId, body);
+    return this.planner.setStop(request.user, id, stopId, body);
   }
 
   @Post('plans/:id/items')

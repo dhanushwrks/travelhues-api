@@ -73,7 +73,7 @@ describe('plan builder', () => {
     expect(route.map((r) => r.place)).toEqual(['Bangkok', 'Chiang Mai']);
     expect(route[0].nights + route[1].nights).toBe(7);
     expect(routeFor({ ...answers, days: 2 }, 'ai')).toHaveLength(1);
-    expect(routeFor(answers, 'self')).toEqual([{ place: 'Vietnam', nights: 6 }]);
+    expect(routeFor(answers, 'self')).toMatchObject([{ place: 'Vietnam', nights: 6, country: 'Vietnam', overnight: false }]);
   });
 
   it('starts a self plan with only what the traveler added', () => {
@@ -105,7 +105,7 @@ describe('plan builder', () => {
     const day = (place: string, ...titles: string[]) => ({ place, items: titles.map((title) => ({ time: '9:00', kind: 'Sight', title, sub: '' })) });
     const raw = { summary: 'Ok', days: [day('bangkok', 'Wat Pho', 'Wat Pho'), day('Bangkok'), day('Krabi', 'Railay'), day('Krabi'), day('Krabi')] };
     const trip = readTrip(raw, { ...answers, areas: ['Bangkok', 'Krabi'], days: 4 });
-    expect(trip.route).toEqual([{ place: 'Bangkok', nights: 2 }, { place: 'Krabi', nights: 1 }]);
+    expect(trip.route).toMatchObject([{ place: 'Bangkok', nights: 2 }, { place: 'Krabi', nights: 1 }]);
     expect(trip.days).toHaveLength(4);
     expect(trip.days[0]).toEqual([{ time: '09:00', kind: 'Sight', title: 'Wat Pho', sub: '' }]);
     expect(() => readTrip(raw, { ...answers, days: 9 })).toThrow('instead of 9');
@@ -117,7 +117,11 @@ describe('plan builder', () => {
     const flights = flightOptions(fixed, 'DEL');
     expect(flights).toMatchObject({ to: 'BKK', back: 'HKT', options: [] });
     expect(flights.links.map((row) => row.partner)).toEqual(['Aviasales', 'Skyscanner', 'Trip.com']);
-    expect(flights.links[0].go).toMatchObject({ from: 'DEL', to: 'BKK', start: '2027-03-06', end: '2027-03-12', infants: 1 });
+    // In at Bangkok and out from Phuket is two single tickets; one airport is a return.
+    expect(flights.links[0].go).toMatchObject({ from: 'DEL', to: 'BKK', start: '2027-03-06', infants: 1 });
+    expect(flights.links[0].go.end).toBeUndefined();
+    expect(flightOptions(fixed, 'DEL', 'home').links[0].go).toMatchObject({ from: 'HKT', to: 'DEL', start: '2027-03-12' });
+    expect(flightOptions({ ...fixed, areas: ['Bangkok'] }, 'DEL').links[0].go).toMatchObject({ from: 'DEL', to: 'BKK', start: '2027-03-06', end: '2027-03-12' });
     const open = flightOptions({ ...answers, destination: 'Thailand' }, 'DEL').links[0].go;
     expect(open).toMatchObject({ month: '2027-03' });
     expect(open.start).toBeUndefined();

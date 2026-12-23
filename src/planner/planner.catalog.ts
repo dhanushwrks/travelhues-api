@@ -1,3 +1,4 @@
+import { ourName } from './country-names.js';
 import { areasFor } from './planner.areas.js';
 import type { ItemKind, TemplateDay, TripTemplate } from './planner.types.js';
 
@@ -122,6 +123,12 @@ export const destinations: Destination[] = [
     stops: [stop('Nadi', 1, 'Hotel near the airport', 6500), stop('Mamanuca Islands', 4, 'Island resort', 14000), stop('Coral Coast', 2, 'Beach resort', 9500)],
   },
   {
+    name: 'Hong Kong',
+    cover: 'hongkong',
+    airports: ['HKG', 'HKG'],
+    stops: [stop('Kowloon', 2, 'Hotel in Tsim Sha Tsui', 9500), stop('Hong Kong Island', 2, 'Hotel near the tram', 11000)],
+  },
+  {
     name: 'Macao',
     cover: 'macao',
     airports: ['MFM', 'MFM'],
@@ -130,7 +137,7 @@ export const destinations: Destination[] = [
 ];
 
 export function destinationFor(name: string): Destination {
-  const found = destinations.find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
+  const found = destinations.find((item) => item.name.toLowerCase() === ourName(name).toLowerCase());
   if (found) return found;
   const place = name.trim() || 'First stop';
   return {
@@ -175,7 +182,10 @@ const spots: Record<string, [string, string, ItemKind][]> = {
   Krabi: [['Tiger Cave Temple', 'Temple, 1,260 steps', 'Sight'], ['Ao Nang night market', 'Street food', 'Food'], ['Emerald Pool and hot springs', 'Nature', 'Sight'], ['Railay viewpoint', 'Short climb', 'Sight']],
   Bangkok: [['Wat Pho and the reclining Buddha', 'Temple', 'Sight'], ['Chinatown street food', 'Food street', 'Food'], ['Chao Phraya river boat', 'Boat', 'Sight'], ['Rooftop at sunset', 'Bar', 'Food']],
   'Phi Phi': [['Phi Phi viewpoint', 'Hike, 30 min', 'Sight'], ['Loh Dalum beach', 'Beach', 'Sight'], ['Seafood on the pier', 'Food', 'Food'], ['Long Beach snorkel', 'Beach', 'Sight']],
-  Seoul: [['Gyeongbokgung palace', 'Palace', 'Sight'], ['Gwangjang Market', 'Street food', 'Food'], ['Bukchon Hanok Village', 'Old lanes', 'Sight'], ['Ikseon-dong tea house', 'Tea', 'Food']],
+  Seoul: [['Gyeongbokgung palace', 'Palace', 'Sight'], ['Gwangjang Market', 'Street food', 'Food'], ['Bukchon Hanok Village', 'Old lanes', 'Sight'], ['Ikseon-dong tea house', 'Tea', 'Food'], ['Changdeokgung palace garden', 'Palace', 'Sight'], ['Myeongdong street food', 'Street food', 'Food'], ['N Seoul Tower at dusk', 'Viewpoint', 'Sight'], ['Hongdae in the evening', 'Music and food', 'Food']],
+  Kowloon: [['Tsim Sha Tsui harbour walk', 'Harbour view', 'Sight'], ['Temple Street night market', 'Street food', 'Food'], ['Wong Tai Sin Temple', 'Temple', 'Sight'], ['Mong Kok markets', 'Market', 'Food']],
+  'Hong Kong Island': [['Victoria Peak by tram', 'Viewpoint', 'Sight'], ['Dim sum in Central', 'Dim sum', 'Food'], ['Man Mo Temple', 'Temple', 'Sight'], ['Star Ferry at dusk', 'Boat', 'Sight']],
+  'Macao Peninsula': [["Ruins of St Paul's", 'History', 'Sight'], ['Egg tarts near Senado Square', 'Bakery', 'Food'], ['A-Ma Temple', 'Temple', 'Sight'], ['Guia Fortress', 'Viewpoint', 'Sight']],
   Gyeongju: [['Daereungwon tombs', 'History', 'Sight'], ['Bomun Lake blossoms', 'Walk', 'Sight'], ['Hwangnidan-gil cafés', 'Cafés', 'Food'], ['Donggung Palace at night', 'Palace', 'Sight']],
   Busan: [['Gamcheon Culture Village', 'Hillside lanes', 'Sight'], ['Jagalchi Fish Market', 'Seafood', 'Food'], ['Gwangalli beach at night', 'Beach', 'Sight'], ['Haeundae Blueline Park', 'Coast', 'Sight']],
   Hanoi: [['Hoan Kiem lake at dawn', 'Walk', 'Sight'], ['Old quarter food walk', 'Street food', 'Food'], ['Temple of Literature', 'History', 'Sight'], ['Egg coffee café', 'Coffee', 'Food']],
@@ -367,4 +377,4 @@ export const systemTemplates: TripTemplate[] = [
   ])),
 ];
 
-export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns'];
+export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'hongkong', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns'];

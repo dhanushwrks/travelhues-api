@@ -153,3 +153,7 @@ People forward confirmations to `reservations@travelhues.in`; they are read, mat
 ## [2026-12-23] feature | Arrival and departure
 
 A planned trip starts with the way there and ends with the way home. Inside India people choose between flight, train, bus, their own car and a taxi. New `getting-there.ts`, `answers.getting`, `there` and `home` in a draft, `modes` in `GET /planner/areas`, `PUT /plans/:id/journey/:leg`. No migration: a leg is a plan item with `details.leg`. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Several countries, going back, nights on the way
+
+A trip can cross countries, come back to a city, spend a night travelling and have day trips. New `trip-route.ts`, `trip-entry.ts`, `country-names.ts`; `answers.countries` and `answers.places`; `entries`, `nudges` and day fields in a plan; `PATCH /plans/:id/stops/:stopId` takes `overnight` and `early`. Rules for Hong Kong registration and the Schengen visa. Migration `20270103120000_multi_city_trips.sql`, to apply before deploying. Not deployed. See [[concepts/trip-planner]], [[concepts/entry-rules]], [[concepts/booking-emails]].

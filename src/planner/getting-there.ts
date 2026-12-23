@@ -1,5 +1,6 @@
 import { directionsUrl } from './planner.areas.js';
-import { destinationCountry } from './entry-rules.js';
+import { codeOf } from './entry-rules.js';
+import { leavesFrom, nightsIn, type RouteStop } from './trip-route.js';
 import type { ItemKind, PlanItem } from './planner.types.js';
 
 /**
@@ -12,11 +13,12 @@ export const travelModes = ['Flight', 'Train', 'Bus', 'Drive', 'Taxi'] as const;
 export type TravelMode = (typeof travelModes)[number];
 export const legNames = ['there', 'home'] as const;
 export type Leg = (typeof legNames)[number];
-export const dayParts = ['Morning', 'Afternoon', 'Evening'] as const;
+/** `Night`: they land after midnight, or leave late in the evening. */
+export const dayParts = ['Morning', 'Afternoon', 'Evening', 'Night'] as const;
 export type DayPart = (typeof dayParts)[number] | '';
 
 /** What the traveler said about it. Everything can be empty: not sure yet. */
-export type Getting = { from: string; mode: TravelMode | ''; arrive: DayPart; leave: DayPart };
+export type Getting = { from: string; mode: TravelMode | ''; arrive: DayPart; leave: DayPart; /** They leave home on day 1 and get there on day 2. */ overnight?: boolean };
 /** One way to go, with the usual time in words. */
 export type Way = { mode: TravelMode; about: string };
 export type LegChoice = { mode: TravelMode; ways: Way[] };
@@ -34,7 +36,7 @@ const indian = new Set(
 
 export function inIndia(name: string) {
   const place = name.trim();
-  if (destinationCountry[place] === 'IN') return true;
+  if (codeOf(place) === 'IN') return true;
   return /\bindia\b/i.test(place) || place.toLowerCase().split(/,|&|\band\b/).concat(place.toLowerCase()).some((part) => indian.has(part.trim()));
 }
 
@@ -69,34 +71,48 @@ export function legTitle(leg: Leg, mode: TravelMode, from: string, place: string
   return leg === 'there' ? `${mode} to ${place}` : `${mode} home`;
 }
 
+function legWhen(leg: Leg, part: DayPart, overnight: boolean) {
+  if (leg === 'home') return part === 'Night' ? 'leave late in the evening, home the next day' : part ? `leave in the ${part.toLowerCase()}` : '';
+  const time = part === 'Night' ? 'after midnight' : part ? `in the ${part.toLowerCase()}` : '';
+  return overnight ? `overnight, arrive the next day${time && ` ${time}`}` : time && `arrive ${time}`;
+}
+
 /** What the item on the trip says for one way of going. */
-export function legItem(leg: Leg, way: Way, at: { from: string; place: string; part: DayPart }) {
-  const when = at.part ? `${leg === 'there' ? 'arrive' : 'leave'} in the ${at.part.toLowerCase()}` : '';
+export function legItem(leg: Leg, way: Way, at: { from: string; place: string; part: DayPart; overnight?: boolean }) {
+  const when = legWhen(leg, at.part, at.overnight ?? false);
   const sub = [way.about, when].filter(Boolean).join(', ');
   return { mode: way.mode, kind: kinds[way.mode], title: legTitle(leg, way.mode, at.from, at.place), sub: sub.charAt(0).toUpperCase() + sub.slice(1) };
 }
 
 /** Both legs as the app shows them in a draft: every way, and the one we picked. */
-export function journeyView(journey: Journey, getting: Getting, route: { place: string }[]) {
+export function journeyView(journey: Journey, getting: Getting, route: RouteStop[]) {
   const view = (leg: Leg) => ({
     mode: journey[leg].mode,
-    ways: journey[leg].ways.map((way) => ({ ...legItem(leg, way, { from: getting.from, place: (leg === 'there' ? route[0] : route.at(-1))?.place ?? '', part: leg === 'there' ? getting.arrive : getting.leave }), about: way.about })),
+    ways: journey[leg].ways.map((way) => ({ ...legItem(leg, way, { from: getting.from, place: (leg === 'there' ? route[0] : leavesFrom(route))?.place ?? '', part: leg === 'there' ? getting.arrive : getting.leave, overnight: !!route[0]?.overnight }), about: way.about })),
   });
   return { there: view('there'), home: view('home') };
 }
 
 /** The items to save with a new plan. */
-export function legSeeds(journey: Partial<Journey>, getting: Getting, route: { place: string; nights: number }[]) {
-  const last = route.reduce((sum, row) => sum + row.nights, 0) + 1;
+export function legSeeds(journey: Partial<Journey>, getting: Getting, route: RouteStop[]) {
+  const last = nightsIn(route) + 1;
+  const overnight = !!route[0]?.overnight;
   return legNames.flatMap((leg) => {
     const choice = journey[leg];
     if (!choice) return [];
-    const place = (leg === 'there' ? route[0] : route.at(-1))?.place ?? '';
+    const place = (leg === 'there' ? route[0] : leavesFrom(route))?.place ?? '';
     const part = leg === 'there' ? getting.arrive : getting.leave;
     const way = choice.ways.find((row) => row.mode === choice.mode) ?? { mode: choice.mode, about: plain[choice.mode] };
-    const { kind, title, sub } = legItem(leg, way, { from: getting.from, place, part });
-    return [{ day: leg === 'there' ? 1 : last, time: '', kind, title, sub, pricePaise: 0, booking: 'none' as const, source: 'plan' as const, details: { leg, mode: choice.mode, ways: choice.ways, home: getting.from, part } }];
+    const { kind, title, sub } = legItem(leg, way, { from: getting.from, place, part, overnight });
+    return [{ day: leg === 'there' ? 1 : last, time: '', kind, title, sub, pricePaise: 0, booking: 'none' as const, source: 'plan' as const, details: { leg, mode: choice.mode, ways: choice.ways, home: getting.from, part, ...(leg === 'there' && overnight ? { overnight } : {}) } }];
   });
+}
+
+/** How many days after it leaves a journey arrives: said, or read from an arrival at an earlier hour. */
+export function landsAfter(row: Pick<PlanItem, 'kind' | 'time' | 'details'>) {
+  if (!['Flight', 'Train', 'Ferry', 'Commute'].includes(row.kind)) return 0;
+  const { arriveDay, arrive, overnight } = row.details ?? {};
+  return arriveDay ?? (overnight || (row.time && arrive && arrive < row.time) ? 1 : 0);
 }
 
 const held = (row: PlanItem) => row.booking === 'booked' || row.booking === 'attached';

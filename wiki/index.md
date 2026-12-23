@@ -16,11 +16,11 @@
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved from reels: Supadata transcript → Gemini day-wise places → Google Places, saved per user by country |
 | [concepts/admin-desk.md](concepts/admin-desk.md) | What admins see and set: accounts, creator content, trip costs, AI limits, history |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs, creator referrals |
-| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination and passport (Thailand, Indonesia, Malaysia and eight visa-free countries for Indian passports), the before-you-go list with files, choices and travellers' passport dates |
+| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination, or per country of a longer trip, and passport (Thailand, Indonesia, Malaysia and eight visa-free countries for Indian passports), the before-you-go list with files, choices and travellers' passport dates |
 | [concepts/personal-data.md](concepts/personal-data.md) | How uploads are encrypted, the file key, what is hidden from admins and the public, and unmasking with a reason |
 | [concepts/booking-emails.md](concepts/booking-emails.md) | Confirmations forwarded by email: who may send, reading, matching to a trip, confirming, what is deleted when |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |
-| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
+| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
 
 ## Reference
 

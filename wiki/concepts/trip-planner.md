@@ -30,6 +30,21 @@ A traveler answers a few questions (place, areas, dates, who, budget / pace / in
 - Before the arrival and after the departure the agent's days stay empty.
 - `mapUrl` opens the route on Google Maps; a taxi gets the Savaari outstation page. The public page of a trip leaves the journey out.
 
+### Several countries, repeats, nights on the way
+
+`trip-route.ts` holds the shape of a route, `trip-entry.ts` the countries on it. Migration `20270103120000_multi_city_trips.sql` adds `country`, `overnight` and `early` to `trip_plan_stops` and allows 0 nights. **Apply it before deploying.** Old rows need no change: an empty country is the trip's own.
+
+- **Asking**: `answers.countries` (up to 8) and `answers.places` (up to 12, in order): `{place, country, nights, overnight}`. A place may come again, as in Seoul, Busan, Seoul; the same one twice in a row is one stay. `nights: null` is open, `0` is a day trip from the place before it. A country may stand in for a place nobody chose yet: its nights are kept and the agent picks the town. Older apps send `destination` and `areas`, which still work.
+- **Days**: each stop takes its nights, plus one for `overnight`. A trip that starts with a night on the way has Day 1 at home (`home: true`), and the landing is on Day 2. The last day sleeps nowhere.
+- **Overnight** needs no hotel: `todo` has no stay for that night, `days[].overnight` names where they are going, `days[].arrivals` what lands that morning. `days[].trips` are the day trips.
+- **The agent** gets the day-by-day route as fixed (`schedule` in `trip-ai.ts`) when every place has its nights. Without it, it moved nights the traveller had set.
+- **A flight in a draft** is saved as `to_book`, so it counts under Bookings.
+- **Between countries**, the `todo` row of kind `Move` has `bookAt`: flights for that hop on its date.
+- **Questions** (`nudges`, not for viewers): `overnight` (a ticket lands the next day: take that hotel night out), `sameday` (it does not: add the night) and `early` (lands before 09:00: book the night before, or leave the bags). Each action is a body for `PATCH /plans/:id/stops/:stopId`. A journey lands the next day when the ticket says so (`arriveDay`) or it arrives earlier than it leaves.
+- `early: before` makes the open stay `nightBefore`, and partner searches start a day earlier.
+
+Left out: one search for a whole multi-city ticket (the flight sheet says to search multi-city when the trip ends near another airport), driving across a border from India, creators' trips over several countries.
+
 ### Answers
 
 - **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
@@ -61,7 +76,7 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 ### Niya, the assistant in a trip
 
-`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
+`trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`, `addPlace`, `removePlace`, `overnight`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
 
 `POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen.
 
@@ -175,7 +190,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `POST /plans/:id/items` | user | Adds to a day. `at` is the place in the day (0 is first; left out, by its time). `replaces` is the id of a stay nobody booked, which goes; a booked one is a 400. Notes and commutes may repeat |
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
 | `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
-| `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | Change places and nights; set the first date |
+| `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | The whole route, `stops: [{id?, place, nights, country?, overnight?, early?}]`, what is left out stays as it is; set the first date |
 | `GET /planner/places?place&q` | guest | Built-in places (fallback list) |
 | `GET /plans/:id/places?day&q` | user | Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
@@ -192,7 +207,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `GET /plan-invites/:code`, `POST /plan-invites/:code/join` | guest / user | Look at an invite, join |
 | `GET /trip/:code` | public | Invite page |
 | `GET /me/plans`, `POST /plans`, `GET/DELETE /plans/:id` | user | Plans |
-| `PATCH /plans/:id/stops/:stopId` | user | Nights |
+| `PATCH /plans/:id/stops/:stopId` | user | One of `{nights}` (0 is a day trip), `{overnight, takes}` (whose night the journey takes: `here` or `before`) or `{early}` (`before`, `bags` or empty) |
 | `POST /plans/:id/items`, `PATCH/DELETE /plans/:id/items/:itemId` | user | Items and booking state |
 | `GET /plans/:id/items/:itemId/quotes` | user | Always empty; kept for older apps |
 | `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
@@ -245,6 +260,8 @@ All new tables have RLS on with no policies; only the API's service key reads th
 `src/planner/plan-builder.spec.ts`, `src/planner/planner.http.spec.ts` (flexible and dated plans, drafts, booking reader, self plan with reflow and booking; creator build → unlock → plan → group join → products → offers → storefront → earnings; a new creator from an empty page to a paid DM, call and custom plan).
 
 A new trip's cover is the drawing of the place with the most nights (`src/planner/trip-art.ts`, public `trip-art` bucket). Other places keep the destination's bundled drawing, and a creator trip keeps its own cover. Saved trips are not changed.
+
+`src/planner/trip-route.spec.ts` covers routes, days and the agent's schedule; `src/planner/multi-city.http.spec.ts` trips over several countries, repeats, nights on the way, day trips and early landings.
 
 `src/planner/trip-art.spec.ts` covers the picture choice; `src/planner/trip-together.http.spec.ts` covers sharing, roles, the public page, the assistant, undo and saving bookings.
 
