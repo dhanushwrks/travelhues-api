@@ -1,0 +1,354 @@
+{
+ "id": "andhra-pradesh",
+ "name": "Andhra Pradesh",
+ "region": "South",
+ "capital": "Amaravati",
+ "languages": "Telugu",
+ "culture": "Kuchipudi, Tirupati and fiery food",
+ "tagline": "A long coast, busy temples and hill caves",
+ "intro": "A long coast on the Bay of Bengal, one of the world's most visited temples and cool hills inland from Visakhapatnam.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Andhra Pradesh",
+ "lat": 17.69,
+ "lng": 83.29,
+ "best": [
+  1,
+  2,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.2,
+   0.4,
+   0.5,
+   1.0,
+   2.3,
+   5.7,
+   6.5,
+   6.8,
+   7.5,
+   6.8,
+   2.7,
+   0.7
+  ],
+  "high": [
+   26.7,
+   28.9,
+   31.6,
+   33.3,
+   33.7,
+   31.8,
+   30.2,
+   29.7,
+   29.6,
+   29.2,
+   27.6,
+   26.2
+  ],
+  "low": [
+   20.5,
+   22.1,
+   24.5,
+   26.5,
+   28.1,
+   27.7,
+   26.8,
+   26.5,
+   26.6,
+   25.8,
+   23.2,
+   21.0
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kuchipudi_Performer_DS.jpg/500px-Kuchipudi_Performer_DS.jpg",
+  "by": "Augustus Binu / facebook",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuchipudi_Performer_DS.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Venkateswara Temple",
+   "area": "Tirumala",
+   "text": "A hill temple of Vishnu visited by crowds every day.",
+   "lat": 13.68325,
+   "lng": 79.34719,
+   "wiki": "Venkateswara Temple, Tirumala",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Tirumala_090615.jpg/500px-Tirumala_090615.jpg",
+    "by": "Nikhilb239",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tirumala_090615.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Visakhapatnam",
+   "area": "Visakhapatnam",
+   "text": "A port city with beaches and a submarine museum.",
+   "lat": 17.69389,
+   "lng": 83.29222,
+   "wiki": "Visakhapatnam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/What_is_Shipyard.jpg/500px-What_is_Shipyard.jpg",
+    "by": "Rams1966",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:What_is_Shipyard.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Araku Valley",
+   "area": "Alluri Sitharama Raju",
+   "text": "Coffee hills reached by a scenic railway.",
+   "lat": 18.3333,
+   "lng": 82.8667,
+   "wiki": "Araku Valley",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Araku-valley.jpg/500px-Araku-valley.jpg",
+    "by": "Eswararaokenguva",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Araku-valley.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Borra Caves",
+   "area": "Alluri Sitharama Raju",
+   "text": "Deep limestone caves with great stalactites.",
+   "lat": 18.16667,
+   "lng": 83,
+   "wiki": "Borra Caves",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Borra_caves%2C_Viskhapatnam.jpg/500px-Borra_caves%2C_Viskhapatnam.jpg",
+    "by": "Apy Seth",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Borra_caves,_Viskhapatnam.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Gandikota",
+   "area": "YSR Kadapa",
+   "text": "A fort above a red gorge of the Penna River.",
+   "lat": 14.81472,
+   "lng": 78.28667,
+   "wiki": "Gandikota",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Indian_Grand_Canyon_Sudhakar_Bichali.jpg/500px-Indian_Grand_Canyon_Sudhakar_Bichali.jpg",
+    "by": "Sudhakarbichali",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Indian_Grand_Canyon_Sudhakar_Bichali.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Lepakshi",
+   "area": "Sri Sathya Sai",
+   "text": "A Vijayanagara temple with a hanging pillar and a giant stone bull.",
+   "lat": 13.80184,
+   "lng": 77.60955,
+   "wiki": "Veerabhadra Temple, Lepakshi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Veerabhadra_Temple_Tower.JPG/500px-Veerabhadra_Temple_Tower.JPG",
+    "by": "Magentic Manifestations",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Veerabhadra_Temple_Tower.JPG"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Amaravati Stupa",
+   "area": "Palnadu",
+   "text": "The remains of a great Buddhist stupa.",
+   "lat": 16.5753,
+   "lng": 80.358,
+   "wiki": "Amaravati Stupa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/British_Museum_Asia_14.jpg/500px-British_Museum_Asia_14.jpg",
+    "by": "Gryffindor",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Asia_14.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Pulihora",
+   "veg": true,
+   "text": "Rice with tamarind, mustard seeds and peanuts.",
+   "wiki": "Pulihora",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pulihara.JPG/500px-Pulihara.JPG",
+    "by": "KALX999",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pulihara.JPG"
+   }
+  },
+  {
+   "name": "Gongura pachadi",
+   "veg": true,
+   "text": "Tangy pickle of sorrel leaves.",
+   "wiki": "Gongura",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Guntur_Gongura1.jpg/500px-Guntur_Gongura1.jpg",
+    "by": "Gpics at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Guntur_Gongura1.jpg"
+   }
+  },
+  {
+   "name": "Pesarattu",
+   "veg": true,
+   "text": "Green gram pancake, often with ginger chutney.",
+   "wiki": "Pesarattu",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Pesarattu.jpg",
+    "by": "Ryallabandi at en.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pesarattu.jpg"
+   }
+  },
+  {
+   "name": "Pootharekulu",
+   "veg": true,
+   "text": "Paper-thin rice sheets with sugar and ghee.",
+   "wiki": "Pootharekulu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Pootharekulu_dry_fruits.jpg/500px-Pootharekulu_dry_fruits.jpg",
+    "by": "Balajijagadesh",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pootharekulu_dry_fruits.jpg"
+   }
+  },
+  {
+   "name": "Tirupati laddu",
+   "veg": true,
+   "text": "The temple's own sweet, given to pilgrims.",
+   "wiki": "Tirupati laddu",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Stamp_of_India_-_2017_-_Colnect_805329_-_Bhog_Prasad_Tirupati_Laddoo_%28cropped%29.jpeg",
+    "by": "Post of India",
+    "licence": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_2017_-_Colnect_805329_-_Bhog_Prasad_Tirupati_Laddoo_(cropped).jpeg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Tirumala Brahmotsavam",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Nine days of processions at the hill temple.",
+   "wiki": "Srivari Brahmotsavam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Lord_Venkateswara_on_Gaja_Vahanam..JPG/500px-Lord_Venkateswara_on_Gaja_Vahanam..JPG",
+    "by": "Adiseshkashyap",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lord_Venkateswara_on_Gaja_Vahanam..JPG"
+   }
+  },
+  {
+   "title": "Sankranti",
+   "when": "January",
+   "months": [
+    1
+   ],
+   "text": "Rangoli, kites and haridasus for the harvest.",
+   "wiki": "Makar Sankranti",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Photo_of_makar_sankranti_devootees.jpg/500px-Photo_of_makar_sankranti_devootees.jpg",
+    "by": "Abhay12253",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Photo_of_makar_sankranti_devootees.jpg"
+   }
+  },
+  {
+   "title": "Ugadi",
+   "when": "March or April",
+   "months": [
+    3,
+    4
+   ],
+   "text": "The Telugu new year, with a mix of six tastes.",
+   "wiki": "Ugadi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg/500px-A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg",
+    "by": "Kalyan Kanuri",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Happy_Ugadi_puja_tray_Telugu_Hindu_New_Year_Vaisakhi.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "A Buddhist centre",
+   "when": "3rd century BCE",
+   "text": "The great stupa of Amaravati was begun.",
+   "wiki": "Amaravati Stupa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/British_Museum_Asia_14.jpg/500px-British_Museum_Asia_14.jpg",
+    "by": "Gryffindor",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Asia_14.jpg"
+   }
+  },
+  {
+   "title": "The Satavahanas",
+   "when": "2nd century BCE",
+   "text": "Their kings ruled the Deccan for centuries.",
+   "wiki": "Satavahana dynasty",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Vashishtiputra_Sri_Satakarni.jpg/500px-Vashishtiputra_Sri_Satakarni.jpg",
+    "by": "Uploadalt",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vashishtiputra_Sri_Satakarni.jpg"
+   }
+  },
+  {
+   "title": "Andhra State",
+   "when": "1953",
+   "text": "The first Indian state formed for a language, after Potti Sreeramulu's fast.",
+   "wiki": "Andhra State"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Kuchipudi",
+   "text": "A classical dance drama named after its village.",
+   "wiki": "Kuchipudi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kuchipudi_Performer_DS.jpg/500px-Kuchipudi_Performer_DS.jpg",
+    "by": "Augustus Binu / facebook",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kuchipudi_Performer_DS.jpg"
+   }
+  },
+  {
+   "title": "Kalamkari",
+   "text": "Cotton painted or printed with natural dyes.",
+   "wiki": "Kalamkari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Kalamkari_painting_of_Lord_Vishnu_on_serpent_Ananta.jpg/500px-Kalamkari_painting_of_Lord_Vishnu_on_serpent_Ananta.jpg",
+    "by": "The British Museum",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kalamkari_painting_of_Lord_Vishnu_on_serpent_Ananta.jpg"
+   }
+  },
+  {
+   "title": "Kondapalli toys",
+   "text": "Painted toys of soft wood.",
+   "wiki": "Kondapalli toys",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kondapalli_toys_at_a_house_in_Vijayawada.jpg/500px-Kondapalli_toys_at_a_house_in_Vijayawada.jpg",
+    "by": "Adityamadhav83",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kondapalli_toys_at_a_house_in_Vijayawada.jpg"
+   }
+  }
+ ]
+}

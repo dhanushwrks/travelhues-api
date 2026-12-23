@@ -1,0 +1,571 @@
+{
+  "id": "pokhara",
+  "place": "Pokhara",
+  "land": "Nepal",
+  "checkedOn": "2026-12-23",
+  "tagline": "A lakeside town under the Annapurna peaks, made for slow days and flying",
+  "intro": "Pokhara sits around Phewa Lake with Himalayan views on clear mornings. It suits families, couples, adventure lovers and trekkers heading into the Annapurna region.",
+  "days": {
+    "from": 2,
+    "to": 4,
+    "text": "A relaxed visit takes two to four days, with extra time for treks or adventure.",
+    "source": "https://www.apsarapandey.com.np/2025/10/pokhara-travel-guide.html"
+  },
+  "sights": [
+    {
+      "name": "Phewa Lake",
+      "text": "Row or be rowed across the lake, calmest in the morning.",
+      "area": "Lakeside",
+      "wiki": "Phewa Lake",
+      "ahead": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara",
+      "lat": 28.2142,
+      "lng": 83.9472
+    },
+    {
+      "name": "Tal Barahi Temple",
+      "text": "Small two tier temple on an island in the lake, reached by boat.",
+      "area": "Phewa Lake",
+      "wiki": "Tal Barahi Temple",
+      "ahead": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara",
+      "lat": 28.20745,
+      "lng": 83.95344,
+      "pin": true
+    },
+    {
+      "name": "Sarangkot",
+      "text": "Hill viewpoint for sunrise over the peaks and the paragliding take off.",
+      "area": "North of town",
+      "wiki": "Sarangkot",
+      "ahead": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide",
+      "lat": 28.24167,
+      "lng": 83.96667
+    },
+    {
+      "name": "World Peace Pagoda",
+      "text": "White hilltop stupa with lake and mountain views, best in the morning.",
+      "area": "South of the lake",
+      "wiki": "Shanti Stupa, Pokhara",
+      "ahead": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara",
+      "lat": 28.20115,
+      "lng": 83.94487
+    },
+    {
+      "name": "Devi's Fall",
+      "text": "A plunging waterfall near Lakeside. Stay behind the barriers.",
+      "area": "South of Lakeside",
+      "wiki": "Davis Falls",
+      "ahead": false,
+      "source": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/",
+      "lat": 28.19,
+      "lng": 83.96
+    },
+    {
+      "name": "Gupteshwor Mahadev Cave",
+      "text": "Cave shrine across from the falls, with wet floors.",
+      "area": "South of Lakeside",
+      "wiki": "Gupteshwor Mahadev Cave",
+      "ahead": false,
+      "source": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/",
+      "lat": 28.18955,
+      "lng": 83.95785
+    },
+    {
+      "name": "International Mountain Museum",
+      "text": "The highest peaks, their climbers and Himalayan cultures.",
+      "area": "",
+      "wiki": "International Mountain Museum",
+      "ahead": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide",
+      "lat": 28.19007,
+      "lng": 83.98286
+    },
+    {
+      "name": "Bindhyabasini Temple",
+      "text": "Hilltop temple beside the old bazaar.",
+      "area": "Old Bazaar",
+      "wiki": "Bindhyabasini Temple",
+      "ahead": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide",
+      "lat": 28.2378,
+      "lng": 83.9842
+    },
+    {
+      "name": "Mahendra Cave",
+      "text": "Limestone cave north of town. Take a torch.",
+      "area": "North",
+      "wiki": "Mahendra Cave",
+      "ahead": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara",
+      "lat": 28.27139,
+      "lng": 83.97972
+    },
+    {
+      "name": "Seti River Gorge",
+      "text": "A deep river gorge in town, seen from spots such as K.I. Singh Bridge.",
+      "area": "Town centre",
+      "wiki": "Seti Gandaki River",
+      "ahead": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide",
+      "lat": 28.24576,
+      "lng": 83.98886,
+      "pin": true
+    },
+    {
+      "name": "Pumdikot Shiva Statue",
+      "text": "Tall Shiva statue with wide views over the valley.",
+      "area": "",
+      "wiki": "Pumdikot Shiva Statue",
+      "ahead": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara",
+      "lat": 28.31667,
+      "lng": 83.98333
+    },
+    {
+      "name": "Begnas Lake",
+      "text": "Quieter lake for a half day away from the crowds.",
+      "area": "East",
+      "wiki": "Begnas Lake",
+      "ahead": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide",
+      "lat": 28.17394,
+      "lng": 84.09733
+    },
+    {
+      "name": "Gurkha Memorial Museum",
+      "text": "Displays on the history of the Gurkha soldiers.",
+      "area": "",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara",
+      "lat": 28.24606,
+      "lng": 83.98872
+    }
+  ],
+  "areas": [
+    {
+      "name": "Lakeside",
+      "text": "The main base along Phewa Lake, with the widest choice of hotels, food and activity firms.",
+      "goodFor": "First visits, food",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Sarangkot",
+      "text": "Quiet hilltop stays with sunrise views, about 20 minutes from the lake.",
+      "goodFor": "Views, quiet",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Begnas",
+      "text": "Calm lodges by a smaller lake, about 15 km from Lakeside.",
+      "goodFor": "Nature, slow days",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Old Bazaar and New Road",
+      "text": "Budget stays with a local feel, away from the tourist strip.",
+      "goodFor": "Budget, local life",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    }
+  ],
+  "food": [
+    {
+      "name": "Thakali set",
+      "text": "Rice, vegetable or meat curries, pickles and ghee on one plate.",
+      "veg": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Momo",
+      "text": "Dumplings with vegetable, chicken or buffalo filling, fried or in a spiced broth.",
+      "veg": false,
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Sel roti",
+      "text": "A sweet fried ring of rice flour.",
+      "veg": false,
+      "source": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    },
+    {
+      "name": "Chatamari",
+      "text": "Thin rice crepe with toppings. Ask for vegetables.",
+      "veg": false,
+      "source": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    },
+    {
+      "name": "Paneer tikka and dal makhani",
+      "text": "Familiar North Indian dishes at pure vegetarian places in Lakeside.",
+      "veg": true,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    },
+    {
+      "name": "Thukpa and Tibetan momo",
+      "text": "Noodle soup and dumplings, served in the Tibetan settlements.",
+      "veg": false,
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "OR2K Pokhara",
+      "text": "Fully vegetarian and vegan, with falafel and hummus plates, near Hallan Chowk.",
+      "source": "https://pokharatrails.blogspot.com/2026/09/top-10-best-places-to-eat-in-pokhara.html"
+    },
+    {
+      "name": "Cheli Thakali",
+      "text": "Thakali thali sets with refills, including vegetarian items, in Lakeside.",
+      "source": "https://pokharatrails.blogspot.com/2026/09/top-10-best-places-to-eat-in-pokhara.html"
+    },
+    {
+      "name": "Mustang Thakali Kitchen",
+      "text": "Dal bhat with refills in the centre of Lakeside.",
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    },
+    {
+      "name": "French Creperie",
+      "text": "Crepes with vegan and gluten free choices near Khahare Chowk.",
+      "source": "https://pokharatrails.blogspot.com/2026/09/top-10-best-places-to-eat-in-pokhara.html",
+      "lat": 28.21713,
+      "lng": 83.95871
+    },
+    {
+      "name": "Du Chhuk Ken",
+      "text": "Momos in many styles and Tibetan platters.",
+      "source": "https://pokharatrails.blogspot.com/2026/09/top-10-best-places-to-eat-in-pokhara.html"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Sunrise at Sarangkot",
+      "text": "Leave the lake by about 5 am to watch first light on the peaks, if clouds allow.",
+      "takes": "A morning",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/pokhara-l277/sarangkot-sunrise-tour-from-pokhara-t474290/"
+        }
+      ],
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    },
+    {
+      "name": "Tandem paragliding",
+      "text": "Fly with a licensed pilot from the hills and land at the north end of the lake. It depends on wind.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/pokhara-l277/pokhara-paragliding-bungee-jumping-or-ziplining-experience-t942390/"
+        }
+      ],
+      "source": "https://www.magicalnepal.com/blog/paragliding-pokhara/"
+    },
+    {
+      "name": "Boat and hike to the Peace Pagoda",
+      "text": "Cross the lake by boat and climb through forest to the stupa.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/pokhara-l277/pokhara-peace-stupa-guided-hike-with-boat-ride-t1263004/"
+        }
+      ],
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Zipline from Sarangkot",
+      "text": "Ride a zipline down from the hill at Sarangkot.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Pokhara/Pokhara-Worlds-Longest-Zip-Line-Tour/d22291-199354P162"
+        }
+      ],
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "name": "Cable car to Sarangkot",
+      "text": "Ride up in about ten minutes. Check the time of the last car down.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://haydenrue.com/nepal/annapurna-cable-car-in-pokhara/"
+    },
+    {
+      "name": "Boating on Phewa Lake",
+      "text": "Hire a painted wooden boat and wear the life jacket.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Walking",
+      "title": "Lakeside on foot",
+      "text": "Most food, shops and boat points along the lake are walkable.",
+      "when": "",
+      "source": "https://www.apsarapandey.com.np/2025/10/pokhara-travel-guide.html"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Taxis",
+      "text": "Short rides reach most sights. Agree the fare first or use an app.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Pathao and inDrive",
+      "text": "Call a motorbike or taxi from your phone.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "mode": "Bus",
+      "title": "Local buses",
+      "text": "Cheap and crowded, for hops across town.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "mode": "Bicycle",
+      "title": "Cycle hire",
+      "text": "Lakeside shops rent bicycles for flat rides near the water.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooter hire",
+      "text": "For the steep roads to Sarangkot or the pagoda, pick a manual bike over an automatic scooter.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "From Kathmandu",
+      "text": "A flight of about 25 to 40 minutes to Pokhara. Delays and weather cancellations happen.",
+      "when": "Mornings are safer",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "mode": "Bus",
+      "title": "Tourist bus from Kathmandu",
+      "text": "Usually 6 to 7 hours, but roadworks can stretch it to 8 or more.",
+      "when": "Morning departures",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "mode": "Bus",
+      "title": "By road via Sunauli",
+      "text": "Buses from the Sunauli crossing take about 10 hours.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "Lakeside is made for walking, and taxis or ride apps reach the hills and caves.",
+    "source": "https://www.apsarapandey.com.np/2025/10/pokhara-travel-guide.html"
+  },
+  "know": [
+    {
+      "title": "Carry cash",
+      "text": "Small sellers may not take cards. Withdraw before weekends and festivals.",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "title": "UPI and rupee notes",
+      "text": "Many Lakeside businesses take UPI by QR code. Some are wary of 500 notes, so carry some 100s.",
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    },
+    {
+      "title": "Taking rupee notes",
+      "text": "Notes above 100, such as 200 and 500, can be taken from India only up to a total of 25,000 rupees.",
+      "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10255"
+    },
+    {
+      "title": "Trekking needs a guide",
+      "text": "Solo trekking is not allowed in the Annapurna region, so hire a licensed guide before setting out.",
+      "source": "https://hiddenroutes.in/international/nepal/pokhara"
+    },
+    {
+      "title": "Temple manners",
+      "text": "Cover shoulders and knees, take off shoes and ask before photographing people at prayer.",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Paragliding middlemen",
+      "text": "Touts and some hotels add a markup and steer you to high commission firms. Book with a registered operator.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "title": "Boat overcharging",
+      "text": "Private boatmen may add waiting fees. Use the official boat counter with posted rates.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "title": "Bus ticket swaps",
+      "text": "A ticket sold as a tourist bus can turn out to be a crowded local one. Buy from a firm you trust.",
+      "source": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "title": "Copy shawls and gear",
+      "text": "Cheap pashmina and branded trekking kit are often fake.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Check your flyer",
+      "text": "Ask to see the pilot's licence, passenger insurance and reserve parachute record before you pay.",
+      "source": "https://www.magicalnepal.com/blog/paragliding-pokhara/"
+    },
+    {
+      "title": "On the water",
+      "text": "Wear a life jacket and turn back if the weather changes.",
+      "source": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/"
+    },
+    {
+      "title": "Lonely trails",
+      "text": "Do not walk remote paths alone or head to the pagoda near dusk.",
+      "source": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/"
+    },
+    {
+      "title": "Emergency numbers",
+      "text": "Police 100, ambulance 102 and tourist police 1144.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Look early",
+      "text": "Clouds build from late morning, so plan viewpoints for the start of the day.",
+      "source": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "title": "Keep a spare day",
+      "text": "Weather can cancel flying or hide the peaks, so leave room to try again.",
+      "source": "https://www.magicalnepal.com/blog/paragliding-pokhara/"
+    },
+    {
+      "title": "Confirm the flying site",
+      "text": "Take off points have moved in recent years, so check where and when you fly.",
+      "source": "https://www.magicalnepal.com/blog/paragliding-pokhara/"
+    },
+    {
+      "title": "Easy to eat vegetarian",
+      "text": "Vegetarian dishes are easy to ask for in Lakeside.",
+      "source": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/"
+    }
+  ],
+  "months": {
+    "3": {
+      "why": [
+        {
+          "title": "Spring warmth",
+          "text": "Days are warmer and the hills bloom. It is a good month for paragliding.",
+          "source": "https://www.magicalnepal.com/blog/paragliding-pokhara/"
+        },
+        {
+          "title": "Haze can hide peaks",
+          "text": "Distant views soften and afternoons may bring clouds or showers, so go out early.",
+          "source": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/"
+        },
+        {
+          "title": "Flowering trails",
+          "text": "Rhododendrons colour the trekking trails in March and April.",
+          "source": "https://hiddenroutes.in/international/nepal/pokhara"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Maha Shivaratri",
+          "when": "6 March 2027",
+          "text": "A night for Shiva, marked at temples.",
+          "source": "https://onnepal.com/holidays"
+        },
+        {
+          "title": "Gyalpo Lhosar",
+          "when": "9 March 2027",
+          "text": "Tibetan new year, a public holiday.",
+          "source": "https://onnepal.com/holidays"
+        },
+        {
+          "title": "Holi",
+          "when": "21 March 2027",
+          "text": "Called Fagu Purnima, celebrated with colour in the hill districts.",
+          "source": "https://onnepal.com/holidays"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Apsara Pandey: Pokhara guide",
+      "url": "https://www.apsarapandey.com.np/2025/10/pokhara-travel-guide.html"
+    },
+    {
+      "label": "Hidden Routes: Pokhara for Indians",
+      "url": "https://hiddenroutes.in/international/nepal/pokhara"
+    },
+    {
+      "label": "Hiking in Nepal: Pokhara guide",
+      "url": "https://hikinginnepal.com/blog/pokhara-travel-guide"
+    },
+    {
+      "label": "The Nepal Trekking Company: Pokhara guide",
+      "url": "https://thenepaltrekkingcompany.com/pokhara-travel-guide/"
+    },
+    {
+      "label": "Thamel Travel: Nepali food guide",
+      "url": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    },
+    {
+      "label": "Pokhara Trails: places to eat",
+      "url": "https://pokharatrails.blogspot.com/2026/09/top-10-best-places-to-eat-in-pokhara.html"
+    },
+    {
+      "label": "Magical Nepal: paragliding in Pokhara",
+      "url": "https://www.magicalnepal.com/blog/paragliding-pokhara/"
+    },
+    {
+      "label": "Hayden Rue: Annapurna cable car",
+      "url": "https://haydenrue.com/nepal/annapurna-cable-car-in-pokhara/"
+    },
+    {
+      "label": "Wikivoyage: Pokhara",
+      "url": "https://en.wikivoyage.org/wiki/Pokhara"
+    },
+    {
+      "label": "Reserve Bank of India: currency to Nepal",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10255"
+    },
+    {
+      "label": "Atlas Guide: Nepal scams",
+      "url": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "label": "Onnepal: public holidays",
+      "url": "https://onnepal.com/holidays"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

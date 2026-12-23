@@ -1,0 +1,646 @@
+{
+  "id": "phu-quoc",
+  "place": "Phu Quoc",
+  "land": "Vietnam",
+  "checkedOn": "2026-12-23",
+  "tagline": "Vietnam's big southern island of beaches, sunsets and boat trips",
+  "intro": "A large tropical island with calm west coast beaches in the dry season, a long cable car, night market seafood and forest in the north. It suits couples, families and anyone who wants a slow beach break with a few outings.",
+  "days": {
+    "from": 3,
+    "to": 4,
+    "text": "Three or four nights give beach time, a south island day, a boat or cable car day and an evening in Duong Dong.",
+    "source": "https://www.you.co/sg/blog/phu-quoc/"
+  },
+  "sights": [
+    {
+      "name": "Hon Thom Cable Car",
+      "text": "A long ride over the sea and islets from An Thoi to Hon Thom; go early or late in the day.",
+      "area": "An Thoi",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide",
+      "lat": 9.99201,
+      "lng": 104.01244
+    },
+    {
+      "name": "Sao Beach",
+      "text": "The most popular beach, with pale sand; arrive early on a weekday for a quieter swim.",
+      "area": "South east",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/southern-vietnam/phu-quoc",
+      "lat": 10.05679,
+      "lng": 104.03625
+    },
+    {
+      "name": "Long Beach",
+      "text": "The main west coast strip for swimming and sunsets, close to Duong Dong.",
+      "area": "West coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.you.co/sg/blog/phu-quoc/",
+      "lat": 10.13606,
+      "lng": 103.9764
+    },
+    {
+      "name": "Khem Beach",
+      "text": "A southern beach near Sunset Town.",
+      "area": "South",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.you.co/sg/blog/phu-quoc/",
+      "lat": 10.03577,
+      "lng": 104.03063
+    },
+    {
+      "name": "Sunset Town",
+      "text": "A seaside quarter at the south west tip with evening shows, best from late afternoon.",
+      "area": "An Thoi",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.you.co/sg/blog/phu-quoc/",
+      "lat": 10.02943,
+      "lng": 104.00831
+    },
+    {
+      "name": "Phu Quoc Night Market",
+      "text": "Seafood cooked to order, fruit and snacks near Duong Dong.",
+      "area": "Duong Dong",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/southern-vietnam/phu-quoc",
+      "lat": 10.21599,
+      "lng": 103.9604
+    },
+    {
+      "name": "Phu Quoc Prison",
+      "text": "A war era prison camp, now a free museum with life size scenes that can be upsetting.",
+      "area": "South",
+      "wiki": "Phú Quốc Prison",
+      "ahead": false,
+      "source": "https://phuquocislandguide.com/things-to-do/coconut-prison/",
+      "lat": 10.04395,
+      "lng": 104.01818
+    },
+    {
+      "name": "Ho Quoc Pagoda",
+      "text": "The island's largest Buddhist temple, looking out to sea; entry is free.",
+      "area": "Duong To",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://phuquocislandguide.com/things-to-do/ho-quoc-pagoda/"
+    },
+    {
+      "name": "Phu Quoc National Park",
+      "text": "Forest trails, streams and viewpoints in the quieter north.",
+      "area": "North",
+      "wiki": "Phú Quốc National Park",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/southern-vietnam/phu-quoc",
+      "lat": 10.325,
+      "lng": 103.95
+    },
+    {
+      "name": "Dinh Cau Temple",
+      "text": "A small temple at the river mouth in town, good at sunset.",
+      "area": "Duong Dong",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.you.co/sg/blog/phu-quoc/",
+      "lat": 10.21722,
+      "lng": 103.95643
+    },
+    {
+      "name": "Ham Ninh Fishing Village",
+      "text": "An east coast village known for crab served at stilt houses.",
+      "area": "East coast",
+      "wiki": "Hàm Ninh",
+      "ahead": false,
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    },
+    {
+      "name": "VinWonders Phu Quoc",
+      "text": "A large theme park in the north, mainly worth it with children.",
+      "area": "North",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide",
+      "lat": 10.3384,
+      "lng": 103.85467
+    },
+    {
+      "name": "Vinpearl Safari Phu Quoc",
+      "text": "An animal park next to VinWonders, popular with families.",
+      "area": "North",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Long Beach and Duong Dong",
+      "text": "The usual first base, with the most places to eat, the night market and easy reach of north and south.",
+      "goodFor": "First visits, food",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "name": "Sunset Town and Khem Beach",
+      "text": "Polished, walkable resort area by the cable car, but a drive from everyday island life.",
+      "goodFor": "Families, resort stays",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "name": "Ong Lang",
+      "text": "A quieter, greener stretch north of town with fewer places to eat.",
+      "goodFor": "Couples, repeat visits",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "name": "Vung Bau and Ganh Dau",
+      "text": "The far north, green and peaceful, a long drive from the airport.",
+      "goodFor": "Quiet beach time",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    }
+  ],
+  "food": [
+    {
+      "name": "Bun quay",
+      "text": "Fresh noodles in seafood broth; you mix your own dip of fish sauce, lime, chilli and sugar.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Goi ca trich",
+      "text": "Raw herring salad with coconut, onion and herbs, rolled in rice paper.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Bun ken",
+      "text": "A breakfast noodle dish of minced fish in coconut and turmeric broth.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Ham Ninh crab",
+      "text": "Small, firm crabs, steamed and dipped in pepper, salt and lime.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Grilled sea urchin",
+      "text": "Topped with spring onion oil and crushed peanuts.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Banh kheo",
+      "text": "Little cakes filled with mung bean, coconut or taro. Ask what goes in the batter.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Grilled banana in sticky rice",
+      "text": "A sweet snack with coconut milk, sold at night markets.",
+      "veg": false,
+      "source": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "name": "Sim wine",
+      "text": "A sweet local wine made from a wild purple berry.",
+      "veg": false,
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Duong Dong night market",
+      "text": "Grilled seafood and coconut ice cream. Agree the price per kilo and watch the weighing.",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "name": "Bun Quay Kien Xay",
+      "text": "A well known place for bun quay in Duong Dong.",
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    },
+    {
+      "name": "Maharaja Lounge",
+      "text": "Indian food in Duong Dong with vegetarian, Jain and vegan choices. Call a day ahead for strict Jain meals.",
+      "source": "https://pickyourtrail.com/blog/indian-food-in-phu-quoc"
+    },
+    {
+      "name": "Sandip Indian Restaurant",
+      "text": "Vegetarian leaning thalis near Long Beach.",
+      "source": "https://pickyourtrail.com/blog/indian-food-in-phu-quoc"
+    },
+    {
+      "name": "Ganesh Indian Restaurant",
+      "text": "Paneer, dal and biryani near Long Beach.",
+      "source": "https://pickyourtrail.com/blog/indian-food-in-phu-quoc",
+      "lat": 10.20801,
+      "lng": 103.96252
+    }
+  ],
+  "activities": [
+    {
+      "name": "Island hopping and snorkelling",
+      "text": "Boat to the An Thoi islets to swim and snorkel, sometimes with a cable car ride. Check the boat's safety gear first.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/phu-quoc-l1219/phu-quoc-cable-car-ride-and-three-island-snorkeling-tour-t191867/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Phu-Quoc/Cable-car-and-Boat-trip-to-An-Thoi-islands/d22452-56446P19"
+        }
+      ],
+      "source": "https://www.vietnamtourism.com/en/phu-quoc-in-january-weather-calm-seas-and-what-to-do"
+    },
+    {
+      "name": "Sunset and night squid fishing",
+      "text": "An evening boat trip for sunset, then squid fishing under lights. Full moon nights give poorer catches.",
+      "takes": "About 4 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/phu-quoc-l1219/phu-quoc-sunset-and-night-squid-fishing-boat-tour-t894874/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Phu-Quoc/Phu-Quoc-Island-Night-Squid-Fishing-in-The-South/d22452-6528P274"
+        }
+      ],
+      "source": "https://visitphuquoc.com.vn/en/phu-quoc-night-squid-fishing-a-must-try-exciting-experience-9654"
+    },
+    {
+      "name": "South island day tour",
+      "text": "Combine a pepper farm, fish sauce barrels and Sao Beach.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/phu-quoc-l1219/best-seller-south-phu-quoc-island-day-tour-with-lunch-t794869/"
+        }
+      ],
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "name": "Hon Thom cable car and water park",
+      "text": "Ride across to Hon Thom for beaches and the Aquatopia water park.",
+      "takes": "Half to full day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    },
+    {
+      "name": "VinWonders, safari and Grand World",
+      "text": "A northern day of rides, animals and a canal side street of shops.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    },
+    {
+      "name": "National park trek or ride",
+      "text": "Walk or ride to forest streams and quiet northern beaches; take a guide for interior hikes.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://vietnam.travel/places-to-go/southern-vietnam/phu-quoc"
+    },
+    {
+      "name": "Kayak on the Cua Can River",
+      "text": "Paddle through mangroves on a quiet northern river.",
+      "takes": "A few hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "Shows the fare in the app. Cars can be scarce late at night and at far off resorts.",
+      "when": "",
+      "source": "https://www.vietnamtourism.com/en/airports/phu-quoc/transfer"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Metered taxis",
+      "text": "Check the meter starts when you set off, or agree the fare first for the far north or south.",
+      "when": "",
+      "source": "https://www.vietnamtourism.com/en/airports/phu-quoc/transfer"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooter hire",
+      "text": "Widely rented for exploring. Ride only if confident and licensed.",
+      "when": "",
+      "source": "https://www.you.co/sg/blog/phu-quoc/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "From Ahmedabad",
+      "text": "Sun PhuQuoc Airways flies nonstop, five times a week at launch in December 2026, going daily from early 2027.",
+      "when": "Check the current timetable",
+      "source": "https://en.vietnamplus.vn/sun-phuquoc-airways-launches-nonstop-flights-between-phu-quoc-indias-ahmedabad-post356499.vnp"
+    },
+    {
+      "mode": "Flight",
+      "title": "From Delhi",
+      "text": "Sun PhuQuoc Airways plans six flights a week, counting both directions, from 20 February 2027.",
+      "when": "From 20 February 2027",
+      "source": "https://www.aeroroutes.com/eng/261217-9g1q27del"
+    },
+    {
+      "mode": "Flight",
+      "title": "Via Ho Chi Minh City or Hanoi",
+      "text": "Domestic flights take about an hour from Ho Chi Minh City and two from Hanoi.",
+      "when": "",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Ha Tien or Rach Gia",
+      "text": "Fast boats cross from the mainland and dock at Bai Vong, away from Duong Dong. Check sailings the day before.",
+      "when": "About 75 minutes from Ha Tien, over 2 hours from Rach Gia",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "mode": "Taxi",
+      "title": "From the airport",
+      "text": "Duong Dong and Long Beach are about 10 km away. Use the official queue, a booked transfer or Grab.",
+      "when": "About 15 to 40 minutes",
+      "source": "https://www.vietnamtourism.com/en/airports/phu-quoc/transfer"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Sights are spread from the far north to the south tip, so you will rely on Grab, taxis, tours or a scooter. Group each day by one end of the island.",
+    "source": "https://www.you.co/sg/blog/phu-quoc/"
+  },
+  "know": [
+    {
+      "title": "Connecting flights",
+      "text": "A change in Hanoi or Ho Chi Minh City keeps the exemption only if the airline treats it as transit. Ask before booking.",
+      "source": "https://www.vietnamtourism.com/en/vietnam-visa-for-indian-citizens-complete-2026-guide"
+    },
+    {
+      "title": "Temple dress",
+      "text": "Cover shoulders and knees, remove shoes in rooms with holy statues and speak softly.",
+      "source": "https://phuquocislandguide.com/things-to-do/ho-quoc-pagoda/"
+    },
+    {
+      "title": "Cash",
+      "text": "Many small vendors want dong in cash.",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "title": "Public beaches",
+      "text": "Beaches are public. Paying for a sunbed or drink is fair, paying only to reach the sand is not.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "title": "Emergency number",
+      "text": "Police can be reached on 113.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "No posted price",
+      "text": "A tourist price appears at the end. Ask the price before you order or board.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "title": "Swapped or frozen seafood",
+      "text": "Pick live seafood from the tank and agree weight and price per kilo before it is cooked.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "title": "Fake local pearls, pepper and fish sauce",
+      "text": "Goods may come from elsewhere. Buy at farms, factories or fixed price shops.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "title": "Padded taxi fares",
+      "text": "Some drivers inflate fares or leave you somewhere remote. Use Grab or check the meter and note the car number.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "title": "Scooter damage claim",
+      "text": "A shop blames you for old scratches and holds your passport. Film the bike first and never leave the passport.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "title": "Temple entry touts",
+      "text": "At Dinh Cau someone may say you must pay or that it is closed. Entry is free.",
+      "source": "https://phuquocislandguide.com/plan/scams-safety/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Boat trips",
+      "text": "A speedboat capsized off May Rut island in July 2026 and 15 visitors died. Pick a licensed operator and wear a life jacket throughout.",
+      "source": "https://e.vnexpress.net/news/news/15-die-as-speedboat-capsizes-in-vietnam-s-largest-island-phu-quoc-5096301.html"
+    },
+    {
+      "title": "Check the boat",
+      "text": "Boats must be registered, inspected, carry enough life jackets and not overload. Do not sail in bad weather.",
+      "source": "https://news.tuoitre.vn/vietnams-phu-quoc-strengthens-waterway-regulations-after-tourist-boat-accident-103260714163223704.htm"
+    },
+    {
+      "title": "Jellyfish",
+      "text": "The season runs April to August. Do not swim if you see jellyfish or odd foam; use vinegar on a sting and seek help if breathing is hard.",
+      "source": "https://news.tuoitre.vn/vietnams-phu-quoc-issues-jellyfish-warning-after-foreign-tourist-gets-stung-103250505151201646.htm"
+    },
+    {
+      "title": "East coast waves",
+      "text": "On windy afternoons Sao and other east facing beaches can be choppier than the west coast.",
+      "source": "https://www.vietnamtourism.com/en/phu-quoc-in-january-weather-calm-seas-and-what-to-do"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Do not overpack the days",
+      "text": "Leave a day or two free, and split a long stay between two areas.",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "title": "One night market is enough",
+      "text": "One guide suggests a single visit and eating elsewhere on other evenings.",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "title": "Book ferries ahead",
+      "text": "Reserve at least a day early in peak season.",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "title": "Vegetarian meals",
+      "text": "Several Indian restaurants sit around Long Beach and Duong Dong. Call ahead for no onion or garlic.",
+      "source": "https://pickyourtrail.com/blog/indian-food-in-phu-quoc"
+    },
+    {
+      "title": "Skip extras if short of time",
+      "text": "Grand World needs only about an hour and a half, and VinWonders suits families with young children.",
+      "source": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Coolest, driest beach weather",
+          "text": "Days are about 30°C and nights about 23°C, with very little rain.",
+          "source": "https://www.vietnamtourism.com/en/phu-quoc-in-january-weather-calm-seas-and-what-to-do"
+        },
+        {
+          "title": "Calm west coast",
+          "text": "Long Beach, Ong Lang and Ganh Dau are usually calm and clear, and snorkelling around An Thoi is at its best.",
+          "source": "https://www.vietnamtourism.com/en/phu-quoc-in-january-weather-calm-seas-and-what-to-do"
+        },
+        {
+          "title": "High season, rising late on",
+          "text": "Roughly 4 to 20 January is the easier window. The Tet run up from about 23 January fills flights and ferries.",
+          "source": "https://www.vietnamtourism.com/en/phu-quoc-in-january-weather-calm-seas-and-what-to-do"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "New Year's Day",
+          "when": "1 January 2027",
+          "text": "A public holiday in Vietnam.",
+          "source": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Sunny and dry",
+          "text": "Days are about 31°C, the sea about 28°C and showers are few and short. Sun is very strong.",
+          "source": "https://vietnamspot.ru/en/blog/phu-quoc-february"
+        },
+        {
+          "title": "Tet crowds",
+          "text": "Tet is 6 February 2027. Expect high season rates and the busiest days that week; from about 11 February it eases.",
+          "source": "https://vietnamspot.ru/en/blog/phu-quoc-february"
+        },
+        {
+          "title": "How busy Tet gets",
+          "text": "Over the nine day Tet break in 2026 the island drew about 366,000 arrivals, up 30 per cent. Book flights and rooms early.",
+          "source": "https://e.vnexpress.net/news/travel/phu-quoc-airport-welcomes-highest-number-of-tet-holiday-passengers-in-14-years-5043373.html"
+        },
+        {
+          "title": "Holiday closures",
+          "text": "Banks close over the holiday and some money changers and small cafes shut for days, so get cash before 4 February.",
+          "source": "https://vietnamspot.ru/en/blog/phu-quoc-february"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Tet, Lunar New Year",
+          "when": "6 February 2027",
+          "text": "A holiday of 4 to 10 February has been proposed. Hotels and main attractions stay open.",
+          "source": "https://vietnamspot.ru/en/blog/phu-quoc-february"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "YouTrip: Phu Quoc travel guide",
+      "url": "https://www.you.co/sg/blog/phu-quoc/"
+    },
+    {
+      "label": "Meetup Travel: Phu Quoc island guide",
+      "url": "https://meetup.travel/blog/phu-quoc-island-travel-guide"
+    },
+    {
+      "label": "Vietnam National Tourism: Phu Quoc",
+      "url": "https://vietnam.travel/places-to-go/southern-vietnam/phu-quoc"
+    },
+    {
+      "label": "Phu Quoc Island Guide: Coconut Prison",
+      "url": "https://phuquocislandguide.com/things-to-do/coconut-prison/"
+    },
+    {
+      "label": "Phu Quoc Island Guide: Ho Quoc Pagoda",
+      "url": "https://phuquocislandguide.com/things-to-do/ho-quoc-pagoda/"
+    },
+    {
+      "label": "Visit Phu Quoc: local dishes",
+      "url": "https://visitphuquoc.com.vn/en/top-local-dishes-to-eat-in-phu-quoc-a-food-lover-guide"
+    },
+    {
+      "label": "Pickyourtrail: Indian food in Phu Quoc",
+      "url": "https://pickyourtrail.com/blog/indian-food-in-phu-quoc"
+    },
+    {
+      "label": "Vietnam Tourism: Phu Quoc in January",
+      "url": "https://www.vietnamtourism.com/en/phu-quoc-in-january-weather-calm-seas-and-what-to-do"
+    },
+    {
+      "label": "Visit Phu Quoc: night squid fishing",
+      "url": "https://visitphuquoc.com.vn/en/phu-quoc-night-squid-fishing-a-must-try-exciting-experience-9654"
+    },
+    {
+      "label": "Vietnam Tourism: Phu Quoc airport transfers",
+      "url": "https://www.vietnamtourism.com/en/airports/phu-quoc/transfer"
+    },
+    {
+      "label": "VietnamPlus: Sun PhuQuoc Airways to Ahmedabad",
+      "url": "https://en.vietnamplus.vn/sun-phuquoc-airways-launches-nonstop-flights-between-phu-quoc-indias-ahmedabad-post356499.vnp"
+    },
+    {
+      "label": "AeroRoutes: Phu Quoc to Delhi from February 2027",
+      "url": "https://www.aeroroutes.com/eng/261217-9g1q27del"
+    },
+    {
+      "label": "Vietnam Tourism: visa guide for Indian travellers",
+      "url": "https://www.vietnamtourism.com/en/vietnam-visa-for-indian-citizens-complete-2026-guide"
+    },
+    {
+      "label": "Phu Quoc Island Guide: scams and safety",
+      "url": "https://phuquocislandguide.com/plan/scams-safety/"
+    },
+    {
+      "label": "VnExpress: speedboat capsizes off Phu Quoc",
+      "url": "https://e.vnexpress.net/news/news/15-die-as-speedboat-capsizes-in-vietnam-s-largest-island-phu-quoc-5096301.html"
+    },
+    {
+      "label": "Tuoi Tre News: tighter boat rules on Phu Quoc",
+      "url": "https://news.tuoitre.vn/vietnams-phu-quoc-strengthens-waterway-regulations-after-tourist-boat-accident-103260714163223704.htm"
+    },
+    {
+      "label": "Tuoi Tre News: jellyfish warning on Phu Quoc",
+      "url": "https://news.tuoitre.vn/vietnams-phu-quoc-issues-jellyfish-warning-after-foreign-tourist-gets-stung-103250505151201646.htm"
+    },
+    {
+      "label": "Vietnam Tourism: Ho Chi Minh City in January",
+      "url": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+    },
+    {
+      "label": "Vietnam Spot: Phu Quoc in February",
+      "url": "https://vietnamspot.ru/en/blog/phu-quoc-february"
+    },
+    {
+      "label": "VnExpress: Phu Quoc airport over Tet 2026",
+      "url": "https://e.vnexpress.net/news/travel/phu-quoc-airport-welcomes-highest-number-of-tet-holiday-passengers-in-14-years-5043373.html"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

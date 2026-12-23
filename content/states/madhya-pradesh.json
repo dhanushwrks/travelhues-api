@@ -1,0 +1,315 @@
+{
+ "id": "madhya-pradesh",
+ "name": "Madhya Pradesh",
+ "region": "Central",
+ "capital": "Bhopal",
+ "languages": "Hindi",
+ "culture": "Khajuraho, tigers and Gond art",
+ "tagline": "Temples, tigers and cave paintings in the middle of India",
+ "intro": "The middle of the map, with three World Heritage sites and some of the best places to see a tiger. Distances are long, so pick one side at a time.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Madhya Pradesh",
+ "lat": 23.26,
+ "lng": 77.41,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.4,
+   0.4,
+   0.4,
+   0.2,
+   0.4,
+   5.6,
+   13.5,
+   12.3,
+   5.2,
+   0.8,
+   0.4,
+   0.2
+  ],
+  "high": [
+   25.6,
+   29.7,
+   34.8,
+   40.0,
+   42.3,
+   37.4,
+   30.7,
+   28.8,
+   29.4,
+   29.5,
+   28.0,
+   26.1
+  ],
+  "low": [
+   8.7,
+   11.9,
+   17.1,
+   22.9,
+   27.5,
+   26.6,
+   23.7,
+   22.9,
+   21.6,
+   18.0,
+   13.5,
+   9.8
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/500px-1_Khajuraho.jpg",
+  "by": "PLBechly",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Khajuraho",
+   "area": "Chhatarpur",
+   "text": "Temples of the Chandelas, known for their sculpture.",
+   "lat": 24.85442,
+   "lng": 79.92143,
+   "wiki": "Khajuraho Group of Monuments",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/500px-1_Khajuraho.jpg",
+    "by": "PLBechly",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Sanchi",
+   "area": "Raisen",
+   "text": "The great Buddhist stupa begun by Ashoka.",
+   "lat": 23.47922,
+   "lng": 77.73968,
+   "wiki": "Sanchi Stupa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG/500px-East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG",
+    "by": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Bhimbetka",
+   "area": "Raisen",
+   "text": "Rock shelters with paintings from prehistoric times.",
+   "lat": 22.93841,
+   "lng": 77.61308,
+   "wiki": "Bhimbetka rock shelters",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Rock_Shelter_8%2C_Bhimbetka_02.jpg/500px-Rock_Shelter_8%2C_Bhimbetka_02.jpg",
+    "by": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rock_Shelter_8,_Bhimbetka_02.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Kanha National Park",
+   "area": "Mandla",
+   "text": "Sal forest and meadows with tigers and barasingha deer.",
+   "lat": 22.2275,
+   "lng": 80.645,
+   "wiki": "Kanha Tiger Reserve",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Tiger_Kanha_National_Park.jpg/500px-Tiger_Kanha_National_Park.jpg",
+    "by": "Davidvraju",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tiger_Kanha_National_Park.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Bandhavgarh National Park",
+   "area": "Umaria",
+   "text": "A small park known for its many tigers.",
+   "lat": 23.69944,
+   "lng": 80.96194,
+   "wiki": "Bandhavgarh National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tigress_in_Bandhavgarh_NP.jpg/500px-Tigress_in_Bandhavgarh_NP.jpg",
+    "by": "This Image was created by User:Archith . If you would…",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tigress_in_Bandhavgarh_NP.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Gwalior Fort",
+   "area": "Gwalior",
+   "text": "A hill fort with a blue-tiled palace and giant Jain statues.",
+   "lat": 26.2303,
+   "lng": 78.1689,
+   "wiki": "Gwalior Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Gwalior_Fort_front.jpg/500px-Gwalior_Fort_front.jpg",
+    "by": "Anuppyr007",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gwalior_Fort_front.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Orchha",
+   "area": "Niwari",
+   "text": "Bundela palaces and cenotaphs on the Betwa River.",
+   "lat": 25.35,
+   "lng": 78.64,
+   "wiki": "Orchha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Chaturbhuj_Temple%2C_Orchha.jpg/500px-Chaturbhuj_Temple%2C_Orchha.jpg",
+    "by": "Yann ( talk )",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chaturbhuj_Temple,_Orchha.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Poha",
+   "veg": true,
+   "text": "Flattened rice, softened and cooked with onion and spices.",
+   "wiki": "Flattened rice",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Poha.jpg/500px-Poha.jpg",
+    "by": "Sanjay Acharya, aka Sanjay ach at en.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Poha.jpg"
+   }
+  },
+  {
+   "name": "Dal bafla",
+   "veg": true,
+   "text": "Boiled and baked wheat balls with lentils.",
+   "wiki": "Dal bati",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/DalBati.jpg/500px-DalBati.jpg",
+    "by": "Niranjan.gohane",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DalBati.jpg"
+   }
+  },
+  {
+   "name": "Bhutte ka kees",
+   "veg": true,
+   "text": "Grated corn cooked with milk and spices, from Indore.",
+   "wiki": "Sarafa Bazaar"
+  },
+  {
+   "name": "Mawa bati",
+   "veg": true,
+   "text": "A large milk sweet stuffed with nuts.",
+   "wiki": "Gulab jamun"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Khajuraho Dance Festival",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "Classical dance with the temples behind the stage.",
+   "wiki": "Khajuraho Dance Festival",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Shinjini_kathak_dance_indian_classical_khajuraho_festival.jpg/500px-Shinjini_kathak_dance_indian_classical_khajuraho_festival.jpg",
+    "by": "Shinjinikulkarni",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shinjini_kathak_dance_indian_classical_khajuraho_festival.jpg"
+   }
+  },
+  {
+   "title": "Simhastha at Ujjain",
+   "when": "Every 12 years",
+   "months": [],
+   "text": "Ujjain's Kumbh, on the Shipra River.",
+   "wiki": "Ujjain Simhastha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Simhasth2016_Ujjain_Snan1.jpg/500px-Simhasth2016_Ujjain_Snan1.jpg",
+    "by": "Suyash Dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Simhasth2016_Ujjain_Snan1.jpg"
+   }
+  },
+  {
+   "title": "Bhagoria",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "Bhil and Bhilala villages meet at markets before Holi.",
+   "wiki": "Bhagoria Festival",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bhagoriya_festival.jpg/500px-Bhagoriya_festival.jpg",
+    "by": "Ajaychouhan811",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhagoriya_festival.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The stupa at Sanchi",
+   "when": "3rd century BCE",
+   "text": "Ashoka had the first brick stupa built.",
+   "wiki": "Sanchi Stupa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG/500px-East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG",
+    "by": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG"
+   }
+  },
+  {
+   "title": "Khajuraho",
+   "when": "10th to 12th century",
+   "text": "The Chandela kings raised most of the temples.",
+   "wiki": "Khajuraho Group of Monuments",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/500px-1_Khajuraho.jpg",
+    "by": "PLBechly",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1956",
+   "text": "Madhya Pradesh took much of its present form; Chhattisgarh left in 2000.",
+   "wiki": "Madhya Pradesh"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Gond art",
+   "text": "Animals and trees drawn in dots and lines.",
+   "wiki": "Gondi people"
+  },
+  {
+   "title": "Chanderi sari",
+   "text": "Light silk and cotton with gold thread.",
+   "wiki": "Chanderi sari"
+  },
+  {
+   "title": "Bagh print",
+   "text": "Red and black block prints on cotton.",
+   "wiki": "Bagh print",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Traditional_Bagh_hand_block_print_master_craftsman-artisan-artist_Mohammed_Bilal_Khatri%2C_Madhya_Pradesh%2C_India.jpg/500px-Traditional_Bagh_hand_block_print_master_craftsman-artisan-artist_Mohammed_Bilal_Khatri%2C_Madhya_Pradesh%2C_India.jpg",
+    "by": "Bsfs",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Traditional_Bagh_hand_block_print_master_craftsman-artisan-artist_Mohammed_Bilal_Khatri,_Madhya_Pradesh,_India.jpg"
+   }
+  }
+ ]
+}

@@ -1,0 +1,621 @@
+{
+  "id": "koh-tao",
+  "place": "Koh Tao",
+  "land": "Thailand",
+  "checkedOn": "2026-12-23",
+  "tagline": "A small Gulf island for diving, snorkelling and steep little viewpoints",
+  "intro": "Koh Tao is a hilly island with coral bays, dive schools and a lively main beach at Sairee. It suits divers, snorkellers and anyone happy to reach quiet coves on foot or by boat.",
+  "days": {
+    "from": 3,
+    "to": 5,
+    "text": "Enough for the beaches, a viewpoint and a snorkel trip. Add two days for an Open Water dive course.",
+    "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+  },
+  "sights": [
+    {
+      "name": "Koh Nang Yuan",
+      "text": "Tiny islets joined by sandbars, with a short climb to a viewpoint. Small entry fee.",
+      "area": "Off the north west coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/",
+      "lat": 10.12174,
+      "lng": 99.81257
+    },
+    {
+      "name": "John-Suwan Viewpoint",
+      "text": "A short, rocky climb to views over Chalok and Shark Bay. Small entry fee.",
+      "area": "South",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao",
+      "lat": 10.06013,
+      "lng": 99.82943
+    },
+    {
+      "name": "Sairee Beach",
+      "text": "The longest and busiest beach, known for sunsets and nightlife.",
+      "area": "Sairee",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/",
+      "lat": 10.09728,
+      "lng": 99.82783
+    },
+    {
+      "name": "Shark Bay",
+      "text": "Snorkelling from the shore, with a chance of blacktip reef sharks and turtles.",
+      "area": "South east",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/",
+      "lat": 10.06569,
+      "lng": 99.83212
+    },
+    {
+      "name": "Tanote Bay",
+      "text": "A quieter east coast bay with a rock that swimmers jump from.",
+      "area": "East coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/",
+      "lat": 10.08569,
+      "lng": 99.8492
+    },
+    {
+      "name": "Mango Bay Viewpoint",
+      "text": "An uphill walk of up to an hour from Sairee, at its best at sunset.",
+      "area": "North",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao"
+    },
+    {
+      "name": "Love Koh Tao Viewpoint",
+      "text": "An easy viewpoint for sunrise. Small fee.",
+      "area": "",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/",
+      "lat": 10.0862,
+      "lng": 99.83983
+    },
+    {
+      "name": "Sai Nuan Beach",
+      "text": "Two secluded little beaches, reached on the coastal path.",
+      "area": "South west",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    },
+    {
+      "name": "Freedom Beach",
+      "text": "A popular southern beach beside the John-Suwan climb, often crowded.",
+      "area": "South",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao",
+      "lat": 10.06106,
+      "lng": 99.8283
+    },
+    {
+      "name": "Jansom Bay",
+      "text": "A quiet cove that can be reached on foot from Sairee.",
+      "area": "West coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/",
+      "lat": 10.08022,
+      "lng": 99.81699
+    },
+    {
+      "name": "Wat Koh Tao",
+      "text": "A modern Buddhist temple in town with sea views and no entry fee.",
+      "area": "Mae Haad",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Sairee",
+      "text": "The main base, with beachfront stays, bars, dive shops and every budget. About 15 minutes on foot from the pier.",
+      "goodFor": "First visits, nightlife",
+      "source": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    },
+    {
+      "name": "Mae Haad",
+      "text": "The pier town, handy for shops, budget rooms and dive shops, though evenings can be quiet.",
+      "goodFor": "Divers, easy arrivals",
+      "source": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    },
+    {
+      "name": "Chalok Baan Kao",
+      "text": "A calm southern bay with no beach party scene and a mix of resorts and cheaper stays.",
+      "goodFor": "Quiet stays",
+      "source": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    },
+    {
+      "name": "Southern beaches",
+      "text": "Small coves at the foot of steep hills, mostly with upmarket places to stay.",
+      "goodFor": "Staying put, couples",
+      "source": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    },
+    {
+      "name": "Northern coast",
+      "text": "Hilly and less built up, with secluded bungalows and retreats.",
+      "goodFor": "Peace and views",
+      "source": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    }
+  ],
+  "food": [
+    {
+      "name": "Jay rice plate",
+      "text": "Rice with plant based toppings. Look for the yellow sign with red lettering.",
+      "veg": true,
+      "source": "https://www.theblondtravels.com/thailand-ordering-vegetarian-vegan-food"
+    },
+    {
+      "name": "Som tam",
+      "text": "Green papaya salad. It often has fish sauce and dried shrimp, so ask for it without.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Pad Thai",
+      "text": "Stir fried noodles. Ask for tofu and no fish sauce, dried shrimp or egg.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Green curry",
+      "text": "A classic Thai curry. The paste may hold shrimp, so ask before ordering.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Massaman curry",
+      "text": "A mild, rich Thai curry that turns up on island menus.",
+      "veg": false,
+      "source": "https://thrillophilia.com/restaurants-in-koh-tao"
+    },
+    {
+      "name": "Mango sticky rice",
+      "text": "Ripe mango with sweet sticky rice, an easy meat free dessert.",
+      "veg": true,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "VegetaBowl",
+      "text": "A vegan and vegetarian cafe at Sairee, including an Indian bowl.",
+      "source": "https://thrillophilia.com/restaurants-in-koh-tao",
+      "lat": 10.09384,
+      "lng": 99.82865
+    },
+    {
+      "name": "Coconut Monkey",
+      "text": "Brunch bowls, wraps and vegetarian plates near Mae Haad.",
+      "source": "https://www.thebrokebackpacker.com/where-to-stay-in-koh-tao-thailand/",
+      "lat": 10.08255,
+      "lng": 99.82337
+    },
+    {
+      "name": "995 Roasted Duck",
+      "text": "A busy Sairee favourite for roast duck, with quick turnover.",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/",
+      "lat": 10.09931,
+      "lng": 99.83092
+    },
+    {
+      "name": "P.Oy's Place",
+      "text": "Thai food, with occasional Indian nights. Check the day before going.",
+      "source": "https://thrillophilia.com/restaurants-in-koh-tao",
+      "lat": 10.07593,
+      "lng": 99.82785
+    },
+    {
+      "name": "Koh Tao night market",
+      "text": "Across from Koh Tao Leisure Park, used more by residents than visitors.",
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Snorkel trip by boat",
+      "text": "Stop at several reef bays and visit Koh Nang Yuan, with gear and lunch on many trips.",
+      "takes": "A day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ko-tao-l1563/koh-tao-first-light-snorkel-adventure-with-oxygen-tours-t1007765/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Koh-Tao/Snorkel-Tour-to-Koh-Nangyuan-and-the-hidden-bays-of-Koh-Tao-onboard-the-Oxygen/d34193-9574P521"
+        }
+      ],
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "name": "Private longtail or taxi boat",
+      "text": "Hire a small boat from Sairee to reach Koh Nang Yuan and quieter bays.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ko-tao-l1563/koh-tao-private-longtail-snorkel-tour-with-nang-yuan-visit-t517642/"
+        }
+      ],
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "name": "Try scuba diving",
+      "text": "A first dive with an instructor, with no certificate needed.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Koh-Tao/PADI-Discover-Scuba-Diving-in-Koh-Tao-half-day-and-two-dives/d34193-57064P1"
+        }
+      ],
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "name": "Open Water dive course",
+      "text": "Learn to dive on one of the best known islands for first certificates.",
+      "takes": "A few days",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    },
+    {
+      "name": "Thai cooking class",
+      "text": "Cook Thai dishes at a small school, several of them near Sairee.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/surat-thani-province-l897/half-day-thai-cooking-class-with-sea-view-from-koh-tao-t1315492/"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    },
+    {
+      "name": "Coastal walk",
+      "text": "Walk from Mae Haad towards Chalok past hidden coves. Carry water and wear good shoes.",
+      "takes": "2 to 4 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao"
+    },
+    {
+      "name": "Freediving course",
+      "text": "Learn to dive on a single breath with a local school.",
+      "takes": "A day or more",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    },
+    {
+      "name": "Kayak or paddleboard",
+      "text": "Hire a board or kayak and paddle to nearby coves on calm days.",
+      "takes": "A few hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    },
+    {
+      "name": "Rock climbing",
+      "text": "Climb granite spots near Sairee and elsewhere with rented gear.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Shared taxi",
+      "title": "Songthaews",
+      "text": "Pickup trucks wait at the pier and along Sairee. They have no meter, so agree the fare first.",
+      "when": "",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Boat",
+      "title": "Taxi boats",
+      "text": "Boats run from Sairee to remote beaches and Koh Nang Yuan.",
+      "when": "",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooter hire",
+      "text": "Roads are steep and narrow. Skip it unless you ride well and hold a motorbike licence.",
+      "when": "",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Walking",
+      "title": "On foot",
+      "text": "Sairee is about 15 minutes from the pier, and coastal paths link several coves.",
+      "when": "",
+      "source": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    },
+    {
+      "mode": "Ride app",
+      "title": "No Grab or Bolt",
+      "text": "Ride apps do not work on the island.",
+      "when": "",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Ferry",
+      "title": "From Koh Samui",
+      "text": "Boats reach Mae Haad pier. The island has no airport.",
+      "when": "About 1.5 to 2 hours",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Koh Phangan",
+      "text": "A short fast boat hop to Mae Haad pier.",
+      "when": "About 1 to 1.5 hours",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Chumphon",
+      "text": "A catamaran crossing from the mainland.",
+      "when": "About 2 hours",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Surat Thani",
+      "text": "A speedboat from the mainland that can be bumpy.",
+      "when": "About 3 hours",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Bus and boat from Bangkok",
+      "text": "Lomprayah sells joined bus and ferry tickets from Bangkok.",
+      "when": "About 9 hours",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Sairee is walkable. Elsewhere you rely on unmetered pickup taxis, taxi boats or a scooter on steep roads.",
+    "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+  },
+  "know": [
+    {
+      "title": "Dress for temples",
+      "text": "Cover shoulders and knees, leave shoes outside and never point your feet at a Buddha image.",
+      "source": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/"
+    },
+    {
+      "title": "Carry cash",
+      "text": "Many places take cash only, and ATMs charge a fee for each withdrawal.",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "title": "Vapes are illegal",
+      "text": "Vapes, e-cigarettes and e-liquid are banned, with heavy fines even for personal use.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements"
+    },
+    {
+      "title": "Drug laws are strict",
+      "text": "Even small amounts can bring fines or prison, and recreational cannabis is illegal.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Keep your passport",
+      "text": "Do not leave it as a deposit at a rental shop. A copy of the photo page is usually enough for police.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Koh Nang Yuan rules",
+      "text": "Plastic water bottles and fins are not allowed on the island.",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Scooter and jet ski damage claims",
+      "text": "A shop blames you for old marks and asks for money. Film the vehicle first and call Tourist Police on 1155.",
+      "source": "https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/"
+    },
+    {
+      "title": "Passport held as deposit",
+      "text": "A rental shop keeps your passport until you pay up. Offer a copy or go elsewhere.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Scooter accidents",
+      "text": "Steep hills cause many injuries. Wear a helmet and check that your insurance covers riding.",
+      "source": "https://www.thebrokebackpacker.com/where-to-stay-in-koh-tao-thailand/"
+    },
+    {
+      "title": "Sea and dive boats",
+      "text": "Watch for rough water and rip currents, and check a dive school carries oxygen.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Methanol in drinks",
+      "text": "Fake or tainted spirits can kill and have no taste. Seek urgent care if you feel unwell after drinking.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Watch your drink",
+      "text": "Do not leave drinks unattended or accept them from strangers, and plan your ride home.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    }
+  ],
+  "tips": [
+    {
+      "title": "See Nang Yuan early",
+      "text": "Go by taxi boat before 9 am to get ahead of the tour crowds.",
+      "source": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao"
+    },
+    {
+      "title": "Small notes for viewpoints",
+      "text": "Beaches and viewpoints often collect a small fee, so keep change handy.",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "title": "Keep a spare day",
+      "text": "Rough seas can delay or cancel ferries, so do not cut a flight connection fine.",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "title": "Stay near your plans",
+      "text": "Some bays are very quiet, so pick a base close to what you want and plan the way back at night.",
+      "source": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao"
+    },
+    {
+      "title": "Ordering vegetarian",
+      "text": "Say gin jay for plant food, and check for fish sauce and oyster sauce.",
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "title": "Wear proper shoes",
+      "text": "Paths and viewpoint climbs are rocky and can be hard to follow. Do not hike alone.",
+      "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    }
+  ],
+  "months": {
+    "2": {
+      "why": [
+        {
+          "title": "Calm, clear sea",
+          "text": "Seas are usually flat, with good visibility for diving and water around 30°C.",
+          "source": "https://www.bigbluediving.com/blog/when-is-the-best-time-of-year-to-visit-koh-tao/"
+        },
+        {
+          "title": "Whale shark season",
+          "text": "February falls in the months when whale sharks are seen more often, though never for certain.",
+          "source": "https://www.bigbluediving.com/blog/when-is-the-best-time-of-year-to-visit-koh-tao/"
+        },
+        {
+          "title": "Part of the best window",
+          "text": "January to April is the favoured time on the island, so expect plenty of company.",
+          "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Makha Bucha Day",
+          "when": "21 February 2027",
+          "text": "A Buddhist holiday marked with candlelit temple processions. Monday 22 February is also a holiday.",
+          "source": "https://www.timeout.com/bangkok/news/the-thailand-2027-public-holidays-092326"
+        },
+        {
+          "title": "Limits on alcohol sales",
+          "when": "21 February 2027",
+          "text": "Alcohol is not sold on Makha Bucha except at some places, such as hotels and licensed entertainment venues.",
+          "source": "https://www.nationthailand.com/news/general/40073217"
+        }
+      ]
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Good diving",
+          "text": "Whale shark sightings remain possible through March.",
+          "source": "https://www.bigbluediving.com/blog/when-is-the-best-time-of-year-to-visit-koh-tao/"
+        },
+        {
+          "title": "It gets hot",
+          "text": "March is one of the hottest months, so plan walks and climbs for early in the day.",
+          "source": "https://www.bigbluediving.com/blog/when-is-the-best-time-of-year-to-visit-koh-tao/"
+        },
+        {
+          "title": "Still in the dry stretch",
+          "text": "It sits inside the January to April window that suits beach and boat days.",
+          "source": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+        }
+      ],
+      "festivals": []
+    }
+  },
+  "sources": [
+    {
+      "label": "Nomadasaurus: things to do in Koh Tao",
+      "url": "https://www.nomadasaurus.com/things-to-do-in-koh-tao/"
+    },
+    {
+      "label": "In Between Travels: Koh Tao travel guide",
+      "url": "https://inbetweentravels.com/koh-tao-travel-guide-explore-paradise-in-thailand/"
+    },
+    {
+      "label": "Travel Tom Tom: things to do in Koh Tao",
+      "url": "https://www.traveltomtom.net/destinations/asia/thailand/things-to-do-in-koh-tao"
+    },
+    {
+      "label": "Big Blue Diving: best time to visit Koh Tao",
+      "url": "https://www.bigbluediving.com/blog/when-is-the-best-time-of-year-to-visit-koh-tao/"
+    },
+    {
+      "label": "Time Travel Turtle: where to stay on Koh Tao",
+      "url": "https://www.timetravelturtle.com/thailand/where-to-stay-on-koh-tao/"
+    },
+    {
+      "label": "The Broke Backpacker: where to stay in Koh Tao",
+      "url": "https://www.thebrokebackpacker.com/where-to-stay-in-koh-tao-thailand/"
+    },
+    {
+      "label": "Thrillophilia: restaurants in Koh Tao",
+      "url": "https://thrillophilia.com/restaurants-in-koh-tao"
+    },
+    {
+      "label": "GOV.UK: Thailand safety and security",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "label": "GOV.UK: Thailand, items you cannot bring",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements"
+    },
+    {
+      "label": "Thailand Insider Guide: scams in Thailand",
+      "url": "https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/"
+    },
+    {
+      "label": "TAT News: temple etiquette",
+      "url": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/"
+    },
+    {
+      "label": "Time Out: Thailand holidays 2027",
+      "url": "https://www.timeout.com/bangkok/news/the-thailand-2027-public-holidays-092326"
+    },
+    {
+      "label": "Nation Thailand: alcohol sales on Buddhist holidays",
+      "url": "https://www.nationthailand.com/news/general/40073217"
+    },
+    {
+      "label": "The Blond Travels: ordering vegetarian food in Thailand",
+      "url": "https://www.theblondtravels.com/thailand-ordering-vegetarian-vegan-food"
+    },
+    {
+      "label": "Pickyourtrail: vegetarian street food in Thailand",
+      "url": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

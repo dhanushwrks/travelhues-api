@@ -169,3 +169,15 @@ A weekly job chooses up to 12 places for the coming month and writes a guide to 
 ## [2026-12-23] feature | Save any place for later
 
 `POST /me/saved/places` keeps any stay, food, activity or sight in the list reels already used. No migration, no new setting. Google ratings, photos and partner prices are not stored. Not deployed. Details: [concepts/reel-places.md](concepts/reel-places.md).
+
+## [2026-12-23] feature | Pages about places and countries
+
+`src/places/` serves researched guides from `content/`: 19 places for January to March 2027 and the 12 countries, each line with its source, and tours by name on GetYourGuide and Viator. Best months, and Niya about a place without a trip. The three months show on Home; the weekly run only adds what is trending. A partner link can open one tour (`tour`). No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).
+
+## [2026-12-23] feature | Notifications inbox
+
+Added `src/notifications`: one inbox a person, told by trips (joined, changed, left, deleted), orders (paid, answered, delivered, refunded, deadlines, calls), reels, forwarded emails and reviews, plus reminders by the dates of a trip (`trip-reminders.ts`). Migration `20270105120000_notifications.sql`. Routes `GET /me/notifications` and `POST /me/notifications/read`. Push is planned, not built. Details: [concepts/notifications.md](concepts/notifications.md). Not deployed.
+
+## [2026-12-23] feature | Explore India
+
+A page for each of the 28 states and 8 union territories: places to visit, food, festivals, arts and history, checked against Wikipedia, with free photos. `content/states/`, `src/places/states.ts`, `GET /planner/guide/states`, `/states/:id`, `/india/places`. Kerala and Andaman places now lead to their state. Named places to eat are on the map too. No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).

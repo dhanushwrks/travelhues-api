@@ -1,0 +1,350 @@
+{
+ "id": "maharashtra",
+ "name": "Maharashtra",
+ "region": "West",
+ "capital": "Mumbai",
+ "languages": "Marathi",
+ "culture": "Ganesh Chaturthi, Lavani and hill forts",
+ "tagline": "Mumbai, cave temples and Shivaji's forts",
+ "intro": "India's busiest city, ancient cave temples and hundreds of hill forts. Beaches and vineyards are a weekend away from Mumbai or Pune.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Maharashtra",
+ "lat": 19.08,
+ "lng": 72.88,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.0,
+   0.1,
+   0.1,
+   0.1,
+   0.7,
+   17.8,
+   26.9,
+   19.6,
+   12.5,
+   3.4,
+   0.6,
+   0.1
+  ],
+  "high": [
+   31.0,
+   33.8,
+   36.8,
+   38.4,
+   37.0,
+   31.5,
+   28.4,
+   27.9,
+   28.8,
+   30.8,
+   30.6,
+   30.3
+  ],
+  "low": [
+   15.4,
+   17.6,
+   20.6,
+   23.1,
+   25.4,
+   25.8,
+   24.9,
+   24.2,
+   23.6,
+   21.6,
+   18.6,
+   16.3
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ganesh_pundal.jpg/500px-Ganesh_pundal.jpg",
+  "by": "Ketandelhiwala",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ganesh_pundal.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Ajanta Caves",
+   "area": "Chhatrapati Sambhajinagar",
+   "text": "Buddhist caves with paintings from the 2nd century BCE on.",
+   "lat": 20.55333,
+   "lng": 75.70028,
+   "wiki": "Ajanta Caves",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Ajanta_%2863%29.jpg/500px-Ajanta_%2863%29.jpg",
+    "by": "No machine-readable author provided. Soman assumed…",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Ajanta_(63).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Ellora Caves",
+   "area": "Chhatrapati Sambhajinagar",
+   "text": "Rock-cut temples of three faiths, with the giant Kailasa temple.",
+   "lat": 20.0268,
+   "lng": 75.1771,
+   "wiki": "Ellora Caves"
+  },
+  {
+   "type": "Heritage",
+   "name": "Gateway of India",
+   "area": "Mumbai",
+   "text": "The basalt arch on the harbour, where the ferries leave.",
+   "lat": 18.92198,
+   "lng": 72.83466,
+   "wiki": "Gateway of India",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/500px-Mumbai_03-2016_30_Gateway_of_India.jpg",
+    "by": "A.Savin",
+    "licence": "FAL",
+    "page": "https://commons.wikimedia.org/wiki/File:Mumbai_03-2016_30_Gateway_of_India.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Elephanta Caves",
+   "area": "Mumbai",
+   "text": "Island cave temples with a great three-faced Shiva.",
+   "lat": 18.96333,
+   "lng": 72.93139,
+   "wiki": "Elephanta Caves",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Elephanta_Caves_Trimurti.jpg/500px-Elephanta_Caves_Trimurti.jpg",
+    "by": "Christian Haugen",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elephanta_Caves_Trimurti.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Mahabaleshwar",
+   "area": "Satara",
+   "text": "A hill station of viewpoints and strawberry farms.",
+   "lat": 17.925,
+   "lng": 73.6575,
+   "wiki": "Mahabaleshwar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/MAHABALESWAR_LANDSCAPE.jpg/500px-MAHABALESWAR_LANDSCAPE.jpg",
+    "by": "Amitban77",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MAHABALESWAR_LANDSCAPE.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Raigad Fort",
+   "area": "Raigad",
+   "text": "The hill fort where Shivaji was crowned in 1674.",
+   "lat": 18.2335,
+   "lng": 73.4406,
+   "wiki": "Raigad Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Nagarkhana%2C_Raigad_Fort%2C_India.jpg/500px-Nagarkhana%2C_Raigad_Fort%2C_India.jpg",
+    "by": "Nilamgandhre",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nagarkhana,_Raigad_Fort,_India.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Tadoba Andhari Tiger Reserve",
+   "area": "Chandrapur",
+   "text": "The largest tiger reserve of the state.",
+   "lat": 20.26667,
+   "lng": 79.4,
+   "wiki": "Tadoba Andhari Tiger Reserve",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Panthera_tigris_tigris_Tidoba_20150306.jpg/500px-Panthera_tigris_tigris_Tidoba_20150306.jpg",
+    "by": "Stephenekka",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Panthera_tigris_tigris_Tidoba_20150306.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Vada pav",
+   "veg": true,
+   "text": "A spiced potato fritter in a bun with dry chutney.",
+   "wiki": "Vada pav",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Vada_Pav-Indian_street_food.JPG/500px-Vada_Pav-Indian_street_food.JPG",
+    "by": "Rutvi Mistry",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG"
+   }
+  },
+  {
+   "name": "Misal pav",
+   "veg": true,
+   "text": "Spicy sprouted beans with crisp toppings and bread.",
+   "wiki": "Misal pav",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Kolhapuri_Misal_Pav.jpg/500px-Kolhapuri_Misal_Pav.jpg",
+    "by": "Ankushkr2020",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kolhapuri_Misal_Pav.jpg"
+   }
+  },
+  {
+   "name": "Puran poli",
+   "veg": true,
+   "text": "Sweet flatbread filled with lentils and jaggery.",
+   "wiki": "Puran poli",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Puran_Poli.jpg",
+    "by": "Rambhade",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puran_Poli.jpg"
+   }
+  },
+  {
+   "name": "Pav bhaji",
+   "veg": true,
+   "text": "Mashed vegetable curry with buttered rolls.",
+   "wiki": "Pav bhaji",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Bambayya_Pav_bhaji.jpg/500px-Bambayya_Pav_bhaji.jpg",
+    "by": "Rupali Banarase",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bambayya_Pav_bhaji.jpg"
+   }
+  },
+  {
+   "name": "Modak",
+   "veg": true,
+   "text": "Rice dumplings with coconut and jaggery, for Ganesh.",
+   "wiki": "Modak",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Ukadiche_Modak_%28Rice%29.jpg/500px-Ukadiche_Modak_%28Rice%29.jpg",
+    "by": "imutkarshpatil",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ukadiche_Modak_(Rice).jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Ganesh Chaturthi",
+   "when": "August or September",
+   "months": [
+    8,
+    9
+   ],
+   "text": "Ten days of Ganesh in every street, then processions to the sea.",
+   "wiki": "Ganesh Chaturthi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Ganesh_pundal.jpg/500px-Ganesh_pundal.jpg",
+    "by": "Ketandelhiwala",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ganesh_pundal.jpg"
+   }
+  },
+  {
+   "title": "Gudi Padwa",
+   "when": "March or April",
+   "months": [
+    3,
+    4
+   ],
+   "text": "The Marathi new year, with a decorated pole at each door.",
+   "wiki": "Gudi Padwa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg/500px-A_new_year_procession_on_Gudi_Padwa_festival%2C_Dombivli_Maharashtra.jpg",
+    "by": "Abhijit Tembhekar from Pune, INDIA",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_new_year_procession_on_Gudi_Padwa_festival,_Dombivli_Maharashtra.jpg"
+   }
+  },
+  {
+   "title": "Pandharpur Wari",
+   "when": "June or July",
+   "months": [
+    6,
+    7
+   ],
+   "text": "Pilgrims walk for weeks to Vithoba at Pandharpur.",
+   "wiki": "Pandharpur Vari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/A_procession_Palkhi_festival_Hindu_culture_religion_rites_rituals_sights.jpg/500px-A_procession_Palkhi_festival_Hindu_culture_religion_rites_rituals_sights.jpg",
+    "by": "Shubhi Shrivastava from Pune, India",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_procession_Palkhi_festival_Hindu_culture_religion_rites_rituals_sights.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Ajanta",
+   "when": "2nd century BCE",
+   "text": "Monks began to cut the first caves in a river gorge.",
+   "wiki": "Ajanta Caves",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Ajanta_%2863%29.jpg/500px-Ajanta_%2863%29.jpg",
+    "by": "No machine-readable author provided. Soman assumed…",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Ajanta_(63).jpg"
+   }
+  },
+  {
+   "title": "The Maratha Empire",
+   "when": "1674",
+   "text": "Shivaji was crowned at Raigad.",
+   "wiki": "Shivaji",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Shivaji_British_Museum.jpg/500px-Shivaji_British_Museum.jpg",
+    "by": "Unknown author Unknown author",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Shivaji_British_Museum.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1960",
+   "text": "Bombay State was divided into Maharashtra and Gujarat.",
+   "wiki": "Maharashtra"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Lavani",
+   "text": "Fast song and dance to the dholki drum.",
+   "wiki": "Lavani",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Lavani_2.jpg/500px-Lavani_2.jpg",
+    "by": "Ramesh Lalwani",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lavani_2.jpg"
+   }
+  },
+  {
+   "title": "Warli painting",
+   "text": "White stick figures on mud walls, by the Warli people.",
+   "wiki": "Warli painting",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Painted_prayers%2C_Warli_paintings%2C_at_Sanskriti_Kendra%2C_Anandagram%2C_New_Delhi.jpg/500px-Painted_prayers%2C_Warli_paintings%2C_at_Sanskriti_Kendra%2C_Anandagram%2C_New_Delhi.jpg",
+    "by": "Abhishekjoshi",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Painted_prayers,_Warli_paintings,_at_Sanskriti_Kendra,_Anandagram,_New_Delhi.jpg"
+   }
+  },
+  {
+   "title": "Paithani",
+   "text": "Silk saris with peacocks and gold borders.",
+   "wiki": "Paithani",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Paithani_Bridal_Sari_LACMA_M.75.4.23_%282_of_2%29.jpg/500px-Paithani_Bridal_Sari_LACMA_M.75.4.23_%282_of_2%29.jpg",
+    "by": "Unknown",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Paithani_Bridal_Sari_LACMA_M.75.4.23_(2_of_2).jpg"
+   }
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "id": "delhi",
+ "name": "Delhi",
+ "region": "North",
+ "capital": "New Delhi",
+ "languages": "Hindi, Punjabi, Urdu and English",
+ "culture": "Mughal tombs, bazaars and street food",
+ "tagline": "A thousand years of capitals in one city",
+ "intro": "Old Delhi's lanes, Mughal tombs and wide colonial avenues sit side by side. Start here for the north, and plan meals as carefully as monuments.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Delhi",
+ "lat": 28.61,
+ "lng": 77.21,
+ "best": [
+  2,
+  3,
+  4
+ ],
+ "climate": {
+  "rain": [
+   0.5,
+   0.8,
+   0.6,
+   0.5,
+   1.1,
+   2.7,
+   7.0,
+   6.5,
+   4.0,
+   0.4,
+   0.1,
+   0.2
+  ],
+  "high": [
+   21.4,
+   25.6,
+   32.4,
+   39.0,
+   42.8,
+   42.1,
+   36.7,
+   33.7,
+   33.4,
+   32.2,
+   27.6,
+   22.8
+  ],
+  "low": [
+   5.9,
+   9.1,
+   14.9,
+   21.8,
+   27.3,
+   29.7,
+   27.8,
+   25.8,
+   23.2,
+   18.2,
+   12.6,
+   7.7
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/500px-Delhi_fort.jpg",
+  "by": "PerSona77",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Red Fort",
+   "area": "Old Delhi",
+   "text": "The sandstone palace fort of Shah Jahan, a World Heritage site.",
+   "lat": 28.65583,
+   "lng": 77.24083,
+   "wiki": "Red Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/500px-Delhi_fort.jpg",
+    "by": "PerSona77",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Humayun's Tomb",
+   "area": "Nizamuddin",
+   "text": "The garden tomb of 1572 that led the way to the Taj Mahal.",
+   "lat": 28.59328,
+   "lng": 77.25069,
+   "wiki": "Humayun's tomb",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tomb_of_Humayun%2C_Delhi.jpg/500px-Tomb_of_Humayun%2C_Delhi.jpg",
+    "by": "Muhammad Mahdi Karim",
+    "licence": "GFDL 1.2",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomb_of_Humayun,_Delhi.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Qutb Minar",
+   "area": "Mehrauli",
+   "text": "A carved victory tower of about 73 metres, begun around 1199.",
+   "lat": 28.52435,
+   "lng": 77.18525,
+   "wiki": "Qutb Minar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Qutb_Minar_2022.jpg/500px-Qutb_Minar_2022.jpg",
+    "by": "Wasir kasab",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Qutb_Minar_2022.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Jama Masjid",
+   "area": "Old Delhi",
+   "text": "One of the largest mosques of India, built by Shah Jahan.",
+   "lat": 28.6507,
+   "lng": 77.2334,
+   "wiki": "Jama Masjid, Delhi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Jama_Masjid_-_In_the_Noon.jpg/500px-Jama_Masjid_-_In_the_Noon.jpg",
+    "by": "Bikashrd",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_-_In_the_Noon.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Chandni Chowk",
+   "area": "Old Delhi",
+   "text": "The old market street, for sweets, spices and wedding clothes.",
+   "lat": 28.656,
+   "lng": 77.231,
+   "wiki": "Chandni Chowk",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Gurudwara_Sisganj_Sahib_Chandni_Chowk_19.jpg/500px-Gurudwara_Sisganj_Sahib_Chandni_Chowk_19.jpg",
+    "by": "Goutam1962",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gurudwara_Sisganj_Sahib_Chandni_Chowk_19.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Lodhi Gardens",
+   "area": "Lodhi Road",
+   "text": "A park of old tombs where the city walks in the morning.",
+   "lat": 28.593,
+   "lng": 77.22,
+   "wiki": "Lodi Gardens",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Lodhi_Gardens_on_a_sunny_day.jpg/500px-Lodhi_Gardens_on_a_sunny_day.jpg",
+    "by": "Amaninder",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lodhi_Gardens_on_a_sunny_day.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "India Gate",
+   "area": "New Delhi",
+   "text": "A war memorial arch designed by Edwin Lutyens.",
+   "lat": 28.61286,
+   "lng": 77.22931,
+   "wiki": "India Gate",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/India_Gate_front.jpg/500px-India_Gate_front.jpg",
+    "by": "AKS.9955",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:India_Gate_front.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Chaat",
+   "veg": true,
+   "text": "Crisp fried dough, potato, yogurt and chutneys.",
+   "wiki": "Chaat",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Dahi_puri%2C_Doi_phuchka.jpg/500px-Dahi_puri%2C_Doi_phuchka.jpg",
+    "by": "Rupamdas75",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dahi_puri,_Doi_phuchka.jpg"
+   }
+  },
+  {
+   "name": "Nihari",
+   "veg": false,
+   "text": "Meat stewed slowly overnight, eaten at breakfast.",
+   "wiki": "Nihari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Nalli_Nihari_India.jpg/500px-Nalli_Nihari_India.jpg",
+    "by": "Nilanjan Sasmal",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nalli_Nihari_India.jpg"
+   }
+  },
+  {
+   "name": "Chole bhature",
+   "veg": true,
+   "text": "Spicy chickpeas with puffed fried bread.",
+   "wiki": "Chole bhature",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Chole_Bhature_from_Nagpur.JPG/500px-Chole_Bhature_from_Nagpur.JPG",
+    "by": "Dheerajk88",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_from_Nagpur.JPG"
+   }
+  },
+  {
+   "name": "Jalebi",
+   "veg": true,
+   "text": "Coils of batter fried and soaked in syrup.",
+   "wiki": "Jalebi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Basavanagudi_Kadalekai_Parishe_%282025%29_Bangalore_%2886%29.jpg/500px-Basavanagudi_Kadalekai_Parishe_%282025%29_Bangalore_%2886%29.jpg",
+    "by": "Gpkp",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg"
+   }
+  },
+  {
+   "name": "Paratha",
+   "veg": true,
+   "text": "Stuffed breads fried in ghee, with a lane of Old Delhi named after them.",
+   "wiki": "Gali Paranthe Wali",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Paratha_stall_in_Parathe_wali_gali%2C_Delhi%2C_India.JPG/500px-Paratha_stall_in_Parathe_wali_gali%2C_Delhi%2C_India.JPG",
+    "by": "Subhashish Panigrahi",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Paratha_stall_in_Parathe_wali_gali,_Delhi,_India.JPG"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Republic Day Parade",
+   "when": "26 January",
+   "months": [
+    1
+   ],
+   "text": "Regiments and floats of the states on Kartavya Path.",
+   "wiki": "Delhi Republic Day parade",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Republic_day_parade_%28India%29_montage.jpg/500px-Republic_day_parade_%28India%29_montage.jpg",
+    "by": "Government of India",
+    "licence": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:Republic_day_parade_(India)_montage.jpg"
+   }
+  },
+  {
+   "title": "Phool Walon Ki Sair",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "A flower procession to a shrine and a temple in Mehrauli.",
+   "wiki": "Phool Walon Ki Sair"
+  },
+  {
+   "title": "Diwali",
+   "when": "October or November",
+   "months": [
+    10,
+    11
+   ],
+   "text": "Lamps, sweets and full markets for days before.",
+   "wiki": "Diwali",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/The_Rangoli_of_Lights.jpg/500px-The_Rangoli_of_Lights.jpg",
+    "by": "Subharnab Majumdar",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Rangoli_of_Lights.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Delhi Sultanate",
+   "when": "1206",
+   "text": "Qutb ud-Din Aibak began three centuries of sultans ruling from Delhi.",
+   "wiki": "Delhi Sultanate"
+  },
+  {
+   "title": "Shahjahanabad",
+   "when": "1639",
+   "text": "Shah Jahan started a new walled capital, today's Old Delhi.",
+   "wiki": "Shahjahanabad",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Red_and_Blue.jpg/500px-Red_and_Blue.jpg",
+    "by": "Theartkaar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Red_and_Blue.jpg"
+   }
+  },
+  {
+   "title": "New Delhi",
+   "when": "1911",
+   "text": "George V announced the move of the capital from Calcutta.",
+   "wiki": "New Delhi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg/500px-Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg",
+    "by": "Ronakshah1990",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Forecourt,_Rashtrapati_Bhavan_-_1.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Qawwali",
+   "text": "Sufi devotional song, heard on Thursdays at Nizamuddin Dargah.",
+   "wiki": "Hazrat Nizamuddin Dargah"
+  },
+  {
+   "title": "Zardozi",
+   "text": "Heavy embroidery in gold and silver thread.",
+   "wiki": "Zardozi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Close_Shot_of_the_Zardozi_%28Zardouzi%29_Embroidery_Cushion_Covers.jpg/500px-Close_Shot_of_the_Zardozi_%28Zardouzi%29_Embroidery_Cushion_Covers.jpg",
+    "by": "Zarood",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Close_Shot_of_the_Zardozi_(Zardouzi)_Embroidery_Cushion_Covers.jpg"
+   }
+  }
+ ]
+}

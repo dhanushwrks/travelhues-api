@@ -8,6 +8,8 @@ updated: 2026-12-23
 
 Once a week the server chooses the best places for the coming month and writes a guide to each. The app's Home shows them. Code: `src/month-guides/`. Rows: `month_guides`.
 
+Months prepared by hand (January to March 2027) come from `content/` instead: see [[concepts/place-pages]].
+
 ## The weekly run
 
 `MONTH_GUIDES=on` starts it (off without). The server looks every hour; it chooses again when the last choice is a week old. An admin can also run it at once.
@@ -45,7 +47,7 @@ Google's places (popular food, things to do, stays) are never stored: the app as
 
 | Route | |
 |---|---|
-| `GET /planner/month-guides` | `{month, label, name, guides}`: the live cards of the coming month, or of this month while the coming one is not ready |
+| `GET /planner/month-guides` | `{month, label, name, guides, months}`: the live cards of the coming month, or of this month while the coming one is not ready. `months` has the same for the coming month and the two after it, as far as they are ready |
 | `GET /planner/month-guides/:id` | One guide: climate, why, know, ease, arriving, around, festivals, food, scams, safety, points, trending, sources |
 | `GET /admin/month-guides` | All of the month, with their status and what stopped the last run |
 | `POST /admin/month-guides/run` | Run now; answers at once |

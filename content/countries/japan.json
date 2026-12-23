@@ -1,0 +1,271 @@
+{
+  "id": "japan",
+  "land": "Japan",
+  "checkedOn": "2026-12-23",
+  "tagline": "Bullet trains, quiet temples, neon cities and cherry blossom springs",
+  "intro": "Orderly, safe and endlessly varied, from Tokyo's bright streets to Kyoto's shrines and snowy Hokkaido. It suits first timers who like good trains, and vegetarians who plan ahead.",
+  "days": {
+    "from": 7,
+    "to": 14,
+    "text": "A week covers Tokyo, Kyoto and Osaka. Two weeks or more leaves room for regional sights, nature and hot spring areas.",
+    "source": "https://www.japan.travel/en/faq/"
+  },
+  "best": {
+    "months": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "text": "Spring brings blossom and autumn brings red leaves, both with mild weather. June starts the rains, July and August are hot and sticky, and winter is cold but good for snow.",
+    "source": "https://en.wikivoyage.org/wiki/Japan"
+  },
+  "areas": [
+    {
+      "name": "Kanto",
+      "text": "Tokyo, with day trips to Hakone and Nikko.",
+      "goodFor": "First visits, city life",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Kansai",
+      "text": "Kyoto, Nara and Osaka, close together and rich in temples and food.",
+      "goodFor": "Temples, food, heritage",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Chubu",
+      "text": "Mountain towns such as Takayama, the city of Kanazawa and views of Mount Fuji.",
+      "goodFor": "Mountains and old towns",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Chugoku",
+      "text": "Western Honshu, with Hiroshima and nearby Miyajima island.",
+      "goodFor": "History and island shrines",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Hokkaido",
+      "text": "The northern island of wide open spaces and cold, snowy winters.",
+      "goodFor": "Snow, nature, cool summers",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "name": "Okinawa",
+      "text": "A semi tropical island chain with its own customs and architecture.",
+      "goodFor": "Beaches and island culture",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    }
+  ],
+  "food": [
+    {
+      "name": "Sushi",
+      "text": "Vinegared rice, often with raw fish. Cucumber rolls (kappa maki) and pickled radish rolls are the meat free picks.",
+      "veg": false,
+      "source": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    },
+    {
+      "name": "Ramen",
+      "text": "Noodle soup that usually has a meat or fish broth. A few shops in Tokyo and Kyoto make vegetarian bowls.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/blog/japanese-food-for-indian-travellers"
+    },
+    {
+      "name": "Tempura",
+      "text": "Light battered vegetables or seafood. Vegetable tempura may share oil with seafood, and the dip often has fish stock.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/blog/japanese-food-for-indian-travellers"
+    },
+    {
+      "name": "Okonomiyaki",
+      "text": "A cabbage pancake with fillings you choose. It contains egg, and you can ask for no bonito flakes or seafood.",
+      "veg": false,
+      "source": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    },
+    {
+      "name": "Onigiri",
+      "text": "Rice balls wrapped in seaweed, sold at convenience stores. Look for pickled plum or kombu, as many hold fish.",
+      "veg": true,
+      "source": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    },
+    {
+      "name": "Inarizushi",
+      "text": "Sushi rice tucked into a pocket of fried tofu. Ask whether fish stock was used.",
+      "veg": true,
+      "source": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    },
+    {
+      "name": "Shojin ryori",
+      "text": "Buddhist temple cooking without meat or fish, mostly served at temples and temple lodgings. Book ahead.",
+      "veg": true,
+      "source": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Train",
+      "title": "Shinkansen bullet trains",
+      "text": "The fastest way between big cities. Reserve seats at JR counters and machines or online.",
+      "when": "",
+      "source": "https://www.japan.travel/en/guide/traveling-by-rail/"
+    },
+    {
+      "mode": "Train",
+      "title": "Japan Rail Pass",
+      "text": "Unlimited travel on most JR lines, but it pays off only with many long journeys and leaves out the fastest Nozomi trains. Price your route first.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Rail_travel_in_Japan"
+    },
+    {
+      "mode": "Metro",
+      "title": "IC cards",
+      "text": "Tap cards such as Suica, PASMO and ICOCA work on trains and buses across the country and in many shops.",
+      "when": "",
+      "source": "https://www.japan.travel/en/guide/traveling-by-rail/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Highway buses",
+      "text": "Cheaper than the bullet train for journeys between cities.",
+      "when": "",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "mode": "Flight",
+      "title": "Domestic flights",
+      "text": "Most useful for Hokkaido, Okinawa and other outlying islands.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "mode": "Car",
+      "title": "Rental car",
+      "text": "Helpful in the countryside. You need an International Driving Permit, and traffic drives on the left.",
+      "when": "",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    }
+  ],
+  "know": [
+    {
+      "title": "No tipping",
+      "text": "Pay only the amount on the bill in restaurants, hotels and taxis.",
+      "source": "https://www.japan.travel/en/faq/"
+    },
+    {
+      "title": "Quiet on trains",
+      "text": "Keep your voice down, do not take phone calls, and let people off before you board.",
+      "source": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+    },
+    {
+      "title": "Shoes off",
+      "text": "Remove shoes in homes and wherever a no shoe rule applies, including some temples, restaurants and hot springs.",
+      "source": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+    },
+    {
+      "title": "Check your medicines",
+      "text": "Some everyday medicines with codeine or pseudoephedrine are banned, and some prescriptions need approval in advance. Cannabis and CBD are illegal.",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "title": "Carry your passport",
+      "text": "Visitors must have their passport with them at all times.",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "title": "Smoking and vaping",
+      "text": "Both are banned in many public places, so use the marked smoking areas.",
+      "source": "https://www.japan.travel/en/faq/"
+    },
+    {
+      "title": "Cash still matters",
+      "text": "Cards are common, but small shops and guesthouses may take only cash. Have some yen ready.",
+      "source": "https://www.japan.travel/en/faq/"
+    },
+    {
+      "title": "Plugs",
+      "text": "Power is 100 volts with flat two pin plugs, so bring an adapter.",
+      "source": "https://www.japan.travel/en/faq/"
+    },
+    {
+      "title": "Chopsticks",
+      "text": "Never leave chopsticks standing upright in a bowl of rice, which is how rice is offered to the dead.",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Vegetarian choice is widest in Kyoto",
+      "text": "Kyoto has plenty of vegetarian and vegan places, and the HappyCow app helps find them in any city.",
+      "source": "https://www.outlooktraveller.com/explore/food-and-drink/a-vegetarians-guide-to-eating-in-japan"
+    },
+    {
+      "title": "Avoid Golden Week",
+      "text": "From 29 April to 5 May trains are crowded and prices jump. The weeks just before or after are far better.",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "title": "Book blossom and autumn early",
+      "text": "Rooms go fast in cherry blossom season and during the November colours, and some popular museum slots sell out.",
+      "source": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "title": "Explain your diet clearly",
+      "text": "Fish stock called dashi hides in soups and sauces. Say you eat no meat, fish or stock, ideally with a card in Japanese.",
+      "source": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    },
+    {
+      "title": "Stay connected",
+      "text": "Buy an eSIM, SIM or pocket Wi-Fi online or at the airport.",
+      "source": "https://www.japan.travel/en/faq/"
+    },
+    {
+      "title": "Tattoos at hot springs",
+      "text": "Many public baths turn away people with tattoos, so check before you go.",
+      "source": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "title": "Travel light on trains",
+      "text": "Overhead racks suit small bags and space for big suitcases is limited, sometimes needing a reservation.",
+      "source": "https://en.wikivoyage.org/wiki/Rail_travel_in_Japan"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikivoyage: Japan",
+      "url": "https://en.wikivoyage.org/wiki/Japan"
+    },
+    {
+      "label": "Wikivoyage: rail travel in Japan",
+      "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_Japan"
+    },
+    {
+      "label": "Japan National Tourism Organization: vegetarian guide",
+      "url": "https://www.japan.travel/en/in/story-and-guide/vegetarian-guide/"
+    },
+    {
+      "label": "Japan National Tourism Organization: manners",
+      "url": "https://www.japan.travel/en/guide/japanese-manners-dos-and-donts/"
+    },
+    {
+      "label": "Japan National Tourism Organization: questions and answers",
+      "url": "https://www.japan.travel/en/faq/"
+    },
+    {
+      "label": "Japan National Tourism Organization: travelling by rail",
+      "url": "https://www.japan.travel/en/guide/traveling-by-rail/"
+    },
+    {
+      "label": "Rough Guides: how to plan a trip to Japan",
+      "url": "https://www.roughguides.com/japan/how-to-plan-a-trip/"
+    },
+    {
+      "label": "Outlook Traveller: a vegetarian guide to eating in Japan",
+      "url": "https://www.outlooktraveller.com/explore/food-and-drink/a-vegetarians-guide-to-eating-in-japan"
+    },
+    {
+      "label": "Pickyourtrail: Japanese food for Indian travellers",
+      "url": "https://pickyourtrail.com/blog/japanese-food-for-indian-travellers"
+    }
+  ]
+}

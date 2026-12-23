@@ -1,0 +1,552 @@
+{
+  "id": "havelock",
+  "place": "Havelock",
+  "land": "Andaman",
+  "checkedOn": "2026-12-23",
+  "tagline": "Beaches and reefs on the island now officially called Swaraj Dweep",
+  "intro": "Havelock, officially Swaraj Dweep, is a green island with white sand, clear water and dive schools. It suits couples, families, swimmers and first time divers who are happy to slow down.",
+  "days": {
+    "from": 2,
+    "to": 3,
+    "text": "Two full days cover the main beaches and a dive or snorkel. Three make it relaxed.",
+    "source": "https://www.tripoto.com/trip/a-detailed-guide-on-trip-to-havelock-island-swaraj-dweep-3abc73c3f7e60437f"
+  },
+  "sights": [
+    {
+      "name": "Radhanagar Beach",
+      "text": "Long white sand with a Blue Flag, lifeguards and a well loved sunset. Also called Beach 7.",
+      "area": "West coast",
+      "wiki": "Radhanagar Beach",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/havelock-island/radhanagar-beach/",
+      "lat": 11.982,
+      "lng": 92.964
+    },
+    {
+      "name": "Elephant Beach",
+      "text": "Shallow reef and water sports, reached by speedboat or a forest walk.",
+      "area": "",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 12.00941,
+      "lng": 92.94716
+    },
+    {
+      "name": "Kalapathar Beach",
+      "text": "Sunrise beach with black volcanic rock and white sand, quieter than Radhanagar.",
+      "area": "East coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 12.0002,
+      "lng": 93.0036
+    },
+    {
+      "name": "Vijaynagar Beach",
+      "text": "Calm, tree lined beach for a quiet paddle. Also called Beach 5.",
+      "area": "Vijaynagar",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "name": "Govind Nagar Beach",
+      "text": "Working shoreline by the market, and the base for shore diving.",
+      "area": "Govind Nagar",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 12.02974,
+      "lng": 93.00212
+    },
+    {
+      "name": "Neil's Cove",
+      "text": "Small inlet a short walk from Radhanagar. Go by day and heed the crocodile warnings.",
+      "area": "West coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 11.98601,
+      "lng": 92.94
+    },
+    {
+      "name": "Havelock Lighthouse",
+      "text": "Quiet viewpoint on the Govind Nagar side, nicest late in the afternoon.",
+      "area": "Govind Nagar",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "name": "Neil Island",
+      "text": "Now Shaheed Dweep: a gentle day out for beaches and a natural rock bridge.",
+      "area": "By ferry",
+      "wiki": "Neil Island",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 11.83,
+      "lng": 93.04
+    },
+    {
+      "name": "Long Island",
+      "text": "Offbeat day trip through mangrove creeks, with dolphins and few facilities.",
+      "area": "By boat",
+      "wiki": "Long Island (Andaman Islands)",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 12.38,
+      "lng": 92.93
+    },
+    {
+      "name": "Barren Island",
+      "text": "An active volcano seen only from the boat, on long weather dependent trips.",
+      "area": "By boat",
+      "wiki": "Barren Island (Andaman Islands)",
+      "ahead": false,
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/",
+      "lat": 12.28,
+      "lng": 93.86
+    }
+  ],
+  "areas": [
+    {
+      "name": "Govind Nagar",
+      "text": "The small centre by Beach 3, with the market, dive schools, cafes and many budget rooms. Low tide shows rocks and mud.",
+      "goodFor": "First visits, diving, budget",
+      "source": "https://revgrow360.com/where-to-stay-in-havelock-island/"
+    },
+    {
+      "name": "Vijaynagar",
+      "text": "Calm, shallow east coast around Beach 5, with resorts and guesthouses.",
+      "goodFor": "Families, swimming",
+      "source": "https://revgrow360.com/where-to-stay-in-havelock-island/"
+    },
+    {
+      "name": "Radhanagar",
+      "text": "Forested and quiet near the sunset beach, with few cafes and a ride to the jetty.",
+      "goodFor": "Honeymoons, quiet luxury",
+      "source": "https://revgrow360.com/where-to-stay-in-havelock-island/"
+    },
+    {
+      "name": "Kalapathar side",
+      "text": "A peaceful stretch for early risers who like the sunrise.",
+      "goodFor": "Quiet, sunrise",
+      "source": "https://ferrybooking.in/blog/havelock-island-beaches-guide"
+    }
+  ],
+  "food": [
+    {
+      "name": "Grilled fish",
+      "text": "A favourite at the small places around the market. Popular catches can sell out by evening.",
+      "veg": false,
+      "source": "https://go2andaman.com/havelock-island/restaurants/"
+    },
+    {
+      "name": "Fish in banana leaf",
+      "text": "Grilled fish served on a leaf at a small street side spot.",
+      "veg": false,
+      "source": "https://go2andaman.com/havelock-island/restaurants/"
+    },
+    {
+      "name": "Vegetarian thali",
+      "text": "Rice, dal and vegetables, a simple and cheap meal.",
+      "veg": true,
+      "source": "https://go2andaman.com/havelock-island/restaurants/"
+    },
+    {
+      "name": "Non vegetarian thali",
+      "text": "The same plain rice plate with meat added.",
+      "veg": false,
+      "source": "https://go2andaman.com/havelock-island/restaurants/"
+    },
+    {
+      "name": "Green coconut",
+      "text": "Sold around the island for drinking fresh. Small orange king coconuts are sweeter and rarer.",
+      "veg": true,
+      "source": "https://www.tripoto.com/trip/a-detailed-guide-on-trip-to-havelock-island-swaraj-dweep-3abc73c3f7e60437f"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Shakahaar",
+      "text": "A plain pure vegetarian place with quick, budget friendly service.",
+      "source": "https://go2andaman.com/havelock-island/restaurants/",
+      "lat": 12.02719,
+      "lng": 93.00211
+    },
+    {
+      "name": "Anju Coco",
+      "text": "Big breakfasts and grilled fish, with vegetarian dishes too.",
+      "source": "https://www.tripoto.com/trip/a-detailed-guide-on-trip-to-havelock-island-swaraj-dweep-3abc73c3f7e60437f",
+      "lat": 12.02365,
+      "lng": 93.00439
+    },
+    {
+      "name": "Something Different",
+      "text": "A beach side cafe for a relaxed evening.",
+      "source": "https://go2andaman.com/havelock-island/restaurants/",
+      "lat": 12.03558,
+      "lng": 92.98958
+    },
+    {
+      "name": "Full Moon Cafe",
+      "text": "Beach facing bistro inside the Dive India property, popular with divers.",
+      "source": "https://go2andaman.com/havelock-island/restaurants/",
+      "lat": 12.02823,
+      "lng": 93.00295
+    },
+    {
+      "name": "Radhanagar entrance stalls",
+      "text": "A cafe and small eateries for a snack before or after sunset. Carry cash.",
+      "source": "https://tropicalandamans.com/havelock-island/radhanagar-beach/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "First scuba dive",
+      "text": "A beginner dive with an instructor. No swimming skill is needed, and the minimum age is 10.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/govind-nagar-l247004/havelock-island-tribe-gate-boat-dive-with-instructor-t1113087/"
+        },
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/andaman-and-nicobar-islands-l32505/andaman-havelock-scuba-diving-by-padi-5-star-dive-center-t913676/"
+        }
+      ],
+      "source": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    },
+    {
+      "name": "Night kayaking in the mangroves",
+      "text": "Paddle with a guide and look for glowing plankton on dark nights.",
+      "takes": "1 to 2 hours",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Port-Blair/Night-Kayaking-At-Swaraj-Dweep-Havelock-Andamans/d50896-117319P2"
+        },
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/andaman-and-nicobar-islands-l32505/havelock-bioluminescence-and-mangrove-kayaking-tour-t951369/"
+        }
+      ],
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "name": "Snorkelling at Elephant Beach",
+      "text": "Float over the shallow reef. Go in the morning, as boats stop by mid afternoon.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "name": "Sea walk",
+      "text": "Walk on the sea bed off Elephant Beach, usually with photos of your time under water.",
+      "takes": "A morning",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.holidify.com/places/andaman-nicobar-islands/elephant-beach-sightseeing-120783.html"
+    },
+    {
+      "name": "Forest trek to Elephant Beach",
+      "text": "Walk a forest and mangrove trail to the beach. It is sometimes closed, so ask before you set out.",
+      "takes": "1 to 1.5 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "name": "Sunrise at Kalapathar",
+      "text": "Ride out early along the coast road and watch the sun come up over the sea.",
+      "takes": "A morning",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Motorbike",
+      "title": "Rented scooter",
+      "text": "The easy way to reach the far beaches. You need a driving licence, and fuel is best filled near the jetty.",
+      "when": "",
+      "source": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Autos and taxis",
+      "text": "Fares are roughly fixed. There are no app cabs, so arrange your ride back after sunset.",
+      "when": "",
+      "source": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Local bus",
+      "text": "Runs between the jetty side and Radhanagar during daylight.",
+      "when": "Until about sunset",
+      "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    },
+    {
+      "mode": "Boat",
+      "title": "Speedboat to Elephant Beach",
+      "text": "Leaves from the jetty area and takes about 20 minutes.",
+      "when": "Daytime only",
+      "source": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "mode": "Walking",
+      "title": "On foot in Govind Nagar",
+      "text": "Fine for short hops near the market. Carry a torch after dark.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Ferry",
+      "title": "Private catamaran from Port Blair",
+      "text": "The usual way in, taking about 90 minutes to 2 hours. Book a few days ahead in peak season.",
+      "when": "Several sailings a day in season",
+      "source": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Government ferry",
+      "text": "Cheaper and slower, about 2 to 2.5 hours, with seats that can be harder to book.",
+      "when": "Check the DSS schedule",
+      "source": "https://offbeatpeak.com/destination/havelock-island/"
+    },
+    {
+      "mode": "Flight",
+      "title": "Helicopter",
+      "text": "A limited seat helicopter service links Port Blair with the island.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "There is no airport, so ferry times shape the trip. On the island a scooter or auto covers the beaches.",
+    "source": "https://offbeatpeak.com/destination/havelock-island/"
+  },
+  "know": [
+    {
+      "title": "Two names, one island",
+      "text": "The official name is Swaraj Dweep, while locals and ferry firms often still say Havelock.",
+      "source": "https://offbeatpeak.com/destination/havelock-island/"
+    },
+    {
+      "title": "Carry cash from Port Blair",
+      "text": "Cash machines are few and can run empty, and many shacks take only cash.",
+      "source": "https://offbeatpeak.com/destination/havelock-island/"
+    },
+    {
+      "title": "Patchy phone signal",
+      "text": "Download maps and tickets before you sail. Power cuts also happen.",
+      "source": "https://offbeatpeak.com/destination/havelock-island/"
+    },
+    {
+      "title": "Keep Radhanagar clean",
+      "text": "The beach is a no plastic zone, so bring a refillable bottle. Drones need official permission.",
+      "source": "https://tropicalandamans.com/havelock-island/radhanagar-beach/"
+    },
+    {
+      "title": "Coral stays in the sea",
+      "text": "Do not stand on, touch or collect coral. Carrying it is against the law.",
+      "source": "https://tropicalandamans.com/andaman-permit-entry-requirements"
+    },
+    {
+      "title": "Diving and flying",
+      "text": "Do not dive in the 24 hours before a flight.",
+      "source": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Friendly touts",
+      "text": "Some agents and touts seem honest but overcharge or mislead. Book with firms you have checked.",
+      "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    },
+    {
+      "title": "Hidden water sport charges",
+      "text": "Ask what the price covers, including photos and gear, before you agree.",
+      "source": "https://www.andamanworldtravels.com/avoid-falling-victim-to-common-scams-in-andaman-comprehensive-guide.php"
+    },
+    {
+      "title": "Fake hotel booking pages",
+      "text": "Check the hotel's real contact details and confirm directly before paying in advance.",
+      "source": "https://www.andamanworldtravels.com/avoid-falling-victim-to-common-scams-in-andaman-comprehensive-guide.php"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Swim inside the marked zone",
+      "text": "At Radhanagar follow the buoys and lifeguards. Staff can close the water at short notice.",
+      "source": "https://tropicalandamans.com/havelock-island/radhanagar-beach/"
+    },
+    {
+      "title": "Crocodile warnings",
+      "text": "Stay out of the water at dusk and after dark, and treat every warning sign as binding.",
+      "source": "https://ferrybooking.in/blog/havelock-island-beaches-guide"
+    },
+    {
+      "title": "Mosquitoes and sandflies",
+      "text": "Use repellent and cover up in the evening. Sandflies can bother sunbathers.",
+      "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    },
+    {
+      "title": "Dogs at night",
+      "text": "Stray dogs can turn aggressive after dark, so walk with a torch and company.",
+      "source": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Fix the return ferry first",
+      "text": "Plan the rest around it and reach the jetty with 45 to 60 minutes to spare.",
+      "source": "https://ferrybooking.in/blog/havelock-island-beaches-guide"
+    },
+    {
+      "title": "Pack for the reef",
+      "text": "Take reef safe sunscreen, water shoes and a waterproof phone pouch.",
+      "source": "https://ferrybooking.in/blog/havelock-island-beaches-guide"
+    },
+    {
+      "title": "Check the tide",
+      "text": "Tides change how every beach looks, so ask your hotel or dive centre for the day's times.",
+      "source": "https://ferrybooking.in/blog/havelock-island-beaches-guide"
+    },
+    {
+      "title": "Reach Radhanagar before sunset",
+      "text": "Arrive about an hour early, and note there is no lighting once it is dark.",
+      "source": "https://tropicalandamans.com/havelock-island/radhanagar-beach/"
+    },
+    {
+      "title": "Book meals with the room",
+      "text": "Restaurants can be a ride away, so breakfast and dinner at your stay help.",
+      "source": "https://www.tripoto.com/trip/a-detailed-guide-on-trip-to-havelock-island-swaraj-dweep-3abc73c3f7e60437f"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Calm, dry weather",
+          "text": "Seas are generally calm in January with only brief showers, good for boats and reefs.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        },
+        {
+          "title": "Peak season",
+          "text": "Ferries and stays fill up and cost more, so book early.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Subhash Mela",
+          "when": "Around 23 January 2027",
+          "text": "A patriotic fair with culture and sport for Netaji Subhas Chandra Bose, with main events at Vijaynagar.",
+          "source": "https://www.gktoday.in/subhash-mela/"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Very calm sea",
+          "text": "February is a very good month for crossings and often has the clearest water of the year.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        },
+        {
+          "title": "Resorts in demand",
+          "text": "Sought after beach resorts fill quickly.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        }
+      ],
+      "festivals": []
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Calm and warmer",
+          "text": "The sea stays calm to slight, with days around 26 to 31 degrees.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        },
+        {
+          "title": "Stronger sun",
+          "text": "Afternoons are hot and the reef a little less clear than in February.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        }
+      ],
+      "festivals": []
+    }
+  },
+  "sources": [
+    {
+      "label": "Tripoto: Havelock guide",
+      "url": "https://www.tripoto.com/trip/a-detailed-guide-on-trip-to-havelock-island-swaraj-dweep-3abc73c3f7e60437f"
+    },
+    {
+      "label": "Tropical Andamans: Radhanagar Beach",
+      "url": "https://tropicalandamans.com/havelock-island/radhanagar-beach/"
+    },
+    {
+      "label": "Andaman Tourism blog: places in Havelock",
+      "url": "https://www.andamantourism.org/blogs/places-to-visit-in-havelock-island/"
+    },
+    {
+      "label": "Revgrow360: where to stay in Havelock",
+      "url": "https://revgrow360.com/where-to-stay-in-havelock-island/"
+    },
+    {
+      "label": "FerryBooking: Havelock beaches",
+      "url": "https://ferrybooking.in/blog/havelock-island-beaches-guide"
+    },
+    {
+      "label": "Go2Andaman: Havelock restaurants",
+      "url": "https://go2andaman.com/havelock-island/restaurants/"
+    },
+    {
+      "label": "Andaman Tourism blog: things to do in Havelock",
+      "url": "https://www.andamantourism.org/blogs/things-to-do-in-havelock-island/"
+    },
+    {
+      "label": "Holidify: Elephant Beach",
+      "url": "https://www.holidify.com/places/andaman-nicobar-islands/elephant-beach-sightseeing-120783.html"
+    },
+    {
+      "label": "Wikivoyage: Havelock Island",
+      "url": "https://en.wikivoyage.org/wiki/Havelock_Island"
+    },
+    {
+      "label": "Offbeat Peak: Havelock guide",
+      "url": "https://offbeatpeak.com/destination/havelock-island/"
+    },
+    {
+      "label": "Tropical Andamans: island rules",
+      "url": "https://tropicalandamans.com/andaman-permit-entry-requirements"
+    },
+    {
+      "label": "Andaman World Travels: common scams",
+      "url": "https://www.andamanworldtravels.com/avoid-falling-victim-to-common-scams-in-andaman-comprehensive-guide.php"
+    },
+    {
+      "label": "e Andaman Tourism: weather by month",
+      "url": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+    },
+    {
+      "label": "GKToday: Subhash Mela",
+      "url": "https://www.gktoday.in/subhash-mela/"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

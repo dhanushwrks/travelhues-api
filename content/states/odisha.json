@@ -1,0 +1,342 @@
+{
+ "id": "odisha",
+ "name": "Odisha",
+ "region": "East",
+ "capital": "Bhubaneswar",
+ "languages": "Odia",
+ "culture": "Odissi, the Sun Temple and Rath Yatra",
+ "tagline": "Temple towns, a great lagoon and quiet beaches",
+ "intro": "Three temple towns within an hour or two of each other, then a lagoon full of birds. It is calmer than most of India and good for a slow week.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Odisha",
+ "lat": 20.27,
+ "lng": 85.84,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   0.6,
+   0.8,
+   1.4,
+   3.3,
+   7.0,
+   11.1,
+   11.0,
+   9.6,
+   5.3,
+   0.8,
+   0.3
+  ],
+  "high": [
+   26.4,
+   31.1,
+   36.2,
+   39.9,
+   38.8,
+   33.9,
+   30.9,
+   30.2,
+   29.8,
+   29.4,
+   27.3,
+   25.2
+  ],
+  "low": [
+   12.6,
+   16.3,
+   21.0,
+   24.5,
+   26.4,
+   26.4,
+   25.3,
+   25.0,
+   24.5,
+   22.0,
+   16.9,
+   13.1
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Picture_4-150kb.jpg/500px-Picture_4-150kb.jpg",
+  "by": "Koushikd284",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Picture_4-150kb.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Konark Sun Temple",
+   "area": "Puri",
+   "text": "A 13th-century temple shaped like the chariot of the sun.",
+   "lat": 19.8875,
+   "lng": 86.09472,
+   "wiki": "Konark Sun Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/500px-Konarka_Temple.jpg",
+    "by": "Subham9423",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Jagannath Temple",
+   "area": "Puri",
+   "text": "One of the four Char Dham temples; only for Hindus.",
+   "lat": 19.80472,
+   "lng": 85.81833,
+   "wiki": "Jagannath Temple, Puri",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Shri_Jagannath_temple.jpg/500px-Shri_Jagannath_temple.jpg",
+    "by": "Prachites",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shri_Jagannath_temple.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Chilika Lake",
+   "area": "Puri, Khordha and Ganjam",
+   "text": "Asia's largest brackish lagoon, with dolphins and winter birds.",
+   "lat": 19.71667,
+   "lng": 85.31667,
+   "wiki": "Chilika Lake",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Birds_eyeview_of_Chilika_Lake.jpg/500px-Birds_eyeview_of_Chilika_Lake.jpg",
+    "by": "Government of Odisha",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Birds_eyeview_of_Chilika_Lake.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Lingaraja Temple",
+   "area": "Bhubaneswar",
+   "text": "The largest temple of the city, from the 11th century.",
+   "lat": 20.23833,
+   "lng": 85.83361,
+   "wiki": "Lingaraja Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Lingaraj_Temple_%2C_Bhubaneswar.jpg/500px-Lingaraj_Temple_%2C_Bhubaneswar.jpg",
+    "by": "Satyakam Parthasarathy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lingaraj_Temple_,_Bhubaneswar.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Udayagiri and Khandagiri Caves",
+   "area": "Bhubaneswar",
+   "text": "Jain caves cut in the time of King Kharavela.",
+   "lat": 20.26283,
+   "lng": 85.78603,
+   "wiki": "Udayagiri and Khandagiri caves",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Khandagari_and_Udaygiri_featured_image.jpg/500px-Khandagari_and_Udaygiri_featured_image.jpg",
+    "by": "Government of Odisha",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Khandagari_and_Udaygiri_featured_image.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Bhitarkanika National Park",
+   "area": "Kendrapara",
+   "text": "Mangroves with large saltwater crocodiles.",
+   "lat": 20.75,
+   "lng": 87,
+   "wiki": "Bhitarkanika National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Sunrise_at_Bhitarakanika.jpg/500px-Sunrise_at_Bhitarakanika.jpg",
+    "by": "Puru150",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Bhitarakanika.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Simlipal National Park",
+   "area": "Mayurbhanj",
+   "text": "Sal forest with waterfalls and rare black tigers.",
+   "lat": 21.83333,
+   "lng": 86.33333,
+   "wiki": "Simlipal National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Simlipal_tiger_reserve.jpg/500px-Simlipal_tiger_reserve.jpg",
+    "by": "Sreejeetmaity1998",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Simlipal_tiger_reserve.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Pakhala",
+   "veg": true,
+   "text": "Rice soaked in water, slightly sour, for hot days.",
+   "wiki": "Pakhala",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Pakhala_01.jpg/500px-Pakhala_01.jpg",
+    "by": "Subhashish Panigrahi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pakhala_01.jpg"
+   }
+  },
+  {
+   "name": "Dalma",
+   "veg": true,
+   "text": "Lentils and vegetables cooked in one pot.",
+   "wiki": "Cuisine of Odisha"
+  },
+  {
+   "name": "Chhena poda",
+   "veg": true,
+   "text": "Baked cheese cake with a burnt crust.",
+   "wiki": "Chhena poda",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Chenapoda.jpg/500px-Chenapoda.jpg",
+    "by": "Subhahish Panigahi",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chenapoda.jpg"
+   }
+  },
+  {
+   "name": "Rasabali",
+   "veg": true,
+   "text": "Fried cheese patties in thick sweet milk.",
+   "wiki": "Rasabali",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Rasabali%2C_Odisha_traditional_sweet.jpg/500px-Rasabali%2C_Odisha_traditional_sweet.jpg",
+    "by": "Prateek Pattanaik",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rasabali,_Odisha_traditional_sweet.jpg"
+   }
+  },
+  {
+   "name": "Chungdi malai",
+   "veg": false,
+   "text": "Prawns in coconut milk.",
+   "wiki": "Chingri malai curry",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_%284477230448%29.jpg/500px-Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_%284477230448%29.jpg",
+    "by": "cyclonebill from Copenhagen, Denmark",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_(4477230448).jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Rath Yatra",
+   "when": "June or July",
+   "months": [
+    6,
+    7
+   ],
+   "text": "Three gods are pulled through Puri on huge chariots.",
+   "wiki": "Ratha Yatra (Puri)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Rath_Yatra_Puri_07-11027.jpg/500px-Rath_Yatra_Puri_07-11027.jpg",
+    "by": "G.-U. Tolkiehn",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Rath_Yatra_Puri_07-11027.jpg"
+   }
+  },
+  {
+   "title": "Konark Dance Festival",
+   "when": "December",
+   "months": [
+    12
+   ],
+   "text": "Classical dance in front of the Sun Temple.",
+   "wiki": "Konark Dance Festival",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Promotional_Poster_for_Konark_Festival_2018_by_Odisha_Tourism.jpg/500px-Promotional_Poster_for_Konark_Festival_2018_by_Odisha_Tourism.jpg",
+    "by": "Government of Odisha",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Promotional_Poster_for_Konark_Festival_2018_by_Odisha_Tourism.jpg"
+   }
+  },
+  {
+   "title": "Raja",
+   "when": "June",
+   "months": [
+    6
+   ],
+   "text": "Three days of swings and rest for the earth before the rains.",
+   "wiki": "Raja (festival)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Raja_Doli_khela_Odia_festival.jpg/500px-Raja_Doli_khela_Odia_festival.jpg",
+    "by": "Saroj Bal",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Raja_Doli_khela_Odia_festival.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Kalinga War",
+   "when": "261 BCE",
+   "text": "Its cost turned Ashoka towards Buddhism.",
+   "wiki": "Kalinga War"
+  },
+  {
+   "title": "The Sun Temple",
+   "when": "Around 1250",
+   "text": "King Narasimhadeva I had it built at Konark.",
+   "wiki": "Konark Sun Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/500px-Konarka_Temple.jpg",
+    "by": "Subham9423",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg"
+   }
+  },
+  {
+   "title": "A province of its own",
+   "when": "1936",
+   "text": "Odisha was formed on 1 April for Odia speakers.",
+   "wiki": "Odisha"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Odissi",
+   "text": "A classical dance of curved poses, seen in temple stone.",
+   "wiki": "Odissi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Picture_4-150kb.jpg/500px-Picture_4-150kb.jpg",
+    "by": "Koushikd284",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Picture_4-150kb.jpg"
+   }
+  },
+  {
+   "title": "Pattachitra",
+   "text": "Stories of Jagannath painted on cloth.",
+   "wiki": "Pattachitra",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Odisha_Pattachitara_Depicting_Unconditional_Love_between_Radha_Krushna.jpg/500px-Odisha_Pattachitara_Depicting_Unconditional_Love_between_Radha_Krushna.jpg",
+    "by": "Satya Narayan Baral",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Odisha_Pattachitara_Depicting_Unconditional_Love_between_Radha_Krushna.jpg"
+   }
+  },
+  {
+   "title": "Silver filigree",
+   "text": "Fine silver wire work from Cuttack.",
+   "wiki": "Tarakasi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cuttack_Tarkasi_%28silver_filigree%29_pendant_%26_ear_rings.jpg/500px-Cuttack_Tarkasi_%28silver_filigree%29_pendant_%26_ear_rings.jpg",
+    "by": "ଆଶୁତୋଷ କର",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuttack_Tarkasi_(silver_filigree)_pendant_%26_ear_rings.jpg"
+   }
+  }
+ ]
+}

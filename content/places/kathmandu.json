@@ -1,0 +1,625 @@
+{
+  "id": "kathmandu",
+  "place": "Kathmandu",
+  "land": "Nepal",
+  "checkedOn": "2026-12-23",
+  "tagline": "Temples, stupas and old palace squares in a busy mountain valley",
+  "intro": "Kathmandu packs great stupas, temples and carved old squares into one busy valley. It suits culture lovers, pilgrims, food explorers and anyone stopping before a trek or Pokhara.",
+  "days": {
+    "from": 2,
+    "to": 3,
+    "text": "Two full days cover the main sites. A third allows Bhaktapur and Changu Narayan at an easy pace.",
+    "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+  },
+  "sights": [
+    {
+      "name": "Pashupatinath Temple",
+      "text": "Great Shiva temple on the Bagmati, with riverside cremations. The inner temple is for Hindus only.",
+      "area": "",
+      "wiki": "Pashupatinath Temple",
+      "ahead": false,
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide",
+      "lat": 27.70972,
+      "lng": 85.34861
+    },
+    {
+      "name": "Boudhanath Stupa",
+      "text": "Huge stupa ringed by monasteries and prayer flags, lovely at dusk.",
+      "area": "Boudha",
+      "wiki": "Boudha Stupa",
+      "ahead": false,
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide",
+      "lat": 27.72139,
+      "lng": 85.36194
+    },
+    {
+      "name": "Swayambhunath",
+      "text": "Hilltop stupa with city views and many monkeys, up a long flight of steps.",
+      "area": "West",
+      "wiki": "Swayambhunath",
+      "ahead": false,
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu",
+      "lat": 27.715,
+      "lng": 85.29
+    },
+    {
+      "name": "Kathmandu Durbar Square",
+      "text": "Old royal square of temples and courtyards, still being restored in places.",
+      "area": "Basantapur",
+      "wiki": "Kathmandu Durbar Square",
+      "ahead": false,
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu",
+      "lat": 27.70415,
+      "lng": 85.30647
+    },
+    {
+      "name": "Patan Durbar Square",
+      "text": "Carved palaces and temples, with the fine Patan Museum.",
+      "area": "Patan",
+      "wiki": "Patan Durbar Square",
+      "ahead": false,
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide",
+      "lat": 27.6734,
+      "lng": 85.325
+    },
+    {
+      "name": "Bhaktapur Durbar Square",
+      "text": "Well kept medieval town with palaces, the Nyatapola temple and calmer lanes.",
+      "area": "Bhaktapur",
+      "wiki": "Bhaktapur Durbar Square",
+      "ahead": false,
+      "source": "https://www.weseektravel.com/places-to-visit-in-kathmandu/",
+      "lat": 27.67203,
+      "lng": 85.42811
+    },
+    {
+      "name": "Changu Narayan Temple",
+      "text": "Quiet hill temple that pairs well with Bhaktapur.",
+      "area": "Near Bhaktapur",
+      "wiki": "Changu Narayan Temple",
+      "ahead": false,
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide",
+      "lat": 27.71628,
+      "lng": 85.42789
+    },
+    {
+      "name": "Garden of Dreams",
+      "text": "Restored 1920s garden, a calm break beside Thamel.",
+      "area": "Thamel",
+      "wiki": "Garden of Dreams",
+      "ahead": false,
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu",
+      "lat": 27.71412,
+      "lng": 85.31481
+    },
+    {
+      "name": "Narayanhiti Palace Museum",
+      "text": "The former royal palace, now a museum. It shuts some weekdays, so check.",
+      "area": "Central",
+      "wiki": "Narayanhiti Palace Museum",
+      "ahead": false,
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu",
+      "lat": 27.7156,
+      "lng": 85.32
+    },
+    {
+      "name": "National Museum of Nepal",
+      "text": "Weapons, old sculpture, scroll paintings and coins.",
+      "area": "Chhauni",
+      "wiki": "National Museum of Nepal",
+      "ahead": false,
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu",
+      "lat": 27.7056,
+      "lng": 85.289
+    },
+    {
+      "name": "Asan",
+      "text": "Old market lanes near Indra Chowk, good for a slow wander.",
+      "area": "Old city",
+      "wiki": "Asan, Kathmandu",
+      "ahead": false,
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu",
+      "lat": 27.70744,
+      "lng": 85.31219
+    },
+    {
+      "name": "Kopan Monastery",
+      "text": "Hilltop Tibetan Buddhist monastery with mountain views, north east of the city.",
+      "area": "North east",
+      "wiki": "Kopan Monastery",
+      "ahead": false,
+      "source": "https://www.weseektravel.com/places-to-visit-in-kathmandu/",
+      "lat": 27.74222,
+      "lng": 85.36417
+    },
+    {
+      "name": "Nagarkot",
+      "text": "Hill village known for sunrise and sunset views of the Himalaya.",
+      "area": "East of the valley",
+      "wiki": "Nagarkot",
+      "ahead": false,
+      "source": "https://www.weseektravel.com/places-to-visit-in-kathmandu/",
+      "lat": 27.7236,
+      "lng": 85.5247
+    },
+    {
+      "name": "Chandragiri Hill",
+      "text": "Cable car ride up to a viewpoint on the valley rim.",
+      "area": "",
+      "wiki": "Chandragiri Hill",
+      "ahead": false,
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide",
+      "lat": 27.66602,
+      "lng": 85.20543
+    }
+  ],
+  "areas": [
+    {
+      "name": "Thamel",
+      "text": "The main tourist base, walkable and full of shops and food, but noisy and busy with touts.",
+      "goodFor": "First visits, gear, cafes",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "name": "Lazimpat",
+      "text": "Quieter mid range and upscale hotels within a short walk of Thamel.",
+      "goodFor": "Comfort, quiet",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "name": "Patan",
+      "text": "Calmer stays in restored buildings near the Durbar Square.",
+      "goodFor": "Heritage, couples",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "name": "Boudha",
+      "text": "A Tibetan Buddhist feel around the stupa, a taxi ride from other sights.",
+      "goodFor": "Peace, Tibetan food",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "name": "Jhamsikhel",
+      "text": "A restaurant and cafe district popular with residents.",
+      "goodFor": "Food, evenings",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    }
+  ],
+  "food": [
+    {
+      "name": "Momo",
+      "text": "Steamed or fried dumplings with vegetable, chicken or buffalo filling, so say which you want.",
+      "veg": false,
+      "source": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    },
+    {
+      "name": "Dal bhat",
+      "text": "Rice with lentil soup, vegetables and pickle, often with refills. Vegetarian sets are common.",
+      "veg": false,
+      "source": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    },
+    {
+      "name": "Samay baji",
+      "text": "Newari platter of beaten rice, beans, meat and egg. Ask for a vegetarian version.",
+      "veg": false,
+      "source": "https://www.swotahtravel.com/blogs/traditional-newari-dishes-to-try"
+    },
+    {
+      "name": "Bara",
+      "text": "Lentil pancake, vegetarian when ordered plain.",
+      "veg": false,
+      "source": "https://www.swotahtravel.com/blogs/traditional-newari-dishes-to-try"
+    },
+    {
+      "name": "Yomari",
+      "text": "Steamed rice flour dumpling with a sweet filling, a Newari favourite.",
+      "veg": true,
+      "source": "https://www.swotahtravel.com/blogs/traditional-newari-dishes-to-try"
+    },
+    {
+      "name": "Juju dhau",
+      "text": "Thick sweet yoghurt set in clay pots, known from Bhaktapur.",
+      "veg": true,
+      "source": "https://www.swotahtravel.com/blogs/traditional-newari-dishes-to-try"
+    },
+    {
+      "name": "Thukpa",
+      "text": "Tibetan style noodle soup, good around Boudha.",
+      "veg": false,
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Utpala Cafe, Boudha",
+      "text": "A vegetarian garden cafe near the stupa, run by a monastery.",
+      "source": "https://maproute.in/exploring-nepals-kathmandu-valley-as-a-strict-vegetarian/"
+    },
+    {
+      "name": "Kailasa Food and Sweets",
+      "text": "Pure vegetarian near Pashupatinath, and will leave out onion and garlic on request.",
+      "source": "https://maproute.in/exploring-nepals-kathmandu-valley-as-a-strict-vegetarian/"
+    },
+    {
+      "name": "OR2K, Thamel",
+      "text": "A well known vegetarian restaurant in the tourist quarter.",
+      "source": "https://awesomeholidaysnepal.com/blog/vegetarian-food-in-kathmandu/"
+    },
+    {
+      "name": "Bhojan Griha, Dillibazar",
+      "text": "A listed choice for a dal bhat meal.",
+      "source": "https://awesomeholidaysnepal.com/blog/vegetarian-food-in-kathmandu/"
+    },
+    {
+      "name": "Newari restaurants in Patan",
+      "text": "The place to try samay baji, chatamari and yomari.",
+      "source": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Old city food walk",
+      "text": "Walk the lanes around Asan and Indra Chowk with a guide, tasting snacks and Newari food.",
+      "takes": "About 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/kathmandu-l101/kathmandu-ason-market-walking-tour-with-food-tastings-t1111588/"
+        },
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/kathmandu-l101/kathmandu-hidden-newari-food-and-culture-walking-tour-t1220877/"
+        }
+      ],
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    },
+    {
+      "name": "Guided city sightseeing",
+      "text": "See the stupas, Pashupatinath and a palace square in one outing with a guide and vehicle.",
+      "takes": "A day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kathmandu/Kathmandu-City-Sightseeing-Private-Day-Tour/d5109-71176P1"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kathmandu/Kathmandu-Sightseeing-Day-Tour/d5109-100337P16"
+        }
+      ],
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    },
+    {
+      "name": "Sunrise climb to Swayambhunath",
+      "text": "Take the steps early for quieter views. Do not feed or touch the monkeys.",
+      "takes": "A morning",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    },
+    {
+      "name": "Mountain flight",
+      "text": "A short early flight from the airport past the high Himalaya, subject to weather.",
+      "takes": "A morning",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.weseektravel.com/places-to-visit-in-kathmandu/"
+    },
+    {
+      "name": "Bhaktapur and Changu Narayan day",
+      "text": "Pair the medieval town with the hill temple.",
+      "takes": "A day",
+      "ahead": false,
+      "links": [],
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "name": "Shivapuri forest hike",
+      "text": "Walk in the national park north of the city, with a long climb to the summit.",
+      "takes": "4 to 5 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Ride app",
+      "title": "Pathao and inDrive",
+      "text": "Apps show the fare in advance, which saves haggling. Install one before you land.",
+      "when": "",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Taxis",
+      "text": "Meters are often not used, so agree the fare before getting in.",
+      "when": "",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "mode": "Walking",
+      "title": "On foot",
+      "text": "Good within Thamel, Lazimpat and central Patan. Watch for motorbikes and uneven paving.",
+      "when": "",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "mode": "Bus",
+      "title": "Microbuses and tempos",
+      "text": "Very cheap and crowded, and hard to work out on a first visit.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Bike taxis",
+      "text": "Cost more than buses and go door to door.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly from India",
+      "text": "About 1.5 hours from Delhi and 2.5 hours from Kolkata to Tribhuvan Airport.",
+      "when": "",
+      "source": "https://www.tripzilla.in/travel/nepal/complete-travel-guide-to-kathmandu-nepal-for-indian-travelers/21470"
+    },
+    {
+      "mode": "Bus",
+      "title": "By road from the Indian side",
+      "text": "Take a train to Raxaul or Gorakhpur, then go on by bus or taxi.",
+      "when": "",
+      "source": "https://www.tripzilla.in/travel/nepal/complete-travel-guide-to-kathmandu-nepal-for-indian-travelers/21470"
+    },
+    {
+      "mode": "Taxi",
+      "title": "From the airport",
+      "text": "Thamel is about 5.5 km away. Use the prepaid taxi counter inside the terminal.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Central walks are easy, but the sights are spread out and traffic is heavy. Ride apps and taxis fill the gaps.",
+    "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+  },
+  "know": [
+    {
+      "title": "Indian rupee limits",
+      "text": "Notes up to 100 rupees may be taken from India. Notes above 100, such as 200 and 500, only up to a total of 25,000 rupees.",
+      "source": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10255"
+    },
+    {
+      "title": "Old and 2,000 rupee notes",
+      "text": "Nepal allows 500 notes issued after November 2016. Older 500 and 1,000 notes and all 2,000 notes are not allowed.",
+      "source": "https://peoplesreview.com.np/2026/07/24/indian-rs-200-and-rs-500-notes-officially-allowed-in-circulation/"
+    },
+    {
+      "title": "Temple manners",
+      "text": "Dress modestly, take off shoes where asked and walk clockwise around stupas.",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "title": "Water and food",
+      "text": "Do not drink tap water, and be careful with ice and salads.",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "title": "Animal bites",
+      "text": "Monkeys and bats can carry rabies, so get medical care at once after any bite.",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "title": "Emergency numbers",
+      "text": "Police 100, ambulance 102 and tourist police 1144.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Blessing then a bill",
+      "text": "At Pashupatinath someone may apply a tika or give a blessing and then ask for money. Decline politely first.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "title": "Guide at the palace square",
+      "text": "Unofficial guides suggest you need them or that the ticket includes one. It does not.",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "title": "Gem export friend",
+      "text": "A new friend leads up to a gem or carpet business deal. Walk away from any resale pitch.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "title": "Fake pashmina and gear",
+      "text": "Cheap shawls and branded jackets are often copies. Buy from fixed price shops.",
+      "source": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "title": "Dance bar invitations",
+      "text": "Do not follow street invitations to dance bars, where visitors have been robbed.",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Strikes",
+      "text": "A general strike, or bandh, can stop transport and shops. Check the news before moving.",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "title": "Crowds and dark lanes",
+      "text": "Watch for pickpockets in crowds and avoid unlit areas when alone.",
+      "source": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "title": "Dusty air",
+      "text": "Air can be poor, so carry a good mask and check the day's reading.",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Plan by area",
+      "text": "Do the old city one day, then Swayambhunath at sunrise, Pashupatinath late morning and Boudha at dusk.",
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    },
+    {
+      "title": "Carry small notes",
+      "text": "Heritage sites take entry fees, so keep small cash in Nepali rupees.",
+      "source": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    },
+    {
+      "title": "Finding vegetarian food",
+      "text": "Thamel has many vegetarian cafes, and snack shops near Pashupatinath are pure vegetarian.",
+      "source": "https://maproute.in/exploring-nepals-kathmandu-valley-as-a-strict-vegetarian/"
+    },
+    {
+      "title": "Ask for veg",
+      "text": "Buffalo is the usual meat in Newari food, so say you want it vegetarian.",
+      "source": "https://www.swotahtravel.com/blogs/traditional-newari-dishes-to-try"
+    },
+    {
+      "title": "Check for power backup",
+      "text": "Power cuts still happen, so ask your hotel about backup.",
+      "source": "https://nepgem.com/blog/kathmandu-travel-guide"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Mild days, cold nights",
+          "text": "Days reach about 19 degrees and nights fall to about 3, with very little rain. Pack warm layers.",
+          "source": "https://uncovernepal.com/insights/best-time-to-visit-kathmandu/"
+        },
+        {
+          "title": "Hazy air",
+          "text": "Winter air is poor, so mountain views may be blurred and a mask helps.",
+          "source": "https://uncovernepal.com/insights/best-time-to-visit-kathmandu/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Prithvi Jayanti",
+          "when": "11 January 2027",
+          "text": "National Unity Day, a public holiday.",
+          "source": "https://onnepal.com/holidays"
+        },
+        {
+          "title": "Maghe Sankranti",
+          "when": "15 January 2027",
+          "text": "Mid winter festival and public holiday.",
+          "source": "https://onnepal.com/holidays"
+        }
+      ]
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Warmer and mostly dry",
+          "text": "Days reach about 26 degrees and nights about 9.",
+          "source": "https://uncovernepal.com/insights/best-time-to-visit-kathmandu/"
+        },
+        {
+          "title": "Spring haze",
+          "text": "Smoke and dust can build before the rains. In 2026 air stayed very poor until mid month rain.",
+          "source": "https://kathmandupost.com/national/2026/03/16/premonsoon-activities-improve-nepal-s-air-quality"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Maha Shivaratri",
+          "when": "6 March 2027",
+          "text": "Pashupatinath holds its great night for Shiva. Expect large crowds around the temple.",
+          "source": "https://uncovernepal.com/insights/best-time-to-visit-kathmandu/"
+        },
+        {
+          "title": "Gyalpo Lhosar",
+          "when": "9 March 2027",
+          "text": "Tibetan new year, a public holiday.",
+          "source": "https://onnepal.com/holidays"
+        },
+        {
+          "title": "Holi",
+          "when": "21 March 2027",
+          "text": "Called Fagu Purnima, celebrated in the hills a day before the plains.",
+          "source": "https://onnepal.com/holidays"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Nepgem: Kathmandu guide",
+      "url": "https://nepgem.com/blog/kathmandu-travel-guide"
+    },
+    {
+      "label": "Swotah Travel: Kathmandu attractions",
+      "url": "https://www.swotahtravel.com/blogs/top-10-attractions-of-kathmandu"
+    },
+    {
+      "label": "We Seek Travel: places in Kathmandu",
+      "url": "https://www.weseektravel.com/places-to-visit-in-kathmandu/"
+    },
+    {
+      "label": "Thamel Travel: Nepali food guide",
+      "url": "https://www.thameltravel.com/blog/nepali-food-guide-2026"
+    },
+    {
+      "label": "Swotah Travel: Newari dishes",
+      "url": "https://www.swotahtravel.com/blogs/traditional-newari-dishes-to-try"
+    },
+    {
+      "label": "Maproute: Kathmandu as a vegetarian",
+      "url": "https://maproute.in/exploring-nepals-kathmandu-valley-as-a-strict-vegetarian/"
+    },
+    {
+      "label": "Awesome Holidays Nepal: vegetarian food",
+      "url": "https://awesomeholidaysnepal.com/blog/vegetarian-food-in-kathmandu/"
+    },
+    {
+      "label": "Wikivoyage: Kathmandu",
+      "url": "https://en.wikivoyage.org/wiki/Kathmandu"
+    },
+    {
+      "label": "TripZilla India: Kathmandu for Indians",
+      "url": "https://www.tripzilla.in/travel/nepal/complete-travel-guide-to-kathmandu-nepal-for-indian-travelers/21470"
+    },
+    {
+      "label": "Reserve Bank of India: currency to Nepal",
+      "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10255"
+    },
+    {
+      "label": "Peoples Review: Indian notes in Nepal",
+      "url": "https://peoplesreview.com.np/2026/07/24/indian-rs-200-and-rs-500-notes-officially-allowed-in-circulation/"
+    },
+    {
+      "label": "Atlas Guide: Nepal scams",
+      "url": "https://www.atlas-guide.com/resources/scams/nepal"
+    },
+    {
+      "label": "Uncover Nepal: when to visit Kathmandu",
+      "url": "https://uncovernepal.com/insights/best-time-to-visit-kathmandu/"
+    },
+    {
+      "label": "Onnepal: public holidays",
+      "url": "https://onnepal.com/holidays"
+    },
+    {
+      "label": "Kathmandu Post: air quality in March",
+      "url": "https://kathmandupost.com/national/2026/03/16/premonsoon-activities-improve-nepal-s-air-quality"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "id": "phuket",
+  "place": "Phuket",
+  "land": "Thailand",
+  "checkedOn": "2026-12-23",
+  "tagline": "Thailand's big island of beaches, boat trips and a colourful old town",
+  "intro": "A large island with lively and quiet beaches, day trips to smaller islands and a pretty old town. It suits couples, families and friends, and January brings dry weather and calm west coast seas.",
+  "days": {
+    "from": 3,
+    "to": 3,
+    "text": "Enough for the main sights, an island boat trip and a day of cooking, beaches or the old town.",
+    "source": "https://www.nomadasaurus.com/phuket-itinerary/"
+  },
+  "sights": [
+    {
+      "name": "Phuket Old Town",
+      "text": "Painted shophouses, cafes, temples and small museums around Thalang Road.",
+      "area": "Phuket Town",
+      "wiki": "Phuket Old Town",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 7.88571,
+      "lng": 98.38756
+    },
+    {
+      "name": "Big Buddha",
+      "text": "A giant Buddha on Nakkerd Hill. Cover your shoulders and knees, and confirm hours at the gate.",
+      "area": "Chalong",
+      "wiki": "Phuket Big Buddha",
+      "ahead": false,
+      "source": "https://outthailand.com/guide/big-buddha-phuket/",
+      "lat": 7.8276,
+      "lng": 98.31285
+    },
+    {
+      "name": "Wat Chalong",
+      "text": "The island's largest and best known temple. Cover up and take off your shoes.",
+      "area": "Chalong",
+      "wiki": "Wat Chalong",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 7.84667,
+      "lng": 98.33667
+    },
+    {
+      "name": "Promthep Cape",
+      "text": "A southern headland that draws crowds for sunset.",
+      "area": "Rawai",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 7.76011,
+      "lng": 98.30899
+    },
+    {
+      "name": "Karon Viewpoint",
+      "text": "A hilltop lookout over three beaches, south of Kata Noi.",
+      "area": "Kata",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Patong Beach",
+      "text": "The busiest long beach, with plenty of hotels and the Bangla Road nightlife close by.",
+      "area": "Patong",
+      "wiki": "Patong",
+      "ahead": false,
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket",
+      "lat": 7.89306,
+      "lng": 98.29833
+    },
+    {
+      "name": "Kata Beach",
+      "text": "A relaxed beach with shallow water and an easy to walk centre.",
+      "area": "Kata",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket",
+      "lat": 7.81631,
+      "lng": 98.30011
+    },
+    {
+      "name": "Phi Phi Islands",
+      "text": "Islands reached on a boat trip from Phuket.",
+      "area": "Krabi Province",
+      "wiki": "Phi Phi Islands",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 7.73333,
+      "lng": 98.76667
+    },
+    {
+      "name": "Phang Nga Bay",
+      "text": "A day on the water to the bay known for James Bond Island.",
+      "area": "Phang Nga",
+      "wiki": "Phang Nga Bay",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 8.28333,
+      "lng": 98.6
+    },
+    {
+      "name": "Similan Islands",
+      "text": "A national park known for Sail Rock and coral, open until 15 May 2027. A long day out.",
+      "area": "Andaman Sea",
+      "wiki": "Similan Islands",
+      "ahead": true,
+      "source": "https://blog.wego.com/similan-islands/",
+      "lat": 8.6525,
+      "lng": 97.64083
+    },
+    {
+      "name": "Khao Rang Viewpoint",
+      "text": "A hill above Phuket Town with sea views, cafes and monkeys.",
+      "area": "Phuket Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 7.89238,
+      "lng": 98.38019
+    },
+    {
+      "name": "Phuket Elephant Sanctuary",
+      "text": "Watch rescued elephants from walkways, with no riding, bathing or feeding.",
+      "area": "Thalang",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.thailandstarterkit.com/travel/elephant-sanctuary-thailand/",
+      "lat": 8.02216,
+      "lng": 98.38801
+    },
+    {
+      "name": "Phuket Thai Hua Museum",
+      "text": "A museum on Krabi Road in Old Town, closed on Mondays. Small entry fee.",
+      "area": "Phuket Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.asialifestylemagazine.com/phuket-old-town-guide/",
+      "lat": 7.88561,
+      "lng": 98.38687
+    }
+  ],
+  "areas": [
+    {
+      "name": "Patong",
+      "text": "The busiest resort town, with a long beach, bars and clubs. Not for those after calm.",
+      "goodFor": "Nightlife, first visits",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "name": "Karon",
+      "text": "Calmer than Patong with a similar sized beach, bars, markets and playgrounds nearby.",
+      "goodFor": "Families",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "name": "Kata",
+      "text": "Shallow, gentle water and a walkable centre with places to eat.",
+      "goodFor": "Couples, beach breaks",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "name": "Kamala",
+      "text": "A laid back beach with many high end resorts and villas.",
+      "goodFor": "Luxury stays",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "name": "Bang Tao",
+      "text": "A curved bay known for spas and massage, mostly mid to high range.",
+      "goodFor": "Wellness, rest",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "name": "Phuket Town",
+      "text": "Heritage buildings, guesthouses and cafes away from the beaches.",
+      "goodFor": "Culture, food",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "name": "Mai Khao",
+      "text": "A long, little built beach inside a national park in the north west.",
+      "goodFor": "Quiet, nature",
+      "source": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    }
+  ],
+  "food": [
+    {
+      "name": "Vegetarian khanom jeen",
+      "text": "Thin rice noodles with curry and herbs, often made with mushroom or tofu. Ask which curry it is.",
+      "veg": true,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "name": "Jay food",
+      "text": "Plant based cooking linked to the island's vegetarian festival.",
+      "veg": true,
+      "source": "https://www.asialifestylemagazine.com/phuket-old-town-guide/"
+    },
+    {
+      "name": "Tofu fried rice",
+      "text": "Island style fried rice, with tofu in place of meat or seafood.",
+      "veg": true,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "name": "Hokkien mee",
+      "text": "Yellow noodles stir fried with seafood and pork.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "name": "Moo hong",
+      "text": "Soft braised pork belly, a local favourite. Beef versions are common too.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "name": "Yellow crab curry",
+      "text": "Crab in a creamy yellow curry sauce.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "name": "Gaeng som pla",
+      "text": "A sour southern fish curry made without coconut.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "name": "Lo bah",
+      "text": "Fried pork and tofu snacks with a sweet and spicy dip.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Lard Yai Sunday walking street",
+      "text": "Street food, crafts and music on Thalang Road from 4pm every Sunday.",
+      "source": "https://www.asialifestylemagazine.com/phuket-old-town-guide/"
+    },
+    {
+      "name": "Phuket Weekend Night Market",
+      "text": "Also called Naka Market, a big market open from 4pm.",
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Chillva Market",
+      "text": "A small trendy night market in Phuket Town, closed on Sundays.",
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/",
+      "lat": 7.90734,
+      "lng": 98.37348
+    },
+    {
+      "name": "Mee Ton Poe",
+      "text": "Hokkien noodles in Phuket Town.",
+      "source": "https://grantourismotravels.com/phuket-dishes-to-try-in-phuket-town/",
+      "lat": 7.91094,
+      "lng": 98.3344
+    },
+    {
+      "name": "Raya",
+      "text": "A family run Old Town restaurant known for moo hong.",
+      "source": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/",
+      "lat": 7.88593,
+      "lng": 98.3909
+    },
+    {
+      "name": "Baluchi",
+      "text": "An Indian restaurant in Patong that offers vegetarian and Jain choices.",
+      "source": "https://traveltriangle.com/blog/indian-restaurants-in-patong/",
+      "lat": 7.88889,
+      "lng": 98.29266
+    },
+    {
+      "name": "Madras Cafe",
+      "text": "A Patong Indian restaurant with a long vegetarian menu.",
+      "source": "https://traveltriangle.com/blog/indian-restaurants-in-patong/",
+      "lat": 7.8927,
+      "lng": 98.29806
+    }
+  ],
+  "activities": [
+    {
+      "name": "Phi Phi islands day trip",
+      "text": "Take a speedboat out to the islands and spend time in the water.",
+      "takes": "A full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/phuket-l32123/phuket-phi-phi-islands-and-maya-bay-day-trip-with-lunch-t411963/"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/phuket-itinerary/"
+    },
+    {
+      "name": "Phang Nga Bay boat trip",
+      "text": "Head out by boat to the bay and James Bond Island.",
+      "takes": "A full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/phuket-l32123/phang-nga-bay-canoeing-tour-by-big-boat-from-phuket-t518745/"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Elephant sanctuary visit",
+      "text": "Walk the grounds and watch elephants forage and bathe on their own.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Phuket/In-the-Footsteps-of-Giants-A-Full-Day-at-Phuket-Elephant-Sanctuary/d349-171127P8"
+        }
+      ],
+      "source": "https://www.thailandstarterkit.com/travel/elephant-sanctuary-thailand/"
+    },
+    {
+      "name": "Thai cooking class",
+      "text": "Learn to cook, sometimes after a walk through an old town market.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Chalong Bay Rum Distillery visit",
+      "text": "Take a short guided tour or a cocktail workshop.",
+      "takes": "30 minutes to 2 hours",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Scuba diving",
+      "text": "Boat dives for certified divers, mostly leaving from Chalong. Visibility is good in January.",
+      "takes": "A full day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Phuket Simon Cabaret",
+      "text": "A one hour stage show that is considered suitable for families.",
+      "takes": "1 hour",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "name": "Muay Thai at Patong stadium",
+      "text": "Watch a fight night or try a training class.",
+      "takes": "An evening",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Ride app",
+      "title": "Grab and Bolt",
+      "text": "The easiest way between beaches. Prices rise at rush hour, late at night in Patong and in rain.",
+      "when": "",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "mode": "Shared taxi",
+      "title": "Songthaews",
+      "text": "Shared pickups from Ranong Road in Phuket Town to the beaches. They do not run beach to beach.",
+      "when": "About 07:00 to 17:00",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "mode": "Bus",
+      "title": "Phuket Smart Bus",
+      "text": "Buses link the airport, Patong, Karon and Rawai, and Patong with Phuket Town.",
+      "when": "",
+      "source": "https://phuketsmartbus.com/"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Tuk-tuks and taxis",
+      "text": "They rarely use a meter and tuk-tuks cost more than apps. Agree the fare first.",
+      "when": "",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooter hire",
+      "text": "Needs a valid motorcycle licence and an international permit. Helmets are compulsory.",
+      "when": "",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Flights from India",
+      "text": "IndiGo lists Phuket flights from Mumbai, Delhi, Bengaluru and Kolkata.",
+      "when": "",
+      "source": "https://www.businesstoday.in/latest/world/story/indigo-gaya-bangkok-direct-flights-from-october-26-check-timings-schedule-and-booking-details-551125-2026-08-25"
+    },
+    {
+      "mode": "Bus",
+      "title": "Smart Bus from the airport",
+      "text": "The cheapest way to Patong, Karon and Kata. It stops on the main road, about 90 minutes to Patong.",
+      "when": "About every 30 minutes, 09:00 to 22:00",
+      "source": "https://www.visitthailandtoday.com/guides/phuket-airport-to-patong"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Airport taxi",
+      "text": "Use a metered taxi or the fixed fare counter. About 50 minutes to Patong.",
+      "when": "",
+      "source": "https://www.visitthailandtoday.com/guides/phuket-airport-to-patong"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab or Bolt from the airport",
+      "text": "Grab has a booth outside arrivals. Bolt drivers wait outside the airport gates.",
+      "when": "",
+      "source": "https://www.visitthailandtoday.com/guides/phuket-airport-to-patong"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Beaches are spread out and shared pickups go only by way of Phuket Town, so most hops need a ride app or taxi.",
+    "source": "https://phuket69.com/guides/getting-around-phuket"
+  },
+  "know": [
+    {
+      "title": "Temple dress",
+      "text": "Cover shoulders and knees, and wear shoes that slip off easily.",
+      "source": "https://www.nomadasaurus.com/phuket-itinerary/"
+    },
+    {
+      "title": "The monarchy",
+      "text": "The law against insulting the royal family applies to visitors too.",
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "title": "No vaping",
+      "text": "E cigarettes are illegal in Thailand. Using one can lead to a fine or arrest.",
+      "source": "https://london.thaiembassy.org/en/publicservice/86207-prohibition-of-e-cigarettes"
+    },
+    {
+      "title": "Beach flags",
+      "text": "Red means no swimming and double red means stay out of the water. Swim between red and yellow flags.",
+      "source": "https://asterofasia.com/blog/phuket-swimming-safety-rip-currents-red-flags-lifeguards"
+    },
+    {
+      "title": "Similan park rules",
+      "text": "Only reef safe sunscreen is allowed, and you must not touch or stand on coral.",
+      "source": "https://blog.wego.com/similan-islands/"
+    },
+    {
+      "title": "Scooter law",
+      "text": "Ride only with the right licence and a helmet, and check your insurance covers it.",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Jet ski damage claim",
+      "text": "On return you are blamed for old scratches. Film the whole craft before riding, or skip it.",
+      "source": "https://thethaiger.com/travel/guides-travel/jet-ski-scams-in-thailand-to-be-aware-of"
+    },
+    {
+      "title": "Fare named at the end",
+      "text": "A tuk-tuk or motorbike taxi overcharges. Agree the price before you get in.",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "title": "Passport as deposit",
+      "text": "A rental shop asks to hold your passport. Offer a copy or cash instead.",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "title": "Ping pong show touts",
+      "text": "Sellers on Bangla Road push tickets and often have no tie to the venue. Walk past.",
+      "source": "https://www.nomadasaurus.com/phuket-itinerary/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Rip currents",
+      "text": "People have drowned in strong currents. Follow the flags even when the sea looks calm.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Road accidents",
+      "text": "Motorbike crashes are a main cause of injury to visitors. Think twice before hiring one.",
+      "source": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "title": "Watch your drink",
+      "text": "Drink spiking happens in tourist areas. Never leave a drink unattended.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Fake alcohol",
+      "text": "Methanol in drinks has caused deaths and cannot be tasted. Get medical help fast if ill.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Early for Big Buddha",
+      "text": "Go first thing, then visit Wat Chalong at the foot of the hill.",
+      "source": "https://www.nomadasaurus.com/phuket-itinerary/"
+    },
+    {
+      "title": "Speedboats for islands",
+      "text": "They save travel time and may mean less seasickness.",
+      "source": "https://www.nomadasaurus.com/phuket-itinerary/"
+    },
+    {
+      "title": "Book ahead for January",
+      "text": "Reserve popular beach hotels and Phi Phi trips well in advance.",
+      "source": "https://www.visitthailandtoday.com/guides/phuket-in-january"
+    },
+    {
+      "title": "Old Town breakfast",
+      "text": "Many breakfast spots sell out by late morning, so arrive before 9am.",
+      "source": "https://www.asialifestylemagazine.com/phuket-old-town-guide/"
+    },
+    {
+      "title": "Similan from Khao Lak",
+      "text": "Boats leave from the mainland, so a day trip from Phuket means an early pickup.",
+      "source": "https://blog.wego.com/similan-islands/"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Dry beach weather",
+          "text": "Usually short showers on only a few days, with highs around 33 degrees.",
+          "source": "https://www.visitthailandtoday.com/guides/phuket-in-january"
+        },
+        {
+          "title": "Calm west coast",
+          "text": "The northeast wind keeps west coast beaches calm and island boats generally run on time.",
+          "source": "https://www.visitthailandtoday.com/guides/phuket-in-january"
+        },
+        {
+          "title": "Peak season crowds",
+          "text": "Hotels fill and prices are high all month, most of all in the first week.",
+          "source": "https://www.visitthailandtoday.com/guides/phuket-in-january"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "National Children's Day",
+          "text": "Not a day off, but family attractions are busier.",
+          "source": "https://www.visitthailandtoday.com/guides/phuket-in-january",
+          "when": "9 January 2027"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "NOMADasaurus: things to do in Phuket",
+      "url": "https://www.nomadasaurus.com/things-to-do-in-phuket/"
+    },
+    {
+      "label": "NOMADasaurus: Phuket itinerary",
+      "url": "https://www.nomadasaurus.com/phuket-itinerary/"
+    },
+    {
+      "label": "Rough Guides: where to stay in Phuket",
+      "url": "https://roughguides.com/articles/where-to-stay-in-phuket"
+    },
+    {
+      "label": "AirAsia: Phuket foods",
+      "url": "https://www.airasia.com/blog/thailand/phuket/best-phuket-foods/"
+    },
+    {
+      "label": "Grantourismo: Phuket Town dishes",
+      "url": "https://grantourismotravels.com/phuket-dishes-to-try-in-phuket-town/"
+    },
+    {
+      "label": "Asia Lifestyle: Phuket Old Town guide",
+      "url": "https://www.asialifestylemagazine.com/phuket-old-town-guide/"
+    },
+    {
+      "label": "TravelTriangle: Indian restaurants in Patong",
+      "url": "https://traveltriangle.com/blog/indian-restaurants-in-patong/"
+    },
+    {
+      "label": "Visit Thailand Today: Phuket airport to Patong",
+      "url": "https://www.visitthailandtoday.com/guides/phuket-airport-to-patong"
+    },
+    {
+      "label": "Visit Thailand Today: Phuket in January",
+      "url": "https://www.visitthailandtoday.com/guides/phuket-in-january"
+    },
+    {
+      "label": "Phuket69: getting around",
+      "url": "https://phuket69.com/guides/getting-around-phuket"
+    },
+    {
+      "label": "Phuket Smart Bus",
+      "url": "https://phuketsmartbus.com/"
+    },
+    {
+      "label": "Out Thailand: Big Buddha",
+      "url": "https://outthailand.com/guide/big-buddha-phuket/"
+    },
+    {
+      "label": "Thailand Starter Kit: elephant sanctuaries",
+      "url": "https://www.thailandstarterkit.com/travel/elephant-sanctuary-thailand/"
+    },
+    {
+      "label": "Wego: Similan Islands",
+      "url": "https://blog.wego.com/similan-islands/"
+    },
+    {
+      "label": "Thaiger: jet ski scams",
+      "url": "https://thethaiger.com/travel/guides-travel/jet-ski-scams-in-thailand-to-be-aware-of"
+    },
+    {
+      "label": "Aster of Asia: swimming safety",
+      "url": "https://asterofasia.com/blog/phuket-swimming-safety-rip-currents-red-flags-lifeguards"
+    },
+    {
+      "label": "GOV.UK: Thailand safety and security",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "label": "Royal Thai Embassy London: e cigarettes",
+      "url": "https://london.thaiembassy.org/en/publicservice/86207-prohibition-of-e-cigarettes"
+    },
+    {
+      "label": "The Poor Traveler: Thailand customs",
+      "url": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "label": "Business Today: IndiGo Thailand flights",
+      "url": "https://www.businesstoday.in/latest/world/story/indigo-gaya-bangkok-direct-flights-from-october-26-check-timings-schedule-and-booking-details-551125-2026-08-25"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

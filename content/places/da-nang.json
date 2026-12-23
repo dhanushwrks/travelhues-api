@@ -1,0 +1,659 @@
+{
+  "id": "da-nang",
+  "place": "Da Nang",
+  "land": "Vietnam",
+  "checkedOn": "2026-12-23",
+  "tagline": "A beach city with bridges, marble hills and easy day trips",
+  "intro": "A relaxed coastal city split by the Han River, with a long sandy beach on one side and markets and cafes on the other. It suits families and couples who want sea, sights and short outings, and a good base for Hoi An and My Son.",
+  "days": {
+    "from": 3,
+    "to": 4,
+    "text": "Three days cover the Marble Mountains, Ba Na Hills, Son Tra and the beach. A fourth gives time for My Son.",
+    "source": "https://vietnam.travel/things-to-do/da-nang-itinerary"
+  },
+  "sights": [
+    {
+      "name": "My Khe Beach",
+      "text": "Long, wide sands backed by palms. Sunrise brings fishing boats, swimmers and volleyball.",
+      "area": "My Khe",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/best-places-to-visit-in-da-nang-vietnam-visa-cost-from-india-my-khe-beach-han-market-dragon-bridge-marble-mountains",
+      "lat": 16.07035,
+      "lng": 108.24623
+    },
+    {
+      "name": "Marble Mountains",
+      "text": "Five marble and limestone hills with caves, pagodas and coast views. Reach the main peak by steps or lift.",
+      "area": "Ngu Hanh Son",
+      "wiki": "Ngũ Hành Sơn",
+      "ahead": false,
+      "source": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/best-places-to-visit-in-da-nang-vietnam-visa-cost-from-india-my-khe-beach-han-market-dragon-bridge-marble-mountains",
+      "lat": 16,
+      "lng": 108.26
+    },
+    {
+      "name": "Sun World Ba Na Hills",
+      "text": "A mountain resort reached by cable car, with the Golden Bridge at the top.",
+      "area": "Ba Na",
+      "wiki": "Bà Nà Hills",
+      "ahead": false,
+      "source": "https://vietnam.travel/things-to-do/da-nang-itinerary",
+      "lat": 15.99556,
+      "lng": 107.99417
+    },
+    {
+      "name": "Golden Bridge",
+      "text": "The much photographed walkway held up by giant hands, inside Ba Na Hills.",
+      "area": "Ba Na",
+      "wiki": "Golden Bridge (Vietnam)",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang",
+      "lat": 15.99486,
+      "lng": 107.99625
+    },
+    {
+      "name": "Dragon Bridge",
+      "text": "A dragon shaped bridge over the Han River that breathes fire and water at 9 pm on weekends.",
+      "area": "Han River",
+      "wiki": "Dragon Bridge (Da Nang)",
+      "ahead": false,
+      "source": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/best-places-to-visit-in-da-nang-vietnam-visa-cost-from-india-my-khe-beach-han-market-dragon-bridge-marble-mountains",
+      "lat": 16.06111,
+      "lng": 108.22667
+    },
+    {
+      "name": "Son Tra Peninsula",
+      "text": "A forested headland with quiet coves and rare red shanked douc langurs.",
+      "area": "Son Tra",
+      "wiki": "Sơn Trà Mountain",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang",
+      "lat": 16.1197,
+      "lng": 108.2868
+    },
+    {
+      "name": "Linh Ung Pagoda",
+      "text": "A hillside pagoda on Son Tra with a white Lady Buddha about 67 metres tall.",
+      "area": "Son Tra",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadotravel.app/en/guides/3-days-in-da-nang",
+      "lat": 16.10033,
+      "lng": 108.27786
+    },
+    {
+      "name": "Museum of Cham Sculpture",
+      "text": "Cham carvings from the 5th to the 15th century, many from digs along the central coast.",
+      "area": "Hai Chau",
+      "wiki": "Museum of Cham Sculpture",
+      "ahead": false,
+      "source": "https://vietnam.travel/things-to-do/da-nang-itinerary",
+      "lat": 16.05989,
+      "lng": 108.22264
+    },
+    {
+      "name": "Han Market",
+      "text": "Two floors of fruit, spices and dried mango below, clothes and fabric above.",
+      "area": "Hai Chau",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/best-places-to-visit-in-da-nang-vietnam-visa-cost-from-india-my-khe-beach-han-market-dragon-bridge-marble-mountains",
+      "lat": 16.06835,
+      "lng": 108.22428
+    },
+    {
+      "name": "Da Nang Cathedral",
+      "text": "The city centre cathedral, an easy stop on a walk by the river.",
+      "area": "Hai Chau",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://vietnam.travel/things-to-do/da-nang-itinerary",
+      "lat": 16.06668,
+      "lng": 108.22306
+    },
+    {
+      "name": "My Son Sanctuary",
+      "text": "UNESCO listed Cham temple ruins about 70 km away, best as a half or full day trip.",
+      "area": "Outside the city",
+      "wiki": "Mỹ Sơn",
+      "ahead": false,
+      "source": "https://www.nomadotravel.app/en/guides/3-days-in-da-nang"
+    },
+    {
+      "name": "Non Nuoc Beach",
+      "text": "Fine white sand and a calmer mood than My Khe, with big resorts along it.",
+      "area": "Ngu Hanh Son",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nangs-beaches",
+      "lat": 16.02053,
+      "lng": 108.26174
+    },
+    {
+      "name": "Hai Van Pass",
+      "text": "A high road over the headland north of the city, with wide views.",
+      "area": "Lien Chieu",
+      "wiki": "Hải Vân Pass",
+      "ahead": false,
+      "source": "https://vietnam.travel/things-to-do/da-nang-itinerary",
+      "lat": 16.2,
+      "lng": 108.13333
+    }
+  ],
+  "areas": [
+    {
+      "name": "My Khe and An Thuong",
+      "text": "A grid of cafes, bars and guesthouses steps from a long beach. The easiest base for a first visit.",
+      "goodFor": "First visits, beach, cafes",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nang-neighbourhood-guide"
+    },
+    {
+      "name": "My An",
+      "text": "Just south of An Thuong, quieter and more residential, with the same easy walk to the beach.",
+      "goodFor": "Longer stays, a calmer beach base",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nang-neighbourhood-guide"
+    },
+    {
+      "name": "Hai Chau (city centre)",
+      "text": "West of the Han River, with markets, riverside walks and busy breakfast noodle shops, near the airport and station.",
+      "goodFor": "Food, markets, city life",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nang-neighbourhood-guide"
+    },
+    {
+      "name": "Son Tra",
+      "text": "A local feel around the Man Thai fishing village, with resorts out on the forested peninsula.",
+      "goodFor": "Nature, a resort break",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nang-neighbourhood-guide"
+    },
+    {
+      "name": "Non Nuoc",
+      "text": "Quieter and greener near the Marble Mountains, with five star resorts and a stone carving village. Far from the centre.",
+      "goodFor": "Families, resort stays",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nang-neighbourhood-guide"
+    }
+  ],
+  "food": [
+    {
+      "name": "Vegetarian mi Quang",
+      "text": "Quang style noodles made without meat, served at vegetarian restaurants.",
+      "veg": true,
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "name": "Vegetarian mushroom noodle soup",
+      "text": "A noodle soup built on lion's mane mushrooms.",
+      "veg": true,
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "name": "Vegetarian clay pot rice",
+      "text": "Rice cooked and served in a clay pot at vegetarian restaurants.",
+      "veg": true,
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "name": "Mi Quang",
+      "text": "Turmeric noodles with a little rich broth, usually topped with pork, shrimp and quail egg.",
+      "veg": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "name": "Bun cha ca",
+      "text": "Fishcake noodle soup in a tomato broth.",
+      "veg": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "name": "Banh xeo",
+      "text": "Crisp savoury pancakes. Ask what is inside, or look for a chay version.",
+      "veg": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "name": "Nem lui",
+      "text": "Pork skewers grilled on lemongrass sticks.",
+      "veg": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Tinh Quan Vegetarian Restaurant",
+      "text": "Mushroom noodle soup and Quang style noodles on Tran Nhat Duat Street.",
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "name": "An Lac Tam Vegetarian Restaurant",
+      "text": "Clay pot rice and stir fried tofu on Le Quy Don Street.",
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "name": "Shanti Vegan Da Nang",
+      "text": "Curries, quinoa rice and hot pots on Le Dinh Ly Street.",
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "name": "Maharaja Indian Restaurant",
+      "text": "Indian food with vegetarian dishes, on An Thuong 2 Street.",
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/indian-restaurants-in-da-nang-top-places-to-enjoy-authentic-flavours-34262"
+    },
+    {
+      "name": "Gujarat Indian Restaurant",
+      "text": "A traditional vegetarian Indian menu, on Do Ba Street.",
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/indian-restaurants-in-da-nang-top-places-to-enjoy-authentic-flavours-34262"
+    },
+    {
+      "name": "Son Tra Night Market",
+      "text": "Banh xeo and grilled seafood near the Dragon Bridge from early evening.",
+      "source": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/best-places-to-visit-in-da-nang-vietnam-visa-cost-from-india-my-khe-beach-han-market-dragon-bridge-marble-mountains",
+      "lat": 16.06072,
+      "lng": 108.23152
+    }
+  ],
+  "activities": [
+    {
+      "name": "Marble Mountains and Lady Buddha outing",
+      "text": "Climb among caves and pagodas at the marble hills and see the tall white statue on Son Tra.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/da-nang-l939/da-nanghoi-an-lady-buddha-marble-mountains-am-phu-cave-t389105/"
+        }
+      ],
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "name": "Ba Na Hills and Golden Bridge day",
+      "text": "Ride the cable car up, walk the bridge held by giant hands and wander the French style village.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Da-Nang/Da-Nang-Ba-Na-Hills-and-Golden-Bridge-Tour-and-Optional-Lunch/d4680-434143P1"
+        }
+      ],
+      "source": "https://vietnam.travel/things-to-do/da-nang-itinerary"
+    },
+    {
+      "name": "My Son Sanctuary trip",
+      "text": "Explore temple ruins of the Cham people with a guide, about an hour and a half away by road.",
+      "takes": "Half to full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/da-nang-l939/hoi-anda-nang-marble-mountains-lady-buddha-my-son-trip-t782029/"
+        }
+      ],
+      "source": "https://www.nomadotravel.app/en/guides/3-days-in-da-nang"
+    },
+    {
+      "name": "Han River evening cruise",
+      "text": "Drift past the lit bridges after dark. Weekend sailings can catch the dragon's fire.",
+      "takes": "About 1 hour",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/da-nang-l939/han-river-twinkle-night-tour-t583812/"
+        }
+      ],
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "name": "Water sports at My Khe",
+      "text": "Try surfing, paddleboarding, jet skiing or parasailing when the sea is calm.",
+      "takes": "1 to 3 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "name": "Hai Van Pass drive",
+      "text": "Take the winding road over the headland for views of coast and city, with a driver or on a tour.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/da-nang-l939/da-nang-city-sightseeing-private-tour-with-hai-van-pass-t871984/"
+        }
+      ],
+      "source": "https://vietnam.travel/things-to-do/da-nang-itinerary"
+    },
+    {
+      "name": "Son Tra langur spotting",
+      "text": "Drive round the peninsula and watch the roadside trees for red shanked douc langurs.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadotravel.app/en/guides/3-days-in-da-nang"
+    },
+    {
+      "name": "Cham Islands snorkelling",
+      "text": "Speedboats leave from Cua Dai in Hoi An for coral and clear water. The calm season starts in March.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [],
+      "source": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Ride app",
+      "title": "Grab, Green SM and Be",
+      "text": "Cars and motorbike taxis with the fare shown in the app. A foreign bank card can be linked.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Metered taxis",
+      "text": "Stick to known firms such as Mai Linh or Vinasun, check the meter and carry small notes.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    },
+    {
+      "mode": "Bus",
+      "title": "City buses",
+      "text": "Cheap but limited. The Hoi An bus is the most useful one and you pay cash on board.",
+      "when": "Many routes stop between 6 and 7.30 pm",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Renting a motorbike",
+      "text": "You need a motorbike licence and an International Driving Permit, or your insurance may not pay out.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "From India",
+      "text": "Plan to change in Hanoi or Ho Chi Minh City and take a domestic flight. Check for direct services when you book.",
+      "when": "",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Da Nang airport to the city",
+      "text": "The airport is only a few kilometres from the centre. Book Grab or queue at the official taxi rank.",
+      "when": "10 to 20 minutes",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    },
+    {
+      "mode": "Bus",
+      "title": "Airport bus route 1",
+      "text": "A low fare public bus from the airport into the city.",
+      "when": "About every 20 to 30 minutes, 5.30 am to 6.30 pm",
+      "source": "https://www.vietnamtourism.com/en/getting-to-da-nang-flights-trains-and-the-airport-transfer-options"
+    },
+    {
+      "mode": "Train",
+      "title": "North to south railway",
+      "text": "Trains link Da Nang with Hanoi, Ho Chi Minh City and Hue. The station is about 2 km from the river.",
+      "when": "About 15 to 17 hours from Hanoi",
+      "source": "https://www.vietnamtourism.com/en/getting-to-da-nang-flights-trains-and-the-airport-transfer-options"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "A short hop from the airport, cheap ride apps and a flat beach strip. Buses are thin, so expect to use cars for sights.",
+    "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+  },
+  "know": [
+    {
+      "title": "Tet falls on 6 February 2027",
+      "text": "Many small restaurants, markets and banks close for about 3 to 5 days from 5 February. Hotels usually stay open but transport fills up.",
+      "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+    },
+    {
+      "title": "Swim between the flags",
+      "text": "Use lifeguarded stretches and follow the guards. In a rip current, swim along the shore until free of it.",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nangs-beaches"
+    },
+    {
+      "title": "Dress modestly at pagodas",
+      "text": "Cover up at Linh Ung and the Marble Mountains shrines and do not block worshippers for photos.",
+      "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+    },
+    {
+      "title": "Cash still matters",
+      "text": "Many places are cash based, although ride apps accept linked foreign cards.",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    },
+    {
+      "title": "Emergency numbers",
+      "text": "Police 113, fire 114, ambulance 115.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    }
+  ],
+  "scams": [
+    {
+      "title": "The terminal tout",
+      "text": "Drivers approach you inside the airport and charge far too much. Book in the app or use the official rank.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    },
+    {
+      "title": "The cheap return trip",
+      "text": "A driver offers a low fare out, then raises the way back or never shows. Book each ride in an app.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    },
+    {
+      "title": "Market change tricks",
+      "text": "Sellers swap goods after the price is agreed or give short change. Count your money and carry small notes.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    },
+    {
+      "title": "The pretend policeman",
+      "text": "Someone posing as an officer asks for cash for a made up offence. Do not hand money to a stranger.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    },
+    {
+      "title": "Mixing up notes",
+      "text": "The 10,000 and 100,000 notes look alike. Check each one as you pay and take change.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Hold on to your phone",
+      "text": "Motorbike snatchers target phones near the road and bags on one shoulder. Wear a zipped bag across your body.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    },
+    {
+      "title": "Sea conditions change",
+      "text": "Boat trips and water sports can be called off at short notice, especially after windy weather.",
+      "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+    },
+    {
+      "title": "ATMs",
+      "text": "Use machines inside bank branches and cover your PIN.",
+      "source": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    }
+  ],
+  "tips": [
+    {
+      "title": "See the beach early",
+      "text": "My Khe is at its best at sunrise and again in the late afternoon.",
+      "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nangs-beaches"
+    },
+    {
+      "title": "Time the dragon",
+      "text": "The fire show is on Saturday and Sunday nights, so plan a weekend evening by the river.",
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "title": "Vegetarians ask about fish sauce",
+      "text": "Look for chay restaurants. Elsewhere fish sauce turns up in broths and dips, even in meat free looking dishes.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    },
+    {
+      "title": "Jain meals",
+      "text": "Contact an Indian restaurant ahead to confirm ingredients, and give tour operators about a week's notice.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    },
+    {
+      "title": "Book Tet week early",
+      "text": "Flights and trains fill and prices rise, so reserve well before early February.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027"
+    },
+    {
+      "title": "Pack a layer for Ba Na",
+      "text": "The hill top is noticeably cooler than the city and can sit in cloud.",
+      "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+    }
+  ],
+  "months": {
+    "2": {
+      "why": [
+        {
+          "title": "The driest month",
+          "text": "Only about 22 mm of rain in an average February, with days near 26 degrees and nights near 20.",
+          "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+        },
+        {
+          "title": "Sea still fresh",
+          "text": "You can swim on calm days, but the water can feel cool and windy spells bring waves. Full beach weather comes later.",
+          "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+        },
+        {
+          "title": "Tet crowds and closures",
+          "text": "Lunar New Year brings decorations and fireworks, but also shut shops and pricey, packed transport.",
+          "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Tet, Lunar New Year",
+          "text": "Decorated streets and midnight fireworks on New Year's Eve, then a quieter city.",
+          "when": "6 February 2027",
+          "source": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+        },
+        {
+          "title": "Ba Na Hills tulip season",
+          "text": "A spring flower display on the hill top, held in 2026 from early February to the end of March.",
+          "when": "Usually February and March, 2027 dates not confirmed",
+          "source": "https://en.diendandoanhnghiep.vn/da-nang-spring-travel-guide-2026-when-tet-begins-on-flower-paths-in-the-clouds-n44692.html"
+        }
+      ]
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Warm and dry",
+          "text": "About 25 to 30 degrees with little rain and comfortable humidity.",
+          "source": "https://www.vietnamtourism.com/en/the-best-time-to-visit-da-nang-weather-seasons-and-crowds"
+        },
+        {
+          "title": "Better for swimming",
+          "text": "The sea is warmer and usually calm, and March starts the best swimming stretch of the year.",
+          "source": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nangs-beaches"
+        },
+        {
+          "title": "Moderate crowds",
+          "text": "Busier sights at times with local holidaymakers, but no peak crush.",
+          "source": "https://www.vietnamtourism.com/en/the-best-time-to-visit-da-nang-weather-seasons-and-crowds"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Avalokitesvara (Quan The Am) Festival",
+          "text": "Processions, lantern lighting and folk games at the Marble Mountains.",
+          "when": "Usually 17th to 19th day of the second lunar month, dates move",
+          "source": "https://danangfantasticity.com/en/culture-en/the-avalokitesvara-festival-at-marble-mountains"
+        },
+        {
+          "title": "Ba Na Hills tulip season",
+          "text": "The hill top flower display usually runs on through March.",
+          "when": "Usually until late March, 2027 dates not confirmed",
+          "source": "https://en.diendandoanhnghiep.vn/da-nang-spring-travel-guide-2026-when-tet-begins-on-flower-paths-in-the-clouds-n44692.html"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Vietnam Travel: 3 perfect days in Da Nang",
+      "url": "https://vietnam.travel/things-to-do/da-nang-itinerary"
+    },
+    {
+      "label": "Esquire India: places to visit in Da Nang",
+      "url": "https://www.esquireindia.co.in/amp/story/lifestyle/travel/best-places-to-visit-in-da-nang-vietnam-visa-cost-from-india-my-khe-beach-han-market-dragon-bridge-marble-mountains"
+    },
+    {
+      "label": "Vietnam Travel (tourism board): Da Nang",
+      "url": "https://vietnam.travel/places-to-go/central-vietnam/da-nang"
+    },
+    {
+      "label": "Nomado: 3 days in Da Nang",
+      "url": "https://www.nomadotravel.app/en/guides/3-days-in-da-nang"
+    },
+    {
+      "label": "In Your Pocket: Da Nang's beaches",
+      "url": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nangs-beaches"
+    },
+    {
+      "label": "In Your Pocket: Da Nang neighbourhoods",
+      "url": "https://www.inyourpocket.com/vietnam/da-nang/articles/da-nang-neighbourhood-guide"
+    },
+    {
+      "label": "Sun Paradise Land: vegetarian restaurants in Da Nang",
+      "url": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/top-6-vegetarian-restaurants-near-central-da-nang-worth-trying-for-indian-travellers-34462"
+    },
+    {
+      "label": "Sun Paradise Land: Indian restaurants in Da Nang",
+      "url": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/indian-restaurants-in-da-nang-top-places-to-enjoy-authentic-flavours-34262"
+    },
+    {
+      "label": "Vietnam Travel: Cu Lao Cham",
+      "url": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+    },
+    {
+      "label": "In Your Pocket: getting around Da Nang",
+      "url": "https://www.inyourpocket.com/vietnam/da-nang/articles/getting-around-da-nang"
+    },
+    {
+      "label": "Jungle Boss: Vietnam from India",
+      "url": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    },
+    {
+      "label": "Vietnam Tourism: getting to Da Nang",
+      "url": "https://www.vietnamtourism.com/en/getting-to-da-nang-flights-trains-and-the-airport-transfer-options"
+    },
+    {
+      "label": "Vietnam Tourism: Da Nang in February",
+      "url": "https://www.vietnamtourism.com/en/da-nang-in-february-weather-beaches-and-tet"
+    },
+    {
+      "label": "Nomado: Da Nang safety tips",
+      "url": "https://www.nomadotravel.app/en/guides/da-nang-safety-tips"
+    },
+    {
+      "label": "Jungle Boss: Tet 2027 in Vietnam",
+      "url": "https://junglebosstours.com/explorer/tourism-blog/vietnam-tet-2027"
+    },
+    {
+      "label": "Diendan Doanh Nghiep: Da Nang spring guide 2026",
+      "url": "https://en.diendandoanhnghiep.vn/da-nang-spring-travel-guide-2026-when-tet-begins-on-flower-paths-in-the-clouds-n44692.html"
+    },
+    {
+      "label": "Vietnam Tourism: best time to visit Da Nang",
+      "url": "https://www.vietnamtourism.com/en/the-best-time-to-visit-da-nang-weather-seasons-and-crowds"
+    },
+    {
+      "label": "Da Nang tourism portal: Avalokitesvara Festival",
+      "url": "https://danangfantasticity.com/en/culture-en/the-avalokitesvara-festival-at-marble-mountains"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

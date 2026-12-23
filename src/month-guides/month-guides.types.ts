@@ -1,7 +1,8 @@
 /** Where a line comes from. Shown under it, and opened with a tap. */
 export type GuideSource = { label: string; url: string };
 
-export type GuideLine = { title: string; text: string; source: GuideSource };
+/** `veg`: a dish without meat or fish. */
+export type GuideLine = { title: string; text: string; source: GuideSource; veg?: boolean };
 
 export const transportModes = ['Train', 'Metro', 'Bus', 'Shared taxi', 'Taxi', 'Ride app', 'Tuk-tuk', 'Motorbike', 'Car', 'Ferry', 'Boat', 'Bicycle', 'Walking', 'Flight'] as const;
 export type TransportMode = (typeof transportModes)[number];

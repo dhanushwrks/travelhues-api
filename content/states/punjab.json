@@ -1,0 +1,331 @@
+{
+ "id": "punjab",
+ "name": "Punjab",
+ "region": "North",
+ "capital": "Chandigarh",
+ "languages": "Punjabi",
+ "culture": "Bhangra, phulkari and the Golden Temple",
+ "tagline": "Wheat fields, big meals and the heart of the Sikh faith",
+ "intro": "The land of five rivers, best known for the Golden Temple, open kitchens and loud harvest dances. It makes an easy long weekend with a lot of food.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Punjab",
+ "lat": 31.64,
+ "lng": 74.86,
+ "best": [
+  2,
+  3,
+  4
+ ],
+ "climate": {
+  "rain": [
+   0.8,
+   1.2,
+   1.1,
+   0.7,
+   0.6,
+   2.6,
+   5.9,
+   5.2,
+   3.2,
+   0.3,
+   0.2,
+   0.4
+  ],
+  "high": [
+   19.4,
+   23.2,
+   29.8,
+   36.7,
+   42.3,
+   42.9,
+   39.0,
+   36.6,
+   35.2,
+   32.5,
+   26.6,
+   21.4
+  ],
+  "low": [
+   5.4,
+   8.5,
+   14.1,
+   20.4,
+   26.6,
+   29.8,
+   29.0,
+   27.1,
+   23.8,
+   18.5,
+   12.4,
+   7.4
+  ]
+ },
+ "photo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Bhangra-dance.jpg",
+  "by": "Jaipuneetsingh",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bhangra-dance.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Golden Temple",
+   "area": "Amritsar",
+   "text": "The holiest gurdwara of the Sikhs, open to all, with a free kitchen day and night.",
+   "lat": 31.62,
+   "lng": 74.87639,
+   "wiki": "Golden Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/The_Golden_Temple_of_Amrithsar_7.jpg/500px-The_Golden_Temple_of_Amrithsar_7.jpg",
+    "by": "Shagil Kannur",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Golden_Temple_of_Amrithsar_7.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Jallianwala Bagh",
+   "area": "Amritsar",
+   "text": "The garden and memorial of the massacre of 13 April 1919.",
+   "lat": 31.62052,
+   "lng": 74.88057,
+   "wiki": "Jallianwala Bagh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jallianwala_Bagh%2C_Amritsar_01.jpg/500px-Jallianwala_Bagh%2C_Amritsar_01.jpg",
+    "by": "Bernard Gagnon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jallianwala_Bagh,_Amritsar_01.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Wagah Border",
+   "area": "Attari",
+   "text": "Soldiers of two countries lower their flags together before sunset.",
+   "lat": 31.60464,
+   "lng": 74.5731,
+   "wiki": "Attari–Wagah border ceremony",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/The_SAARC_Car_Rally_2007_being_welcomed_by_traditional_Drummers_at_the_Wagah_Border_on_March_28%2C_2007.jpg/500px-The_SAARC_Car_Rally_2007_being_welcomed_by_traditional_Drummers_at_the_Wagah_Border_on_March_28%2C_2007.jpg",
+    "by": "Ministry of External Affairs",
+    "licence": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:The_SAARC_Car_Rally_2007_being_welcomed_by_traditional_Drummers_at_the_Wagah_Border_on_March_28,_2007.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Virasat-e-Khalsa",
+   "area": "Anandpur Sahib",
+   "text": "A museum of Sikh history designed by Moshe Safdie.",
+   "lat": 31.23194,
+   "lng": 76.5025,
+   "wiki": "Virasat-e-Khalsa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Khalsa_Heritage_Memorial_176_Edit.jpg/500px-Khalsa_Heritage_Memorial_176_Edit.jpg",
+    "by": "Sanyambahga",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Khalsa_Heritage_Memorial_176_Edit.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Qila Mubarak",
+   "area": "Bathinda",
+   "text": "A very old brick fort in the middle of the city.",
+   "lat": 30.20806,
+   "lng": 74.9375,
+   "wiki": "Qila Mubarak, Bathinda",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Qila_Mubarak_in_2015%282%29.jpg/500px-Qila_Mubarak_in_2015%282%29.jpg",
+    "by": "Nitin544",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Qila_Mubarak_in_2015(2).jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Harike Wetland",
+   "area": "Tarn Taran",
+   "text": "A large wetland where the Beas and Sutlej meet, full of birds in winter.",
+   "lat": 31.15,
+   "lng": 74.97,
+   "wiki": "Harike Wetland",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Harike.jpg/500px-Harike.jpg",
+    "by": "Jaypee",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Harike.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Sarson da saag",
+   "veg": true,
+   "text": "Slow-cooked mustard greens, eaten with corn bread.",
+   "wiki": "Sarson ka saag",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Saagroti.jpg",
+    "by": "w:en:User:Lokantha",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Saagroti.jpg"
+   }
+  },
+  {
+   "name": "Makki di roti",
+   "veg": true,
+   "text": "Flat bread of corn meal, the partner of sarson da saag.",
+   "wiki": "Makki ki roti",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Makki_Di_Roti.JPG/500px-Makki_Di_Roti.JPG",
+    "by": "Vsigamany",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Makki_Di_Roti.JPG"
+   }
+  },
+  {
+   "name": "Amritsari kulcha",
+   "veg": true,
+   "text": "Stuffed bread from the tandoor, with chickpeas on the side.",
+   "wiki": "Kulcha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Chole_Kulcha_Meal_-_Order_Food_Online_in_Mumbai_%2831013272937%29.jpg/500px-Chole_Kulcha_Meal_-_Order_Food_Online_in_Mumbai_%2831013272937%29.jpg",
+    "by": "Gaurav Nemade",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chole_Kulcha_Meal_-_Order_Food_Online_in_Mumbai_(31013272937).jpg"
+   }
+  },
+  {
+   "name": "Lassi",
+   "veg": true,
+   "text": "Thick churned yogurt, sweet or salted.",
+   "wiki": "Lassi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Salt_lassi.jpg/500px-Salt_lassi.jpg",
+    "by": "Raksanand",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg"
+   }
+  },
+  {
+   "name": "Butter chicken",
+   "veg": false,
+   "text": "Tandoori chicken in a mild tomato and butter sauce.",
+   "wiki": "Butter chicken",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/500px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+    "by": "Yuvraj Singh 97",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Lohri",
+   "when": "January",
+   "months": [
+    1
+   ],
+   "text": "Bonfires, songs and sesame sweets on a cold night.",
+   "wiki": "Lohri",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Lohri_bonfire.png",
+    "by": "Ms0801",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lohri_bonfire.png"
+   }
+  },
+  {
+   "title": "Vaisakhi",
+   "when": "April",
+   "months": [
+    4
+   ],
+   "text": "The harvest and the founding of the Khalsa in 1699.",
+   "wiki": "Vaisakhi"
+  },
+  {
+   "title": "Hola Mohalla",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "Three days of martial arts and riding at Anandpur Sahib.",
+   "wiki": "Hola Mohalla",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Still_From_Hola_Mohalla.jpg/500px-Still_From_Hola_Mohalla.jpg",
+    "by": "Sanjay Maggo",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Still_From_Hola_Mohalla.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Amritsar begins",
+   "when": "1574",
+   "text": "Guru Ram Das founded the city around its sacred pool.",
+   "wiki": "Amritsar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Golden_Temple_Amritsar_Gurudwara_%28cropped%29.jpg/500px-Golden_Temple_Amritsar_Gurudwara_%28cropped%29.jpg",
+    "by": "Shubhashish",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Golden_Temple_Amritsar_Gurudwara_(cropped).jpg"
+   }
+  },
+  {
+   "title": "A Sikh empire",
+   "when": "1799",
+   "text": "Ranjit Singh took Lahore and went on to unite Punjab.",
+   "wiki": "Ranjit Singh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Maharaj_Ranjit_Singh.jpg/500px-Maharaj_Ranjit_Singh.jpg",
+    "by": "Colonel James Skinner (1778-1841)",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Maharaj_Ranjit_Singh.jpg"
+   }
+  },
+  {
+   "title": "Partition",
+   "when": "1947",
+   "text": "Punjab was divided between India and Pakistan, and millions had to move.",
+   "wiki": "Partition of India"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Bhangra",
+   "text": "A fast harvest dance to the dhol drum.",
+   "wiki": "Bhangra (dance)",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Bhangra-dance.jpg",
+    "by": "Jaipuneetsingh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhangra-dance.jpg"
+   }
+  },
+  {
+   "title": "Phulkari",
+   "text": "Shawls covered in bright silk embroidery.",
+   "wiki": "Phulkari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Contemporary_Phulkari_design.jpg/500px-Contemporary_Phulkari_design.jpg",
+    "by": "Sheebamadanloewinger",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Contemporary_Phulkari_design.jpg"
+   }
+  },
+  {
+   "title": "Giddha",
+   "text": "A lively dance of women with claps and sung verses.",
+   "wiki": "Giddha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Giddha_1.jpg/500px-Giddha_1.jpg",
+    "by": "Dr. Manavpreet Kaur",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Giddha_1.jpg"
+   }
+  }
+ ]
+}

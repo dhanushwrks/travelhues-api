@@ -1,0 +1,363 @@
+{
+ "id": "uttar-pradesh",
+ "name": "Uttar Pradesh",
+ "region": "North",
+ "capital": "Lucknow",
+ "languages": "Hindi and Urdu",
+ "culture": "The Taj Mahal, Ganga aarti and kebabs",
+ "tagline": "The Taj, the ghats of Varanasi and Lucknow's kitchens",
+ "intro": "Two of India's great sights are here, the Taj Mahal and the ghats of Varanasi, with Lucknow's food between them. Trains link all three.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Uttar Pradesh",
+ "lat": 26.85,
+ "lng": 80.95,
+ "best": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "climate": {
+  "rain": [
+   0.6,
+   0.7,
+   0.4,
+   0.4,
+   1.1,
+   4.6,
+   10.4,
+   8.3,
+   5.6,
+   1.2,
+   0.1,
+   0.2
+  ],
+  "high": [
+   22.1,
+   26.9,
+   33.8,
+   40.1,
+   42.7,
+   41.0,
+   34.4,
+   32.6,
+   31.9,
+   30.9,
+   27.0,
+   22.9
+  ],
+  "low": [
+   7.2,
+   10.8,
+   16.3,
+   23.2,
+   27.8,
+   29.7,
+   27.1,
+   25.9,
+   24.1,
+   19.2,
+   13.3,
+   8.6
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/500px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg",
+  "by": "Ken Wieland",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ahilya_Ghat_by_the_Ganges,_Varanasi.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Taj Mahal",
+   "area": "Agra",
+   "text": "Shah Jahan's white marble tomb for Mumtaz Mahal.",
+   "lat": 27.175,
+   "lng": 78.0419,
+   "wiki": "Taj Mahal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/500px-Taj_Mahal_%28Edited%29.jpeg",
+    "by": "Yann ; edited by Jim Carter",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Ghats of Varanasi",
+   "area": "Varanasi",
+   "text": "Stone steps to the Ganges, for dawn boats and evening aarti.",
+   "lat": 25.307,
+   "lng": 83.0107,
+   "wiki": "Ghats in Varanasi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg/500px-Ahilya_Ghat_by_the_Ganges%2C_Varanasi.jpg",
+    "by": "Ken Wieland",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ahilya_Ghat_by_the_Ganges,_Varanasi.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Fatehpur Sikri",
+   "area": "Agra",
+   "text": "Akbar's red sandstone capital, left after a few years.",
+   "lat": 27.091,
+   "lng": 77.661,
+   "wiki": "Fatehpur Sikri",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg/500px-Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg",
+    "by": "Marcin Białek",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Bara Imambara",
+   "area": "Lucknow",
+   "text": "A huge vaulted hall of 1784 with a maze of passages above.",
+   "lat": 26.86917,
+   "lng": 80.91278,
+   "wiki": "Bara Imambara"
+  },
+  {
+   "type": "Heritage",
+   "name": "Sarnath",
+   "area": "Varanasi",
+   "text": "Where the Buddha gave his first teaching.",
+   "lat": 25.378,
+   "lng": 83.0251,
+   "wiki": "Sarnath",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site%2C_Sarnath.jpg/500px-Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site%2C_Sarnath.jpg",
+    "by": "Yusuke Kawasaki",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site,_Sarnath.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Vrindavan",
+   "area": "Mathura",
+   "text": "A town of Krishna temples on the Yamuna.",
+   "lat": 27.58,
+   "lng": 77.7,
+   "wiki": "Vrindavan",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Iskon_Temple%2C_Vrindawan.jpg/500px-Iskon_Temple%2C_Vrindawan.jpg",
+    "by": "Rishabh gaur",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Iskon_Temple,_Vrindawan.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Dudhwa National Park",
+   "area": "Lakhimpur Kheri",
+   "text": "Grassland and sal forest with rhinos, tigers and swamp deer.",
+   "lat": 28.50833,
+   "lng": 80.68,
+   "wiki": "Dudhwa National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Dudhwa_Tiger.jpg/500px-Dudhwa_Tiger.jpg",
+    "by": "Biswarup11",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dudhwa_Tiger.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Tunday Kabab",
+   "veg": false,
+   "text": "Soft minced kebabs from a famous Lucknow shop.",
+   "wiki": "Tunde ke kabab",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Tunday_Kebabs.jpg/500px-Tunday_Kebabs.jpg",
+    "by": "Lillottama",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tunday_Kebabs.jpg"
+   }
+  },
+  {
+   "name": "Awadhi biryani",
+   "veg": false,
+   "text": "Rice and meat finished together in a sealed pot.",
+   "wiki": "Biryani",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg/500px-%22Hyderabadi_Dum_Biryani%22.jpg",
+    "by": "Mahi Tatavarty",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg"
+   }
+  },
+  {
+   "name": "Petha",
+   "veg": true,
+   "text": "Clear, chewy sweet of ash gourd from Agra.",
+   "wiki": "Petha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Petha_kesari.JPG/500px-Petha_kesari.JPG",
+    "by": "PJ.wikilovesfood",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Petha_kesari.JPG"
+   }
+  },
+  {
+   "name": "Banarasi paan",
+   "veg": true,
+   "text": "Betel leaf folded with fillings, a Varanasi habit.",
+   "wiki": "Betel nut chewing",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Betel_1.jpg/500px-Betel_1.jpg",
+    "by": "Unknown artist Unknown artist",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Betel_1.jpg"
+   }
+  },
+  {
+   "name": "Malaiyo",
+   "veg": true,
+   "text": "Winter milk foam with saffron, gone by noon.",
+   "wiki": "Makhan malai",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Malaiyo_Pehalwaan_lassi_in_front_of_ravidas_gate_LANKA._Varanasi_Uttar_Pradesh.jpg/500px-Malaiyo_Pehalwaan_lassi_in_front_of_ravidas_gate_LANKA._Varanasi_Uttar_Pradesh.jpg",
+    "by": "Rinchin1",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Malaiyo_Pehalwaan_lassi_in_front_of_ravidas_gate_LANKA._Varanasi_Uttar_Pradesh.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Dev Deepawali",
+   "when": "November",
+   "months": [
+    11
+   ],
+   "text": "A million lamps on the ghats of Varanasi on the full moon.",
+   "wiki": "Dev Deepavali (Varanasi)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/%27Dev_Deepavali%27_celebrations_in_Varanasi_on_Karthik_Purnima..jpg/500px-%27Dev_Deepavali%27_celebrations_in_Varanasi_on_Karthik_Purnima..jpg",
+    "by": "Rudolph.A.furtado",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:%27Dev_Deepavali%27_celebrations_in_Varanasi_on_Karthik_Purnima..jpg"
+   }
+  },
+  {
+   "title": "Lathmar Holi",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "Women chase men with sticks in Barsana, days before Holi.",
+   "wiki": "Lathmar Holi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg/500px-Lathmar_Holi_2022_in_Nandgaon%2C_Uttar_Pradesh_%28edited%29.jpg",
+    "by": "Original: Sachinghai09 Derivative work: Radomianin",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lathmar_Holi_2022_in_Nandgaon,_Uttar_Pradesh_(edited).jpg"
+   }
+  },
+  {
+   "title": "Magh Mela",
+   "when": "January and February",
+   "months": [
+    1,
+    2
+   ],
+   "text": "Bathing at Prayagraj where the rivers meet; every 12 years it is the Kumbh.",
+   "wiki": "Magh Mela",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Scenes_from_every_land%2C_second_series%3B_a_collection_of_250_illustrations_picturing_the_people%2C_natural_phenomena%2C_and_animal_life_in_all_parts_of_the_world._With_one_map_and_a_bibliography_of_%2814580412870%29.jpg/500px-thumbnail.jpg",
+    "by": "Internet Archive Book Images",
+    "licence": "No restrictions",
+    "page": "https://commons.wikimedia.org/wiki/File:Scenes_from_every_land,_second_series;_a_collection_of_250_illustrations_picturing_the_people,_natural_phenomena,_and_animal_life_in_all_parts_of_the_world._With_one_map_and_a_bibliography_of_(14580412870).jpg"
+   }
+  },
+  {
+   "title": "Taj Mahotsav",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "Ten days of crafts, food and music near the Taj.",
+   "wiki": "Taj Mahotsav"
+  }
+ ],
+ "history": [
+  {
+   "title": "The Buddha at Sarnath",
+   "when": "6th century BCE",
+   "text": "He taught his first five followers in the deer park.",
+   "wiki": "Sarnath",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site%2C_Sarnath.jpg/500px-Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site%2C_Sarnath.jpg",
+    "by": "Yusuke Kawasaki",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ancient_Buddhist_monasteries_near_Dhamekh_Stupa_Monument_Site,_Sarnath.jpg"
+   }
+  },
+  {
+   "title": "The Taj begins",
+   "when": "1632",
+   "text": "Shah Jahan ordered the tomb after Mumtaz Mahal died.",
+   "wiki": "Taj Mahal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/500px-Taj_Mahal_%28Edited%29.jpeg",
+    "by": "Yann ; edited by Jim Carter",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg"
+   }
+  },
+  {
+   "title": "Siege of Lucknow",
+   "when": "1857",
+   "text": "The Residency held out for months during the rebellion.",
+   "wiki": "Siege of Lucknow",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/7th_Hussars%2C_charging_a_body_of_the_Mutineer%27s_Cavalry.jpg/500px-7th_Hussars%2C_charging_a_body_of_the_Mutineer%27s_Cavalry.jpg",
+    "by": "Henry Martens",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:7th_Hussars,_charging_a_body_of_the_Mutineer%27s_Cavalry.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Kathak",
+   "text": "A classical dance of fast footwork and spins.",
+   "wiki": "Kathak",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kathak_contemporary_03.jpg/500px-Kathak_contemporary_03.jpg",
+    "by": "Shinjinikulkarni",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kathak_contemporary_03.jpg"
+   }
+  },
+  {
+   "title": "Chikankari",
+   "text": "Fine white embroidery on light cloth from Lucknow.",
+   "wiki": "Chikankari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Craft_Artisans_of_India_02.jpg/500px-Craft_Artisans_of_India_02.jpg",
+    "by": "CraftArtisansofIndia",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Craft_Artisans_of_India_02.jpg"
+   }
+  },
+  {
+   "title": "Banarasi sari",
+   "text": "Silk saris woven with gold and silver brocade.",
+   "wiki": "Banarasi sari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/%27Sari%27_from_Varanasi_%28north-central_India%29%2C_silk_and_gold-wrapped_silk_yarn_with_supplementary_weft_brocade.jpg/500px-%27Sari%27_from_Varanasi_%28north-central_India%29%2C_silk_and_gold-wrapped_silk_yarn_with_supplementary_weft_brocade.jpg",
+    "by": "Unknown author Unknown author",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:%27Sari%27_from_Varanasi_(north-central_India),_silk_and_gold-wrapped_silk_yarn_with_supplementary_weft_brocade.jpg"
+   }
+  }
+ ]
+}

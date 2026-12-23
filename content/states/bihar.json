@@ -1,0 +1,311 @@
+{
+ "id": "bihar",
+ "name": "Bihar",
+ "region": "East",
+ "capital": "Patna",
+ "languages": "Hindi, Maithili, Bhojpuri and Magahi",
+ "culture": "Bodh Gaya, Madhubani art and Chhath",
+ "tagline": "Where the Buddha found enlightenment",
+ "intro": "The land of the Buddha and of the first great empires of India. Bodh Gaya, Rajgir and Nalanda fit in one trip of three or four days.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Bihar",
+ "lat": 25.59,
+ "lng": 85.14,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.4,
+   0.5,
+   0.3,
+   0.5,
+   1.6,
+   5.1,
+   8.9,
+   7.5,
+   6.0,
+   1.6,
+   0.1,
+   0.1
+  ],
+  "high": [
+   23.1,
+   28.3,
+   34.9,
+   40.5,
+   42.0,
+   39.6,
+   33.9,
+   32.4,
+   31.3,
+   30.6,
+   27.3,
+   23.6
+  ],
+  "low": [
+   8.0,
+   11.7,
+   17.5,
+   23.9,
+   27.9,
+   29.5,
+   26.9,
+   26.0,
+   24.7,
+   20.4,
+   14.4,
+   9.5
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/500px-Mahabodhitemple.jpg",
+  "by": "Bpilgrim",
+  "licence": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahabodhitemple.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Mahabodhi Temple",
+   "area": "Bodh Gaya",
+   "text": "Where the Buddha is said to have reached enlightenment, beside the Bodhi tree.",
+   "lat": 24.696,
+   "lng": 84.9913,
+   "wiki": "Mahabodhi Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/500px-Mahabodhitemple.jpg",
+    "by": "Bpilgrim",
+    "licence": "CC BY-SA 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahabodhitemple.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Nalanda",
+   "area": "Nalanda",
+   "text": "Ruins of a great Buddhist monastery and place of learning.",
+   "lat": 25.1367,
+   "lng": 85.4431,
+   "wiki": "Nalanda mahavihara",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg/500px-Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg",
+    "by": "Odantapuribs",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_No.-_3,_Nalanda_Archaeological_Site.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Rajgir",
+   "area": "Nalanda",
+   "text": "Hills, hot springs and a peace stupa reached by ropeway.",
+   "lat": 25.03,
+   "lng": 85.42,
+   "wiki": "Rajgir",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Shanti_Stupa_at_Rajgir_%28cropped%29.jpg/500px-Shanti_Stupa_at_Rajgir_%28cropped%29.jpg",
+    "by": "Photo Dharma from Penang, Malaysia",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shanti_Stupa_at_Rajgir_(cropped).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Vaishali",
+   "area": "Vaishali",
+   "text": "An Ashokan pillar with a single lion.",
+   "lat": 26.0137,
+   "lng": 85.109,
+   "wiki": "Vaishali (ancient city)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/N-BR-69_Raja_Vishal_Garh_%285%29.jpg/500px-N-BR-69_Raja_Vishal_Garh_%285%29.jpg",
+    "by": "Amaan Imam",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:N-BR-69_Raja_Vishal_Garh_(5).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Golghar",
+   "area": "Patna",
+   "text": "A beehive granary of 1786 with stairs winding up the outside.",
+   "lat": 25.62034,
+   "lng": 85.13945,
+   "wiki": "Golghar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Golghar_%E0%A5%AA.jpg/500px-Golghar_%E0%A5%AA.jpg",
+    "by": "कवि कलाकार हिमांशु मान्ने (Poet artist himanshu manne)",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Golghar_%E0%A5%AA.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Valmiki National Park",
+   "area": "West Champaran",
+   "text": "The only tiger reserve of the state, on the Nepal border.",
+   "lat": 27.33167,
+   "lng": 84.1625,
+   "wiki": "Valmiki National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/A_lake_in_Darua_Bari_near_Valmiki_Tiger_Researve.jpg/500px-A_lake_in_Darua_Bari_near_Valmiki_Tiger_Researve.jpg",
+    "by": "Praanshu",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_lake_in_Darua_Bari_near_Valmiki_Tiger_Researve.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Litti chokha",
+   "veg": true,
+   "text": "Roasted dough balls with sattu, and mashed vegetables.",
+   "wiki": "Litti (dish)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Litti_Chokha_2.jpg/500px-Litti_Chokha_2.jpg",
+    "by": "Eddie Stann",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Litti_Chokha_2.jpg"
+   }
+  },
+  {
+   "name": "Sattu",
+   "veg": true,
+   "text": "Roasted gram flour, for drinks and fillings.",
+   "wiki": "Sattu"
+  },
+  {
+   "name": "Khaja",
+   "veg": true,
+   "text": "Crisp, layered sweet from Silao.",
+   "wiki": "Khaja",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Baleswari_khaja_pheni_Oriya_cuisine.jpg/500px-Baleswari_khaja_pheni_Oriya_cuisine.jpg",
+    "by": "Subhashish Panigrahi",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baleswari_khaja_pheni_Oriya_cuisine.jpg"
+   }
+  },
+  {
+   "name": "Thekua",
+   "veg": true,
+   "text": "Fried wheat and jaggery biscuits for Chhath.",
+   "wiki": "Thekua",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Thekua_-_Chhath_Festival_-_Kolkata_2013-11-09_4316.JPG/500px-Thekua_-_Chhath_Festival_-_Kolkata_2013-11-09_4316.JPG",
+    "by": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thekua_-_Chhath_Festival_-_Kolkata_2013-11-09_4316.JPG"
+   }
+  },
+  {
+   "name": "Champaran mutton",
+   "veg": false,
+   "text": "Meat cooked slowly in a sealed clay pot.",
+   "wiki": "Champaran meat",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Champaran_meat.jpg/500px-Champaran_meat.jpg",
+    "by": "YN Food Affair",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Champaran_meat.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Chhath",
+   "when": "October or November",
+   "months": [
+    10,
+    11
+   ],
+   "text": "Four days of fasting and prayers to the sun at the river.",
+   "wiki": "Chhath",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/JanakpurChhathParvaFestival.jpg/500px-JanakpurChhathParvaFestival.jpg",
+    "by": "Steffen Gauger",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:JanakpurChhathParvaFestival.jpg"
+   }
+  },
+  {
+   "title": "Sonepur Mela",
+   "when": "November",
+   "months": [
+    11
+   ],
+   "text": "One of Asia's largest cattle fairs, where two rivers meet.",
+   "wiki": "Sonepur Cattle Fair",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sonepur_Famous_Fair.jpeg/500px-Sonepur_Famous_Fair.jpeg",
+    "by": "Abhifrm.masaurhi at English Wikipedia",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sonepur_Famous_Fair.jpeg"
+   }
+  },
+  {
+   "title": "Buddha Purnima",
+   "when": "April or May",
+   "months": [
+    4,
+    5
+   ],
+   "text": "The full moon of the Buddha's birth, enlightenment and death.",
+   "wiki": "Vesak"
+  }
+ ],
+ "history": [
+  {
+   "title": "Ashoka's capital",
+   "when": "3rd century BCE",
+   "text": "Pataliputra, today's Patna, was the heart of the Maurya Empire.",
+   "wiki": "Pataliputra"
+  },
+  {
+   "title": "Nalanda",
+   "when": "5th century",
+   "text": "A Gupta emperor founded the great monastery.",
+   "wiki": "Nalanda mahavihara",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg/500px-Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg",
+    "by": "Odantapuribs",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Temple_No.-_3,_Nalanda_Archaeological_Site.jpg"
+   }
+  },
+  {
+   "title": "Champaran",
+   "when": "1917",
+   "text": "Gandhi led his first satyagraha in India for indigo farmers.",
+   "wiki": "Champaran Satyagraha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Dr_Rajendra_Pd._DR.Anugrah_Narayan_Sinha.jpg/500px-Dr_Rajendra_Pd._DR.Anugrah_Narayan_Sinha.jpg",
+    "by": "Anugrah Abhinandan Granth (1946)",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Dr_Rajendra_Pd._DR.Anugrah_Narayan_Sinha.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Madhubani art",
+   "text": "Bright line paintings by the women of Mithila.",
+   "wiki": "Madhubani art",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Madhubani_Mahavidyas.jpg/500px-Madhubani_Mahavidyas.jpg",
+    "by": "toyin adepoju",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Madhubani_Mahavidyas.jpg"
+   }
+  },
+  {
+   "title": "Bhagalpuri silk",
+   "text": "Tussar silk from Bhagalpur.",
+   "wiki": "Bhagalpuri silk"
+  }
+ ]
+}

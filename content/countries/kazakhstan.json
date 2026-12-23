@@ -1,0 +1,225 @@
+{
+ "id": "kazakhstan",
+ "land": "Kazakhstan",
+ "checkedOn": "2026-12-23",
+ "tagline": "Snow peaks, turquoise lakes, open steppe and two lively cities",
+ "intro": "Kazakhstan offers mountain lakes and canyons beside Almaty, the planned skyline of Astana and old Silk Road sites in the south. It suits travellers who want big landscapes and a city break in one trip.",
+ "days": {
+  "from": 5,
+  "to": 7,
+  "text": "Enough for Almaty, Charyn Canyon and the Kolsai and Kaindy lakes, with a short hop to Astana.",
+  "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+ },
+ "best": {
+  "months": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "text": "Late spring and early autumn are mild. July and August suit mountain trails but cities get hot, and winter is very cold, especially in Astana.",
+  "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+ },
+ "areas": [
+  {
+   "name": "Almaty and the mountains",
+   "text": "The largest city, below the Tian Shan, with Shymbulak ski resort, Big Almaty Lake and views from Kok Tobe.",
+   "goodFor": "First visits, mountains, food",
+   "source": "https://www.esquireindia.co.in/lifestyle/travel/5-best-cities-to-visit-in-kazakhstan-2026-ultimate-guide-for-indian-travellers-almaty-astana-turkistan-shymkent-aktau"
+  },
+  {
+   "name": "Lakes and canyons of the southeast",
+   "text": "Charyn Canyon, Kolsai and Kaindy lakes and the singing dunes of Altyn Emel.",
+   "goodFor": "Nature, day trips, hikes",
+   "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+  },
+  {
+   "name": "Astana and the north",
+   "text": "A planned capital of bold buildings on open plains, including Baiterek Tower and Khan Shatyr.",
+   "goodFor": "Architecture, a short city stay",
+   "source": "https://www.esquireindia.co.in/lifestyle/travel/5-best-cities-to-visit-in-kazakhstan-2026-ultimate-guide-for-indian-travellers-almaty-astana-turkistan-shymkent-aktau"
+  },
+  {
+   "name": "Turkistan and Shymkent",
+   "text": "The domed mausoleum of Khoja Ahmed Yasawi, busy bazaars and a gateway to nature reserves.",
+   "goodFor": "History, markets",
+   "source": "https://www.esquireindia.co.in/lifestyle/travel/5-best-cities-to-visit-in-kazakhstan-2026-ultimate-guide-for-indian-travellers-almaty-astana-turkistan-shymkent-aktau"
+  },
+  {
+   "name": "Aktau and Mangystau",
+   "text": "A Caspian seaside city with white desert cliffs and underground mosques beyond, best seen with a guided 4x4.",
+   "goodFor": "Desert landscapes, beach",
+   "source": "https://www.esquireindia.co.in/lifestyle/travel/5-best-cities-to-visit-in-kazakhstan-2026-ultimate-guide-for-indian-travellers-almaty-astana-turkistan-shymkent-aktau"
+  }
+ ],
+ "food": [
+  {
+   "name": "Beshbarmak",
+   "text": "The national dish of boiled meat, often horse or lamb, over flat noodles and shared from one platter.",
+   "veg": false,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Kazy",
+   "text": "A horse meat sausage sliced as a starter. Check before ordering cold cuts if you avoid horse.",
+   "veg": false,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Lagman",
+   "text": "Hand pulled noodles usually cooked with meat and meat broth.",
+   "veg": false,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Manty",
+   "text": "Steamed dumplings, mostly meat. Potato or pumpkin ones exist, so confirm no animal fat was used.",
+   "veg": false,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Samsa",
+   "text": "A filled pastry, usually meat and onion. Pumpkin ones are common.",
+   "veg": false,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Baursak",
+   "text": "Small pieces of fried dough served with tea, plain or with jam.",
+   "veg": true,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Kurt",
+   "text": "Hard salty balls of dried curd cheese.",
+   "veg": true,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "name": "Kumis and shubat",
+   "text": "Fermented mare and camel milk drinks. Kumis is mildly alcoholic.",
+   "veg": true,
+   "source": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Flight",
+   "title": "Domestic flights",
+   "text": "Flights are the quick way between Almaty and Astana. FlyArystan is a low cost airline.",
+   "when": "About 90 minutes",
+   "source": "https://www.esquireindia.co.in/lifestyle/travel/5-best-cities-to-visit-in-kazakhstan-2026-ultimate-guide-for-indian-travellers-almaty-astana-turkistan-shymkent-aktau"
+  },
+  {
+   "mode": "Train",
+   "title": "Long distance trains",
+   "text": "Sleeper trains cross the steppe. Book early on the official railway site, especially for summer weekends.",
+   "when": "Almaty to Astana takes overnight or longer",
+   "source": "https://www.nomadicmatt.com/travel-blogs/kazakhstan-train-travel/"
+  },
+  {
+   "mode": "Ride app",
+   "title": "Yandex taxi",
+   "text": "Use the app instead of street taxis. It shows the price first and needs a local number.",
+   "when": "",
+   "source": "https://againstthecompass.com/en/traveling-kazakhstan/"
+  },
+  {
+   "mode": "Shared taxi",
+   "title": "Minibuses and shared taxis",
+   "text": "These reach places that trains and planes miss. Keep tenge in cash for them.",
+   "when": "",
+   "source": "https://againstthecompass.com/en/traveling-kazakhstan/"
+  }
+ ],
+ "know": [
+  {
+   "title": "Carry your passport",
+   "text": "Police may check documents, so keep your passport and any stay registration with you. Ask your hotel about registration.",
+   "source": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "title": "Photography",
+   "text": "Do not photograph military sites, government buildings, police or borders. Ask before photographing people.",
+   "source": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "title": "Homes and mosques",
+   "text": "Remove shoes in homes and accept a little tea or food. At mosques cover your head, shoulders and knees.",
+   "source": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "title": "Cash and cards",
+   "text": "Cards work widely in cities, but markets, small cafes, taxis and villages often need tenge in cash.",
+   "source": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "title": "SIM cards",
+   "text": "Buy a local SIM at the airport or a phone shop, or set up an eSIM. A local number helps with taxi apps.",
+   "source": "https://againstthecompass.com/en/traveling-kazakhstan/"
+  },
+  {
+   "title": "Plugs",
+   "text": "Bring a type C plug adapter with two round pins.",
+   "source": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "title": "Little English",
+   "text": "English is rarely spoken outside hotels. Download offline Russian and Kazakh packs in a translation app.",
+   "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Say without meat",
+   "text": "Learn the Russian phrase bez myasa. Outside the big cities, vegetarian meals need more planning.",
+   "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+  },
+  {
+   "title": "Indian food in Almaty",
+   "text": "Central Almaty has many Indian, Turkish and Lebanese restaurants.",
+   "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+  },
+  {
+   "title": "Check the station",
+   "text": "Astana and Almaty each have two railway stations, so read your ticket carefully.",
+   "source": "https://www.nomadicmatt.com/travel-blogs/kazakhstan-train-travel/"
+  },
+  {
+   "title": "Change money in town",
+   "text": "Carry clean US dollars and change them at licensed offices rather than at airport counters.",
+   "source": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "title": "Winter wear",
+   "text": "Astana can fall below minus 25 degrees, so pack serious warm clothing for a winter visit.",
+   "source": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Against the Compass: travelling in Kazakhstan",
+   "url": "https://againstthecompass.com/en/traveling-kazakhstan/"
+  },
+  {
+   "label": "Esquire India: cities to visit in Kazakhstan",
+   "url": "https://www.esquireindia.co.in/lifestyle/travel/5-best-cities-to-visit-in-kazakhstan-2026-ultimate-guide-for-indian-travellers-almaty-astana-turkistan-shymkent-aktau"
+  },
+  {
+   "label": "Akbar Travels: Kazakhstan travel guide",
+   "url": "https://www.akbartravels.com/in/blogs/kazakhstan-travel-guide-a-little-wild-a-little-modern-very-kazakhstan/"
+  },
+  {
+   "label": "A Social Nomad: food and drink in Kazakhstan",
+   "url": "https://asocialnomad.com/kazakhstan/food-and-drink-in-kazakhstan/"
+  },
+  {
+   "label": "About Kazakhstan: travel tips",
+   "url": "https://about-kazakhstan.com/kazakhstan-travel-tips/"
+  },
+  {
+   "label": "Nomadic Matt: train travel in Kazakhstan",
+   "url": "https://www.nomadicmatt.com/travel-blogs/kazakhstan-train-travel/"
+  }
+ ]
+}
