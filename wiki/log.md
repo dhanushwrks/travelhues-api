@@ -185,3 +185,7 @@ A page for each of the 28 states and 8 union territories: places to visit, food,
 ## [2026-12-23] feature | Trips picked for the website
 
 `GET /website/trips` gives app.travelhues.in only the creators' trips an admin picked: trips made in the app and trips in stories. `GET` and `POST /admin/website-trips` (`{id, on}`) list and pick them. Kept in `admin_controls` under `website`, so no migration. A picked trip drops out by itself while it is taken down, paid or incomplete. Not deployed. Details: [concepts/admin-desk.md](concepts/admin-desk.md).
+
+## [2026-12-24] fix | Hotel search and missing map pins
+
+`GET /planner/search` takes `kind=Stay` (Google `includedType: lodging`, then once more with "hotel" when a name finds none). Names are compared without accents (`plainLetters`), so "Hoàn Kiếm Lake" matches "Hoan Kiem Lake"; pins for drafted places look at the first three answers instead of one. Trips saved before this keep their missing pins.

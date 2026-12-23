@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { PlacesSearch, confidentMatch, officialName } from '../reels/places-search.js';
+import { PlacesSearch, confidentMatch, officialName, plainLetters } from '../reels/places-search.js';
 import type { PlaceMatch } from '../reels/reels.types.js';
 import { codeOf } from './entry-rules.js';
 import { toGooglePlace, type GooglePlace, type PlaceAsk } from './place-details.js';
@@ -30,7 +30,7 @@ export function photoNames(said: string): string[] {
  * islands", "Thipsamai" for "Thipsamai Pad Thai". Never just the town.
  */
 export function samePlace(said: string, match: PlaceMatch, country: string, ask: Pick<PlaceAsk, 'place' | 'destination'>) {
-  const words = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map((word) => (word.length > 3 ? word.replace(/s$/, '') : word));
+  const words = (text: string) => plainLetters(text).replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean).map((word) => (word.length > 3 ? word.replace(/s$/, '') : word));
   const plain = (name: string) => words(name).join(' ');
   if (confidentMatch(plain(said), { ...match, name: plain(match.name) }, country)) return true;
   if (country && match.country && match.country !== country) return false;

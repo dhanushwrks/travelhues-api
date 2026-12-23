@@ -367,8 +367,8 @@ export class PlannerService {
   }
 
   /** Place search before a plan exists, for a stay the traveler already booked. */
-  searchAround(destination: string, place: string, q: string, who: string) {
-    return this.searchPlaces(destination.trim(), place.trim().slice(0, 80) || destination.trim(), q, `places:${who}`, 30);
+  searchAround(destination: string, place: string, q: string, who: string, stays = false) {
+    return this.searchPlaces(destination.trim(), place.trim().slice(0, 80) || destination.trim(), q, `places:${who}`, 30, stays);
   }
 
   /**
@@ -525,14 +525,14 @@ export class PlannerService {
     }
   }
 
-  private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number) {
+  private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number, stays = false) {
     const query = q.trim().slice(0, 120);
     const country = codeOf(destination);
     if (!query) return { place, source: 'catalog', results: this.catalogPlaces(place, '') };
     this.limit.take(limitKey, perMinute);
     try {
       const near = await this.google.center(place, country);
-      const found = await this.google.search(query, country, near, 8);
+      const found = stays ? await this.google.stays(query, country, near) : await this.google.search(query, country, near, 8);
       return {
         place,
         source: 'google',
@@ -546,7 +546,7 @@ export class PlannerService {
           ratingCount: row.ratingCount,
           mapsUrl: row.mapsUrl,
           photoName: row.photoName,
-          kind: kindFor(row.types),
+          kind: stays ? 'Stay' as const : kindFor(row.types),
         })),
       };
     } catch (error) {
@@ -695,8 +695,10 @@ export class PlannerService {
           // On a day trip most things are there, not where they sleep.
           for (const at of [...(day?.trips ?? []), base]) {
             const code = codeOf(at.country);
-            const [match] = await this.google.search(`${officialName(row.title)}, ${at.place}`, code, null, 1);
-            if (!match || !confidentMatch(officialName(row.title), match, code)) continue;
+            // The first answer can be a stall or the local name; the place itself is often next.
+            const options = await this.google.search(`${officialName(row.title)}, ${at.place}`, code, null, 3);
+            const match = options.find((option) => confidentMatch(officialName(row.title), option, code));
+            if (!match) continue;
             found.set(row, { placeId: match.googlePlaceId, lat: match.lat, lng: match.lng, address: match.address, mapsUrl: match.mapsUrl, photoName: match.photoName });
             break;
           }
