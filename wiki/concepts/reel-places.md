@@ -1,5 +1,5 @@
 ---
-title: Saved from reels (reel → places)
+title: Saved places (from reels, and any place in the app)
 tags: [api, reels, supadata, gemini, google-places, saved]
 sources: [../../../travelhues-wallet-and-reels-plan.md]
 updated: 2026-12-23
@@ -36,8 +36,20 @@ Migration: `supabase/migrations/20261214120000_reel_places.sql`. Without it the 
 | `GET /me/saved/countries` | `[{country, places, reels}]` for the country chips. |
 | `GET /me/saved/reels?country=TH` | Saved reels with `days[].places[]`. |
 | `GET /me/saved/places?country=TH` | Flat list, for the map. |
+| `POST /me/saved/places` | Any place for later. `{name, category, place, destination, placeId?, lat?, lng?, address?, mapsUrl?}`, where `place` is the town and `destination` the country. Saving it again gives the one already kept. See below. |
 | `PATCH /me/saved/places/:id` | `{note}`. `DELETE` removes one place. |
 | `GET /places/photo?name=places/…/photos/…&w=800` | Public. 302 to the Google photo, without exposing the key. |
+
+## Any place for later
+
+The hearts in the app use `POST /me/saved/places` and the same `saved_places` table, with `saved_reel_id` empty. No migration.
+
+- Same place: the same Google id, else the same name in the same town.
+- A card without a Google id is searched on Google once and takes the result only when its name clearly matches.
+- With no match but its own coordinates, it is kept under an id of ours (`own:`). With neither, such as a boat tour, it is kept under its town (`town:`). Both come back with an empty `googlePlaceId`, and a `town:` one without `lat` and `lng`, so no map shows a made-up spot. A place in a town we cannot find is refused.
+- Google's rating and photo are not stored. The app reads them live. A partner's price is not stored either.
+- `countryName` is our name for the country ("Korea"), the one trips use.
+- Limits for each person: 1,000 places, 150 new ones a day.
 
 ## Env
 
@@ -46,6 +58,5 @@ Migration: `supabase/migrations/20261214120000_reel_places.sql`. Without it the 
 ## Not done yet
 
 - Creator Extract still uses `extraction_jobs` and the worker routes. It should take its draft from `reel_sources` instead.
-- Adding saved places to a trip (`POST /trips/:slug/places/from-saved`).
 - Admin view of daily spend from `reel_sources.cost`.
 - Google sometimes returns the local name (e.g. "Wat Tham Suea" for "Tiger Cave Temple"). Those reach the user as a choice instead of an auto-pick.

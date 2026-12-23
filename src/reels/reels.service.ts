@@ -13,7 +13,9 @@ import type { AuthUser } from '../auth/auth.user.js';
 import { GeminiClient, GeminiError } from './gemini.client.js';
 import { PlacesSearch, confidentMatch } from './places-search.js';
 import { ReelsStore } from './reels.store.js';
-import type { MentionedPlace, ReelAnalysis, ReelPlatform, ReelSource, SavedPlace, SavedReel } from './reels.types.js';
+import { placeCategories, type MentionedPlace, type PlaceCategory, type ReelAnalysis, type ReelPlatform, type ReelSource, type SavedPlace, type SavedReel } from './reels.types.js';
+import { ourName } from '../planner/country-names.js';
+import { codeOf } from '../planner/entry-rules.js';
 import { SupadataClient, SupadataError } from './supadata.client.js';
 
 const CONCURRENCY = 3;
@@ -23,6 +25,15 @@ const CACHE_MS = 30 * DAY_MS;
 
 /** Links one person can keep in a day, read or not. */
 const maxKept = 100;
+
+/** Places one person can keep, and add in a day: each new one may cost a search on Google. */
+const maxPlaces = 1000;
+const maxPlacesADay = 150;
+
+/** Starts the id of a place that Google does not know. It keeps one per person, as Google's id does. */
+const ownId = 'own:';
+/** The same, when we only know the town it is in: a boat tour, a cooking class. */
+const townId = 'town:';
 
 /** Reels whose places are looked for in a day (re-opening a reel you already saved is free). */
 const dailyLimit = (user: AuthUser) => (user.role === 'tcc' ? 30 : 10);
@@ -258,6 +269,65 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       .map(placeView);
   }
 
+  /**
+   * Keeps any place for later. Saving it again gives the one already kept.
+   * Google's photo and rating are not stored: the app reads them live.
+   */
+  async savePlace(user: AuthUser, body: unknown) {
+    const row = (body ?? {}) as Record<string, unknown>;
+    const text = (key: string, max: number) => (typeof row[key] === 'string' ? (row[key] as string).replace(/\s+/g, ' ').trim().slice(0, max) : '');
+    const name = text('name', 160);
+    const category = row.category as PlaceCategory;
+    const town = text('place', 100);
+    const destination = ourName(text('destination', 80));
+    if (!name) throw new BadRequestException('A place needs a name');
+    if (!placeCategories.includes(category)) throw new BadRequestException('Unknown kind of place');
+    const placeId = /^[A-Za-z0-9_-]{10,300}$/.test(text('placeId', 301)) ? text('placeId', 300) : '';
+    const mine = this.store.filter('places', (item) => item.userId === user.id);
+    const kept = mine.find((item) => (placeId ? item.googlePlaceId === placeId : same(item.name, name) && (!town || same(item.city, town))));
+    if (kept) return placeView(kept);
+    if (mine.length >= maxPlaces) throw new BadRequestException(`You can save up to ${maxPlaces} places. Remove some first`);
+    const since = Date.now() - DAY_MS;
+    if (mine.filter((item) => !item.savedReelId && Date.parse(item.createdAt) > since).length >= maxPlacesADay) throw new HttpException(`You can save up to ${maxPlacesADay} places a day`, HttpStatus.TOO_MANY_REQUESTS);
+
+    const country = codeOf(destination);
+    const known = point(row.lat, row.lng);
+    let match = null;
+    if (!placeId || !known) {
+      const found = await this.places.search([name, town, destination].filter((part, i, all) => part && all.indexOf(part) === i).join(', '), country, known).catch(() => []);
+      match = found.find((option) => option.googlePlaceId === placeId) ?? found.find((option) => confidentMatch(name, option, country)) ?? null;
+    }
+    const spot = known ?? (match && { lat: match.lat, lng: match.lng });
+    const at = spot ?? (town || destination ? await this.places.center(town || destination, country).catch(() => null) : null);
+    if (!at) throw new BadRequestException(`We could not find ${name} on the map, so it is not saved`);
+    const googlePlaceId = placeId || match?.googlePlaceId || `${spot ? ownId : townId}${[country, town, name].join('|').toLowerCase()}`.slice(0, 300);
+    const again = this.store.find('places', (item) => item.userId === user.id && item.googlePlaceId === googlePlaceId);
+    if (again) return placeView(again);
+    const mapsUrl = text('mapsUrl', 500);
+    const place: SavedPlace = {
+      id: randomUUID(),
+      userId: user.id,
+      googlePlaceId,
+      name,
+      category,
+      ...at,
+      address: text('address', 300) || (match?.address ?? ''),
+      city: town || (match?.city ?? ''),
+      country: country || (match?.country ?? ''),
+      rating: null,
+      mapsUrl: /^https:\/\/(www\.|maps\.)?google\.com\//.test(mapsUrl) ? mapsUrl : (match?.mapsUrl ?? ''),
+      photoName: '',
+      savedReelId: null,
+      day: null,
+      quote: '',
+      tip: '',
+      note: '',
+      createdAt: new Date().toISOString(),
+    };
+    await this.store.put('places', place);
+    return placeView(place);
+  }
+
   async updatePlace(user: AuthUser, id: string, body: unknown) {
     const row = this.store.find('places', (item) => item.id === id && item.userId === user.id);
     if (!row) throw new NotFoundException('That place was not found');
@@ -474,8 +544,25 @@ function matchView(match: NonNullable<MentionedPlace['match']>) {
 }
 
 function placeView(row: SavedPlace) {
-  const { userId: _userId, photoName, ...rest } = row;
-  return { ...rest, photoPath: photoName ? `/places/photo?name=${encodeURIComponent(photoName)}` : '' };
+  const { userId: _userId, photoName, googlePlaceId, ...rest } = row;
+  // The middle of a town is not where the place is.
+  const at = googlePlaceId.startsWith(townId) ? { lat: null, lng: null } : {};
+  return { ...rest, ...at, googlePlaceId: /^(own|town):/.test(googlePlaceId) ? '' : googlePlaceId, countryName: countryName(row.country), photoPath: photoName ? `/places/photo?name=${encodeURIComponent(photoName)}` : '' };
+}
+
+const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const regions = new Intl.DisplayNames(['en'], { type: 'region' });
+
+/** Our name of a country from its code: "Korea", not "South Korea". */
+function countryName(code: string) {
+  if (!/^[A-Z]{2}$/.test(code)) return '';
+  return ourName(regions.of(code) ?? '').replace(/ SAR China$/, '');
+}
+
+function point(lat: unknown, lng: unknown) {
+  if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat, lng };
 }
 
 function mostCommon(values: string[]) {

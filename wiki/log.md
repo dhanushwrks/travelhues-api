@@ -165,3 +165,7 @@ A weekly job chooses up to 12 places for the coming month and writes a guide to 
 ## [2026-12-23] feature | Weather of a trip
 
 `GET /plans/:id/weather`: Google's forecast up to ten days ahead, otherwise what the month is usually like (NASA). No migration, no new setting; the forecast needs the Weather API switched on for the Google key. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Save any place for later
+
+`POST /me/saved/places` keeps any stay, food, activity or sight in the list reels already used. No migration, no new setting. Google ratings, photos and partner prices are not stored. Not deployed. Details: [concepts/reel-places.md](concepts/reel-places.md).
