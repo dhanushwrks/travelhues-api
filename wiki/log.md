@@ -145,3 +145,7 @@ Uploads are encrypted on disk, and older ones are locked at the next start (`FIL
 ## [2026-12-23] feature | Bookings by email
 
 People forward confirmations to `reservations@travelhues.in`; they are read, matched to a trip and confirmed under `/me/found-bookings`. Worker in `cloudflare/booking-mail`. Migration `20270101120000_booking_emails.sql`, to apply before deploying; set `BOOKING_MAIL_ADDRESS` and `BOOKING_MAIL_SECRET`. Not deployed. Details: [concepts/booking-emails.md](concepts/booking-emails.md).
+
+## [2026-12-23] fix | Plans from our own trips
+
+"Use this trip" failed with a server error for the six trips by Travelhues: they live in the code, not in `trip_templates`, and the plan pointed to a row that is not there. Only a plan from a creator's trip keeps `templateId` now.

@@ -187,7 +187,8 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     interests: answers.interests,
     brief: answers.brief,
     mode,
-    templateId: template?.id ?? null,
+    // Our own trips live in the code, not in the table this points to. Only creators get credit for theirs.
+    templateId: template?.creatorId ? template.id : null,
     homeAirport: input.homeAirport || 'BLR',
     storySlug: null,
     inviteCode: '',

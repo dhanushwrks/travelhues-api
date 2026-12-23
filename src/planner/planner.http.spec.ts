@@ -8,6 +8,7 @@ import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { parseInviteAccount } from '../people/people.parse.js';
 import type { Profile } from '../people/people.types.js';
+import { systemTemplates } from './planner.catalog.js';
 import { PlannerStore } from './planner.store.js';
 import { PlacesSearch } from '../reels/places-search.js';
 import { StoreService } from '../store/store.service.js';
@@ -354,6 +355,16 @@ describe('trip planner over HTTP', () => {
     const plan = await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: built.body.id });
     expect(plan.status).toBe(201);
     expect(plan.body.days).toHaveLength(4);
+
+    // The plan points to a creator's trip. Ours are not in that table, so a plan from one must not point to it.
+    const saved = (id: string) => app.get(PlannerStore).find('plans', (row) => row.id === id)?.templateId;
+    expect(saved(plan.body.id)).toBe(built.body.id);
+    for (const ours of systemTemplates) {
+      const own = await call('dev', 'POST', '/plans', { answers: { ...answers, destination: ours.country }, mode: 'creator', templateId: ours.id });
+      expect(own.status).toBe(201);
+      expect(saved(own.body.id)).toBeNull();
+      await call('dev', 'DELETE', `/plans/${own.body.id}`);
+    }
 
     // A creator's stay says how many nights it covers, and still does when the stop gets longer.
     const stays = (body: any) => body.days.flatMap((d: any) => d.items).filter((i: any) => i.kind === 'Stay').map((i: any) => [i.title, i.day, i.details.nights]);
