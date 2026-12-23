@@ -3,10 +3,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ExecutionContext, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { AccountRemovalService } from '../account/account-removal.service.js';
 import { AppModule } from '../app.module.js';
+import { AuthService } from '../auth/auth.service.js';
 import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
-import { PeopleService } from '../people/people.service.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { YoutubeCheck } from './trip-videos.service.js';
@@ -171,7 +172,8 @@ describe('creator videos over HTTP', () => {
   it('forgets videos with the account', async () => {
     const up = await file('nila', mp4);
     await call('nila', 'POST', '/me/studio/videos', { tripId: trips.nila, url: up.body.url });
-    await app.get(PeopleService).deleteMe(people.nila as never);
+    app.get(AuthService).deleteAccount = async () => undefined;
+    await app.get(AccountRemovalService).remove(people.nila as never);
     expect((await call('', 'GET', '/admin/trip-videos', undefined, { authorization: 'Bearer test-admin' })).body.every((row: any) => row.by !== 'nila')).toBe(true);
     expect(existsSync(join(media, up.body.url.slice(7)))).toBe(false);
   });

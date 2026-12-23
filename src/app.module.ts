@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AccountModule } from './account/account.module.js';
 import { AdminModule } from './admin/admin.module.js';
 import { DeskModule } from './controls/desk.module.js';
 import { AppController } from './app.controller.js';
@@ -45,6 +46,7 @@ import { NotificationsModule } from './notifications/notifications.module.js';
     MonthGuidesModule,
     NotificationsModule,
     PartnersModule,
+    AccountModule,
     ReferralsModule,
     DeskModule,
     WebsiteModule,

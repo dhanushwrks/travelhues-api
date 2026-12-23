@@ -10,5 +10,6 @@ import { ReferralsStore } from './referrals.store.js';
   imports: [StoreModule, AuthModule, AdminModule],
   controllers: [ReferralsController, ReferralsAdminController],
   providers: [ReferralsService, ReferralsStore],
+  exports: [ReferralsStore],
 })
 export class ReferralsModule {}

@@ -448,6 +448,47 @@ export class StoreService implements OnModuleInit {
     await run;
   }
 
+  /**
+   * Removes a person's stories, short videos, likes, comments, saves, purchases
+   * and creator application. Returns the uploaded files nothing uses any more.
+   */
+  async eraseContent(person: Profile, stories: Story[]): Promise<string[]> {
+    const { id, username } = person;
+    const slugs = new Set(stories.map((story) => story.slug));
+    const glimpses = this.data.glimpses.filter((item) => item.creatorId === id || item.username === username);
+    const glimpseIds = new Set(glimpses.map((item) => item.id));
+    const waitlist = new Set(this.data.waitlist.filter((item) => person.role === 'tcc' && item.handle === username).map((item) => item.id));
+    const removed = mediaNames([person, stories, glimpses]);
+
+    if (this.usesDatabase() && this.supabase) {
+      // Not part of the saved content, so these are cleared one by one.
+      const results = await Promise.all([
+        this.supabase.from('content_purchases').delete().eq('buyer_id', id),
+        this.supabase.from('listing_events').update({ profile_id: null }).eq('profile_id', id),
+        this.supabase.from('flight_deal_events').update({ profile_id: null }).eq('profile_id', id),
+      ]);
+      for (const { error } of results) {
+        if (error && !isMissingSchema(error.message)) throw new Error(error.message);
+      }
+    }
+    await this.update((draft) => {
+      draft.stories = draft.stories.filter((item) => !slugs.has(item.slug));
+      draft.glimpses = draft.glimpses.filter((item) => !glimpseIds.has(item.id));
+      draft.glimpseLikes = draft.glimpseLikes.filter((item) => item.userId !== id && !glimpseIds.has(item.glimpseId));
+      draft.glimpseComments = draft.glimpseComments.filter((item) => item.userId !== id && !glimpseIds.has(item.glimpseId));
+      draft.contentMarks = draft.contentMarks.filter((item) => item.userId !== id && !slugs.has(item.storySlug));
+      draft.contentPurchases = draft.contentPurchases.filter((item) => item.buyerId !== id);
+      draft.waitlist = draft.waitlist.filter((item) => !waitlist.has(item.id));
+      draft.invites = draft.invites.filter((item) => !item.waitlistId || !waitlist.has(item.waitlistId));
+      for (const event of [...draft.listingEvents, ...draft.flightDealEvents]) {
+        if (event.profileId === id) event.profileId = '';
+      }
+    });
+    const others = this.data.profiles.filter((item) => item.id !== id);
+    const used = mediaNames([others, this.data.stories, this.data.glimpses]);
+    return [...removed].filter((name) => !used.has(name));
+  }
+
   /// Profile, waitlist, and invite edits. Does not rewrite stories, finds, or plans.
   async updateCommunity(mutator: (draft: StoreFile) => void): Promise<void> {
     await this.ready;
@@ -1442,6 +1483,11 @@ function mapCommute(value: unknown): CommuteLeg | undefined {
         ? row.minutesSource
         : undefined,
   };
+}
+
+/** Names of our own uploads (`/media/<name>`) mentioned anywhere in the value. */
+function mediaNames(value: unknown) {
+  return new Set([...JSON.stringify(value).matchAll(/\/media\/([a-f0-9]{16}\.[a-z0-9]{3,4})/g)].map((match) => match[1]));
 }
 
 function isMissingSchema(message: string) {

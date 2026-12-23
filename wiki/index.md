@@ -13,6 +13,7 @@
 | Page | Summary |
 |------|---------|
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Routes and module names |
+| [concepts/account-deletion.md](concepts/account-deletion.md) | What `DELETE /me` removes, what stays, and when it refuses |
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved places: from reels (Supadata transcript → Gemini day-wise places → Google Places) and any place kept with a heart |
 | [concepts/admin-desk.md](concepts/admin-desk.md) | What admins see and set: accounts, creator content, trip costs, AI limits, history |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs, creator referrals |

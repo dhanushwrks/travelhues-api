@@ -64,6 +64,18 @@ export class ReferralsStore {
     return found;
   }
 
+  /** Who this person told us about goes with their account. */
+  async forgetUser(userId: string) {
+    const db = this.db();
+    if (!db) {
+      return this.edit((rows) => {
+        rows.splice(0, rows.length, ...rows.filter((row) => row.userId !== userId));
+      });
+    }
+    const { error } = await db.from('creator_referrals').delete().eq('user_id', userId);
+    if (error && !/does not exist|schema cache/.test(error.message)) throw new Error(error.message);
+  }
+
   private problem(error: { message: string }) {
     if (/does not exist|schema cache/.test(error.message)) {
       return new ServiceUnavailableException('Referrals open soon. Try again later');

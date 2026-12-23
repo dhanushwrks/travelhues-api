@@ -35,6 +35,18 @@ export class PartnersStore {
     if (error) throw new Error(error.message);
   }
 
+  /** Keeps the click, so commissions still match, without who tapped. */
+  async forgetUser(userId: string) {
+    const db = this.db();
+    if (!db) {
+      return this.edit((data) => {
+        for (const click of data.clicks) if (click.userId === userId) click.userId = null;
+      });
+    }
+    const { error } = await db.from('partner_clicks').update({ user_id: null }).eq('user_id', userId);
+    if (error && !/does not exist|schema cache/.test(error.message)) throw new Error(error.message);
+  }
+
   /** Clicks per day, partner and screen since a day. */
   async clickCounts(since: string): Promise<ClickCount[]> {
     const db = this.db();

@@ -76,6 +76,10 @@ export class TripsStore implements OnModuleInit {
     await this.ready;
   }
 
+  all<K extends TripKind>(kind: K): RowOf[K][] {
+    return this.data[kind] as RowOf[K][];
+  }
+
   members(storySlug: string) {
     return this.data.members.filter((item) => item.storySlug === storySlug);
   }
