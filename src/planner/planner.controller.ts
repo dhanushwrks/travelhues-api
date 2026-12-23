@@ -352,6 +352,13 @@ export class PlannerController {
   }
 
   /** Google places for a day of the plan, biased to that day's stop. */
+  @Get('plans/:id/weather')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  planWeather(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.planner.weatherOf(request.user, id);
+  }
+
   @Get('plans/:id/places')
   @UseGuards(UserGuard)
   @Header('Cache-Control', 'private, no-store')

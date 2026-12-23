@@ -161,3 +161,7 @@ A trip can cross countries, come back to a city, spend a night travelling and ha
 ## [2026-12-23] feature | Best places of the month
 
 A weekly job chooses up to 12 places for the coming month and writes a guide to each from open sources: map, when to visit, need to know, festivals, transport and how easy it is, scams, trending places, food. New module `src/month-guides/`, table `month_guides` (migration `20270104120000_month_guides.sql`), settings `MONTH_GUIDES` and `GUIDES_USER_AGENT`. `POST /planner/nearby` also takes `want: 'eat'`. Not deployed. Details: [concepts/month-guides.md](concepts/month-guides.md).
+
+## [2026-12-23] feature | Weather of a trip
+
+`GET /plans/:id/weather`: Google's forecast up to ten days ahead, otherwise what the month is usually like (NASA). No migration, no new setting; the forecast needs the Weather API switched on for the Google key. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

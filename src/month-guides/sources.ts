@@ -112,17 +112,13 @@ export class GuideSources {
     return found;
   }
 
-  /** NASA's averages of 2001 to 2025. Its T2M_MAX is the hottest hour of the whole month, so a usual day is the mean and half the daily range. */
+  /** Averages of 2001 to 2025. */
   async climate(lat: number, lng: number): Promise<Climate | null> {
     const key = `${lat},${lng}`;
     const known = this.climates.get(key);
     if (known) return known;
-    const data = (await this.json(`https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M,T2M_RANGE,PRECTOTCORR&community=RE&longitude=${lng}&latitude=${lat}&format=JSON`))?.properties?.parameter;
-    const row = (name: string) => months.map((month) => data?.[name]?.[month]);
-    const [rain, mean, range] = [row('PRECTOTCORR'), row('T2M'), row('T2M_RANGE')];
-    if ([...rain, ...mean, ...range].some((n) => typeof n !== 'number' || n < -90)) return null;
-    const tenth = (n: number) => Math.round(n * 10) / 10;
-    const climate = { rain: rain.map(tenth), high: mean.map((t, i) => tenth(t + range[i] / 2)), low: mean.map((t, i) => tenth(t - range[i] / 2)) };
+    const climate = readClimate(await this.json(climateUrl(lat, lng)));
+    if (!climate) return null;
     this.climates.set(key, climate);
     return climate;
   }
@@ -153,6 +149,18 @@ export class GuideSources {
     if (!calendar) return [];
     return holidaysIn((await this.get(`https://calendar.google.com/calendar/ical/${calendar}%23holiday%40group.v.calendar.google.com/public/basic.ics`)) ?? '', month);
   }
+}
+
+export const climateUrl = (lat: number, lng: number) => `https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M,T2M_RANGE,PRECTOTCORR&community=RE&longitude=${lng}&latitude=${lat}&format=JSON`;
+
+/** NASA's T2M_MAX is the hottest hour of the whole month, so a usual day is the mean and half the daily range. */
+export function readClimate(answer: Record<string, any> | null): Climate | null {
+  const data = answer?.properties?.parameter;
+  const row = (name: string) => months.map((month) => data?.[name]?.[month]);
+  const [rain, mean, range] = [row('PRECTOTCORR'), row('T2M'), row('T2M_RANGE')];
+  if ([...rain, ...mean, ...range].some((n) => typeof n !== 'number' || n < -90)) return null;
+  const tenth = (n: number) => Math.round(n * 10) / 10;
+  return { rain: rain.map(tenth), high: mean.map((t, i) => tenth(t + range[i] / 2)), low: mean.map((t, i) => tenth(t - range[i] / 2)) };
 }
 
 /** Daily reads added up: the last 28 days with a number, and the 28 before them. */

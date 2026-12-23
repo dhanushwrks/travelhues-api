@@ -18,13 +18,14 @@ import { PlannerCoreModule } from './planner-core.module.js';
 import { StudioService } from './studio.service.js';
 import { TravelersService } from './travelers.service.js';
 import { TripAi } from './trip-ai.js';
+import { TripWeather } from './trip-weather.js';
 import { TripAssistantService } from './trip-assistant.service.js';
 import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
 
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule, ControlsModule],
   controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController, TripReviewsAdminController],
-  providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck],
+  providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck, TripWeather],
   exports: [AiAllowance, PlannerService, TripAssistantService, TripAi],
 })
 export class PlannerModule {}

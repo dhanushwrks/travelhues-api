@@ -32,6 +32,7 @@ import { AiAllowance, today as indiaToday } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
 import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
 import { ViatorDeals } from '../partners/viator.js';
+import { TripWeather } from './trip-weather.js';
 import { requireMockPayments } from '../commerce/payments.js';
 import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTripPage, type PlanRole } from './plan-share.js';
 import { PlacePhotos } from './place-photos.js';
@@ -71,6 +72,7 @@ export class PlannerService {
     private readonly reviews: TripReviews,
     private readonly controls: ControlsService,
     private readonly photos: PlacePhotos,
+    private readonly weather: TripWeather,
   ) {}
 
   private readonly logger = new Logger(PlannerService.name);
@@ -826,6 +828,19 @@ export class PlannerService {
   async open(user: Actor, id: string) {
     await this.locate(this.plan(user, id, 'view'));
     return this.view(user, id);
+  }
+
+  /** The weather of each day. Nothing while the trip has no dates: a month is a guess then. */
+  async weatherOf(user: Actor, id: string) {
+    const plan = this.plan(user, id, 'view');
+    await this.locate(plan);
+    return this.weather.of(
+      this.daysOf(plan, this.stopsOf(id)).flatMap((day) => {
+        const country = day.country || plan.destination;
+        const point = day.date && !day.home ? this.pointOf(day.place, country) : null;
+        return point ? [{ n: day.n, date: day.date, place: day.place, country, ...point }] : [];
+      }),
+    );
   }
 
   view(user: Actor, id: string) {

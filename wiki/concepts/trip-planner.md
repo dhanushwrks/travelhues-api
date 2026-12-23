@@ -269,3 +269,12 @@ A new trip's cover is the drawing of the place with the most nights (`src/planne
 
 - [creator-commerce.md](creator-commerce.md) — orders behind calls, DMs and custom plans
 - Mobile screens: `travelhues-mapp/wiki/concepts/planner-screens.md`
+
+## Weather of a trip
+
+`GET /plans/:id/weather` (`trip-weather.ts`) gives each dated day its weather, for everyone on the trip: `{days: [{n, place, kind, sky, high, low, words, rainChance, month}], sources}`.
+
+- `forecast`: Google's Weather API, up to ten days ahead, with `GOOGLE_MAPS_SERVER_KEY`. The Weather API must be on in the Google project, and allowed for the key. Kept three hours (Google allows a day). When the key is refused we ask again after an hour. None for Vietnam and China (no coverage) or Indonesia (Google allows no public use there). Japan and Korea need the supplier's name shown: it is in `sources`.
+- `usual`: NASA POWER's averages for that month, for any other day, and whenever there is no forecast. An average, so the app must say "usual".
+
+A place we cannot put on the map, and a trip without dates, has no weather. We do not use Open-Meteo: its free service is not for commercial apps.

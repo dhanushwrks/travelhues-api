@@ -9,6 +9,7 @@ import { UserGuard } from '../auth/user.guard.js';
 import { parseInviteAccount } from '../people/people.parse.js';
 import type { Profile } from '../people/people.types.js';
 import { PlannerStore } from './planner.store.js';
+import { TripWeather } from './trip-weather.js';
 import { StoreService } from '../store/store.service.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-multi-')), 'store.json');
@@ -393,5 +394,18 @@ describe('trips to several places over HTTP', () => {
     // The app of today changes nights and sends places without a country.
     const old = (await call('dev', 'PUT', `/plans/${plan.id}/route`, { stops: [...opened.stops, { place: 'Phuket', nights: 1 }].map(({ id, place, nights }: any) => ({ ...(id ? { id } : {}), place, nights })) })).body;
     expect(old.stops.map((s: any) => [s.place, s.country, s.nights])).toEqual([['Bangkok', 'Thailand', 2], ['Krabi', 'Thailand', 2], ['Phuket', 'Thailand', 1]]);
+  });
+
+  it('gives the weather of dated days to people on the trip', async () => {
+    const asked: any[] = [];
+    app.get(TripWeather).of = async (asks) => {
+      asked.push(...asks);
+      return { days: [], sources: [] };
+    };
+    const made = await make([at('Seoul', 2, 'Korea'), at('Busan', 1, 'Korea')]);
+    expect((await call('dev', 'GET', `/plans/${made.id}/weather`)).status).toBe(200);
+    expect(asked[0]).toMatchObject({ n: 1, date: '2027-05-04', place: 'Seoul' });
+    expect(asked.at(-1)).toMatchObject({ n: 4, date: '2027-05-07', place: 'Busan' });
+    expect((await call('nila', 'GET', `/plans/${made.id}/weather`)).status).toBe(403);
   });
 });
