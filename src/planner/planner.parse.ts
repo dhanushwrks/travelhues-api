@@ -194,6 +194,12 @@ export function parseNewItem(value: unknown) {
   };
 }
 
+/** Where a new item goes: between two others of its day, or in place of a stay that is not booked. */
+export function parseSpot(value: unknown) {
+  const body = obj(value, 'Item');
+  return { at: body.at === undefined ? undefined : int(body.at, 'Position', 0, 200), replaces: text(body.replaces, 'Stay to replace', 64) };
+}
+
 function parseDetails(value: unknown): ItemDetails {
   if (value === undefined || value === null) return {};
   const body = obj(value, 'Details');

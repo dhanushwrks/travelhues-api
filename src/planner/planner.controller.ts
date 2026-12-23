@@ -10,6 +10,7 @@ import { StudioService } from './studio.service.js';
 import { PackingService } from './packing.service.js';
 import { TravelersService } from './travelers.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripReviews } from './trip-reviews.js';
 import { TripVideosService } from './trip-videos.service.js';
 import { seasonCards } from './seasons.js';
 import { AdminGuard } from '../admin/admin.guard.js';
@@ -28,6 +29,7 @@ export class PlannerController {
     private readonly assistant: TripAssistantService,
     private readonly allowance: AiAllowance,
     private readonly videos: TripVideosService,
+    private readonly reviews: TripReviews,
   ) {}
 
   /** Reasons to go now, for Home. */
@@ -186,6 +188,27 @@ export class PlannerController {
   @UseGuards(UserGuard)
   unlock(@Param('id') id: string, @Req() request: AuthedRequest) {
     return this.planner.unlock(request.user, id);
+  }
+
+  /** What travelers thought of a creator's trip, and whether the caller may add to it. */
+  @Get('planner/templates/:id/reviews')
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  tripReviews(@Param('id') id: string, @Req() request: MaybeAuthedRequest) {
+    return this.reviews.list(id, request.user?.id);
+  }
+
+  /** `{rating, text}`: writes the caller's review, or replaces it. */
+  @Put('planner/templates/:id/review')
+  @UseGuards(UserGuard)
+  review(@Param('id') id: string, @Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.reviews.save(request.user, id, body);
+  }
+
+  @Delete('planner/templates/:id/review')
+  @UseGuards(UserGuard)
+  removeReview(@Param('id') id: string, @Req() request: AuthedRequest) {
+    return this.reviews.remove(request.user, id);
   }
 
   /** Parts of a country to choose from. Guests answer the questions too, so these routes need no sign-in. */
@@ -737,5 +760,22 @@ export class TripVideosAdminController {
   @Patch(':id')
   moderate(@Param('id') id: string, @Body() body: unknown) {
     return this.videos.moderate(id, body);
+  }
+}
+
+@Controller('admin/trip-reviews')
+@UseGuards(AdminGuard)
+export class TripReviewsAdminController {
+  constructor(private readonly reviews: TripReviews) {}
+
+  @Get()
+  all() {
+    return this.reviews.all();
+  }
+
+  /** `{hidden}` takes one off the trip and out of its average. */
+  @Patch(':id')
+  hide(@Param('id') id: string, @Body() body: unknown) {
+    return this.reviews.hide(id, body);
   }
 }

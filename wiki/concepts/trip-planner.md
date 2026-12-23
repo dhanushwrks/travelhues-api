@@ -2,7 +2,7 @@
 title: Trip planner and creator studio
 tags: [api, planner, studio]
 sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Trip planner and creator studio
@@ -114,13 +114,17 @@ The Korean autumn dates are our own estimate, without a source yet.
 
 `trip-videos.service.ts`, table `trip_videos` (migration `20261229120000_trip_videos.sql`). A creator's short video that always opens one of their trips. Three sources:
 
-- **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `GET /media/:name` answers byte ranges, which iPhones need.
+- **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `src/http/mp4-start.ts` then moves the file's index to the front, so a phone plays it from the first bytes. When the creator adds it to a trip, `trip-video-files.ts` moves the video and its picture to the public `trip-videos` storage bucket (`<creator id>/<name>`, cached for a year) and saves the bucket's address. If storage refuses, the file stays under `GET /media/:name`. Both answer byte ranges, which iPhones need. A file is only deleted when no video, profile or story still shows it.
 - **youtube**: kept only when YouTube's oEmbed says it is public and may be embedded.
 - **instagram**: link only. Instagram does not let other apps autoplay reels, so the app shows a picture that opens Instagram.
 
 Home gets ten at most: promoted first, then creators take turns, newest first. A video shows while its trip is live and it is not hidden. Plays and opens count once a day for each person, never the creator's own, and only the creator and TravelHues see them. Thirty videos per creator. Rows and files go with the video, the trip or the account.
 
-`scripts/seed-trip-videos.mjs` adds five clips, drawn by us, to the test creators' trips. They are marked `sample` and the app labels them. `--remove` takes them away.
+`scripts/seed-trip-videos.mjs` puts five clips in the bucket, drawn by us, to the test creators' trips. They are marked `sample` and the app labels them. `--remove` takes them away.
+
+### Between two stops
+
+Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones.
 
 ### Packing list
 
@@ -151,6 +155,7 @@ Home gets ten at most: promoted first, then creators take turns, newest first. A
 | `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |
 | `POST /planner/deals` | guest | Tours with a partner's own prices: [partner-links.md](partner-links.md) |
 | `POST /planner/nearby` | guest | Real places around what is on screen, with where to book each: [partner-links.md](partner-links.md) |
+| `POST /plans/:id/items` | user | Adds to a day. `at` is the place in the day (0 is first; left out, by its time). `replaces` is the id of a stay nobody booked, which goes; a booked one is a 400. Notes and commutes may repeat |
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
 | `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
 | `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | Change places and nights; set the first date |
@@ -164,7 +169,7 @@ Home gets ten at most: promoted first, then creators take turns, newest first. A
 | `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
 | `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |
 | `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
-| `PUT /plans/:id/days/:day/order` | user | Order of a day's items |
+| `PUT /plans/:id/days/:day/order` | user | `{ids, moved}`: the whole day in its new order. `moved` may come from another day. Its time is dropped when it no longer fits, a booking's never. A stay cannot change day (400); a day that changed meanwhile is a 409 |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
 | `PATCH/DELETE /plans/:id/people/:userId` | owner (or yourself, to leave) | Change a partner's role, remove, leave |
 | `GET /plan-invites/:code`, `POST /plan-invites/:code/join` | guest / user | Look at an invite, join |
@@ -205,6 +210,16 @@ Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between t
 | `GET/PUT /me/studio/storefront` | Section order, hidden sections, featured trip, reel → trip links (`storefront_layouts`) |
 
 Public page: `GET /creators/:username/page` returns the storefront in the creator's section order with `services` (live creators only), `nextCall`, `stats`, `paymentsOpen`, trips, group trips and `gear`. Gear carries `openPath` (`GET /r/products/:id`, a 302 that counts a click), never the raw link. Hidden creators return 404. The app uses these studio products and layout as the storefront; the commerce kits and shelves are not used by the mobile app.
+
+## Reviews
+
+`trip-reviews.ts`, table `trip_reviews` (migration `20261231120000_reviews_and_video_storage.sql`, which also makes the `trip-videos` bucket). One review per traveler and creator trip, 1 to 5 stars and up to 600 characters, only from someone who has a plan made from that trip. Never the creator. Trip cards (`rating`, `reviews`) and `GET /creators` (`trips`, `rating`, `reviews`, `instagram`) show the average of real reviews only; without any, `rating` is null.
+
+| Route | Who | Purpose |
+|---|---|---|
+| `GET /planner/templates/:id/reviews` | anyone | `{rating, reviews, items, mine, canReview}` |
+| `PUT`, `DELETE /planner/templates/:id/review` | user | `{rating, text}`: write, change or remove your own |
+| `GET /admin/trip-reviews`, `PATCH .../:id` | admin | `{hidden}` takes one off; writing it again does not bring it back |
 
 All new tables have RLS on with no policies; only the API's service key reads them.
 

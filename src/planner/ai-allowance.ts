@@ -20,7 +20,7 @@ const fromEnv = (name: string, fallback: number) => {
 
 /** The app launches in India, so a day ends at midnight there. */
 const indiaMs = 5.5 * 3_600_000;
-const today = () => new Date(Date.now() + indiaMs).toISOString().slice(0, 10);
+export const today = () => new Date(Date.now() + indiaMs).toISOString().slice(0, 10);
 const isMember = (who: string) => /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(who);
 
 /**

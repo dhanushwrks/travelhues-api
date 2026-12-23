@@ -265,15 +265,21 @@ export function movesBetween(from: string, to: string, country = ''): CommuteOpt
   }));
 }
 
-/** Ways between two pinned places on a day, estimated from the distance. */
-export function hopBetween(from: Point, to: Point, country = 'Thailand'): CommuteOption[] {
-  if (from.lat === null || from.lng === null || to.lat === null || to.lng === null) return [];
+/** Kilometres by street between two places, or null when one is not on the map. */
+function streetKm(from: Point, to: Point) {
+  if (from.lat === null || from.lng === null || to.lat === null || to.lng === null) return null;
   const rad = Math.PI / 180;
   const a =
     Math.sin(((to.lat - from.lat) * rad) / 2) ** 2 +
     Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(((to.lng - from.lng) * rad) / 2) ** 2;
   // Streets are longer than the straight line.
-  const km = 2 * 6371 * Math.asin(Math.sqrt(a)) * 1.3;
+  return 2 * 6371 * Math.asin(Math.sqrt(a)) * 1.3;
+}
+
+/** Ways between two pinned places on a day, estimated from the distance. The first is what most people would do. */
+export function hopBetween(from: Point, to: Point, country = 'Thailand'): CommuteOption[] {
+  const km = streetKm(from, to);
+  if (km === null) return [];
   const minutes = (speed: number) => Math.max(2, Math.round((km / speed) * 60));
   const say = (n: number) => (n < 60 ? `about ${n} min` : `about ${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}`);
   const far = `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
@@ -286,9 +292,10 @@ export function hopBetween(from: Point, to: Point, country = 'Thailand'): Commut
     sub,
     url: directionsUrl(origin, end, travel),
   });
+  const walk = option('Walk', `${far}, ${say(minutes(4.5))}`, 'walking');
+  const ride = option(country === 'Thailand' ? 'Taxi or tuk-tuk' : 'Taxi', `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`, 'driving');
   return [
-    ...(km <= 3 ? [option('Walk', `${far}, ${say(minutes(4.5))}`, 'walking')] : []),
-    option(country === 'Thailand' ? 'Taxi or tuk-tuk' : 'Taxi', `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`, 'driving'),
+    ...(km <= 1.5 ? [walk, ride] : km <= 3 ? [ride, walk] : [ride]),
     ...(km > 1 ? [option('Public transport', `${far}, check times on Google Maps`, 'transit')] : []),
   ];
 }

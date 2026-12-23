@@ -2,7 +2,7 @@
 title: Saved from reels (reel → places)
 tags: [api, reels, supadata, gemini, google-places, saved]
 sources: [../../../travelhues-wallet-and-reels-plan.md]
-updated: 2026-12-14
+updated: 2026-12-23
 ---
 
 # Saved from reels
@@ -29,8 +29,8 @@ Migration: `supabase/migrations/20261214120000_reel_places.sql`. Without it the 
 
 | Route | Notes |
 |---|---|
-| `POST /me/reels` | `{url}`: Instagram reel/post, YouTube (Shorts), TikTok, X. Returns the saved reel with `status` (`processing` / `review` / `saved` / `failed`) and `progress {stage, percent}`. Re-adding a reel returns the existing one. Limit: 10 new reels a day (creators 30) and 3 processing at once. 503 when Supadata or Gemini keys are missing. |
-| `GET /me/reels`, `GET /me/reels/:id` | The detail adds `summary`, `caption`, and `days[].places[]` with `key`, `name`, `category`, `area`, `quote`, `atSecond`, `tip`, `match`, `options[]` (`placeId`, `name`, `address`, `city`, `country`, `lat`, `lng`, `rating`, `ratingCount`, `mapsUrl`, `photoPath`), `needsChoice`, `notFound`. |
+| `POST /me/reels` | `{url}`: Instagram reel/post, YouTube (Shorts), TikTok, X. Returns the saved reel with `status` (`processing` / `review` / `saved` / `failed`) and `progress {stage, percent}`. Re-adding a reel returns the existing one. The link is always kept, up to 100 a day. Places are looked for in 10 reels a day (creators 30, second tries included); past that, or without the Supadata or Gemini keys, the reel is `failed` with the reason in `error` and `canRetry`, and posting it again tries again. |
+| `GET /me/reels`, `GET /me/reels/:id` | Every reel, with `caption`, `found`, `kept` and `canRetry`. The detail adds `summary` and `days[].places[]` with `key`, `name`, `category`, `area`, `quote`, `atSecond`, `tip`, `match`, `options[]` (`placeId`, `name`, `address`, `city`, `country`, `lat`, `lng`, `rating`, `ratingCount`, `mapsUrl`, `photoPath`), `needsChoice`, `notFound`, `savedPlaceId` (the one of them this person saved). |
 | `POST /me/reels/:id/save` | `{places:[{key, placeId|null}]}`; with no body, saves every auto-picked match. `placeId` must be the match or one of the options. Places already saved are skipped (one per Google place per user). |
 | `DELETE /me/reels/:id` | Removes the reel and the places saved from it. |
 | `GET /me/saved/countries` | `[{country, places, reels}]` for the country chips. |

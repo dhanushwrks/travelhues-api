@@ -157,7 +157,8 @@ describe('the admin desk over HTTP', () => {
   it('shows which rules to check, the numbers, and everything that was changed', async () => {
     const rules = (await call('admin', 'GET', '/admin/desk/entry-rules')).body;
     expect(rules.find((row: any) => row.country === 'Thailand')).toMatchObject({ written: true });
-    expect(rules.find((row: any) => row.country === 'Japan')).toMatchObject({ written: false, checkedOn: null, due: true });
+    // Every country people can pick has written rules.
+    expect(rules.filter((row: any) => !row.written)).toEqual([]);
     expect(rules.some((row: any) => row.country === 'Kerala')).toBe(false);
     expect((await call('admin', 'GET', '/admin/desk')).body).toMatchObject({ travellers: 1, creators: 1, suspended: 0, takenDown: 0, owed: 0, waiting: 0 });
     expect((await call('admin', 'GET', '/admin/desk')).body.plans.daily).toHaveLength(30);

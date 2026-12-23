@@ -1,6 +1,5 @@
 import {
   BadRequestException,
-  ConflictException,
   HttpException,
   HttpStatus,
   Injectable,
@@ -8,7 +7,6 @@ import {
   NotFoundException,
   OnModuleDestroy,
   OnModuleInit,
-  ServiceUnavailableException,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.user.js';
@@ -23,7 +21,10 @@ const MAX_ATTEMPTS = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CACHE_MS = 30 * DAY_MS;
 
-/** Daily new-reel limits (re-opening a reel you already saved is free). */
+/** Links one person can keep in a day, read or not. */
+const maxKept = 100;
+
+/** Reels whose places are looked for in a day (re-opening a reel you already saved is free). */
 const dailyLimit = (user: AuthUser) => (user.role === 'tcc' ? 30 : 10);
 
 const progress: Record<ReelSource['status'], { stage: string; percent: number }> = {
@@ -77,23 +78,17 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     const raw = typeof (body as { url?: unknown })?.url === 'string' ? ((body as { url: string }).url).trim() : '';
     if (!raw) throw new BadRequestException('Paste a reel link');
     const { platform, url, urlKey } = normalizeReelUrl(raw);
-    if (!this.supadata.configured() || !this.gemini.configured()) {
-      throw new ServiceUnavailableException('Saving places from reels is not set up yet');
-    }
     let source = this.store.find('sources', (row) => row.urlKey === urlKey);
     const existing = source && this.store.find('reels', (row) => row.userId === user.id && row.sourceId === source!.id);
     if (existing) {
-      if (existing.status === 'failed' && source && this.retryable(source)) await this.requeue(source);
-      return this.reelView(existing);
+      if (existing.status === 'failed' && source && this.retryable(source) && !this.unread(user)) await this.requeue(source);
+      return this.reelView(this.own(user, existing.id));
     }
 
-    const today = Date.now() - DAY_MS;
-    const recent = this.store.filter('reels', (row) => row.userId === user.id && Date.parse(row.createdAt) > today).length;
-    if (recent >= dailyLimit(user)) {
-      throw new HttpException(`You can save up to ${dailyLimit(user)} new reels a day`, HttpStatus.TOO_MANY_REQUESTS);
-    }
-    const busy = this.store.filter('reels', (row) => row.userId === user.id && row.status === 'processing').length;
-    if (busy >= 3) throw new ConflictException('Wait for your current reels to finish');
+    const since = Date.now() - DAY_MS;
+    if (this.store.filter('reels', (row) => row.userId === user.id && Date.parse(row.createdAt) > since).length >= maxKept) throw new HttpException(`You can save up to ${maxKept} reels a day`, HttpStatus.TOO_MANY_REQUESTS);
+    // The link is kept either way. This is why its places are not looked for now.
+    const unread = this.unread(user);
 
     const now = new Date().toISOString();
     if (!source) {
@@ -108,20 +103,21 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
         durationS: null,
         transcript: null,
         analysis: null,
-        status: 'queued',
-        error: '',
+        status: unread ? 'failed' : 'queued',
+        error: unread,
         attempts: 0,
         cost: {},
         createdAt: now,
         updatedAt: now,
       };
       await this.store.put('sources', source);
-      this.enqueue(source.id);
-    } else if (source.status === 'ready' && Date.now() - Date.parse(source.updatedAt) > CACHE_MS) {
+      if (!unread) this.enqueue(source.id);
+    } else if (!unread && source.status === 'ready' && Date.now() - Date.parse(source.updatedAt) > CACHE_MS) {
       await this.requeue(source, true);
-    } else if (source.status === 'failed' && this.retryable(source)) {
+    } else if (!unread && source.status === 'failed' && this.retryable(source)) {
       await this.requeue(source);
     }
+    source = this.store.find('sources', (row) => row.id === source!.id)!;
     const ready = source.status === 'ready';
     const reel: SavedReel = {
       id: randomUUID(),
@@ -135,6 +131,22 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     };
     await this.store.put('reels', reel);
     return this.reelView(reel);
+  }
+
+  /** This person's reels being read now, or read in the last day. A second try counts too. */
+  private readToday(user: AuthUser) {
+    const since = Date.now() - DAY_MS;
+    return this.store.filter('reels', (row) => {
+      if (row.userId !== user.id) return false;
+      const { status, attempts, updatedAt } = this.source(row);
+      return !['ready', 'failed'].includes(status) || (attempts > 0 && Date.parse(updatedAt) > since);
+    }).length;
+  }
+
+  /** Why a new reel's places cannot be looked for right now; empty when they can. */
+  private unread(user: AuthUser) {
+    if (!this.supadata.configured() || !this.gemini.configured()) return 'Finding the places in reels is not switched on yet';
+    return this.readToday(user) >= dailyLimit(user) ? `Places are found in ${dailyLimit(user)} new reels a day. Try this one again tomorrow` : '';
   }
 
   list(user: AuthUser) {
@@ -398,6 +410,7 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
 
   private reelView(reel: SavedReel, detail = false) {
     const source = this.source(reel);
+    const saved = new Set(detail ? this.store.filter('places', (row) => row.userId === reel.userId).map((row) => row.googlePlaceId) : []);
     // A processing reel follows its source's live status.
     return {
       id: reel.id,
@@ -411,10 +424,14 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       country: reel.country,
       destination: reel.destination,
       createdAt: reel.createdAt,
+      caption: source.caption,
+      /** Places found in it, and how many of them this person saved. */
+      found: source.analysis?.days.reduce((total, day) => total + day.places.length, 0) ?? 0,
+      kept: this.store.filter('places', (row) => row.savedReelId === reel.id).length,
+      canRetry: reel.status === 'failed' && this.retryable(source),
       ...(detail && source.analysis
         ? {
             summary: source.analysis.summary,
-            caption: source.caption,
             days: source.analysis.days.map((day) => ({
               day: day.day,
               title: day.title,
@@ -430,6 +447,8 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
                 options: place.options.map(matchView),
                 needsChoice: !place.match && place.options.length > 0,
                 notFound: place.options.length === 0,
+                /** The one of these this person already saved. */
+                savedPlaceId: [place.match, ...place.options].find((option) => option && saved.has(option.googlePlaceId))?.googlePlaceId ?? '',
               })),
             })),
           }

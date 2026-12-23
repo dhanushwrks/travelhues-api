@@ -1,8 +1,8 @@
 ---
 title: Entry rules and the before-you-go list
-tags: [api, planner, visa, thailand, indonesia, malaysia]
-sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22]
-updated: 2026-12-22
+tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam]
+sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22. in.emb-japan.go.jp, mofa.go.jp, services.digital.go.jp, overseas.mofa.go.kr/in-en, e-arrivalcard.go.kr, evisa.gov.vn, vietnam.travel, prearrival.immigration.gov.vn; checked 2026-12-23]
+updated: 2026-12-23
 ---
 
 # Entry rules and the before-you-go list
@@ -20,7 +20,10 @@ The traveler's passport is `profiles.country` (the app's onboarding asks "Which 
 | Thailand (`TH`) | `IN` | Written rules: visa-free 30 days (since 15 September 2026; 60 before), passport valid 6 months, Thailand Digital Arrival Card (free, per traveller, 3 days before landing), proof of funds (20,000 baht per person / 40,000 per family may be asked) |
 | Indonesia (`ID`), and Bali as part of it | `IN` | Visa on arrival or e-VOA (IDR 500,000, 30 days, single entry, one per person, apply 14 days to 48 hours before), passport 6 months from landing, All Indonesia arrival card (free, 3 days before), Bali levy (IDR 150,000 once; only on trips with Bali places) |
 | Malaysia (`MY`) | `IN` | Landing before 1 January 2027: no visa, 30 days. From 1 January 2027: eVISA before departure (official site only, 7 working days or more ahead, printed copy). Passport 6 months, arrival card within 3 days (moves to MyNIISe from 1 January 2027), funds |
-| Thailand, Indonesia, Malaysia | `IN` | Also flights, first stay, insurance, money, eSIM |
+| Japan (`JP`) | `IN` | Visa through VFS, from 3 months before; ₹500 since 1 July 2026 plus the VFS charge; eVISA, one entry, up to 90 days, shown live on the phone at check-in. Visit Japan Web is optional |
+| South Korea (`KR`) | `IN` | Visa from the embassy or consulate of the home state; ₹3,600 single, ₹8,100 multiple since 1 August 2026, plus the centre's charge. e-Arrival card, free, within 3 days; on paper for a landing up to 6 January 2027, while the site is closed |
+| Vietnam (`VN`) | `IN` | e-Visa, US$25 single or US$50 multiple, up to 90 days. Pre-arrival form online |
+| Thailand, Indonesia, Malaysia, Japan, South Korea, Vietnam | `IN` | Also flights, first stay, insurance, money, eSIM |
 | Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao | `IN` | Written from `visa-free.ts`, see below |
 | Thailand | any other | General advice: check the Thai e-Visa site; TDAC, passport, tickets still listed |
 | Home country (destination = passport) | | No visa; photo ID |
@@ -30,7 +33,7 @@ Dates: `opensOn` / `dueOn` come from the plan's first day (TDAC opens 3 days bef
 
 The Malaysia rule depends on the landing date, so `entryGuide(destination, passport, landing)` takes one. Without a date it shows the eVISA rule from 2027.
 
-Not confirmed on an official page: the eVISA fee for Indian passports (we only name the RM 105 processing fee), and what applies to a stay that crosses 31 December 2026. Check both before changing the text.
+Not confirmed on an official page: the eVISA fee for Indian passports (we only name the RM 105 processing fee), and what applies to a stay that crosses 31 December 2026. Check both before changing the text. Nor these, read on 2026-12-23: how long a Japan or Korea visa takes (no official time is published), and when to file Vietnam's pre-arrival form or at which airports it is asked (the 3 days come from travel guides; the text says no airport list was found). After 6 January 2027 check that the Korea card is open again and drop the paper version.
 
 ## Visa-free for Indian passports
 
@@ -66,6 +69,14 @@ A visa line with nothing to get is done on its own (`auto`), until the trip is l
 | `passports` | Who is going, and `ok`, `renew` or `missing` for each. Other people's travellers come with a name and how they stand, never a date |
 
 People who can only look at a trip get no files, links, choices or passports.
+
+## Apps to download
+
+`src/planner/local-apps.ts` holds the apps worth having per country, each found in the stores by its id. They are one optional line, `apps`, on the list: `{name, why, android, ios}` with the store pages, empty where an app is not in that store. The phone shows only its own store's. A country without apps has no such line.
+
+## Visa support
+
+An open visa line that needs an application offers Atlys (`partnersTitle` "Get visa support"). It is a stand-in: the ordinary page, no commission note, until `ATLYS_AFFILIATE_LINK` is set. Never on a visa-free line, and the official site stays first in the steps.
 
 ## Travellers
 

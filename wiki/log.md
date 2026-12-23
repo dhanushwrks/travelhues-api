@@ -110,6 +110,10 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 
 `GET /planner/seasons` for Home's "Plan your trip to…" cards. Trip videos: creators upload one or paste a YouTube or Instagram link under `/me/studio/videos`, Home reads `/planner/videos`, admins promote or hide under `/admin/trip-videos`. Migration `20261229120000_trip_videos.sql`, to apply before deploying. `GET /media/:name` answers byte ranges. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 
+## [2026-12-23] feature | Reviews, items across days, videos from storage
+
+`PUT /plans/:id/days/:day/order` takes an item from another day. Travelers review creators' trips they planned with; trip cards and `GET /creators` carry real trip counts and averages. Uploaded trip videos start from their first bytes and move to the public `trip-videos` bucket. A shared reel is always kept, even when its places cannot be read. Migration `20261231120000_reviews_and_video_storage.sql`, to apply before deploying; then run `scripts/seed-trip-videos.mjs` to move the samples. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/reel-places.md](concepts/reel-places.md).
+
 ## [2026-12-22] feature | Admin desk
 
 `/admin/desk`: accounts, creator content, trip costs, visa rule dates, AI limits, payouts owed and a history: [concepts/admin-desk.md](concepts/admin-desk.md). Migration `20261230120000_admin_controls.sql`, to apply before deploying. Not deployed.
@@ -121,3 +125,7 @@ Lines of the list can be settled with a choice, a PDF, a picture or a link; part
 ## [2026-12-23] feature | Me page
 
 `GET /me/bought-trips` lists the trips a traveler bought from creators. `PATCH /me` accepts an empty `bio`; creators still need one. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Visas for Japan, Korea and Vietnam, apps, ways between stops
+
+Written entry rules for Japan, South Korea and Vietnam (Indian passport). Apps to download per country. Atlys as a stand-in for visa support. Days carry `hops`; items take `at` and `replaces`. No migration. Details: [concepts/entry-rules.md](concepts/entry-rules.md), [concepts/trip-planner.md](concepts/trip-planner.md).

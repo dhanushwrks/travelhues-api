@@ -14,7 +14,16 @@ export type CreatorListItem = {
   spots: number;
   itineraries: number;
   blogs: number;
+  /** Live trips in the planner, and what travelers who used them said. */
+  trips: number;
+  /** The average of `reviews`; null when there are none. */
+  rating: number | null;
+  reviews: number;
+  /** Their Instagram name, from the link on their profile. */
+  instagram: string;
 };
+
+export type CreatorTrips = { trips: number; rating: number | null; reviews: number };
 
 export type CreatorsPage = {
   page: number;
@@ -36,6 +45,7 @@ export function listCreatorsCatalog(
   stories: Story[],
   profiles: Profile[],
   likeCounts: { key: string; likes: number }[] = [],
+  trips: Map<string, CreatorTrips> = new Map(),
 ): CreatorsPage {
   const names = new Map(listCountries().map((item) => [item.code, item]));
   const needle = (input.q ?? '').trim().toLowerCase();
@@ -59,7 +69,7 @@ export function listCreatorsCatalog(
     if (!profile.username) continue;
     seen.add(profile.username);
     const owned = stories.filter((story) => story.creator.username === profile.username);
-    const item = buildCreator(profile, owned, storyLikes, names);
+    const item = { ...buildCreator(profile, owned, storyLikes, names), ...trips.get(profile.id) };
     if (country && !creatorMatchesCountry(profile, owned, country, names)) continue;
     if (needle && !matchesName(needle, [profile.displayName, profile.username, profile.headline, profile.bio])) {
       continue;
@@ -79,7 +89,7 @@ export function listCreatorsCatalog(
 
   const ranked = [...byUsername.values()].sort(
     (left, right) =>
-      right.stories - left.stories ||
+      right.trips + right.stories - (left.trips + left.stories) ||
       right.popular - left.popular ||
       left.displayName.localeCompare(right.displayName),
   );
@@ -137,8 +147,18 @@ function buildCreator(
     spots,
     itineraries,
     blogs,
+    trips: 0,
+    rating: null,
+    reviews: 0,
+    instagram: instagramName(profile),
     popular,
   };
+}
+
+function instagramName(profile: Profile | undefined) {
+  const url = profile?.socials?.find((item) => item.platform === 'instagram')?.url ?? '';
+  const name = /^https?:\/\/(?:www\.|m\.)?instagram\.com\/@?([A-Za-z0-9._]{1,30})\/?(?:[?#]|$)/i.exec(url)?.[1] ?? '';
+  return /^(p|reel|reels|explore|stories|accounts)$/i.test(name) ? '' : name;
 }
 
 function creatorMatchesCountry(
