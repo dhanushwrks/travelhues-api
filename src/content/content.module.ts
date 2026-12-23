@@ -11,5 +11,6 @@ import { ContentService } from './content.service.js';
   imports: [StoreModule, AuthModule, AdminModule, TripAccessModule, PlannerCoreModule],
   controllers: [ContentController],
   providers: [ContentService],
+  exports: [ContentService],
 })
 export class ContentModule {}
