@@ -21,7 +21,7 @@
 | [concepts/booking-emails.md](concepts/booking-emails.md) | Confirmations forwarded by email: who may send, reading, matching to a trip, confirming, what is deleted when |
 | [concepts/month-guides.md](concepts/month-guides.md) | Best places of the coming month: the weekly run, choosing, writing only from sources, licences, routes |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |
-| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
+| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, starting a trip and closing its days, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
 
 ## Reference
 

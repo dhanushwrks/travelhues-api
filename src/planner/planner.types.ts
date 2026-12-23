@@ -241,6 +241,61 @@ export type PlanCheck = {
   travelers?: string[];
 };
 
+/** A trip somebody started. No row: it is still being planned. */
+export type TripProgress = {
+  planId: string;
+  startedAt: string;
+  startedBy: string | null;
+  /** Set when the last day is closed. */
+  endedAt: string | null;
+};
+
+/** A day that is closed. By date, so it stays with its day when the route changes. */
+export type DayLog = {
+  /** `<plan>:<date>` */
+  id: string;
+  planId: string;
+  onDate: string;
+  /** What they wrote about the day. */
+  line: string;
+  closedAt: string;
+  closedBy: string | null;
+};
+
+/** What became of something on the plan. No row: nothing yet. */
+export type ItemVisit = {
+  itemId: string;
+  planId: string;
+  state: 'visited' | 'skipped';
+  markedAt: string;
+  markedBy: string | null;
+};
+
+/** A picture in the journal of a trip. The file is on disk, encrypted. */
+export type TripPhoto = {
+  id: string;
+  planId: string;
+  /** The date of its day, like DayLog. */
+  onDate: string;
+  caption: string;
+  /** Whether the shared journal shows it. */
+  shared: boolean;
+  mimeType: string;
+  sizeBytes: number;
+  storageName: string;
+  uploadedBy: string | null;
+  createdAt: string;
+};
+
+/** The link that shows a journal to others. No row: not shared. */
+export type JournalLink = {
+  planId: string;
+  code: string;
+  /** Whether it shows what they wrote about each day. */
+  withLines: boolean;
+  createdAt: string;
+};
+
 /** A link kept instead of a file: a ticket, a policy, an e-visa page. */
 export type PlanLink = {
   id: string;
@@ -426,6 +481,11 @@ export type PlannerData = {
   items: PlanItem[];
   checks: PlanCheck[];
   files: PlanFile[];
+  progress: TripProgress[];
+  dayLogs: DayLog[];
+  visits: ItemVisit[];
+  photos: TripPhoto[];
+  journalLinks: JournalLink[];
   links: PlanLink[];
   travelers: Traveler[];
   packing: PackingItem[];

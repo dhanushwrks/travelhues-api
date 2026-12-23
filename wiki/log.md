@@ -169,3 +169,11 @@ A weekly job chooses up to 12 places for the coming month and writes a guide to 
 ## [2026-12-23] feature | Save any place for later
 
 `POST /me/saved/places` keeps any stay, food, activity or sight in the list reels already used. No migration, no new setting. Google ratings, photos and partner prices are not stored. Not deployed. Details: [concepts/reel-places.md](concepts/reel-places.md).
+
+## [2026-12-23] feature | During the trip
+
+Start a trip, tick or skip places, close each day with a line, move what was missed. New routes under `/plans/:id/start`, `/items/:itemId/visit` and `/days/:day/close`. Migration `20270105120000_trip_mode.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Trip journal
+
+Photos by day, a journal, and a link the owner can share. New routes `/plans/:id/journal`, `/plans/:id/photos`, `/trip-photos/:id` and `/journal/:code`. Photos are cleaned of location data and kept encrypted on disk. Migration `20270106120000_trip_journal.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

@@ -11,6 +11,7 @@ import {
 import { maskRequest } from '../controls/masking.js';
 import { saveFile } from '../http/sealed-files.js';
 import { mediaDir } from '../http/uploads.js';
+import { removePhotos } from '../planner/trip-photos.js';
 import { TripVideoFiles } from '../planner/trip-video-files.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
@@ -378,6 +379,10 @@ export class PeopleService {
         }
       }
     });
+    // Their pictures go, and so do the journals they showed to others.
+    await removePhotos(this.planner, (row) => row.uploadedBy === user.id);
+    const theirs = new Set(this.planner.filter('plans', (row) => row.ownerId === user.id).map((row) => row.id));
+    await this.planner.remove('journalLinks', (row) => theirs.has(row.planId));
     // Names and passport dates of the people they travel with are not kept.
     await this.planner.remove('travelers', (row) => row.ownerId === user.id);
     await this.planner.remove('packing', (row) => row.ownerId === user.id);

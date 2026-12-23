@@ -278,3 +278,42 @@ A new trip's cover is the drawing of the place with the most nights (`src/planne
 - `usual`: NASA POWER's averages for that month, for any other day, and whenever there is no forecast. An average, so the app must say "usual".
 
 A place we cannot put on the map, and a trip without dates, has no weather. We do not use Open-Meteo: its free service is not for commercial apps.
+
+## During the trip
+
+`trip-mode.ts` (rules), `trip-mode.service.ts`. Migration `20270105120000_trip_mode.sql`: `trip_progress` (one row for a trip that was started), `trip_day_logs` (a closed day and its line, by date) and `trip_item_visits` (`visited` or `skipped`). Tables of their own: before the migration planning works as always and only these routes fail.
+
+| Route | Purpose |
+|---|---|
+| `PUT`, `DELETE /plans/:id/start` | Start it for everyone, from the day before; take that back. Needs fixed dates |
+| `PUT /plans/:id/items/:itemId/visit` | `{state}`: `visited`, `skipped` or empty |
+| `PUT /plans/:id/days/:day/close` | `{line, visited, skipped, moved: [{id, day}]}`. Safe to send again. The last day finishes the trip |
+| `DELETE /plans/:id/days/:day/close` | Open it again. Ticks stay, and so does what was moved |
+
+- Editors may do all of it. Viewers see ticks and closed days, never the lines.
+- A plan has `progress {startedAt, endedAt}`, its days `closedAt` and `line`, its items `visit`.
+- "Today" is the phone's: the server only refuses a day that has not begun anywhere on earth.
+- Only places to go to and notes can be moved when a day is closed. Stays and journeys follow the route.
+- New dates take closed days along. A trip that is now far away counts as not started.
+
+Tests: `src/planner/trip-mode.http.spec.ts`.
+
+## The journal
+
+`trip-journal.service.ts` (routes), `trip-photos.ts` (files, links), `journal-page.ts` (the shared page), `http/clean-photo.ts`. Migration `20270106120000_trip_journal.sql`: `trip_photos` (by date, like closed days) and `trip_journal_links` (a row is a journal that is shared).
+
+| Route | Purpose |
+|---|---|
+| `GET /plans/:id/journal` | `{canShare, shared, code, withLines, photos: [{id, day, caption, shared, url, mine, by, canRemove}]}`. Every change below answers with it too |
+| `POST /plans/:id/photos` | `{day, dataUrl, caption?, shared?}`. JPEG or PNG under 8 MB, 300 for a trip, not for a day to come |
+| `PATCH`, `DELETE /plans/:id/photos/:photoId` | `{caption?, shared?, day?}`, by who added it or the owner. The owner cannot share what someone kept private |
+| `PUT /plans/:id/journal/share` | `{on, withLines?, fresh?}`, owner only |
+| `GET /trip-photos/:id?exp&sig` | The picture for the app; the link works for three to six hours |
+| `GET /journal/:code`, `/journal/:code/photos/:id` | The shared page and its pictures. Both stop at once when the link, or the photo, is not shared any more |
+
+- Works for a trip that was never started, so people can keep a trip that is over.
+- Location, time, phone and live-photo video are cut out of every photo before it is saved; only its turn and colours stay. Files are encrypted with the tickets (`TRIP_FILES_DIR/plans`).
+- The shared page has the title, dates, places, the owner's first name, visited places, shared photos and, if chosen, the lines. Never bookings, stays, flights, codes, notes or who else was there. Not for search engines.
+- View-only partners do not see the journal. New dates take photos along. Deleting the trip deletes the files; deleting an account deletes the person's photos and their journal links.
+
+Tests: `src/planner/trip-journal.http.spec.ts`.
