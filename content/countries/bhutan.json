@@ -1,0 +1,235 @@
+{
+ "id": "bhutan",
+ "land": "Bhutan",
+ "checkedOn": "2026-12-23",
+ "tagline": "Cliffside monasteries, fortress towns and quiet mountain valleys",
+ "intro": "Bhutan is a small, rugged Himalayan kingdom of dzongs, monasteries and green valleys. It suits travellers who want calm, culture and hill walks, and visitors from India travel on a permit with their own daily fee.",
+ "days": {
+  "from": 5,
+  "to": 10,
+  "text": "Five days cover Paro, Thimphu and Punakha. About ten days leave room for Phobjikha and further.",
+  "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+ },
+ "best": {
+  "months": [
+   3,
+   4,
+   10,
+   11
+  ],
+  "text": "Autumn is sunny and festive and spring is dry and in bloom. June to September rains can block roads, and winter is clear but frosty with snow up high.",
+  "source": "https://bhutan.travel/faqs"
+ },
+ "areas": [
+  {
+   "name": "Paro",
+   "text": "A green valley with the international airport and the Tiger's Nest monastery hike.",
+   "goodFor": "First visits, Tiger's Nest",
+   "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  },
+  {
+   "name": "Thimphu",
+   "text": "The capital, where old customs sit beside modern life.",
+   "goodFor": "City sights, markets, culture",
+   "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  },
+  {
+   "name": "Punakha",
+   "text": "A warmer, lower valley that was once the winter capital.",
+   "goodFor": "Dzong visits, mild weather",
+   "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  },
+  {
+   "name": "Phobjikha and Gangtey",
+   "text": "A wide valley known for birds, where black necked cranes gather in the colder months.",
+   "goodFor": "Birdwatching, quiet stays",
+   "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  },
+  {
+   "name": "Bumthang and the east",
+   "text": "A religious heartland further on, with long road journeys or a flight to reach it.",
+   "goodFor": "Temples, longer trips",
+   "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  }
+ ],
+ "food": [
+  {
+   "name": "Ema datshi",
+   "text": "Chillies cooked in a cheese sauce, the national dish, eaten with rice. It is very spicy.",
+   "veg": true,
+   "source": "https://www.outlooktraveller.com/experiences/food-and-drink/vegetarian-dishes-in-bhutan-you-need-to-try"
+  },
+  {
+   "name": "Kewa datshi",
+   "text": "Sliced potatoes in a creamy local cheese sauce with onion, garlic and chilli.",
+   "veg": true,
+   "source": "https://www.outlooktraveller.com/experiences/food-and-drink/vegetarian-dishes-in-bhutan-you-need-to-try"
+  },
+  {
+   "name": "Shamu datshi",
+   "text": "Mushrooms stewed with chillies and finished with melted cheese.",
+   "veg": true,
+   "source": "https://www.outlooktraveller.com/experiences/food-and-drink/vegetarian-dishes-in-bhutan-you-need-to-try"
+  },
+  {
+   "name": "Eue chum",
+   "text": "A thick roasted buckwheat porridge topped with butter or butter tea, eaten on cold mornings.",
+   "veg": true,
+   "source": "https://www.outlooktraveller.com/experiences/food-and-drink/vegetarian-dishes-in-bhutan-you-need-to-try"
+  },
+  {
+   "name": "Momo",
+   "text": "Steamed dumplings, most often beef or yak. Meatless ones with cheese or vegetables exist, so ask.",
+   "veg": false,
+   "source": "https://matadornetwork.com/read/best-traditional-bhutanese-dishes"
+  },
+  {
+   "name": "Shakam paa",
+   "text": "Strips of dried beef or pork fried with radish and dried chilli.",
+   "veg": false,
+   "source": "https://matadornetwork.com/read/best-traditional-bhutanese-dishes"
+  },
+  {
+   "name": "Ezay",
+   "text": "A chilli paste served with almost every dish.",
+   "veg": false,
+   "source": "https://matadornetwork.com/read/best-traditional-bhutanese-dishes"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Car",
+   "title": "Car with driver",
+   "text": "Self drive rental is not on offer. Hire a vehicle with a driver, or arrange one through your hotel or tour firm.",
+   "when": "",
+   "source": "https://bhutan.travel/faqs"
+  },
+  {
+   "mode": "Bus",
+   "title": "Buses from Phuentsholing",
+   "text": "Daily buses run from the border town to Thimphu. Ask your guide how they will travel with you.",
+   "when": "Morning departures, 6 to 7 hours",
+   "source": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "mode": "Shared taxi",
+   "title": "Shared taxis",
+   "text": "Seats in shared taxis run from Phuentsholing to Thimphu as another road option.",
+   "when": "",
+   "source": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "mode": "Flight",
+   "title": "Domestic flights",
+   "text": "Flights serve Bumthang, Yonphula and Gelephu and save long road days.",
+   "when": "",
+   "source": "https://bhutan.travel/faqs"
+  },
+  {
+   "mode": "Car",
+   "title": "Driving your own vehicle",
+   "text": "You need your licence, insurance, pollution papers, an entry permit and a daily vehicle fee, plus a guide.",
+   "when": "",
+   "source": "https://gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  }
+ ],
+ "know": [
+  {
+   "title": "Daily fee for Indians",
+   "text": "Adults pay Nu 1,200 or the same in rupees per night, ages 6 to 11 pay 600 and under sixes pay nothing.",
+   "source": "https://bhutan.travel/faqs"
+  },
+  {
+   "title": "Permit, not a visa",
+   "text": "Visitors from India need an entry permit and pay the daily fee when applying. Doing it online avoids queues at the border.",
+   "source": "https://bhutan.travel/visa"
+  },
+  {
+   "title": "Passport or voter ID",
+   "text": "Carry your original valid Indian passport or voter ID card. The daily fee rate for Indians applies with these.",
+   "source": "https://bhutan.travel/faqs"
+  },
+  {
+   "title": "Guide is compulsory",
+   "text": "A guide must be with you at all times, including for dzongs, monuments, treks and self driven trips.",
+   "source": "https://bhutan.travel/faqs"
+  },
+  {
+   "title": "Money",
+   "text": "The ngultrum equals the rupee, and Indian rupees are widely accepted. Carry cash, as ATMs are patchy outside Thimphu and Paro.",
+   "source": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "title": "Dress and respect",
+   "text": "Cover shoulders to knees at religious sites and never speak badly of the King. Ask your guide when unsure.",
+   "source": "https://gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  },
+  {
+   "title": "Smoking",
+   "text": "Tobacco is legal but frowned upon. Do not smoke near religious sites.",
+   "source": "https://gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  },
+  {
+   "title": "Plugs and SIM",
+   "text": "Sockets may be types D, C or G, so pack adapters. SIMs from Bhutan Telecom or TashiCell are sold at Paro airport and in towns.",
+   "source": "https://bhutan.travel/faqs"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Book your guide early",
+   "text": "A guide shortage was reported at Phuentsholing in late 2026 and some walk in visitors were turned back.",
+   "source": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "title": "Start Tiger's Nest early",
+   "text": "Begin the climb around 7 am to avoid crowds. Allow 3 to 4 hours up and 2 to 3 down.",
+   "source": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "title": "Festival seasons",
+   "text": "Paro festival usually falls in March or April and Thimphu in September or October. Dates move each year.",
+   "source": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "title": "Allow for slow roads",
+   "text": "The country is compact but mountainous, so drives take longer than the distances suggest.",
+   "source": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  },
+  {
+   "title": "Avoid night drives",
+   "text": "Road accidents are a real risk after dark. Plan to arrive by daylight.",
+   "source": "https://gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Bhutan Department of Tourism: FAQs",
+   "url": "https://bhutan.travel/faqs"
+  },
+  {
+   "label": "Bhutan Department of Tourism: visas and permits",
+   "url": "https://bhutan.travel/visa"
+  },
+  {
+   "label": "Discover with Dheeraj: Bhutan solo trip tips",
+   "url": "https://discoverwithdheeraj.com/bhutan-solo-trip-important-tips-guide/"
+  },
+  {
+   "label": "Outlook Traveller: vegetarian dishes in Bhutan",
+   "url": "https://www.outlooktraveller.com/experiences/food-and-drink/vegetarian-dishes-in-bhutan-you-need-to-try"
+  },
+  {
+   "label": "Matador Network: traditional Bhutanese dishes",
+   "url": "https://matadornetwork.com/read/best-traditional-bhutanese-dishes"
+  },
+  {
+   "label": "kimkim: how many days in Bhutan",
+   "url": "https://www.kimkim.com/c/how-many-days-to-spend-in-bhutan"
+  },
+  {
+   "label": "GOV.UK: Bhutan safety and security",
+   "url": "https://gov.uk/foreign-travel-advice/bhutan/safety-and-security"
+  }
+ ]
+}

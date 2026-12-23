@@ -1,0 +1,242 @@
+{
+  "id": "vietnam",
+  "land": "Vietnam",
+  "checkedOn": "2026-12-23",
+  "tagline": "A long, green country of old towns, limestone bays and busy coffee streets",
+  "intro": "Vietnam stretches from misty northern hills to the Mekong Delta, with old trading towns and beaches between. It suits food lovers and travellers who enjoy moving from place to place.",
+  "days": {
+    "from": 10,
+    "to": 14,
+    "text": "Ten days can take in Hanoi, the north, Hoi An, Hue and Ho Chi Minh City at a quick pace. Two weeks covers the length of the country more fully.",
+    "source": "https://www.roughguides.com/vietnam/itineraries/"
+  },
+  "best": {
+    "months": [
+      3,
+      4,
+      10,
+      11
+    ],
+    "text": "Spring and autumn are kindest in the north. The south stays hot, with rain from May to November, and the central coast can be wet and windy from September to February.",
+    "source": "https://en.wikivoyage.org/wiki/Vietnam"
+  },
+  "areas": [
+    {
+      "name": "The north",
+      "text": "Hanoi, Ha Long Bay, Ninh Binh and the hills around Sapa. Winters are cool and summers hot and rainy.",
+      "goodFor": "First visits, hills, bay cruises",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "name": "Central coast",
+      "text": "Hue, the old imperial capital, and the well kept trading port of Hoi An, with Da Nang as the gateway.",
+      "goodFor": "Heritage and beaches",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "name": "Central Highlands",
+      "text": "Forested hills that are home to many indigenous communities, with the old French hill station of Da Lat.",
+      "goodFor": "Cool air and coffee",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "name": "The south",
+      "text": "Ho Chi Minh City, the country's business centre, and the waterways of the Mekong Delta.",
+      "goodFor": "City energy, river life",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    }
+  ],
+  "food": [
+    {
+      "name": "Pho",
+      "text": "The national dish, rice noodles in broth with beef, chicken, pork or seafood. Ask for pho chay for the vegetarian kind.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "name": "Banh mi",
+      "text": "A short baguette usually filled with pork, pâté and vegetables. Banh mi chay is the meat free version.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "name": "Com chay",
+      "text": "Vegetarian rice plates. The word chay on a sign or menu means meat free food.",
+      "veg": true,
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "name": "Goi cuon chay",
+      "text": "Fresh rice paper rolls filled with carrot, peppers and tofu.",
+      "veg": true,
+      "source": "https://www.hdfcergo.com/travel-insurance/travel-o-guide/vietnam/vegetarian-food-in-vietnam"
+    },
+    {
+      "name": "Bun cha",
+      "text": "A Hanoi speciality of grilled pork with rice noodles, herbs and a broth usually made with fish sauce.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Vietnamese_cuisine"
+    },
+    {
+      "name": "Banh xeo",
+      "text": "A crisp turmeric rice pancake, usually filled with pork, shrimp, bean sprouts and herbs.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Vietnamese_cuisine"
+    },
+    {
+      "name": "Banana flower salad",
+      "text": "Nom hoa chuoi, a salad of banana blossom with lime. Check that no fish sauce goes into the dressing.",
+      "veg": true,
+      "source": "https://www.hdfcergo.com/travel-insurance/travel-o-guide/vietnam/vegetarian-food-in-vietnam"
+    },
+    {
+      "name": "Vietnamese coffee",
+      "text": "Strong dark coffee, often poured over ice with sweetened condensed milk.",
+      "veg": true,
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Flight",
+      "title": "Domestic flights",
+      "text": "The quickest way to cover long distances. Hanoi to Ho Chi Minh City takes about two hours.",
+      "when": "",
+      "source": "https://vietnam.travel/plan-your-trip/transport-within-vietnam/"
+    },
+    {
+      "mode": "Train",
+      "title": "Reunification Express",
+      "text": "The line runs from Hanoi to Ho Chi Minh City through Hue, Da Nang and Nha Trang. It is slow and scenic, with sleeper cabins.",
+      "when": "Over 30 hours end to end",
+      "source": "https://vietnam.travel/plan-your-trip/transport-within-vietnam/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Sleeper and open tour buses",
+      "text": "Cheap buses with beds or reclining seats link the main stops. Lock your bags on overnight rides.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab cars and bikes",
+      "text": "Grab shows the price and destination before you ride. Carry small notes if paying cash.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "mode": "Taxi",
+      "title": "City taxis",
+      "text": "The tourism board suggests sticking to Vinasun or Mai Linh taxis and asking for the meter.",
+      "when": "",
+      "source": "https://vietnam.travel/plan-your-trip/transport-within-vietnam/"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Renting a scooter",
+      "text": "Handy in small towns, but traffic is chaotic in cities. Riding is illegal without a valid licence such as an accepted International Driving Permit.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    }
+  ],
+  "know": [
+    {
+      "title": "Dress and temples",
+      "text": "Cover up at religious sites and take off shoes and hats. Shoes also come off before entering a home.",
+      "source": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/"
+    },
+    {
+      "title": "Keep your cool",
+      "text": "Loud arguments and scolding cause loss of face. Public displays of affection are best avoided.",
+      "source": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/"
+    },
+    {
+      "title": "Hands and gestures",
+      "text": "Pass things with the right hand or both hands, do not pat heads and never cross your fingers at someone, which is rude.",
+      "source": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/"
+    },
+    {
+      "title": "Chopsticks",
+      "text": "Do not stand chopsticks upright in rice, as it recalls funeral incense.",
+      "source": "https://pickyourtrail.com/blog/vietnamese-etiquette-culture-guide-for-indian-travellers"
+    },
+    {
+      "title": "Money",
+      "text": "The currency is the dong, with many zeros, so 100k means 100,000. ATMs are common, though many charge a fee.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "title": "SIM cards",
+      "text": "Physical SIMs cost more at the airport than in town, and eSIMs are easy to buy. Your phone needs 4G or 5G, as 2G has been switched off.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "title": "Plugs",
+      "text": "Power is 220 volts. Most sockets take flat two pin and round two pin plugs.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "title": "Tet, the Lunar New Year",
+      "text": "Tet falls on 6 February 2027. Transport fills up beforehand and many shops and restaurants close for about three days.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    }
+  ],
+  "tips": [
+    {
+      "title": "One region in a week",
+      "text": "The country is long and travel days take longer than expected, so stick to one region if you only have seven days.",
+      "source": "https://www.roughguides.com/vietnam/itineraries/"
+    },
+    {
+      "title": "Book early around holidays",
+      "text": "Buy train and bus tickets a few days ahead, and at least two weeks ahead over public holidays.",
+      "source": "https://vietnam.travel/plan-your-trip/transport-within-vietnam/"
+    },
+    {
+      "title": "Crossing the road",
+      "text": "Traffic rarely stops for people on foot. Walk at a steady pace so riders can steer around you, and let cars and buses pass first.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "title": "Watch for hidden fish sauce",
+      "text": "Dishes that look vegetarian may be seasoned with fish sauce, so look for places marked chay.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "title": "Buy train tickets safely",
+      "text": "Use the official railway site or a station, as some lookalike sites charge far more.",
+      "source": "https://en.wikivoyage.org/wiki/Vietnam"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikivoyage: Vietnam",
+      "url": "https://en.wikivoyage.org/wiki/Vietnam"
+    },
+    {
+      "label": "Wikivoyage: Vietnamese cuisine",
+      "url": "https://en.wikivoyage.org/wiki/Vietnamese_cuisine"
+    },
+    {
+      "label": "Vietnam Tourism: transport within Vietnam",
+      "url": "https://vietnam.travel/plan-your-trip/transport-within-vietnam/"
+    },
+    {
+      "label": "Vietnam Tourism: etiquette for travellers",
+      "url": "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers/"
+    },
+    {
+      "label": "Rough Guides: Vietnam itineraries",
+      "url": "https://www.roughguides.com/vietnam/itineraries/"
+    },
+    {
+      "label": "Pickyourtrail: Vietnam etiquette for Indian travellers",
+      "url": "https://pickyourtrail.com/blog/vietnamese-etiquette-culture-guide-for-indian-travellers"
+    },
+    {
+      "label": "HDFC ERGO: vegetarian food in Vietnam",
+      "url": "https://www.hdfcergo.com/travel-insurance/travel-o-guide/vietnam/vegetarian-food-in-vietnam"
+    }
+  ]
+}

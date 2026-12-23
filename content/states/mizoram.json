@@ -1,0 +1,272 @@
+{
+ "id": "mizoram",
+ "name": "Mizoram",
+ "region": "Northeast",
+ "capital": "Aizawl",
+ "languages": "Mizo and English",
+ "culture": "Cheraw, the bamboo dance",
+ "tagline": "Steep green hills and a city on a ridge",
+ "intro": "Quiet, steep and very green, with some of the friendliest towns in the Northeast. Everything closes on Sunday, so plan around it.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Mizoram",
+ "lat": 23.73,
+ "lng": 92.72,
+ "best": [
+  1,
+  2,
+  3,
+  10,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   0.6,
+   1.6,
+   5.1,
+   9.6,
+   13.4,
+   13.4,
+   10.6,
+   8.4,
+   5.5,
+   1.0,
+   0.5
+  ],
+  "high": [
+   23.1,
+   26.7,
+   30.5,
+   31.6,
+   30.1,
+   28.7,
+   28.4,
+   28.2,
+   27.7,
+   26.8,
+   24.8,
+   22.7
+  ],
+  "low": [
+   9.8,
+   12.7,
+   16.9,
+   20.2,
+   21.9,
+   22.9,
+   22.9,
+   22.8,
+   22.5,
+   20.5,
+   15.7,
+   11.4
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chapchar_Kut_2023.jpg/500px-Chapchar_Kut_2023.jpg",
+  "by": "Unknown author Unknown author",
+  "licence": "GODL-India",
+  "page": "https://commons.wikimedia.org/wiki/File:Chapchar_Kut_2023.jpg"
+ },
+ "permit": {
+  "title": "Inner Line Pass",
+  "text": "Indians from other states need an Inner Line Pass. Apply on the state's own site before you travel.",
+  "source": {
+   "label": "Government of Mizoram: Inner Line Pass",
+   "url": "https://ilp.mizoram.gov.in/"
+  }
+ },
+ "sights": [
+  {
+   "type": "Town",
+   "name": "Aizawl",
+   "area": "Aizawl",
+   "text": "A city spread along a ridge.",
+   "lat": 23.733,
+   "lng": 92.718,
+   "wiki": "Aizawl",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/DowntownAizawl.png/500px-DowntownAizawl.png",
+    "by": "The Crazy Biker",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DowntownAizawl.png"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Phawngpui",
+   "area": "Lawngtlai",
+   "text": "The Blue Mountain, highest peak of the state at 2,157 metres.",
+   "lat": 22.6315,
+   "lng": 93.0388,
+   "wiki": "Phawngpui",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2007-blue-mtn-farpak.jpg/500px-2007-blue-mtn-farpak.jpg",
+    "by": "Yathin S Krishnappa",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2007-blue-mtn-farpak.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Vantawng Falls",
+   "area": "Serchhip",
+   "text": "The highest waterfall of the state.",
+   "lat": 23.25692,
+   "lng": 92.76246,
+   "wiki": "Vantawng Falls",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Vantawng_Falls_in_1990s.jpg/500px-Vantawng_Falls_in_1990s.jpg",
+    "by": "Georgeluvpotato",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vantawng_Falls_in_1990s.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Tam Dil",
+   "area": "Saitual",
+   "text": "A lake in the forest with boats.",
+   "lat": 23.7389,
+   "lng": 92.9528,
+   "wiki": "Tam Dil",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Tam_Dil_Lake_in_Saitual.jpg/500px-Tam_Dil_Lake_in_Saitual.jpg",
+    "by": "Georgeluvpotato",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tam_Dil_Lake_in_Saitual.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Champhai",
+   "area": "Champhai",
+   "text": "Rice plains and old stones near the border with Myanmar.",
+   "lat": 23.456,
+   "lng": 93.329,
+   "wiki": "Champhai",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Champhai%2C_Mizoram%2C_from_south%2C_with_Zotlang_in_the_foreground.jpg/500px-Champhai%2C_Mizoram%2C_from_south%2C_with_Zotlang_in_the_foreground.jpg",
+    "by": "Bogman",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Champhai,_Mizoram,_from_south,_with_Zotlang_in_the_foreground.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Dampa Tiger Reserve",
+   "area": "Mamit",
+   "text": "The largest wildlife sanctuary of the state.",
+   "lat": 23.56667,
+   "lng": 92.36667,
+   "wiki": "Dampa Tiger Reserve",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dampa_Tiger_Reserve_Forest.jpg/500px-Dampa_Tiger_Reserve_Forest.jpg",
+    "by": "Coolcolney",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dampa_Tiger_Reserve_Forest.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Bai",
+   "veg": false,
+   "text": "A simple stew of greens, often with fermented soybean.",
+   "wiki": "Mizo cuisine"
+  },
+  {
+   "name": "Chhangban",
+   "veg": true,
+   "text": "Sticky local rice bread.",
+   "wiki": "Mizo cuisine"
+  },
+  {
+   "name": "Sanpiau",
+   "veg": false,
+   "text": "Rice porridge with meat, sauce and Mizo spices.",
+   "wiki": "Mizo cuisine"
+  },
+  {
+   "name": "Zufang",
+   "veg": true,
+   "text": "Sweet rice beer.",
+   "wiki": "Mizo cuisine"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Chapchar Kut",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "The spring festival, after the forest is cleared for fields.",
+   "wiki": "Chapchar Kut",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Chapchar_Kut_2023.jpg/500px-Chapchar_Kut_2023.jpg",
+    "by": "Unknown author Unknown author",
+    "licence": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:Chapchar_Kut_2023.jpg"
+   }
+  },
+  {
+   "title": "Anthurium Festival",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Flowers and music at Reiek.",
+   "wiki": "Reiek"
+  },
+  {
+   "title": "Pawl Kut",
+   "when": "December",
+   "months": [
+    12
+   ],
+   "text": "Thanks for the harvest.",
+   "wiki": "Pawl Kut"
+  }
+ ],
+ "history": [
+  {
+   "title": "Lushai Hills",
+   "when": "1895",
+   "text": "The British made the hills part of their empire.",
+   "wiki": "Mizoram"
+  },
+  {
+   "title": "The peace accord",
+   "when": "1986",
+   "text": "It ended twenty years of uprising.",
+   "wiki": "Mizoram Peace Accord"
+  },
+  {
+   "title": "A state",
+   "when": "1987",
+   "text": "Mizoram became the 23rd state on 20 February.",
+   "wiki": "Mizoram"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Cheraw",
+   "text": "Women step between clapping bamboo poles.",
+   "wiki": "Cheraw (dance)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cheraw_jampui.jpg/500px-Cheraw_jampui.jpg",
+    "by": "Tlinga",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cheraw_jampui.jpg"
+   }
+  },
+  {
+   "title": "Puan",
+   "text": "A woven cloth wrapped as a skirt, with its own pattern for each day.",
+   "wiki": "Mizo people"
+  }
+ ]
+}

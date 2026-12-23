@@ -1,0 +1,298 @@
+{
+ "id": "nagaland",
+ "name": "Nagaland",
+ "region": "Northeast",
+ "capital": "Kohima",
+ "languages": "English, Nagamese and Naga languages",
+ "culture": "Hornbill Festival, warriors and shawls",
+ "tagline": "Tribal villages and hills above the clouds",
+ "intro": "Home of the Naga tribes, each with its own dress, dances and shawls. Most people come for the first ten days of December.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Nagaland",
+ "lat": 25.67,
+ "lng": 94.1,
+ "best": [
+  1,
+  2,
+  3,
+  10,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   0.7,
+   1.4,
+   3.5,
+   5.2,
+   6.7,
+   7.4,
+   6.2,
+   5.1,
+   3.1,
+   0.7,
+   0.4
+  ],
+  "high": [
+   18.0,
+   20.6,
+   23.8,
+   26.0,
+   27.2,
+   27.5,
+   27.1,
+   27.2,
+   26.2,
+   24.0,
+   21.2,
+   18.5
+  ],
+  "low": [
+   5.0,
+   6.4,
+   9.6,
+   13.1,
+   15.7,
+   17.9,
+   18.4,
+   18.4,
+   17.4,
+   14.9,
+   10.3,
+   6.7
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Angami_1863b.jpg/500px-Angami_1863b.jpg",
+  "by": "Yves Picq",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Angami_1863b.jpg"
+ },
+ "permit": {
+  "title": "Inner Line Permit",
+  "text": "Visitors need an Inner Line Permit. Apply on the state's own site before you travel, and check the documents it asks for.",
+  "source": {
+   "label": "Government of Nagaland: Inner Line Permit",
+   "url": "https://ilp.nagaland.gov.in/"
+  }
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Kisama Heritage Village",
+   "area": "Kohima",
+   "text": "Morungs of every tribe, and the ground of the Hornbill Festival.",
+   "lat": 25.61618,
+   "lng": 94.11463,
+   "wiki": "Kisama Heritage Village",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Kisama_main_arena_Hornbill_Festival_2019.jpg/500px-Kisama_main_arena_Hornbill_Festival_2019.jpg",
+    "by": "Aravind Manickam",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kisama_main_arena_Hornbill_Festival_2019.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Dzükou Valley",
+   "area": "Kohima",
+   "text": "A high green valley of lilies, reached on foot.",
+   "lat": 25.55333,
+   "lng": 94.06706,
+   "wiki": "Dzukou Valley",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg/500px-Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg",
+    "by": "Original: Samudra Bikash Hazarika Derivative work:…",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_(edit).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Kohima War Cemetery",
+   "area": "Kohima",
+   "text": "Graves of the 1944 battle, on terraces above the town.",
+   "lat": 25.66761,
+   "lng": 94.10294,
+   "wiki": "Kohima War Cemetery",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cemetery_with_kohima.jpeg/500px-Cemetery_with_kohima.jpeg",
+    "by": "PP Yoonus",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cemetery_with_kohima.jpeg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Khonoma",
+   "area": "Kohima",
+   "text": "A green village that gave up hunting.",
+   "lat": 25.65,
+   "lng": 94.033,
+   "wiki": "Khonoma",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/View_of_Khonoma_%282024%29.jpg/500px-View_of_Khonoma_%282024%29.jpg",
+    "by": "Ly.n0m",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Khonoma_(2024).jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Longwa",
+   "area": "Mon",
+   "text": "A Konyak village that lies across the border with Myanmar.",
+   "lat": 26.66138,
+   "lng": 95.21985,
+   "wiki": "Lungwa"
+  },
+  {
+   "type": "Nature",
+   "name": "Japfü Peak",
+   "area": "Kohima",
+   "text": "A peak of 3,048 metres south of Kohima.",
+   "lat": 25.5975,
+   "lng": 94.06667,
+   "wiki": "Mount Japfü"
+  }
+ ],
+ "food": [
+  {
+   "name": "Smoked pork with axone",
+   "veg": false,
+   "text": "Pork with strong fermented soybean.",
+   "wiki": "Akhuni",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Akhuni_2025.jpg/500px-Akhuni_2025.jpg",
+    "by": "Nux-vomica 1007",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Akhuni_2025.jpg"
+   }
+  },
+  {
+   "name": "Galho",
+   "veg": false,
+   "text": "A soft rice and leaf stew, with or without meat.",
+   "wiki": "Galho"
+  },
+  {
+   "name": "Naga chilli",
+   "veg": true,
+   "text": "One of the hottest chillies in the world.",
+   "wiki": "Ghost pepper",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Bhut-Jolokia-pc.jpg/500px-Bhut-Jolokia-pc.jpg",
+    "by": "Chella p",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhut-Jolokia-pc.jpg"
+   }
+  },
+  {
+   "name": "Zutho",
+   "veg": true,
+   "text": "Rice beer of the Angami.",
+   "wiki": "Zutho"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Hornbill Festival",
+   "when": "1 to 10 December",
+   "months": [
+    12
+   ],
+   "text": "All tribes meet for dance, food and games.",
+   "wiki": "Hornbill Festival"
+  },
+  {
+   "title": "Sekrenyi",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "The Angami festival of purification.",
+   "wiki": "Sekrenyi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Angami_1863b.jpg/500px-Angami_1863b.jpg",
+    "by": "Yves Picq",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Angami_1863b.jpg"
+   }
+  },
+  {
+   "title": "Aoleang",
+   "when": "April",
+   "months": [
+    4
+   ],
+   "text": "The Konyak spring festival.",
+   "wiki": "Aoleang"
+  },
+  {
+   "title": "Moatsü",
+   "when": "May",
+   "months": [
+    5
+   ],
+   "text": "The Ao celebrate the end of sowing.",
+   "wiki": "Ao Naga",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ao_Naga_lady_in_her_traditional_attire.jpg/500px-Ao_Naga_lady_in_her_traditional_attire.jpg",
+    "by": "by RüKo",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ao_Naga_lady_in_her_traditional_attire.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Battle of Kohima",
+   "when": "1944",
+   "text": "A turning point of the war in Burma.",
+   "wiki": "Battle of Kohima",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/IND_003698_Garrison_Hill_Kohima.jpg/500px-IND_003698_Garrison_Hill_Kohima.jpg",
+    "by": "Official photographer of No.9 Army Film and Photographic…",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:IND_003698_Garrison_Hill_Kohima.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1963",
+   "text": "Nagaland became the 16th state on 1 December.",
+   "wiki": "Nagaland"
+  },
+  {
+   "title": "The British at Khonoma",
+   "when": "1879",
+   "text": "The Angami fought the last great battle against them.",
+   "wiki": "Khonoma",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/View_of_Khonoma_%282024%29.jpg/500px-View_of_Khonoma_%282024%29.jpg",
+    "by": "Ly.n0m",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:View_of_Khonoma_(2024).jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Naga shawl",
+   "text": "Woven patterns that tell tribe and rank.",
+   "wiki": "Naga shawl"
+  },
+  {
+   "title": "Konyak people",
+   "text": "Tattooed faces of the last headhunters.",
+   "wiki": "Konyak people",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Koniak_0382b.jpg/500px-Koniak_0382b.jpg",
+    "by": "Yves Picq",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Koniak_0382b.jpg"
+   }
+  }
+ ]
+}

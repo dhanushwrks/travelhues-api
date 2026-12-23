@@ -1,0 +1,663 @@
+{
+  "id": "ho-chi-minh-city",
+  "place": "Ho Chi Minh City",
+  "land": "Vietnam",
+  "checkedOn": "2026-12-23",
+  "tagline": "Vietnam's busy southern city of war history, markets and street food",
+  "intro": "A fast, warm city that many still call Saigon, with French era buildings, war museums, temples and food at every corner. It suits people who like walking, eating and busy streets, with easy day trips out to tunnels and river country.",
+  "days": {
+    "from": 2,
+    "to": 4,
+    "text": "Three days cover the central sights, the Cu Chi tunnels and Cholon. A fourth adds the Mekong Delta.",
+    "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+  },
+  "sights": [
+    {
+      "name": "War Remnants Museum",
+      "text": "Sobering war displays with aircraft and armour outside; some photos are graphic. Allow two hours.",
+      "area": "District 3",
+      "wiki": "War Remnants Museum",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77948,
+      "lng": 106.69213
+    },
+    {
+      "name": "Independence Palace",
+      "text": "Former presidential palace with reception rooms, a basement command centre and tanks on the lawn.",
+      "area": "District 1",
+      "wiki": "Independence Palace",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77694,
+      "lng": 106.69528
+    },
+    {
+      "name": "Saigon Central Post Office",
+      "text": "A grand French era post office that is free to enter, and you can post a card from inside.",
+      "area": "District 1",
+      "wiki": "Saigon Central Post Office",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.78,
+      "lng": 106.7
+    },
+    {
+      "name": "Notre-Dame Cathedral Basilica of Saigon",
+      "text": "A landmark from the 1880s; under restoration, so expect scaffolding and limited entry.",
+      "area": "District 1",
+      "wiki": "Notre-Dame Cathedral Basilica of Saigon",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77972,
+      "lng": 106.69917
+    },
+    {
+      "name": "Ben Thanh Market",
+      "text": "The best known market in the centre; inner stalls often quote high, so compare and bargain.",
+      "area": "District 1",
+      "wiki": "Bến Thành Market",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77252,
+      "lng": 106.69802
+    },
+    {
+      "name": "Nguyen Hue Walking Street",
+      "text": "A broad pedestrian boulevard for an evening stroll from City Hall towards the river.",
+      "area": "District 1",
+      "wiki": "Nguyễn Huệ Boulevard",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77411,
+      "lng": 106.70362
+    },
+    {
+      "name": "Saigon Opera House",
+      "text": "An 1898 theatre that also stages the A O Show on some evenings.",
+      "area": "District 1",
+      "wiki": "Ho Chi Minh City Opera House",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/",
+      "lat": 10.7767,
+      "lng": 106.70322
+    },
+    {
+      "name": "Jade Emperor Pagoda",
+      "text": "An active temple that blends several traditions; cover shoulders and knees.",
+      "area": "Da Kao",
+      "wiki": "Jade Emperor Pagoda",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/",
+      "lat": 10.79171,
+      "lng": 106.69789
+    },
+    {
+      "name": "Tan Dinh Church",
+      "text": "A bright pink church from the 1870s, facing a local market.",
+      "area": "Tan Dinh",
+      "wiki": "Tân Định Church",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/",
+      "lat": 10.7884,
+      "lng": 106.6907
+    },
+    {
+      "name": "Cu Chi Tunnels",
+      "text": "Wartime tunnel network north west of the city; crawling through a short stretch is optional.",
+      "area": "Cu Chi",
+      "wiki": "Củ Chi tunnels",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 11.06083,
+      "lng": 106.52861
+    },
+    {
+      "name": "Binh Tay Market",
+      "text": "A large wholesale market in Chinatown that is liveliest early in the day.",
+      "area": "Cholon",
+      "wiki": "Bình Tây Market",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.74938,
+      "lng": 106.65108
+    },
+    {
+      "name": "Thien Hau Temple",
+      "text": "A well known Chinatown temple to a sea goddess.",
+      "area": "Cholon",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.98076,
+      "lng": 106.6548
+    },
+    {
+      "name": "Museum of Ho Chi Minh City",
+      "text": "City history inside a neoclassical mansion from 1890.",
+      "area": "District 1",
+      "wiki": "Museum of Ho Chi Minh City",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77611,
+      "lng": 106.69972
+    },
+    {
+      "name": "Saigon Skydeck",
+      "text": "A viewing floor on the 49th level of Bitexco Financial Tower, best near sunset.",
+      "area": "District 1",
+      "wiki": "Bitexco Financial Tower",
+      "ahead": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.77167,
+      "lng": 106.70444
+    }
+  ],
+  "areas": [
+    {
+      "name": "District 1",
+      "text": "The walkable historic centre with most sights and hotels of every kind; also the loudest and priciest part.",
+      "goodFor": "First visits, short stays",
+      "source": "https://www.vietnamtourism.com/en/where-to-stay-in-ho-chi-minh-city-district-1-versus-the-rest"
+    },
+    {
+      "name": "Pham Ngu Lao and Bui Vien",
+      "text": "The backpacker strip in District 1: cheaper rooms, bars late into the night and more petty theft.",
+      "goodFor": "Budget stays, nightlife",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "name": "District 3",
+      "text": "Next to the centre but calmer, with lower hotel prices, local food and many good cafes.",
+      "goodFor": "Food, coffee, quieter nights",
+      "source": "https://www.vietnamtourism.com/en/where-to-stay-in-ho-chi-minh-city-district-1-versus-the-rest"
+    },
+    {
+      "name": "Cholon, District 5",
+      "text": "Chinatown, with old temples, medicine shops and Cantonese food, a short ride from the centre.",
+      "goodFor": "Culture, repeat visits",
+      "source": "https://www.vietnamtourism.com/en/where-to-stay-in-ho-chi-minh-city-district-1-versus-the-rest"
+    },
+    {
+      "name": "Thao Dien",
+      "text": "A leafy riverside quarter with wide pavements and international restaurants, farther from the old centre.",
+      "goodFor": "Families, longer stays",
+      "source": "https://www.vietnamtourism.com/en/where-to-stay-in-ho-chi-minh-city-district-1-versus-the-rest"
+    },
+    {
+      "name": "Binh Thanh and Phu Nhuan",
+      "text": "Residential districts with mid range hotels; Phu Nhuan is handy for the airport.",
+      "goodFor": "Mid range, layovers",
+      "source": "https://www.vietnamtourism.com/en/where-to-stay-in-ho-chi-minh-city-district-1-versus-the-rest"
+    }
+  ],
+  "food": [
+    {
+      "name": "Banh mi",
+      "text": "A crisp baguette sandwich. Vegan stalls fill it with mock meat or tofu, so ask for chay.",
+      "veg": false,
+      "source": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city"
+    },
+    {
+      "name": "Pho chay",
+      "text": "The meat free version of pho noodle soup, with mushrooms and fried tofu skin.",
+      "veg": true,
+      "source": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city"
+    },
+    {
+      "name": "Com tam",
+      "text": "Broken rice, the city classic, usually served with grilled pork and pickles.",
+      "veg": false,
+      "source": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city"
+    },
+    {
+      "name": "Banh xeo",
+      "text": "A crisp turmeric coloured pancake, often filled with shrimp or pork.",
+      "veg": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "name": "Bun thit nuong",
+      "text": "Cool rice noodles with grilled pork and herbs.",
+      "veg": false,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "name": "Hu tieu",
+      "text": "A southern noodle dish, served as soup or dry with broth on the side.",
+      "veg": false,
+      "source": "https://www.legalnomads.com/saigon-street-food/"
+    },
+    {
+      "name": "Che",
+      "text": "Sweet soups and puddings made with things like beans, lotus seed or taro.",
+      "veg": true,
+      "source": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city"
+    },
+    {
+      "name": "Tau hu nuoc duong",
+      "text": "Soft tofu with ginger syrup and coconut milk, sold from carts.",
+      "veg": true,
+      "source": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city"
+    },
+    {
+      "name": "Ca phe sua da",
+      "text": "Strong iced coffee with condensed milk.",
+      "veg": true,
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Vinh Khanh Street",
+      "text": "An evening street in District 4 known for seafood and snails.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary",
+      "lat": 10.76295,
+      "lng": 106.70239
+    },
+    {
+      "name": "Banh Mi Huynh Hoa",
+      "text": "A well known banh mi counter in District 1.",
+      "source": "https://www.legalnomads.com/saigon-street-food/",
+      "lat": 10.77139,
+      "lng": 106.69272
+    },
+    {
+      "name": "Tib Chay",
+      "text": "A vegetarian favourite of one long time Saigon food writer, in District 1.",
+      "source": "https://www.legalnomads.com/saigon-street-food/",
+      "lat": 10.79065,
+      "lng": 106.69834
+    },
+    {
+      "name": "Hum Vegetarian",
+      "text": "Casual vegetarian food on Vo Van Tan in District 3, close to the War Remnants Museum.",
+      "source": "https://www.legalnomads.com/saigon-street-food/",
+      "lat": 10.80414,
+      "lng": 106.74415
+    },
+    {
+      "name": "Pho Chay Nhu",
+      "text": "Pho chay cooked over charcoal, in District 3.",
+      "source": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city",
+      "lat": 10.787,
+      "lng": 106.69221
+    },
+    {
+      "name": "Tan Dinh Market",
+      "text": "A more local market than Ben Thanh, across from the pink church.",
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/",
+      "lat": 10.7899,
+      "lng": 106.69005
+    }
+  ],
+  "activities": [
+    {
+      "name": "Cu Chi tunnels trip",
+      "text": "See the hidden entrances, traps and widened tunnel sections used during the war.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/cu-chi-tunnels-l3671/ho-chi-minh-city-cu-chi-tunnels-morning-or-afternoon-tour-t60689/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Ho-Chi-Minh-City/Cu-Chi-Tunnels-halfday-small-group/d352-20086P1"
+        }
+      ],
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "name": "Street food by motorbike at night",
+      "text": "Ride pillion with a local guide between food stops across several districts.",
+      "takes": "About 4 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ho-chi-minh-city-l272/saigon-nighttime-food-tour-by-motorbike-t99819/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Ho-Chi-Minh-City/Vietnamese-Street-Food-Night-Tour-in-Ho-Chi-Minh-City-by-Motorbike/d352-11894P6"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/"
+    },
+    {
+      "name": "Mekong Delta day trip",
+      "text": "Drive to the delta, often via My Tho, for boat rides among river islands and village workshops.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ho-chi-minh-city-l272/mekong-river-full-day-tour-t97020/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Ho-Chi-Minh-City/Full-Day-Mekong-Delta-Boat-Trip-Small-Group-From-HCM-City/d352-18564P4"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/"
+    },
+    {
+      "name": "Saigon River dinner cruise",
+      "text": "Dinner on the water with views of the lit up city.",
+      "takes": "2 to 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ho-chi-minh-city-l272/ho-chi-minh-saigon-night-tour-with-buffet-dinner-cruise-t388431/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Ho-Chi-Minh-City/Dinner-Cruise-on-Historic-Saigon-River-by-Bonsai-Cruise/d352-46751P1"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/"
+    },
+    {
+      "name": "Can Gio mangroves day trip",
+      "text": "Head south to the Can Gio mangroves for a day in nature, away from the city.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ho-chi-minh-city-l272/private-or-group-tour-can-gio-mangrove-monkey-island-trek-t695758/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Ho-Chi-Minh-City/Can-Gio-Mangrove-Forest-and-Monkey-Island-1-Day-Tour/d352-27512P10"
+        }
+      ],
+      "source": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city"
+    },
+    {
+      "name": "Golden Dragon water puppet show",
+      "text": "A traditional puppet show performed on water, about an hour long.",
+      "takes": "About 1 hour",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/"
+    },
+    {
+      "name": "A O Show at the Opera House",
+      "text": "An acrobatic stage show; it does not run daily, so check the calendar.",
+      "takes": "An evening",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/"
+    },
+    {
+      "name": "Cholon temples and market walk",
+      "text": "Visit Binh Tay Market, Thien Hau and Quan Am temples, then eat in Chinatown.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Walking",
+      "title": "Central sights on foot",
+      "text": "The palace, war museum, post office and Nguyen Hue are each about 15 minutes or less apart on foot.",
+      "when": "",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab and similar apps",
+      "text": "Cars and motorbike taxis booked in Grab, Be or Xanh SM save haggling over fares. Allow extra time at evening rush hour.",
+      "when": "Traffic is heaviest from about 4.30 pm to 7 pm",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "mode": "Metro",
+      "title": "Metro Line 1",
+      "text": "Runs from Ben Thanh past the Opera House towards Thao Dien and Thu Duc. It does not reach the airport or Cholon.",
+      "when": "",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "mode": "Boat",
+      "title": "Saigon waterbus",
+      "text": "River boats are an option for trips along the water, away from the road traffic.",
+      "when": "",
+      "source": "https://adventuresofaplusk.com/3-day-ho-chi-minh-city-itinerary/"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Metered taxis and cyclos",
+      "text": "Use a known taxi firm with the meter on. For a cyclo, agree the full fare before you sit down.",
+      "when": "",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Flying from India",
+      "text": "Vietjet links Ho Chi Minh City, Hanoi and Da Nang with six Indian cities. Check current routes before you plan.",
+      "when": "",
+      "source": "https://skift.com/2026/11/17/airlines-race-to-keep-up-with-vietnams-indian-travel-boom/"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Airport to District 1",
+      "text": "From Tan Son Nhat use the official taxi rank or a ride app. Buses 109 and 152 are the cheap choice.",
+      "when": "Taxi 20 to 40 minutes, bus 45 to 60 minutes",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "mode": "Train",
+      "title": "By train",
+      "text": "Trains link the city with other parts of Vietnam, though they are much slower than flying.",
+      "when": "",
+      "source": "https://adventuresofaplusk.com/3-day-ho-chi-minh-city-itinerary/"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "Ride apps cover the city and the central sights are walkable. The hard parts are the heat, the traffic and crossing roads.",
+    "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+  },
+  "know": [
+    {
+      "title": "Temple manners",
+      "text": "Cover shoulders and knees, take shoes off where signed, do not point your feet at altars and ask before photographing worshippers.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Cash and cards",
+      "text": "Cards work in malls and mid range restaurants, but markets and street food want cash. Change money at banks or licensed counters.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Water",
+      "text": "Drink bottled or filtered water, not tap water.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "SIM or eSIM",
+      "text": "Buy one at the airport counters or a phone shop and take your passport.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Vegetarian word to learn",
+      "text": "Chay means vegetarian, and temple style chay also leaves out onion and garlic. Check for egg or milk, which can slip in.",
+      "source": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city"
+    },
+    {
+      "title": "Emergency numbers",
+      "text": "Police 113, fire 114, ambulance 115.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Rigged meters and copycat taxis",
+      "text": "Some taxis run fast meters, take detours or imitate trusted firms. Book in Grab instead.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    },
+    {
+      "title": "Fake app driver",
+      "text": "Someone claims to be your Grab but the trip never shows in the app, then charges far more. Match the booking first.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    },
+    {
+      "title": "Banknote switch",
+      "text": "The 500,000 and 20,000 dong notes look alike. Count change slowly and check each note.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    },
+    {
+      "title": "Free gift that is not free",
+      "text": "Fruit, snacks or a shoe repair you did not ask for turns into a bill. Say no before it starts.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    },
+    {
+      "title": "Padded bar and restaurant bills",
+      "text": "Missing menu prices and unasked extras appear on the bill. Choose places with printed prices.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Bag and phone snatching",
+      "text": "Thieves on motorbikes grab from people near the kerb, mostly in District 1. Wear bags across you, away from the road.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Crossing the road",
+      "text": "Traffic is the main real risk. Walk slowly and steadily so riders can steer around you.",
+      "source": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    },
+    {
+      "title": "Motorbike hire",
+      "text": "Ride only if you are experienced and hold a licence that is valid in Vietnam.",
+      "source": "https://adventuresofaplusk.com/3-day-ho-chi-minh-city-itinerary/"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Beat the midday heat",
+      "text": "The hours from about 11.30 to 2.30 are the hottest. Plan museums or lunch then and walk early or late.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Do not leave the war museum late",
+      "text": "Go well before closing; it opens 7.30 am to 5.30 pm and takes up to two hours.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Palace hours",
+      "text": "Independence Palace has opened daily from 7 am to 6 pm since May 2026.",
+      "source": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "title": "Vegetarian and Indian food",
+      "text": "One travel blog from India found vegetarian eating easier than expected, with Indian restaurants in the city.",
+      "source": "https://www.enidhi.net/2017/10/managing-indian-vegetarian-food-in-vietnam.html"
+    },
+    {
+      "title": "Ask day tours about lunch",
+      "text": "Vegetarian lunch choices differ between operators, so confirm before booking.",
+      "source": "https://www.enidhi.net/2017/10/managing-indian-vegetarian-food-in-vietnam.html"
+    },
+    {
+      "title": "Go to Cu Chi in the morning",
+      "text": "A morning start avoids the worst of the bus crowds and heat.",
+      "source": "https://adventuresofaplusk.com/3-day-ho-chi-minh-city-itinerary/"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Dry and bright",
+          "text": "Days average about 32°C and nights about 23°C, with only around two rainy days in the month.",
+          "source": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+        },
+        {
+          "title": "Tet is in the air",
+          "text": "Flower markets at Ho Thi Ky and 23/9 Park fill with blossom and kumquat trees ahead of the new year.",
+          "source": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+        },
+        {
+          "title": "Busy and warm",
+          "text": "It is peak season: the second half brings Tet shoppers and busy transport out of the city, and midday sun is strong.",
+          "source": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "New Year's Day",
+          "when": "1 January 2027",
+          "text": "A public holiday, with government offices closed.",
+          "source": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+        },
+        {
+          "title": "Nguyen Hue flower street",
+          "when": "Built in the last week of January 2027",
+          "text": "The boulevard becomes a flower display for Tet, which falls on 6 February. The city announces the opening day.",
+          "source": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Vietnam Tourism: Saigon in 3 days",
+      "url": "https://www.vietnamtourism.com/en/saigon-in-3-days-a-first-timer-s-city-itinerary"
+    },
+    {
+      "label": "NOMADasaurus: 3 days in Ho Chi Minh City",
+      "url": "https://www.nomadasaurus.com/ho-chi-minh-itinerary/"
+    },
+    {
+      "label": "Vietnam Tourism: where to stay in Ho Chi Minh City",
+      "url": "https://www.vietnamtourism.com/en/where-to-stay-in-ho-chi-minh-city-district-1-versus-the-rest"
+    },
+    {
+      "label": "Uprooted Traveler: vegan guide to Ho Chi Minh City",
+      "url": "https://uprootedtraveler.com/blog/vegan-guide-to-ho-chi-minh-city"
+    },
+    {
+      "label": "Vietnam National Tourism: Ho Chi Minh City",
+      "url": "https://vietnam.travel/places-to-go/southern-vietnam/ho-chi-minh-city"
+    },
+    {
+      "label": "Legal Nomads: Saigon street food",
+      "url": "https://www.legalnomads.com/saigon-street-food/"
+    },
+    {
+      "label": "Adventures of A+K: Ho Chi Minh City itinerary",
+      "url": "https://adventuresofaplusk.com/3-day-ho-chi-minh-city-itinerary/"
+    },
+    {
+      "label": "Skift: airlines and the India to Vietnam boom",
+      "url": "https://skift.com/2026/11/17/airlines-race-to-keep-up-with-vietnams-indian-travel-boom/"
+    },
+    {
+      "label": "Local Vietnam: safety and scams in Ho Chi Minh City",
+      "url": "https://localvietnam.com/ho-chi-minh-city/is-ho-chi-minh-city-safe-common-scams/"
+    },
+    {
+      "label": "eNidhi India: vegetarian food in Vietnam",
+      "url": "https://www.enidhi.net/2017/10/managing-indian-vegetarian-food-in-vietnam.html"
+    },
+    {
+      "label": "Vietnam Tourism: Ho Chi Minh City in January",
+      "url": "https://www.vietnamtourism.com/en/ho-chi-minh-city-in-january-weather-tet-preparations"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

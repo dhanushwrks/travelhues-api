@@ -1,0 +1,250 @@
+{
+ "id": "tripura",
+ "name": "Tripura",
+ "region": "Northeast",
+ "capital": "Agartala",
+ "languages": "Bengali, Kokborok and English",
+ "culture": "A lake palace, Garia dance and bamboo",
+ "tagline": "Palaces, rock carvings and forest temples",
+ "intro": "A small state almost surrounded by Bangladesh, with a palace in a lake and giant faces cut into a forest hillside.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Tripura",
+ "lat": 23.83,
+ "lng": 91.29,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   0.8,
+   1.9,
+   6.8,
+   11.6,
+   14.5,
+   12.8,
+   10.4,
+   8.8,
+   5.6,
+   1.1,
+   0.6
+  ],
+  "high": [
+   24.3,
+   28.7,
+   33.5,
+   34.5,
+   32.9,
+   31.1,
+   30.9,
+   30.9,
+   30.5,
+   29.6,
+   27.4,
+   24.6
+  ],
+  "low": [
+   11.1,
+   14.2,
+   19.1,
+   23.0,
+   24.8,
+   25.5,
+   25.4,
+   25.2,
+   24.9,
+   22.5,
+   17.6,
+   13.2
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg/500px-Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg",
+  "by": "Kingshuk Mondal",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Neer_Mahal,_the_water_palace_of_Tripura_02.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Neermahal",
+   "area": "Melaghar",
+   "text": "A palace in the middle of Rudrasagar lake.",
+   "lat": 23.50693,
+   "lng": 91.31499,
+   "wiki": "Neermahal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg/500px-Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg",
+    "by": "Kingshuk Mondal",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neer_Mahal,_the_water_palace_of_Tripura_02.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Ujjayanta Palace",
+   "area": "Agartala",
+   "text": "The white royal palace of 1901, now the state museum.",
+   "lat": 23.8374,
+   "lng": 91.2827,
+   "wiki": "Ujjayanta Palace",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg/500px-Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg",
+    "by": "Sharada Prasad CS",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Unakoti",
+   "area": "Kailashahar",
+   "text": "Huge rock carvings of Shiva in the forest.",
+   "lat": 24.31667,
+   "lng": 92.06667,
+   "wiki": "Unakoti",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Unakoti_3.jpg/500px-Unakoti_3.jpg",
+    "by": "Barunghosh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Unakoti_3.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Tripura Sundari Temple",
+   "area": "Udaipur",
+   "text": "One of the 51 Shakti Peethas, from 1501.",
+   "lat": 23.50908,
+   "lng": 91.498,
+   "wiki": "Tripura Sundari Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tripura_Sundari_Temple%2C_Udaipur.jpg/500px-Tripura_Sundari_Temple%2C_Udaipur.jpg",
+    "by": "No machine-readable author provided. Soman assumed…",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tripura_Sundari_Temple,_Udaipur.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Sepahijala Wildlife Sanctuary",
+   "area": "Bishalgarh",
+   "text": "Spectacled langurs and a lake with birds.",
+   "lat": 23.66444,
+   "lng": 91.31167,
+   "wiki": "Sepahijala Wildlife Sanctuary",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Deer%2C_Sepahijala_WLS.jpg/500px-Deer%2C_Sepahijala_WLS.jpg",
+    "by": "Pritamg24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Deer,_Sepahijala_WLS.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Jampui Hills",
+   "area": "North Tripura",
+   "text": "The highest hills of the state.",
+   "lat": 23.96592,
+   "lng": 92.27735,
+   "wiki": "Jampui Hills",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/A_view_of_Jampui_Hills_in_the_East_from_the_plains_of_Kanchanpur.jpg",
+    "by": "Tlinga",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Jampui_Hills_in_the_East_from_the_plains_of_Kanchanpur.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Mui borok",
+   "veg": false,
+   "text": "A dish of rice and dry fish.",
+   "wiki": "Tripuri cuisine"
+  },
+  {
+   "name": "Berma bwtwi",
+   "veg": false,
+   "text": "Vegetables stewed with fermented fish.",
+   "wiki": "Tripuri cuisine"
+  },
+  {
+   "name": "Mosdeng",
+   "veg": false,
+   "text": "Chilli, herbs and onion, pounded to eat on the side.",
+   "wiki": "Tripuri cuisine"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Kharchi Puja",
+   "when": "July",
+   "months": [
+    7
+   ],
+   "text": "A week for the fourteen gods of Old Agartala.",
+   "wiki": "Kharchi puja"
+  },
+  {
+   "title": "Garia Puja",
+   "when": "April",
+   "months": [
+    4
+   ],
+   "text": "Dance and offerings for the harvest and new year.",
+   "wiki": "Garia puja"
+  },
+  {
+   "title": "Durga Puja",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Kept much as in Bengal, across the state.",
+   "wiki": "Durga Puja",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg/500px-%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg",
+    "by": "Subhrajyoti07",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Manikya kings",
+   "when": "15th century",
+   "text": "Their line ruled the hills for centuries.",
+   "wiki": "Manikya dynasty"
+  },
+  {
+   "title": "Joined to India",
+   "when": "1949",
+   "text": "The regent signed the merger.",
+   "wiki": "Tripura"
+  },
+  {
+   "title": "A state",
+   "when": "1972",
+   "text": "Tripura became a full state on 21 January.",
+   "wiki": "Tripura"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Hojagiri",
+   "text": "Girls dance balancing lamps and bottles.",
+   "wiki": "Dances of Tripura"
+  },
+  {
+   "title": "Bamboo and cane work",
+   "text": "Mats, baskets and furniture made by hand.",
+   "wiki": "Tripura"
+  }
+ ]
+}

@@ -3,10 +3,12 @@ import { createHash } from 'node:crypto';
 import { AiAllowance } from '../planner/ai-allowance.js';
 import { metresBetween } from '../planner/nearby.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { PlaceContent, slug } from '../places/place-content.js';
 import { GeminiClient, GeminiError } from '../reels/gemini.client.js';
-import { choose, comingMonth, dryLine, monthName, monthNames, seasonsIn, type Candidate } from './choose.js';
+import { choose, comingMonth, monthAfter, dryLine, monthName, monthNames, seasonsIn, type Candidate } from './choose.js';
 import type { GuideData, GuideFestival, GuidePoint, GuideSource, GuideTrend, MonthGuide } from './month-guides.types.js';
 import { guidePlaces, landOf, type GuidePlace } from './places.js';
+import { prepared } from './prepared.js';
 import { GuideSources, type Entity, type WikiPage } from './sources.js';
 import { listings, plain, section, type Listing } from './wikitext.js';
 import { complete, guidePrompt, guideSchema, guideSystem, readGuide, type SourceText } from './write.js';
@@ -44,7 +46,6 @@ const calendar: GuideSource = { label: 'Public holiday calendar', url: '' };
 const own: GuideSource = { label: 'Travelhues season guide', url: '' };
 
 const today = () => new Date(Date.now() + 5.5 * hour).toISOString().slice(0, 10);
-const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
  * Once a week: choose the best places of the coming month and write a guide to
@@ -63,6 +64,7 @@ export class MonthGuidesService implements OnModuleInit, OnModuleDestroy {
     private readonly sources: GuideSources,
     private readonly gemini: GeminiClient,
     private readonly allowance: AiAllowance,
+    private readonly content: PlaceContent,
   ) {}
 
   onModuleInit() {
@@ -79,20 +81,30 @@ export class MonthGuidesService implements OnModuleInit, OnModuleDestroy {
     return process.env.MONTH_GUIDES?.trim() === 'on';
   }
 
-  private rows(month: string) {
-    return this.store.filter('monthGuides', (row) => row.month === month).sort((a, b) => a.position - b.position);
+  /** A month we researched is served from our own files. The store then only knows what is trending, and what an admin took off. */
+  private rows(month: string): MonthGuide[] {
+    const held = this.store.filter('monthGuides', (row) => row.month === month);
+    const made = prepared(this.content, month);
+    if (!made.length) return held.sort((a, b) => a.position - b.position);
+    return made.map((row) => {
+      const now = held.find((one) => one.id === row.id);
+      if (!now) return row;
+      const more = (now.data?.points ?? []).filter((point) => point.kind !== 'see' && !row.data!.points.some((other) => other.name === point.name));
+      return { ...row, status: now.status === 'hidden' ? 'hidden' : 'live', data: { ...row.data!, points: [...row.data!.points, ...more], trending: now.data?.trending ?? [] } };
+    });
   }
 
-  /** The coming month, or this one while the coming one is still being written. */
+  /** `months`: the coming month and the two after it, as far as they are ready. The rest is the first of them, or this month while the coming one is still being written. */
   list() {
     const coming = comingMonth(today());
     const month = [coming, today().slice(0, 7)].find((one) => this.rows(one).some((row) => row.status === 'live')) ?? coming;
-    return { month, label: `${monthName(month)} ${month.slice(0, 4)}`, name: monthName(month), guides: this.rows(month).filter((row) => row.status === 'live').map(card) };
+    const view = (one: string) => ({ month: one, label: `${monthName(one)} ${one.slice(0, 4)}`, name: monthName(one), guides: this.rows(one).filter((row) => row.status === 'live').map(card) });
+    return { ...view(month), months: [month, monthAfter(month), monthAfter(month, 2)].map(view).filter((row) => row.guides.length) };
   }
 
   one(id: string) {
-    const row = this.store.find('monthGuides', (item) => item.id === id && item.status === 'live');
-    if (!row?.data) throw new NotFoundException('This guide is no longer here. See the new ones on Home');
+    const row = this.rows(id.slice(-7)).find((item) => item.id === id && item.status === 'live');
+    if (!row?.data || row.month < today().slice(0, 7)) throw new NotFoundException('This guide is no longer here. See the new ones on Home');
     return { ...card(row), ...row.data, monthIndex: Number(row.month.slice(5)) - 1, name: monthName(row.month), writtenAt: row.writtenAt };
   }
 
@@ -123,7 +135,7 @@ export class MonthGuidesService implements OnModuleInit, OnModuleDestroy {
   async show(id: string, body: unknown) {
     const status = (body as { status?: unknown } | null)?.status;
     if (status !== 'live' && status !== 'hidden') throw new BadRequestException('Status is live or hidden');
-    const row = this.store.find('monthGuides', (item) => item.id === id);
+    const row = this.rows(id.slice(-7)).find((item) => item.id === id);
     if (!row) throw new NotFoundException('Guide not found');
     if (status === 'live' && !row.data) throw new BadRequestException('It is still being written');
     await this.store.put('monthGuides', { ...row, status });
@@ -148,11 +160,31 @@ export class MonthGuidesService implements OnModuleInit, OnModuleDestroy {
   private async run(now: boolean) {
     this.problem = '';
     const month = comingMonth(today());
-    const last = this.rows(month).map((row) => Date.parse(row.chosenAt)).sort((a, b) => b - a)[0];
-    if (now || last === undefined || Date.now() - last >= week) await this.pickPlaces(month);
-    await this.writeAll(month);
+    const last = this.store.filter('monthGuides', (row) => row.month === month).map((row) => Date.parse(row.chosenAt)).sort((a, b) => b - a)[0];
+    const due = now || last === undefined || Date.now() - last >= week;
+    if (prepared(this.content, month).length) {
+      if (due) await this.refresh([month, monthAfter(month), monthAfter(month, 2)]);
+    } else {
+      if (due) await this.pickPlaces(month);
+      await this.writeAll(month);
+    }
     // The month before the current one is over for everyone.
     await this.store.remove('monthGuides', (row) => row.month < today().slice(0, 7));
+  }
+
+  /** Researched months need no AI. Only what people read about right now is looked up again. */
+  private async refresh(months: string[]) {
+    const rows = months.filter((month) => prepared(this.content, month).length).flatMap((month) => this.rows(month));
+    for (const name of new Set(rows.map((row) => row.place))) {
+      const place = guidePlaces.find((one) => one.name === name);
+      const page = place && (await this.sources.pages([place.page])).get(place.page);
+      if (!page) continue;
+      const names = place.towns.length ? place.towns : districts(page);
+      const near = names.length ? [...(await this.sources.pages(names)).values()] : [];
+      const { points, trending } = await this.onTheMap(place, [page, ...near]);
+      const chosenAt = new Date().toISOString();
+      await this.store.put('monthGuides', rows.filter((row) => row.place === name).map((row) => ({ ...row, status: this.store.find('monthGuides', (one) => one.id === row.id)?.status === 'hidden' ? ('hidden' as const) : row.status, chosenAt, data: { ...row.data!, points: points.filter((one) => one.kind !== 'see'), trending } })));
+    }
   }
 
   private async pickPlaces(month: string) {
@@ -231,7 +263,7 @@ export class MonthGuidesService implements OnModuleInit, OnModuleDestroy {
       .digest('hex')
       .slice(0, 24);
     const { points, trending } = await this.onTheMap(place, [page, ...near]);
-    const dated = await this.dated(land.name, land.holidays, row.month);
+    const dated = await this.dated(land.name, place.name, land.holidays, row.month);
     const climate = (await this.sources.climate(place.lat, place.lng)) ?? row.data?.climate;
     if (!climate) throw new Error(`${place.name}: its weather did not load`);
     const fresh = { points, trending, climate };
@@ -295,17 +327,18 @@ export class MonthGuidesService implements OnModuleInit, OnModuleDestroy {
   }
 
   /** Holidays and our own seasons: these have dates, so they need no AI. */
-  private async dated(land: string, holidays: string, month: string): Promise<GuideFestival[]> {
+  private async dated(land: string, place: string, holidays: string, month: string): Promise<GuideFestival[]> {
     const found = await this.sources.holidays(holidays, month);
     return [
-      ...seasonsIn(land, month).map((row) => ({ title: row.why.replace(/^(for|to) (the )?/, '').replace(/^./, (c) => c.toUpperCase()), when: row.when, text: `One of our reasons to go to ${land}.`, source: own })),
+      ...seasonsIn(land, month, place).map((row) => ({ title: row.why.replace(/^(for|to) (the )?/, '').replace(/^./, (c) => c.toUpperCase()), when: row.when, text: `One of our reasons to go to ${land}.`, source: own })),
       ...found.map((row) => ({ title: row.name, when: `${Number(row.date.slice(8))} ${monthNames[Number(row.date.slice(5, 7)) - 1]}`, text: 'Public holiday. Banks and offices can be closed, and trains and hotels fill up.', source: calendar })),
     ].slice(0, 8);
   }
 }
 
+/** `page`: its own page, when we looked into the place ourselves. */
 function card(row: MonthGuide) {
-  return { id: row.id, place: row.place, country: row.land, month: `${monthName(row.month)} ${row.month.slice(0, 4)}`, cover: landOf(row.land)?.cover ?? 'dunes', lat: row.lat, lng: row.lng, reason: row.reason, high: Math.round(row.high), rain: row.rain, growth: row.growth, summary: row.data?.summary ?? '' };
+  return { id: row.id, place: row.place, country: row.land, month: `${monthName(row.month)} ${row.month.slice(0, 4)}`, cover: landOf(row.land)?.cover ?? 'dunes', lat: row.lat, lng: row.lng, reason: row.reason, high: Math.round(row.high), rain: row.rain, growth: row.growth, summary: row.data?.summary ?? '', page: row.fingerprint.startsWith('researched') ? row.id.slice(0, -8) : '' };
 }
 
 /** The four parts of a big city its own article names most. */

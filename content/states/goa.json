@@ -1,0 +1,314 @@
+{
+ "id": "goa",
+ "name": "Goa",
+ "region": "West",
+ "capital": "Panaji",
+ "languages": "Konkani, Marathi and English",
+ "culture": "Carnival, Portuguese churches and fish curry",
+ "tagline": "Beaches, baroque churches and slow afternoons",
+ "intro": "Small, easy and built around the sea. The north has the parties, the south has the quiet beaches, and Old Goa and Panaji have the history.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Goa",
+ "lat": 15.5,
+ "lng": 73.83,
+ "best": [
+  1,
+  2,
+  3,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.0,
+   0.0,
+   0.3,
+   0.5,
+   2.4,
+   19.4,
+   20.2,
+   14.6,
+   8.9,
+   4.5,
+   0.9,
+   0.1
+  ],
+  "high": [
+   29.9,
+   30.7,
+   31.6,
+   32.2,
+   31.5,
+   28.9,
+   27.7,
+   27.4,
+   27.7,
+   29.1,
+   30.0,
+   30.2
+  ],
+  "low": [
+   22.8,
+   23.5,
+   24.9,
+   26.3,
+   27.3,
+   27.0,
+   26.2,
+   25.6,
+   25.5,
+   25.2,
+   24.1,
+   23.1
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Fugdi_Dancers_from_South_Goa.jpg/500px-Fugdi_Dancers_from_South_Goa.jpg",
+  "by": "Ramesh Lalwani",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fugdi_Dancers_from_South_Goa.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Basilica of Bom Jesus",
+   "area": "Old Goa",
+   "text": "The church that holds the remains of St Francis Xavier.",
+   "lat": 15.50087,
+   "lng": 73.91151,
+   "wiki": "Basilica of Bom Jesus",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg/500px-Front_Elevation_of_Basilica_of_Bom_Jesus.jpg",
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_Elevation_of_Basilica_of_Bom_Jesus.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Palolem Beach",
+   "area": "Canacona",
+   "text": "A curved bay in the south with huts and calm water.",
+   "lat": 15.00931,
+   "lng": 74.02423,
+   "wiki": "Palolem Beach",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/500px-Palolem_Beach%2C_South_Goa.jpg",
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palolem_Beach,_South_Goa.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Fontainhas",
+   "area": "Panaji",
+   "text": "The old Latin quarter of painted Portuguese houses.",
+   "lat": 15.496,
+   "lng": 73.831,
+   "wiki": "Fontainhas (quarter)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Road_along_Vasco-da-gama_residence_in_Fontainhas%2C_Panaji.jpg/500px-Road_along_Vasco-da-gama_residence_in_Fontainhas%2C_Panaji.jpg",
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Road_along_Vasco-da-gama_residence_in_Fontainhas,_Panaji.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Dudhsagar Falls",
+   "area": "Sanguem",
+   "text": "A four-tiered waterfall on the border with Karnataka.",
+   "lat": 15.31277,
+   "lng": 74.31416,
+   "wiki": "Dudhsagar Falls",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Doodhsagar_Fall.jpg/500px-Doodhsagar_Fall.jpg",
+    "by": "Hsp wiki",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Doodhsagar_Fall.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Fort Aguada",
+   "area": "Candolim",
+   "text": "A 17th-century Portuguese fort and lighthouse over the sea.",
+   "lat": 15.488,
+   "lng": 73.763,
+   "wiki": "Fort Aguada",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Fort_aguada.jpg/500px-Fort_aguada.jpg",
+    "by": "Nanasur at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fort_aguada.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Calangute",
+   "area": "North Goa",
+   "text": "The largest beach of the north, busy and full of shacks.",
+   "lat": 15.54167,
+   "lng": 73.76194,
+   "wiki": "Calangute",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sunset_at_Calangute.jpg/500px-Sunset_at_Calangute.jpg",
+    "by": "Aditya Mandke",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Calangute.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Goan fish curry",
+   "veg": false,
+   "text": "Fish in coconut and tamarind or kokum, with rice.",
+   "wiki": "Goan cuisine"
+  },
+  {
+   "name": "Vindaloo",
+   "veg": false,
+   "text": "Pork in vinegar, garlic and chilli, from a Portuguese dish.",
+   "wiki": "Vindaloo",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Beef_Vindaloo_-_Chilli_Mama%2C_Chadstone_%283014236693%29.jpg/500px-Beef_Vindaloo_-_Chilli_Mama%2C_Chadstone_%283014236693%29.jpg",
+    "by": "Alpha from Melbourne, Australia",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beef_Vindaloo_-_Chilli_Mama,_Chadstone_(3014236693).jpg"
+   }
+  },
+  {
+   "name": "Xacuti",
+   "veg": false,
+   "text": "A curry of roasted coconut and poppy seeds.",
+   "wiki": "Xacuti",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Xacuti-2.jpg/500px-Xacuti-2.jpg",
+    "by": "Kugelblintz",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Xacuti-2.jpg"
+   }
+  },
+  {
+   "name": "Bebinca",
+   "veg": true,
+   "text": "A layered pudding of eggs and coconut milk.",
+   "wiki": "Bebinca",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Bebinca_com_gelado.jpg/500px-Bebinca_com_gelado.jpg",
+    "by": "Warren Noronha",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bebinca_com_gelado.jpg"
+   }
+  },
+  {
+   "name": "Feni",
+   "veg": true,
+   "text": "A spirit distilled from cashew apples or coconut sap.",
+   "wiki": "Feni (liquor)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cashew_apples_after_plucking_in_Chorao%2C_Goa%2C_India.JPG/500px-Cashew_apples_after_plucking_in_Chorao%2C_Goa%2C_India.JPG",
+    "by": "Fredericknoronha",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cashew_apples_after_plucking_in_Chorao,_Goa,_India.JPG"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Goa Carnival",
+   "when": "February or March",
+   "months": [
+    2,
+    3
+   ],
+   "text": "Floats, music and dancing before Lent.",
+   "wiki": "Carnival in Goa"
+  },
+  {
+   "title": "Shigmo",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "The Hindu spring festival, with folk dances and floats.",
+   "wiki": "Shigmo"
+  },
+  {
+   "title": "São João",
+   "when": "24 June",
+   "months": [
+    6
+   ],
+   "text": "People jump into wells for St John as the monsoon begins.",
+   "wiki": "São João Festival in Goa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Kopels%2C_the_decorative_crowns_made_for_the_Sao_Joao_festival_in_Goa.jpg/500px-Kopels%2C_the_decorative_crowns_made_for_the_Sao_Joao_festival_in_Goa.jpg",
+    "by": "Fredericknoronha",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kopels,_the_decorative_crowns_made_for_the_Sao_Joao_festival_in_Goa.jpg"
+   }
+  },
+  {
+   "title": "Feast of St Francis Xavier",
+   "when": "3 December",
+   "months": [
+    12
+   ],
+   "text": "Pilgrims fill Old Goa for the patron saint.",
+   "wiki": "Basilica of Bom Jesus"
+  }
+ ],
+ "history": [
+  {
+   "title": "The Portuguese arrive",
+   "when": "1510",
+   "text": "Afonso de Albuquerque took Goa from the Bijapur sultan.",
+   "wiki": "Portuguese conquest of Goa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/AMH-6577-KB_Bird%27s_eye_view_of_the_city_of_Goa.jpg/500px-AMH-6577-KB_Bird%27s_eye_view_of_the_city_of_Goa.jpg",
+    "by": "Jan Huyghen van Linschoten / Cornelis Claesz",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:AMH-6577-KB_Bird%27s_eye_view_of_the_city_of_Goa.jpg"
+   }
+  },
+  {
+   "title": "Part of India",
+   "when": "1961",
+   "text": "Indian forces ended 451 years of Portuguese rule.",
+   "wiki": "Indian annexation of Goa"
+  },
+  {
+   "title": "A state",
+   "when": "1987",
+   "text": "Goa became the 25th state of India on 30 May.",
+   "wiki": "Goa"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Mando",
+   "text": "Slow songs of love in Konkani, born in Goa's Catholic homes.",
+   "wiki": "Mando (music)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Mando_festival_underway_in_Goa.jpg/500px-Mando_festival_underway_in_Goa.jpg",
+    "by": "Fredericknoronha",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mando_festival_underway_in_Goa.jpg"
+   }
+  },
+  {
+   "title": "Fugdi",
+   "text": "A folk dance of women in fast circles.",
+   "wiki": "Fugdi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Fugdi_Dancers_from_South_Goa.jpg/500px-Fugdi_Dancers_from_South_Goa.jpg",
+    "by": "Ramesh Lalwani",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fugdi_Dancers_from_South_Goa.jpg"
+   }
+  }
+ ]
+}

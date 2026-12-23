@@ -1,0 +1,243 @@
+{
+  "id": "philippines",
+  "land": "Philippines",
+  "checkedOn": "2026-12-23",
+  "tagline": "Island hopping, clear lagoons, rice terraces and warm, friendly towns",
+  "intro": "A country of islands for people who love beaches, boats and diving, with English widely spoken. Travel between islands takes planning, and vegetarians need to order with care.",
+  "days": {
+    "from": 10,
+    "to": 14,
+    "text": "Two weeks suits a first visit. Ten days works at a fast pace, and under a week is difficult because of the distances.",
+    "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+  },
+  "best": {
+    "months": [
+      12,
+      1,
+      2
+    ],
+    "text": "The cool, dry part of the year, though busy and dear around Christmas and New Year. March to May is very hot, and July to October is rainy with strong typhoons possible.",
+    "source": "https://en.wikivoyage.org/wiki/Philippines"
+  },
+  "areas": [
+    {
+      "name": "Luzon",
+      "text": "The large northern island, with Manila, the Banaue rice terraces and the volcanoes Taal and Mayon.",
+      "goodFor": "Cities, terraces, volcanoes",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Visayas",
+      "text": "The central islands, including Cebu, Bohol and Boracay, known for beaches, diving and the Chocolate Hills.",
+      "goodFor": "Beaches and first visits",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Palawan",
+      "text": "A long western island province with Puerto Princesa as its capital and El Nido a popular base.",
+      "goodFor": "Lagoons and island hopping",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "name": "Siargao",
+      "text": "A southern island in the Mindanao region, known for surfing and smaller crowds.",
+      "goodFor": "Surfing",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "name": "Mindanao mainland",
+      "text": "The big southern island. Much of it is considered unsafe, so check current government advice before going.",
+      "goodFor": "Only with careful checks",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    }
+  ],
+  "food": [
+    {
+      "name": "Adobo",
+      "text": "Meat or seafood cooked in vinegar and soy sauce, a national favourite.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Filipino_cuisine"
+    },
+    {
+      "name": "Sinigang",
+      "text": "A sour soup, often with tamarind, normally made with pork, beef, fish or shrimp.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Filipino_cuisine"
+    },
+    {
+      "name": "Lechon",
+      "text": "Whole roast pig served at feasts, with Cebu famous for its own style.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Filipino_cuisine"
+    },
+    {
+      "name": "Laing",
+      "text": "Taro leaves cooked in coconut milk. Some versions have pork or fish, so ask.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Filipino_cuisine"
+    },
+    {
+      "name": "Ginataang kalabasa",
+      "text": "Squash stewed in coconut milk. Ask for it without shrimp or fish seasoning.",
+      "veg": true,
+      "source": "https://ling-app.com/blog/vegetarian-in-philippines/"
+    },
+    {
+      "name": "Lumpiang sariwa",
+      "text": "Fresh spring rolls, one of the easier things to ask for without meat.",
+      "veg": false,
+      "source": "https://ling-app.com/blog/vegetarian-in-philippines/"
+    },
+    {
+      "name": "Halo-halo",
+      "text": "A shaved ice dessert with sweet beans, fruit, milk, leche flan and purple yam jam or ice cream.",
+      "veg": true,
+      "source": "https://en.wikivoyage.org/wiki/Filipino_cuisine"
+    },
+    {
+      "name": "Biko",
+      "text": "A sweet sticky rice dessert.",
+      "veg": true,
+      "source": "https://ling-app.com/blog/vegetarian-in-philippines/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Flight",
+      "title": "Domestic flights",
+      "text": "The easiest way between island groups. Delays build up through the day, so take early flights before a connection.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Ferries and pump boats",
+      "text": "Larger ferries, some with cabins, do long routes. Small outrigger boats make short, bumpy hops.",
+      "when": "",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Provincial buses",
+      "text": "Cheap and wide ranging across the larger islands, often air conditioned from main hubs.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "mode": "Shared taxi",
+      "title": "Jeepneys",
+      "text": "The cheapest way round most towns, on fixed routes and often very crowded.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Tricycles",
+      "text": "Motorbikes with sidecars, the main local transport in smaller towns.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "Books metered taxis for a small extra fee, which is easier than hailing one.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    }
+  ],
+  "know": [
+    {
+      "title": "eTravel registration",
+      "text": "Arriving passengers register free on the official eTravel site within 72 hours before arrival. Ignore sites that ask for payment.",
+      "source": "https://etravel.gov.ph/frequently-asked-questions"
+    },
+    {
+      "title": "Drug laws",
+      "text": "Drug penalties are very harsh, and police sting operations are common.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "title": "Polite address",
+      "text": "Call older people sir or ma'am. Using a first name with someone you do not know well can seem rude.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "title": "Modest dress away from beaches",
+      "text": "Cover shoulders and knees at churches and in rural communities.",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "title": "Plugs",
+      "text": "Power is around 220 volts at 60 Hz, with flat two and three pin sockets and some round two pin use.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "title": "Money and tips",
+      "text": "The currency is the peso. Restaurants and hotels often add a service charge, so tipping is not always expected.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "title": "Drinking water",
+      "text": "City tap water is often usable, but boiled or bottled water is safer, especially outside the big cities.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "title": "SIM cards",
+      "text": "Cheap prepaid SIMs from Globe, Smart and Dito are easy to find.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Name fish sauce and shrimp paste",
+      "text": "Vegetarian is not always understood. Say no meat, and ask for no patis (fish sauce) or bagoong (shrimp paste).",
+      "source": "https://ling-app.com/blog/vegetarian-in-philippines/"
+    },
+    {
+      "title": "Find vegetarian and Indian food",
+      "text": "Manila, Cebu City, Boracay, Palawan and Clark are becoming easier, with Indian restaurants in Manila, Cebu, Clark, Boracay and El Nido.",
+      "source": "https://travtalkindia.com/beyond-beaches-philippines-courts-indias-vegetarian-travellers/"
+    },
+    {
+      "title": "Avoid Holy Week crowds",
+      "text": "Fares and room rates shoot up and seats are hard to find around Holy Week before Easter.",
+      "source": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "title": "Avoid night drives",
+      "text": "Rural roads can be rough and riding after dark is risky. Wear a helmet on a scooter.",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "title": "Insure for remote islands",
+      "text": "Small islands may have only basic clinics, so take cover that includes evacuation.",
+      "source": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikivoyage: Philippines",
+      "url": "https://en.wikivoyage.org/wiki/Philippines"
+    },
+    {
+      "label": "Wikivoyage: Filipino cuisine",
+      "url": "https://en.wikivoyage.org/wiki/Filipino_cuisine"
+    },
+    {
+      "label": "Rough Guides: how to plan a trip to the Philippines",
+      "url": "https://www.roughguides.com/philippines/how-to-plan-a-trip/"
+    },
+    {
+      "label": "TravTalk India: Philippines and India's vegetarian travellers",
+      "url": "https://travtalkindia.com/beyond-beaches-philippines-courts-indias-vegetarian-travellers/"
+    },
+    {
+      "label": "Ling: vegetarian food in the Philippines",
+      "url": "https://ling-app.com/blog/vegetarian-in-philippines/"
+    },
+    {
+      "label": "eTravel: official frequently asked questions",
+      "url": "https://etravel.gov.ph/frequently-asked-questions"
+    }
+  ]
+}

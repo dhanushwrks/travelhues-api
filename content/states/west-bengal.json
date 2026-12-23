@@ -1,0 +1,360 @@
+{
+ "id": "west-bengal",
+ "name": "West Bengal",
+ "region": "East",
+ "capital": "Kolkata",
+ "languages": "Bengali",
+ "culture": "Durga Puja, trams and terracotta",
+ "tagline": "Kolkata, Darjeeling tea and mangrove tigers",
+ "intro": "From the Himalaya to the sea in one state. Kolkata has the books, sweets and Durga Puja, Darjeeling the tea and the view, and the Sundarbans the tigers.",
+ "checkedOn": "2026-12-23",
+ "wiki": "West Bengal",
+ "lat": 22.57,
+ "lng": 88.37,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.4,
+   0.7,
+   1.0,
+   1.7,
+   4.6,
+   7.7,
+   10.7,
+   9.9,
+   8.6,
+   4.7,
+   0.8,
+   0.3
+  ],
+  "high": [
+   24.4,
+   29.6,
+   34.9,
+   38.1,
+   36.9,
+   33.1,
+   31.2,
+   30.7,
+   30.2,
+   29.7,
+   27.2,
+   24.1
+  ],
+  "low": [
+   10.2,
+   14.5,
+   19.8,
+   24.3,
+   26.2,
+   26.7,
+   26.1,
+   25.8,
+   25.2,
+   22.4,
+   16.6,
+   11.4
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg/500px-%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg",
+  "by": "Subhrajyoti07",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Victoria Memorial",
+   "area": "Kolkata",
+   "text": "A white marble hall and museum in wide gardens.",
+   "lat": 22.5449,
+   "lng": 88.3425,
+   "wiki": "Victoria Memorial, Kolkata",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/500px-Victoria_Memorial_situated_in_Kolkata.jpg",
+    "by": "Subhrajyoti07",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Victoria_Memorial_situated_in_Kolkata.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Howrah Bridge",
+   "area": "Kolkata",
+   "text": "The great steel bridge over the Hooghly, opened in 1943.",
+   "lat": 22.5851,
+   "lng": 88.3469,
+   "wiki": "Howrah Bridge",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Howrah_bridge_at_night.jpg/500px-Howrah_bridge_at_night.jpg",
+    "by": "Apoorva Karlekar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Howrah_bridge_at_night.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Darjeeling",
+   "area": "Darjeeling",
+   "text": "Tea gardens and a toy train with Kangchenjunga behind.",
+   "lat": 27.0375,
+   "lng": 88.26306,
+   "wiki": "Darjeeling",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DarjeelingTrainFruitshop_%282%29.jpg/500px-DarjeelingTrainFruitshop_%282%29.jpg",
+    "by": "Arne Hückelheim 2010-09-21 12:41:53 This is a cropped in…",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DarjeelingTrainFruitshop_(2).jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Sundarbans National Park",
+   "area": "South 24 Parganas",
+   "text": "Mangrove islands where tigers swim, seen by boat.",
+   "lat": 21.838,
+   "lng": 88.8852,
+   "wiki": "Sundarbans National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Sundarban_Tiger.jpg/500px-Sundarban_Tiger.jpg",
+    "by": "Soumyajit Nandy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sundarban_Tiger.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Bishnupur",
+   "area": "Bankura",
+   "text": "Terracotta temples of the Malla kings.",
+   "lat": 23.075,
+   "lng": 87.317,
+   "wiki": "Bishnupur (West Bengal)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/RadhaShyam.jpg/500px-RadhaShyam.jpg",
+    "by": "Pdhang",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:RadhaShyam.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Shantiniketan",
+   "area": "Birbhum",
+   "text": "The university town founded by the Tagore family.",
+   "lat": 23.68,
+   "lng": 87.68,
+   "wiki": "Santiniketan",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Shantiniketan_Bari_of_Rabindranath_Tagore.jpg/500px-Shantiniketan_Bari_of_Rabindranath_Tagore.jpg",
+    "by": "Billjones94",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shantiniketan_Bari_of_Rabindranath_Tagore.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Dakshineswar Kali Temple",
+   "area": "Kolkata",
+   "text": "A riverside temple tied to Ramakrishna.",
+   "lat": 22.655,
+   "lng": 88.35778,
+   "wiki": "Dakshineswar Kali Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Dakhineshwar_Temple_beside_the_Hoogly%2C_West_Bengal.JPG/500px-Dakhineshwar_Temple_beside_the_Hoogly%2C_West_Bengal.JPG",
+    "by": "Knath",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dakhineshwar_Temple_beside_the_Hoogly,_West_Bengal.JPG"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Macher jhol",
+   "veg": false,
+   "text": "Light fish curry with potatoes, eaten with rice.",
+   "wiki": "Machher jhol",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Alu_ar_dhonepata_diye_Boyal_machher_jhol.jpg/500px-Alu_ar_dhonepata_diye_Boyal_machher_jhol.jpg",
+    "by": "Atudu",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alu_ar_dhonepata_diye_Boyal_machher_jhol.jpg"
+   }
+  },
+  {
+   "name": "Rosogolla",
+   "veg": true,
+   "text": "Soft cheese balls in syrup.",
+   "wiki": "Rasgulla",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Bengali_Sponge_Roshogolla_in_date_palm_jaggery_syrup.jpg/500px-Bengali_Sponge_Roshogolla_in_date_palm_jaggery_syrup.jpg",
+    "by": "Prianxi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bengali_Sponge_Roshogolla_in_date_palm_jaggery_syrup.jpg"
+   }
+  },
+  {
+   "name": "Kathi roll",
+   "veg": false,
+   "text": "Kebab rolled in a flaky paratha, a Kolkata invention.",
+   "wiki": "Kathi roll",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Kolkata_Rolls.jpg/500px-Kolkata_Rolls.jpg",
+    "by": "Satyajit Dhawale (Satyajit888)",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg"
+   }
+  },
+  {
+   "name": "Shukto",
+   "veg": true,
+   "text": "A mildly bitter vegetable dish that opens the meal.",
+   "wiki": "Shukto",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Sukkto.jpg/500px-Sukkto.jpg",
+    "by": "Soumya Das Gupta photo",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sukkto.jpg"
+   }
+  },
+  {
+   "name": "Mishti doi",
+   "veg": true,
+   "text": "Sweet yogurt set in clay cups.",
+   "wiki": "Mishti doi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Mishti_Doi.jpg/500px-Mishti_Doi.jpg",
+    "by": "Kirti Poddar",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mishti_Doi.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Durga Puja",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Kolkata fills with artful pandals for five days and nights.",
+   "wiki": "Durga Puja in Kolkata",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg/500px-%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg",
+    "by": "Subhrajyoti07",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg"
+   }
+  },
+  {
+   "title": "Poush Mela",
+   "when": "December",
+   "months": [
+    12
+   ],
+   "text": "Baul singers and crafts at Shantiniketan.",
+   "wiki": "Poush Mela",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Baul_Song_at_Poush_Mela_2018.jpg/500px-Baul_Song_at_Poush_Mela_2018.jpg",
+    "by": "Anindya Mondal 2001",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baul_Song_at_Poush_Mela_2018.jpg"
+   }
+  },
+  {
+   "title": "Poila Boishakh",
+   "when": "April",
+   "months": [
+    4
+   ],
+   "text": "The Bengali new year, with new clothes and sweets.",
+   "wiki": "Pohela Boishakh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Mangal_Shobhajatra_in_Dhaka.jpg/500px-Mangal_Shobhajatra_in_Dhaka.jpg",
+    "by": "Abidhasan00",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mangal_Shobhajatra_in_Dhaka.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Calcutta",
+   "when": "1690",
+   "text": "Job Charnock's arrival is seen as the start of the city.",
+   "wiki": "Kolkata",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kolkata_maidan.jpg/500px-Kolkata_maidan.jpg",
+    "by": "NalGup20",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kolkata_maidan.jpg"
+   }
+  },
+  {
+   "title": "Battle of Plassey",
+   "when": "1757",
+   "text": "The East India Company won power over Bengal.",
+   "wiki": "Battle of Plassey",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg/500px-Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg",
+    "by": "Francis Hayman",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Lord_Clive_meeting_with_Mir_Jafar_after_the_Battle_of_Plassey.jpg"
+   }
+  },
+  {
+   "title": "The capital moves",
+   "when": "1911",
+   "text": "Calcutta lost its place as capital to Delhi.",
+   "wiki": "Kolkata",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kolkata_maidan.jpg/500px-Kolkata_maidan.jpg",
+    "by": "NalGup20",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kolkata_maidan.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Baul",
+   "text": "Wandering singers with a one-stringed ektara.",
+   "wiki": "Baul",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Ektara_player.jpg/500px-Ektara_player.jpg",
+    "by": "Lalon_Tomb0018.JPG : Md. Saiful Aziz Shamseer derivative…",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ektara_player.jpg"
+   }
+  },
+  {
+   "title": "Bishnupur terracotta",
+   "text": "Clay horses that became the symbol of Indian craft.",
+   "wiki": "Bankura horse",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Bishnupur_Terracotta_Horse_2.JPG/500px-Bishnupur_Terracotta_Horse_2.JPG",
+    "by": "Amartyabag",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bishnupur_Terracotta_Horse_2.JPG"
+   }
+  },
+  {
+   "title": "Kantha",
+   "text": "Old saris quilted with running stitch.",
+   "wiki": "Kantha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Nakshi_Kantha_craftswoman.jpg/500px-Nakshi_Kantha_craftswoman.jpg",
+    "by": "Faizul Latif Chowdhury",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nakshi_Kantha_craftswoman.jpg"
+   }
+  }
+ ]
+}

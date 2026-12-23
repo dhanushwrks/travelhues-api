@@ -1,0 +1,243 @@
+{
+  "id": "thailand",
+  "land": "Thailand",
+  "checkedOn": "2026-12-23",
+  "tagline": "City temples, northern hills and islands on two different seas",
+  "intro": "A warm, easy country that pairs Bangkok with the northern hills or a beach. It suits first trips abroad, families, couples and anyone who likes eating on the street.",
+  "days": {
+    "from": 7,
+    "to": 14,
+    "text": "One week suits Bangkok with either Chiang Mai or an island. Two weeks covers the usual route of Bangkok, Chiang Mai and a beach.",
+    "source": "https://www.roughguides.com/thailand/travel-tips/"
+  },
+  "best": {
+    "months": [
+      11,
+      12,
+      1,
+      2
+    ],
+    "text": "Cool and mostly dry, and also the busiest. March and April are very hot and May to October brings rain, heaviest from September. Ko Samui and the central Gulf coast run differently, drier from May to October.",
+    "source": "https://en.wikivoyage.org/wiki/Thailand"
+  },
+  "areas": [
+    {
+      "name": "Central Thailand",
+      "text": "Bangkok and the lowlands around it, with much of the country's historic heritage.",
+      "goodFor": "City life, temples, history",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "name": "Northern Thailand",
+      "text": "Chiang Mai, Chiang Rai and the remains of old kingdoms, with hill communities and the Golden Triangle. Mountains can get chilly in the cool season.",
+      "goodFor": "Hills, temples, cooler weather",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "name": "Isaan",
+      "text": "The north east, well off the usual track, with rural life, strong regional food and fine Khmer ruins.",
+      "goodFor": "Return trips, food, ruins",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "name": "Eastern Thailand",
+      "text": "Beaches and islands within easy reach of Bangkok, such as Pattaya, Ko Samet and Ko Chang.",
+      "goodFor": "Short beach breaks",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "name": "Southern Thailand",
+      "text": "Rainforest and long coasts on the Andaman Sea and the Gulf of Thailand, with Phuket, Krabi, Ko Samui and Ko Tao.",
+      "goodFor": "Beaches and islands",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    }
+  ],
+  "food": [
+    {
+      "name": "Pad Thai",
+      "text": "Thin rice noodles fried in a tamarind sauce, usually with egg and shrimp. Ask for it without them and without fish sauce.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Thai_cuisine"
+    },
+    {
+      "name": "Som tam",
+      "text": "Pounded green papaya salad, often very spicy. It normally has dried shrimp or fish sauce, so say if you want neither.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Thai_cuisine"
+    },
+    {
+      "name": "Green curry",
+      "text": "A sweet coconut curry with lemongrass and kaffir lime, usually milder than red curry. Meat is the norm, though tofu can replace it.",
+      "veg": false,
+      "source": "https://inditales.com/vegetarian-thai-food-guide-thailand-tourists/"
+    },
+    {
+      "name": "Mango sticky rice",
+      "text": "Sticky rice with ripe mango and a drizzle of coconut milk, sold by street vendors.",
+      "veg": true,
+      "source": "https://en.wikivoyage.org/wiki/Thai_cuisine"
+    },
+    {
+      "name": "Khao soi",
+      "text": "A northern bowl of egg noodles in a coconut curry broth, usually made with pork, chicken or beef.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Thai_cuisine"
+    },
+    {
+      "name": "Jay food",
+      "text": "Meat free cooking, also without onion and garlic. Look for a yellow sign with the red Thai word เจ.",
+      "veg": true,
+      "source": "https://www.theblondtravels.com/thailand-ordering-vegetarian-vegan-food"
+    },
+    {
+      "name": "Laab jay",
+      "text": "The meat free form of the minced salad laab, made with tofu. Ask for it mild if you do not want much chilli.",
+      "veg": true,
+      "source": "https://inditales.com/vegetarian-thai-food-guide-thailand-tourists/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Flight",
+      "title": "Domestic flights",
+      "text": "Bangkok reaches most of the country in about an hour, and booking early keeps fares low.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "mode": "Train",
+      "title": "State Railway trains",
+      "text": "Lines run from Chiang Mai to the Malaysian border. Slower than buses and often late, but safer. Book first class sleepers to Chiang Mai well ahead.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "mode": "Bus",
+      "title": "Intercity buses",
+      "text": "The government company has a terminal in every sizeable province. Avoid unlicensed operators selling cheap tickets around Khao San Road.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab, Bolt and inDrive",
+      "text": "Grab works in larger cities and beach towns with the price fixed up front, though it can cost more than a taxi.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Metered taxis",
+      "text": "Common in Bangkok, rarer elsewhere. Insist on the meter and take another cab if the driver refuses.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "mode": "Boat",
+      "title": "Ferries and longtail boats",
+      "text": "Ferries link the islands, and wooden longtail boats work as water taxis. Some Andaman routes run only from November to May.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    }
+  ],
+  "know": [
+    {
+      "title": "Respect for the royal family",
+      "text": "Insulting the monarchy is a serious crime with long prison terms. Do not step on banknotes, which carry the King's picture.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "Temple manners",
+      "text": "Cover shoulders and knees, leave shoes outside and never point your feet at a Buddha image. Women should not touch monks or hand things to them.",
+      "source": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/"
+    },
+    {
+      "title": "Vapes are illegal",
+      "text": "E-cigarettes are banned, even though you may see them on sale. Visitors caught with one usually face a fine, and the law allows far worse.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "Smoking and gambling",
+      "text": "Smoking is banned in public places with a fine, the legal drinking age is 20 and gambling is against the law.",
+      "source": "https://www.roughguides.com/thailand/travel-tips/"
+    },
+    {
+      "title": "Alcohol sale hours",
+      "text": "Supermarkets and chain convenience stores sell alcohol only from 11 am to midnight, and some religious holidays and election days stop sales.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "SIM cards",
+      "text": "Tourist SIM cards and eSIMs are sold at airports and convenience stores. Carry your passport, as the number is registered to it.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "Cash and cards",
+      "text": "Markets and street stalls need cash in small notes. ATMs charge foreign cards a fee, about 250 baht in 2026, so take out more at a time.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "Plugs",
+      "text": "Power is 220 volts, with flat two pin and round pin sockets in use.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "Water",
+      "text": "Tap water is not safe, so drink bottled or filtered water.",
+      "source": "https://www.roughguides.com/thailand/travel-tips/"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Check a temple is really closed",
+      "text": "Drivers near big sights may say a temple is shut and take you to shops instead. Walk to the gate and see for yourself.",
+      "source": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "title": "Ask for no fish sauce",
+      "text": "Fish sauce and oyster sauce slip into dishes that look vegetarian. Say \"gin jay\" for meat free food; most cooking is to order.",
+      "source": "https://inditales.com/vegetarian-thai-food-guide-thailand-tourists/"
+    },
+    {
+      "title": "Stay calm",
+      "text": "Raising your voice or showing anger in public is seen as very rude and rarely helps.",
+      "source": "https://www.roughguides.com/thailand/travel-tips/"
+    },
+    {
+      "title": "Keep away from the far south",
+      "text": "Advice is to avoid Songkhla, Yala, Pattani and Narathiwat, and to take care near the Cambodian border.",
+      "source": "https://www.roughguides.com/thailand/travel-tips/"
+    },
+    {
+      "title": "Guard against mosquitoes",
+      "text": "Dengue is a real risk, so use repellent and cover up around dusk.",
+      "source": "https://www.roughguides.com/thailand/travel-tips/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikivoyage: Thailand",
+      "url": "https://en.wikivoyage.org/wiki/Thailand"
+    },
+    {
+      "label": "Wikivoyage: Thai cuisine",
+      "url": "https://en.wikivoyage.org/wiki/Thai_cuisine"
+    },
+    {
+      "label": "Rough Guides: Thailand travel tips",
+      "url": "https://www.roughguides.com/thailand/travel-tips/"
+    },
+    {
+      "label": "TAT Newsroom: temple and sacred site etiquette",
+      "url": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/"
+    },
+    {
+      "label": "IndiTales: vegetarian Thai food guide",
+      "url": "https://inditales.com/vegetarian-thai-food-guide-thailand-tourists/"
+    },
+    {
+      "label": "The Blond Travels: ordering vegetarian food in Thailand",
+      "url": "https://www.theblondtravels.com/thailand-ordering-vegetarian-vegan-food"
+    }
+  ]
+}

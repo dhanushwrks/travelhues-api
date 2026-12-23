@@ -1,0 +1,362 @@
+{
+ "id": "kerala",
+ "name": "Kerala",
+ "region": "South",
+ "capital": "Thiruvananthapuram",
+ "languages": "Malayalam",
+ "culture": "Kathakali, houseboats and Onam",
+ "tagline": "Backwaters, tea hills and long green beaches",
+ "intro": "A thin strip between the sea and the Western Ghats, so backwaters, tea hills and beaches fit in one trip. It is easy for families and first trips.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Kerala",
+ "lat": 9.93,
+ "lng": 76.27,
+ "best": [
+  1,
+  2,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.4,
+   0.9,
+   1.8,
+   4.3,
+   9.2,
+   16.5,
+   14.2,
+   11.3,
+   9.8,
+   11.5,
+   5.8,
+   1.2
+  ],
+  "high": [
+   31.5,
+   32.8,
+   33.0,
+   31.6,
+   30.0,
+   28.3,
+   27.4,
+   27.3,
+   27.8,
+   28.3,
+   29.1,
+   30.0
+  ],
+  "low": [
+   23.2,
+   24.4,
+   25.8,
+   26.5,
+   26.5,
+   25.6,
+   24.8,
+   24.5,
+   24.6,
+   24.8,
+   24.5,
+   23.5
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kathakali_-Play_with_Kaurava.jpg/500px-Kathakali_-Play_with_Kaurava.jpg",
+  "by": "Bhoomi at Malayalam Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kathakali_-Play_with_Kaurava.jpg"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Alappuzha",
+   "area": "Alappuzha",
+   "text": "Canals and lakes to cross by houseboat or canoe.",
+   "lat": 9.49,
+   "lng": 76.33,
+   "wiki": "Alappuzha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/500px-Alappuzha_Boat_Beauty_W.jpg",
+    "by": "Augustus Binu / facebook",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alappuzha_Boat_Beauty_W.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Fort Kochi",
+   "area": "Kochi",
+   "text": "Chinese fishing nets, old churches and spice lanes.",
+   "lat": 9.9658,
+   "lng": 76.2421,
+   "wiki": "Fort Kochi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Kochi%2C_Fishing_nets_at_sunset%2C_Kerala%2C_India.jpg/500px-Kochi%2C_Fishing_nets_at_sunset%2C_Kerala%2C_India.jpg",
+    "by": "Vyacheslav Argenberg",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kochi,_Fishing_nets_at_sunset,_Kerala,_India.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Munnar",
+   "area": "Idukki",
+   "text": "Tea gardens in the hills at around 1,600 metres.",
+   "lat": 10.08917,
+   "lng": 77.05972,
+   "wiki": "Munnar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/500px-Munnar_Overview.jpg",
+    "by": "Kondephy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Varkala Beach",
+   "area": "Thiruvananthapuram",
+   "text": "A beach below red cliffs, lined with cafes.",
+   "lat": 8.73326,
+   "lng": 76.70531,
+   "wiki": "Varkala Beach",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Varkala_beach_from_above.jpg/500px-Varkala_beach_from_above.jpg",
+    "by": "Kondephy",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Varkala_beach_from_above.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Periyar National Park",
+   "area": "Thekkady",
+   "text": "Boat rides on a lake where elephants come to drink.",
+   "lat": 9.5775,
+   "lng": 77.18,
+   "wiki": "Periyar National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Periyar_National_Park.JPG/500px-Periyar_National_Park.JPG",
+    "by": "Wouter Hagens",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Periyar_National_Park.JPG"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Wayanad",
+   "area": "Wayanad",
+   "text": "Misty hills, waterfalls and caves with old carvings.",
+   "lat": 11.6264,
+   "lng": 76.0889,
+   "wiki": "Wayanad district",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Blue%2C_Green_%26_White.jpg/500px-Blue%2C_Green_%26_White.jpg",
+    "by": "Karkiabhijeet",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue,_Green_%26_White.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Padmanabhaswamy Temple",
+   "area": "Thiruvananthapuram",
+   "text": "A richly carved Vishnu temple with a seven-tier gate; for Hindus only.",
+   "lat": 8.48278,
+   "lng": 76.94361,
+   "wiki": "Padmanabhaswamy Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Padmanabhaswamy_Temple_in_Trivandrum_India.jpg/500px-Padmanabhaswamy_Temple_in_Trivandrum_India.jpg",
+    "by": "arijitdas.x",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Padmanabhaswamy_Temple_in_Trivandrum_India.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Sadya",
+   "veg": true,
+   "text": "A feast of many small dishes on a banana leaf.",
+   "wiki": "Sadya",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Sadhya_DSW.jpg/500px-Sadhya_DSW.jpg",
+    "by": "Augustus Binu / facebook",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sadhya_DSW.jpg"
+   }
+  },
+  {
+   "name": "Appam",
+   "veg": true,
+   "text": "Lacy rice pancakes with a soft middle, eaten with stew.",
+   "wiki": "Appam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg/500px-Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg",
+    "by": "VinPrasad",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg"
+   }
+  },
+  {
+   "name": "Puttu",
+   "veg": true,
+   "text": "Steamed cylinders of rice flour and coconut.",
+   "wiki": "Puttu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Puttu_%28Rice_Flour_steamed_cake%29.jpg/500px-Puttu_%28Rice_Flour_steamed_cake%29.jpg",
+    "by": "Mathew Jibin",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puttu_(Rice_Flour_steamed_cake).jpg"
+   }
+  },
+  {
+   "name": "Karimeen pollichathu",
+   "veg": false,
+   "text": "Pearl spot fish grilled in banana leaf.",
+   "wiki": "Green chromide",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Etroplus_suratensis.jpg/500px-Etroplus_suratensis.jpg",
+    "by": "Peter Corbett",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Etroplus_suratensis.jpg"
+   }
+  },
+  {
+   "name": "Malabar biryani",
+   "veg": false,
+   "text": "Biryani of short-grain khaima rice from the north.",
+   "wiki": "Thalassery cuisine"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Onam",
+   "when": "August or September",
+   "months": [
+    8,
+    9
+   ],
+   "text": "Ten days of flower carpets, feasts and boat races for King Mahabali.",
+   "wiki": "Onam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Onapookkalam.jpg/500px-Onapookkalam.jpg",
+    "by": "Challiyan at Malayalam Wikipedia",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Onapookkalam.jpg"
+   }
+  },
+  {
+   "title": "Thrissur Pooram",
+   "when": "April or May",
+   "months": [
+    4,
+    5
+   ],
+   "text": "Decorated elephants, drums and fireworks.",
+   "wiki": "Thrissur Pooram",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Kudamatom_at_thrissur_pooram_2013_7618.JPG/500px-Kudamatom_at_thrissur_pooram_2013_7618.JPG",
+    "by": "Rameshng",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kudamatom_at_thrissur_pooram_2013_7618.JPG"
+   }
+  },
+  {
+   "title": "Theyyam",
+   "when": "November to April",
+   "months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "text": "Dancers become gods in the shrines of the north.",
+   "wiki": "Theyyam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Kathivanoor_Veeran_Chemmarathi_Thara-Eripuram.jpg/500px-Kathivanoor_Veeran_Chemmarathi_Thara-Eripuram.jpg",
+    "by": "Uajith",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kathivanoor_Veeran_Chemmarathi_Thara-Eripuram.jpg"
+   }
+  },
+  {
+   "title": "Nehru Trophy Boat Race",
+   "when": "August",
+   "months": [
+    8
+   ],
+   "text": "Long snake boats race on Punnamada Lake.",
+   "wiki": "Nehru Trophy Boat Race"
+  }
+ ],
+ "history": [
+  {
+   "title": "Vasco da Gama",
+   "when": "1498",
+   "text": "He landed near Kozhikode and opened the sea route to India.",
+   "wiki": "Vasco da Gama",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ignoto_portoghese%2C_ritratto_di_un_cavaliere_dell%27ordine_di_cristo%2C_1525-50_ca._02.jpg/500px-Ignoto_portoghese%2C_ritratto_di_un_cavaliere_dell%27ordine_di_cristo%2C_1525-50_ca._02.jpg",
+    "by": "Sailko",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ignoto_portoghese,_ritratto_di_un_cavaliere_dell%27ordine_di_cristo,_1525-50_ca._02.jpg"
+   }
+  },
+  {
+   "title": "Battle of Colachel",
+   "when": "1741",
+   "text": "Marthanda Varma of Travancore beat the Dutch.",
+   "wiki": "Battle of Colachel",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/De_Lannoy_Surrender.JPG/500px-De_Lannoy_Surrender.JPG",
+    "by": "Infocaster at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:De_Lannoy_Surrender.JPG"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1956",
+   "text": "Kerala was formed from Malayalam-speaking areas on 1 November.",
+   "wiki": "Kerala"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Kathakali",
+   "text": "Stories danced in painted faces and huge skirts.",
+   "wiki": "Kathakali",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kathakali_-Play_with_Kaurava.jpg/500px-Kathakali_-Play_with_Kaurava.jpg",
+    "by": "Bhoomi at Malayalam Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kathakali_-Play_with_Kaurava.jpg"
+   }
+  },
+  {
+   "title": "Mohiniyattam",
+   "text": "A slow, graceful classical dance of women.",
+   "wiki": "Mohiniyattam",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Mohiniyattom_performance.jpg",
+    "by": "Asterkv",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohiniyattom_performance.jpg"
+   }
+  },
+  {
+   "title": "Kalaripayattu",
+   "text": "One of the oldest martial arts still practised.",
+   "wiki": "Kalaripayattu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Kalari_Pattu.jpg/500px-Kalari_Pattu.jpg",
+    "by": "The pixelwriter2309",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kalari_Pattu.jpg"
+   }
+  }
+ ]
+}

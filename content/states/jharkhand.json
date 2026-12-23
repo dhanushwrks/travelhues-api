@@ -1,0 +1,294 @@
+{
+ "id": "jharkhand",
+ "name": "Jharkhand",
+ "region": "East",
+ "capital": "Ranchi",
+ "languages": "Hindi, Santali, Nagpuri and others",
+ "culture": "Chhau masks, waterfalls and Sarhul",
+ "tagline": "Waterfalls, forest and a masked dance",
+ "intro": "A plateau of forest and waterfalls, with strong tribal cultures. Ranchi is the base, and Deoghar draws pilgrims all through the monsoon.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Jharkhand",
+ "lat": 23.36,
+ "lng": 85.33,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.4,
+   0.6,
+   0.7,
+   1.0,
+   2.2,
+   7.1,
+   11.2,
+   10.1,
+   7.6,
+   2.8,
+   0.2,
+   0.3
+  ],
+  "high": [
+   23.1,
+   27.8,
+   33.3,
+   38.6,
+   39.7,
+   35.5,
+   30.4,
+   29.3,
+   28.8,
+   27.6,
+   25.1,
+   22.6
+  ],
+  "low": [
+   8.1,
+   12.0,
+   17.2,
+   22.4,
+   25.0,
+   25.5,
+   23.9,
+   23.6,
+   22.7,
+   19.0,
+   13.6,
+   9.2
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chhau_Nritya_%281%29.jpg/500px-Chhau_Nritya_%281%29.jpg",
+  "by": "Suyash Dwivedi",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chhau_Nritya_(1).jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Baidyanath Temple",
+   "area": "Deoghar",
+   "text": "One of the twelve Jyotirlingas of Shiva.",
+   "lat": 24.4925,
+   "lng": 86.7,
+   "wiki": "Baidyanath Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Baidyanath_temple_and_temple_complex%2C_Deoghar_04.jpg/500px-Baidyanath_temple_and_temple_complex%2C_Deoghar_04.jpg",
+    "by": "Pinakpani",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baidyanath_temple_and_temple_complex,_Deoghar_04.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Hundru Falls",
+   "area": "Ranchi",
+   "text": "The Subarnarekha drops 98 metres.",
+   "lat": 23.45,
+   "lng": 85.65,
+   "wiki": "Hundru Falls",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hundru_Falls%2C_Jharkhand%2C_India_4.jpg/500px-Hundru_Falls%2C_Jharkhand%2C_India_4.jpg",
+    "by": "Kingshuk Mondal",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_4.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Netarhat",
+   "area": "Latehar",
+   "text": "A plateau known for sunrise and sunset, the queen of Chotanagpur.",
+   "lat": 23.47528,
+   "lng": 84.26722,
+   "wiki": "Netarhat",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Pine_trees_of_Netarhat_Hill_station.jpg/500px-Pine_trees_of_Netarhat_Hill_station.jpg",
+    "by": "Flashthomsom",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pine_trees_of_Netarhat_Hill_station.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Betla National Park",
+   "area": "Latehar",
+   "text": "Elephants, deer and an old fort in the forest.",
+   "lat": 23.87,
+   "lng": 84.19,
+   "wiki": "Betla National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Entrance_of_Betla_national_park.jpg/500px-Entrance_of_Betla_national_park.jpg",
+    "by": "Marian kispotta",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Betla_national_park.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Parasnath",
+   "area": "Giridih",
+   "text": "The highest hill of the state and a holy place for Jains.",
+   "lat": 23.9634,
+   "lng": 86.129,
+   "wiki": "Parasnath",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg/500px-Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg",
+    "by": "Nizil Shah",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Dassam Falls",
+   "area": "Ranchi",
+   "text": "A fall on the Kanchi River near Taimara.",
+   "lat": 23.14336,
+   "lng": 85.46644,
+   "wiki": "Dassam Falls",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Dassam_falls.jpg/500px-Dassam_falls.jpg",
+    "by": "Samratbit",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dassam_falls.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Dhuska",
+   "veg": true,
+   "text": "Fried bread of rice and lentil batter.",
+   "wiki": "Jharkhandi cuisine"
+  },
+  {
+   "name": "Handia",
+   "veg": true,
+   "text": "Rice beer of the villages, for festivals.",
+   "wiki": "Handia (drink)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Handia.jpg/500px-Handia.jpg",
+    "by": "Swetapadma07",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Handia.jpg"
+   }
+  },
+  {
+   "name": "Thekua",
+   "veg": true,
+   "text": "Fried wheat and jaggery biscuits.",
+   "wiki": "Thekua",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Thekua_-_Chhath_Festival_-_Kolkata_2013-11-09_4316.JPG/500px-Thekua_-_Chhath_Festival_-_Kolkata_2013-11-09_4316.JPG",
+    "by": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thekua_-_Chhath_Festival_-_Kolkata_2013-11-09_4316.JPG"
+   }
+  },
+  {
+   "name": "Rugra",
+   "veg": true,
+   "text": "Wild earthstar mushrooms from under the sal trees.",
+   "wiki": "Astraeus hygrometricus",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Astraeus_hygrometricus_122239.jpg/500px-Astraeus_hygrometricus_122239.jpg",
+    "by": "Richard Sullivan (enchplant)",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Astraeus_hygrometricus_122239.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Sarhul",
+   "when": "March or April",
+   "months": [
+    3,
+    4
+   ],
+   "text": "The spring festival of the sal tree.",
+   "wiki": "Sarhul",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Holy_Prayer.jpg/500px-Holy_Prayer.jpg",
+    "by": "Gurpreet Singh Ranchi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Holy_Prayer.jpg"
+   }
+  },
+  {
+   "title": "Karam",
+   "when": "August or September",
+   "months": [
+    8,
+    9
+   ],
+   "text": "Songs and dance around a karam branch, for the harvest.",
+   "wiki": "Karam festival",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/%E0%A4%95%E0%A4%B0%E0%A4%AE%E0%A4%BE_%E0%A4%A7%E0%A4%B0%E0%A4%AE%E0%A4%BE_%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A4%BE.jpg/500px-%E0%A4%95%E0%A4%B0%E0%A4%AE%E0%A4%BE_%E0%A4%A7%E0%A4%B0%E0%A4%AE%E0%A4%BE_%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A4%BE.jpg",
+    "by": "अनुश्री साव",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A4%95%E0%A4%B0%E0%A4%AE%E0%A4%BE_%E0%A4%A7%E0%A4%B0%E0%A4%AE%E0%A4%BE_%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A4%BE.jpg"
+   }
+  },
+  {
+   "title": "Shravani Mela",
+   "when": "July and August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "Pilgrims carry Ganges water to Deoghar on foot.",
+   "wiki": "Shravani Mela"
+  }
+ ],
+ "history": [
+  {
+   "title": "The Santhal rebellion",
+   "when": "1855",
+   "text": "Santals rose against the Company and moneylenders.",
+   "wiki": "Santhal rebellion",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/The_Santhal_Insurrection.jpg/500px-The_Santhal_Insurrection.jpg",
+    "by": "Illustrated London News",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Santhal_Insurrection.jpg"
+   }
+  },
+  {
+   "title": "Birsa Munda",
+   "when": "1899",
+   "text": "He led the Munda people in the Ulgulan, the great uprising.",
+   "wiki": "Birsa Munda"
+  },
+  {
+   "title": "A state",
+   "when": "2000",
+   "text": "Jharkhand was formed from Bihar on 15 November.",
+   "wiki": "Jharkhand"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Chhau",
+   "text": "A masked dance with leaps from the martial arts.",
+   "wiki": "Chhau",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Chhau_Nritya_%281%29.jpg/500px-Chhau_Nritya_%281%29.jpg",
+    "by": "Suyash Dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chhau_Nritya_(1).jpg"
+   }
+  },
+  {
+   "title": "Sohrai art",
+   "text": "Animals painted on mud walls after the harvest.",
+   "wiki": "Sohrai"
+  }
+ ]
+}

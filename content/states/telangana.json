@@ -1,0 +1,337 @@
+{
+ "id": "telangana",
+ "name": "Telangana",
+ "region": "South",
+ "capital": "Hyderabad",
+ "languages": "Telugu and Urdu",
+ "culture": "Biryani, Bathukamma and Deccan forts",
+ "tagline": "Hyderabad's old city and the forts of the Deccan",
+ "intro": "Hyderabad is the reason to come, for its old city, its forts and its biryani. Warangal and its Kakatiya temples make a good second stop.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Telangana",
+ "lat": 17.36,
+ "lng": 78.47,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.2,
+   0.2,
+   0.6,
+   0.8,
+   1.0,
+   3.6,
+   5.4,
+   6.1,
+   5.0,
+   2.8,
+   0.5,
+   0.1
+  ],
+  "high": [
+   29.1,
+   32.9,
+   36.8,
+   39.2,
+   39.9,
+   33.6,
+   30.6,
+   29.3,
+   28.9,
+   28.7,
+   28.0,
+   27.6
+  ],
+  "low": [
+   14.1,
+   16.8,
+   20.6,
+   24.2,
+   26.7,
+   24.1,
+   22.4,
+   21.8,
+   21.4,
+   19.4,
+   16.2,
+   13.9
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg/500px-%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg",
+  "by": "VishwakEIMP",
+  "licence": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Charminar",
+   "area": "Hyderabad",
+   "text": "The four-tower monument of 1591 in the heart of the bazaars.",
+   "lat": 17.36163,
+   "lng": 78.47467,
+   "wiki": "Charminar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/500px-Charminar_Hyderabad_1.jpg",
+    "by": "DidierTais",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Charminar_Hyderabad_1.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Golconda Fort",
+   "area": "Hyderabad",
+   "text": "A hill fort once famous for its diamond trade.",
+   "lat": 17.38306,
+   "lng": 78.40111,
+   "wiki": "Golconda",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Golconda_Fort_005.jpg/500px-Golconda_Fort_005.jpg",
+    "by": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Golconda_Fort_005.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Ramappa Temple",
+   "area": "Mulugu",
+   "text": "A Kakatiya temple of 1213 and a World Heritage site.",
+   "lat": 18.25917,
+   "lng": 79.94333,
+   "wiki": "Ramappa Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Ramappa_Temple_%28Human_Scale%29.jpg/500px-Ramappa_Temple_%28Human_Scale%29.jpg",
+    "by": "Nirav Lad",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ramappa_Temple_(Human_Scale).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Warangal Fort",
+   "area": "Warangal",
+   "text": "Carved stone gateways of the Kakatiya capital.",
+   "lat": 17.95649,
+   "lng": 79.61543,
+   "wiki": "Warangal Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shiv_Linga_at_Warangal_Fort_Complex.jpg/500px-Shiv_Linga_at_Warangal_Fort_Complex.jpg",
+    "by": "Arnav chatterjee",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shiv_Linga_at_Warangal_Fort_Complex.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Salar Jung Museum",
+   "area": "Hyderabad",
+   "text": "A huge collection of art from all over the world.",
+   "lat": 17.37143,
+   "lng": 78.48035,
+   "wiki": "Salar Jung Museum",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg/500px-Salar_Jung_Museum%2C_Hyderabad%2C_India.jpg",
+    "by": "Omer123hussain",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Salar_Jung_Museum,_Hyderabad,_India.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Chowmahalla Palace",
+   "area": "Hyderabad",
+   "text": "The palace of the Nizams.",
+   "lat": 17.35825,
+   "lng": 78.4717,
+   "wiki": "Chowmahalla Palace",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chowmahalla_Palace_01.jpg/500px-Chowmahalla_Palace_01.jpg",
+    "by": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chowmahalla_Palace_01.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Nagarjuna Sagar",
+   "area": "Nalgonda",
+   "text": "A great dam and a lake with a Buddhist island.",
+   "lat": 16.57556,
+   "lng": 79.31167,
+   "wiki": "Nagarjuna Sagar Dam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/NagarjunaSagarDam.JPG/500px-NagarjunaSagarDam.JPG",
+    "by": "Sumanthk at English Wikipedia",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:NagarjunaSagarDam.JPG"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Hyderabadi biryani",
+   "veg": false,
+   "text": "Rice and marinated meat cooked together in a sealed pot.",
+   "wiki": "Hyderabadi biryani",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Hyderabadi_Chicken_Biryani.jpg/500px-Hyderabadi_Chicken_Biryani.jpg",
+    "by": "Garrett Ziegler from New York, United States",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg"
+   }
+  },
+  {
+   "name": "Hyderabadi haleem",
+   "veg": false,
+   "text": "Meat, wheat and lentils pounded to a paste, for Ramadan.",
+   "wiki": "Hyderabadi haleem",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Hyderabadi_Mutton_Haleem.jpg/500px-Hyderabadi_Mutton_Haleem.jpg",
+    "by": "Pumpkinspice1996",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Mutton_Haleem.jpg"
+   }
+  },
+  {
+   "name": "Sarva pindi",
+   "veg": true,
+   "text": "Spicy pancake of rice flour and peanuts.",
+   "wiki": "Sarva Pindi",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Sarvapindi_%2C_mango_pickle_-_aavakai.jpg/500px-Sarvapindi_%2C_mango_pickle_-_aavakai.jpg",
+    "by": "Apoorva lakshmi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sarvapindi_,_mango_pickle_-_aavakai.jpg"
+   }
+  },
+  {
+   "name": "Mirchi ka salan",
+   "veg": true,
+   "text": "Green chillies in peanut and sesame gravy.",
+   "wiki": "Mirchi ka salan",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Hyderabadi_Hari_Mirchi_Ka_Salan.JPG/500px-Hyderabadi_Hari_Mirchi_Ka_Salan.JPG",
+    "by": "Miansari66",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Hari_Mirchi_Ka_Salan.JPG"
+   }
+  },
+  {
+   "name": "Irani chai",
+   "veg": true,
+   "text": "Strong, milky tea with a biscuit.",
+   "wiki": "Irani café",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Yazdani_Bakery_in_Fort.jpg/500px-Yazdani_Bakery_in_Fort.jpg",
+    "by": "Nick Gray",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yazdani_Bakery_in_Fort.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Bathukamma",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Women stack flowers in towers and dance around them for nine days.",
+   "wiki": "Bathukamma",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg/500px-%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg",
+    "by": "VishwakEIMP",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%B0%AC%E0%B0%A4%E0%B1%81%E0%B0%95%E0%B0%AE%E0%B1%8D%E0%B0%AE.jpg"
+   }
+  },
+  {
+   "title": "Bonalu",
+   "when": "July or August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "Pots of rice are carried to the goddess Mahakali.",
+   "wiki": "Bonalu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hyderabad_bonalu_series_%2813%29.jpg/500px-Hyderabad_bonalu_series_%2813%29.jpg",
+    "by": "Storysbyharish",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hyderabad_bonalu_series_(13).jpg"
+   }
+  },
+  {
+   "title": "Medaram Jatara",
+   "when": "February, every two years",
+   "months": [
+    2
+   ],
+   "text": "A huge gathering for two tribal goddesses, in the forest.",
+   "wiki": "Sammakka Saralamma Jatara",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sammakka_gadde_at_sammakka_saarakka_jatara.jpg/500px-Sammakka_gadde_at_sammakka_saarakka_jatara.jpg",
+    "by": "Kasyap",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sammakka_gadde_at_sammakka_saarakka_jatara.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Kakatiyas",
+   "when": "12th to 14th century",
+   "text": "They ruled from Warangal and built its great gates.",
+   "wiki": "Kakatiya dynasty"
+  },
+  {
+   "title": "Hyderabad",
+   "when": "1591",
+   "text": "Muhammad Quli Qutb Shah founded the city.",
+   "wiki": "Hyderabad",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg/500px-Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg",
+    "by": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "2014",
+   "text": "Telangana was separated from Andhra Pradesh on 2 June.",
+   "wiki": "Telangana"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Perini Shivatandavam",
+   "text": "A warrior dance of the Kakatiya age.",
+   "wiki": "Perini Sivatandavam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%E0%B0%AA%E0%B1%87%E0%B0%B0%E0%B0%BF%E0%B0%A3%E0%B1%80_%E0%B0%B6%E0%B0%BF%E0%B0%B5%E0%B0%A4%E0%B0%BE%E0%B0%82%E0%B0%A1%E0%B0%B5%E0%B0%82_.png/500px-%E0%B0%AA%E0%B1%87%E0%B0%B0%E0%B0%BF%E0%B0%A3%E0%B1%80_%E0%B0%B6%E0%B0%BF%E0%B0%B5%E0%B0%A4%E0%B0%BE%E0%B0%82%E0%B0%A1%E0%B0%B5%E0%B0%82_.png",
+    "by": "Adbh266",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%B0%AA%E0%B1%87%E0%B0%B0%E0%B0%BF%E0%B0%A3%E0%B1%80_%E0%B0%B6%E0%B0%BF%E0%B0%B5%E0%B0%A4%E0%B0%BE%E0%B0%82%E0%B0%A1%E0%B0%B5%E0%B0%82_.png"
+   }
+  },
+  {
+   "title": "Bidriware",
+   "text": "Black metal inlaid with silver.",
+   "wiki": "Bidriware"
+  },
+  {
+   "title": "Pochampally ikat",
+   "text": "Silk and cotton with patterns dyed into the thread.",
+   "wiki": "Pochampally sari"
+  }
+ ]
+}

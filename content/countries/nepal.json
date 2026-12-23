@@ -1,0 +1,251 @@
+{
+ "id": "nepal",
+ "land": "Nepal",
+ "checkedOn": "2026-12-23",
+ "tagline": "Himalayan views, temple squares, lakes and jungle close to home",
+ "intro": "Nepal packs old temple cities, a lakeside hill town, jungle safaris and high mountain trails into one country. It suits families and pilgrims as much as trekkers, and travel from India is simple.",
+ "days": {
+  "from": 7,
+  "to": 14,
+  "text": "A week covers Kathmandu, Pokhara and Chitwan. Two weeks add the valley towns and Lumbini, or a longer trek.",
+  "source": "https://www.roughguides.com/nepal/itineraries/"
+ },
+ "best": {
+  "months": [
+   3,
+   4,
+   5,
+   9,
+   10,
+   11
+  ],
+  "text": "Spring and autumn are best. June to August brings heavy rain that turns trails muddy, and winter falls outside both main seasons.",
+  "source": "https://www.outlooktraveller.com/amp/story/destinations/international/planning-a-trip-to-nepal-in-2026-heres-everything-you-need-to-know-before-you-go"
+ },
+ "areas": [
+  {
+   "name": "Kathmandu Valley",
+   "text": "Temple squares, stupas and old towns such as Patan and Bhaktapur around the busy capital.",
+   "goodFor": "Heritage, temples, first visits",
+   "source": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "name": "Pokhara",
+   "text": "A lake town with mountain views, sunrise at Sarangkot and paragliding. Many treks start near here.",
+   "goodFor": "Lakeside rest, views, adventure",
+   "source": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "name": "Chitwan and the Terai",
+   "text": "Flat southern plains with forests and wildlife parks, explored by jeep and canoe.",
+   "goodFor": "Wildlife safaris, families",
+   "source": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "name": "Lumbini",
+   "text": "The birthplace of the Buddha, on the southern plains near the Indian border.",
+   "goodFor": "Pilgrimage, quiet days",
+   "source": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "name": "The high Himalaya",
+   "text": "Trekking country, including the Everest, Annapurna and Langtang routes.",
+   "goodFor": "Trekking, mountain scenery",
+   "source": "https://www.outlooktraveller.com/amp/story/destinations/international/planning-a-trip-to-nepal-in-2026-heres-everything-you-need-to-know-before-you-go"
+  }
+ ],
+ "food": [
+  {
+   "name": "Dal bhat",
+   "text": "Rice with lentil soup, vegetables and pickle. The everyday meal, though some versions add meat.",
+   "veg": false,
+   "source": "https://ntb.gov.np/things-to-do/food-&-culinary"
+  },
+  {
+   "name": "Momo",
+   "text": "Dumplings steamed or fried, filled with meat, paneer or vegetables. Ask for a vegetable or paneer plate.",
+   "veg": false,
+   "source": "https://ntb.gov.np/things-to-do/food-&-culinary"
+  },
+  {
+   "name": "Dhido",
+   "text": "A thick porridge of buckwheat, millet or wheat flour, eaten with side dishes.",
+   "veg": true,
+   "source": "https://willflyforfood.net/nepalese-food"
+  },
+  {
+   "name": "Gundruk",
+   "text": "Fermented, dried leafy greens with a sour taste, often made into soup.",
+   "veg": true,
+   "source": "https://willflyforfood.net/nepalese-food"
+  },
+  {
+   "name": "Sel roti",
+   "text": "A sweet ring of fried rice flour bread made for festivals such as Tihar.",
+   "veg": true,
+   "source": "https://willflyforfood.net/nepalese-food"
+  },
+  {
+   "name": "Yomari",
+   "text": "A steamed rice flour dumpling with a sweet filling, tied to Newari festivals.",
+   "veg": true,
+   "source": "https://willflyforfood.net/nepalese-food"
+  },
+  {
+   "name": "Juju dhau",
+   "text": "A creamy sweet yoghurt from Bhaktapur, set in clay pots.",
+   "veg": true,
+   "source": "https://willflyforfood.net/nepalese-food"
+  },
+  {
+   "name": "Thukpa",
+   "text": "A noodle soup of Tibetan style. Ask for the vegetable one.",
+   "veg": false,
+   "source": "https://willflyforfood.net/nepalese-food"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Bus",
+   "title": "Tourist buses",
+   "text": "Tourist buses link Kathmandu, Pokhara and Chitwan. Hill roads are slow and festival traffic can double the time.",
+   "when": "Kathmandu to Pokhara about 6 to 7 hours",
+   "source": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "mode": "Flight",
+   "title": "Domestic flights",
+   "text": "Short flights join Kathmandu with Pokhara and Lumbini. Weather often delays them, so keep slack in the plan.",
+   "when": "Kathmandu to Pokhara about 25 minutes",
+   "source": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "mode": "Car",
+   "title": "Private car with driver",
+   "text": "A car with a driver is comfortable and lets you stop where you like on the way.",
+   "when": "",
+   "source": "https://www.outlooktraveller.com/amp/story/destinations/international/planning-a-trip-to-nepal-in-2026-heres-everything-you-need-to-know-before-you-go"
+  },
+  {
+   "mode": "Bus",
+   "title": "Getting to Lumbini by road",
+   "text": "From Chitwan, buses run to Bhairahawa, where a local bus covers the last stretch to Lumbini.",
+   "when": "About half an hour from Bhairahawa to Lumbini",
+   "source": "https://thirdeyetraveller.com/guide-to-bus-travel-in-nepal/"
+  },
+  {
+   "mode": "Taxi",
+   "title": "City taxis",
+   "text": "Taxis are easy to find in cities. Ask the driver to use the meter; late evening rides usually cost more.",
+   "when": "",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  }
+ ],
+ "know": [
+  {
+   "title": "Indian notes",
+   "text": "You may carry 200 and 500 rupee Indian notes up to Rs 25,000, only those issued from 9 November 2016. Older ones are banned.",
+   "source": "https://www.businesstoday.in/india/story/planning-a-nepal-trip-you-can-now-carry-up-to-rs25000-in-indian-cash-heres-what-changed-545283-2026-07-26"
+  },
+  {
+   "title": "Pay by UPI",
+   "text": "Many shops and places such as Pashupatinath take UPI by scanning a QR code. Still carry cash for small towns.",
+   "source": "https://kathmandupost.com/money/2026/10/09/from-pashupatinath-offerings-to-supermarket-tills-indian-tourists-go-cashless-in-nepal"
+  },
+  {
+   "title": "Temples",
+   "text": "Cover shoulders and knees, remove shoes, ask before photographing and walk clockwise around stupas. Some areas are closed to visitors.",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  },
+  {
+   "title": "Manners",
+   "text": "Greet with a namaste, give and receive with the right hand or both, and do not touch anyone on the head.",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  },
+  {
+   "title": "SIM cards",
+   "text": "Ncell and Nepal Telecom sell SIMs at Kathmandu airport. Carry your passport and a photo. Telecom is stronger in the hills.",
+   "source": "https://nepaltraveller.com/sidetrack/3398"
+  },
+  {
+   "title": "Plugs and power",
+   "text": "Power is 220V at 50Hz as in India. Power cuts can happen, so carry a torch.",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  },
+  {
+   "title": "Water",
+   "text": "Do not drink tap water or use it to brush your teeth.",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  },
+  {
+   "title": "Drugs",
+   "text": "Do not buy or use drugs, cannabis included.",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Leave slack for travel",
+   "text": "Short distances on the map take far longer on hill roads. Start early and avoid stacking long drives.",
+   "source": "https://thirdeyetraveller.com/guide-to-bus-travel-in-nepal/"
+  },
+  {
+   "title": "Book ahead at Dashain",
+   "text": "Buses sell out around Dashain, known in India as Dussehra, and fares rise. Book early.",
+   "source": "https://thirdeyetraveller.com/guide-to-bus-travel-in-nepal/"
+  },
+  {
+   "title": "Sit near the front",
+   "text": "On mountain buses avoid the back seats, which are bumpier, and carry a scarf or mask for road dust.",
+   "source": "https://thirdeyetraveller.com/guide-to-bus-travel-in-nepal/"
+  },
+  {
+   "title": "Trek with permits",
+   "text": "Many trekking areas need permits or a licensed guide. Sort these out before setting off.",
+   "source": "https://www.outlooktraveller.com/amp/story/destinations/international/planning-a-trip-to-nepal-in-2026-heres-everything-you-need-to-know-before-you-go"
+  },
+  {
+   "title": "Insure adventure sports",
+   "text": "Check that travel insurance covers trekking and rafting, which are often left out.",
+   "source": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Rough Guides: Nepal itineraries",
+   "url": "https://www.roughguides.com/nepal/itineraries/"
+  },
+  {
+   "label": "Outlook Traveller: planning a Nepal trip in 2026",
+   "url": "https://www.outlooktraveller.com/amp/story/destinations/international/planning-a-trip-to-nepal-in-2026-heres-everything-you-need-to-know-before-you-go"
+  },
+  {
+   "label": "Business Today: Indian cash limit in Nepal",
+   "url": "https://www.businesstoday.in/india/story/planning-a-nepal-trip-you-can-now-carry-up-to-rs25000-in-indian-cash-heres-what-changed-545283-2026-07-26"
+  },
+  {
+   "label": "Third Eye Traveller: bus travel in Nepal",
+   "url": "https://thirdeyetraveller.com/guide-to-bus-travel-in-nepal/"
+  },
+  {
+   "label": "Nepal Tourism Board: food and culinary",
+   "url": "https://ntb.gov.np/things-to-do/food-&-culinary"
+  },
+  {
+   "label": "Insight Guides: dos and donts in Nepal",
+   "url": "https://insightguides.com/inspire-me/blog/dos-and-donts-visiting-nepal"
+  },
+  {
+   "label": "Nepal Traveller: SIM cards for tourists",
+   "url": "https://nepaltraveller.com/sidetrack/3398"
+  },
+  {
+   "label": "Will Fly for Food: Nepalese food",
+   "url": "https://willflyforfood.net/nepalese-food"
+  },
+  {
+   "label": "Kathmandu Post: Indian tourists go cashless",
+   "url": "https://kathmandupost.com/money/2026/10/09/from-pashupatinath-offerings-to-supermarket-tills-indian-tourists-go-cashless-in-nepal"
+  }
+ ]
+}

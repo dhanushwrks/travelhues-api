@@ -1,0 +1,628 @@
+{
+  "id": "koh-samui",
+  "place": "Koh Samui",
+  "land": "Thailand",
+  "checkedOn": "2026-12-23",
+  "tagline": "A big, easy Gulf island of beaches, temples and boat trips",
+  "intro": "Koh Samui pairs long sandy beaches with golden temples, night markets and trips out to the Ang Thong islands. It suits couples and families who want comfort, and anyone after a livelier night in Chaweng.",
+  "days": {
+    "from": 3,
+    "to": 7,
+    "text": "Three days cover the highlights. A week leaves room for Ang Thong and a trip to Koh Phangan or Koh Tao.",
+    "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+  },
+  "sights": [
+    {
+      "name": "Wat Phra Yai (Big Buddha)",
+      "text": "A 12 metre golden Buddha on a small islet joined to the north east coast. Free.",
+      "area": "Bophut",
+      "wiki": "Wat Phra Yai",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/",
+      "lat": 9.5708,
+      "lng": 100.0606
+    },
+    {
+      "name": "Wat Plai Laem",
+      "text": "Bright temple with an 18 armed statue of Guanyin and a lake full of fish.",
+      "area": "North east",
+      "wiki": "Wat Plai Laem",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/",
+      "lat": 9.5716,
+      "lng": 100.0666
+    },
+    {
+      "name": "Mu Ko Ang Thong National Park",
+      "text": "A chain of 42 limestone islands with kayaking and a green lagoon, visited by boat.",
+      "area": "Off the west coast",
+      "wiki": "Mu Ko Ang Thong National Park",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/",
+      "lat": 9.62278,
+      "lng": 99.675
+    },
+    {
+      "name": "Fisherman's Village",
+      "text": "Old shophouses in Bophut with cafes, boutiques and a Friday night market.",
+      "area": "Bophut",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/",
+      "lat": 9.55898,
+      "lng": 100.03151
+    },
+    {
+      "name": "Hin Ta and Hin Yai",
+      "text": "Curious coastal rocks near Lamai with a local legend behind them.",
+      "area": "Lamai",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/",
+      "lat": 9.45209,
+      "lng": 100.03957
+    },
+    {
+      "name": "Na Muang Waterfall",
+      "text": "Two falls inland, the first a short walk away. The second asks for a longer climb.",
+      "area": "Na Mueang",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "name": "Wat Khunaram",
+      "text": "A temple that keeps the preserved body of a revered monk. Free.",
+      "area": "Na Mueang",
+      "wiki": "Wat Khunaram",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/",
+      "lat": 9.45,
+      "lng": 100.0005
+    },
+    {
+      "name": "Khao Hua Jook Chedi",
+      "text": "A hilltop pagoda near the airport with sunrise and sunset views.",
+      "area": "Bophut",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "name": "Secret Buddha Garden",
+      "text": "Stone figures in a hill garden up a steep road, best reached by 4x4 or taxi.",
+      "area": "Inland hills",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/",
+      "lat": 9.48267,
+      "lng": 99.99481
+    },
+    {
+      "name": "Guan Yu Shrine",
+      "text": "A tall statue of a warrior hero at a Chinese shrine. Free.",
+      "area": "Maret",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/",
+      "lat": 9.44535,
+      "lng": 100.02448
+    },
+    {
+      "name": "Laem Sor Pagoda",
+      "text": "A quiet pagoda by the sea in the south west corner. Free.",
+      "area": "South west",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/",
+      "lat": 9.4117,
+      "lng": 99.96891
+    },
+    {
+      "name": "Ban Hua Thanon",
+      "text": "A Muslim fishing village with an old wooden mosque, lively when the catch comes in.",
+      "area": "South east",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Chaweng",
+      "text": "The liveliest beach, with bars, clubs, a mall and night markets.",
+      "goodFor": "Nightlife, first visits",
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "name": "Lamai",
+      "text": "The second busiest beach, calmer than Chaweng, with markets and a few bar streets.",
+      "goodFor": "A bit of both",
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "name": "Bophut",
+      "text": "Relaxed beach beside the Fisherman's Village, close to the airport.",
+      "goodFor": "Families, evenings out",
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "name": "Mae Nam",
+      "text": "A long, unhurried northern beach with a local feel and no big nightclubs.",
+      "goodFor": "Quiet, value",
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "name": "Choeng Mon",
+      "text": "A calm, upmarket cove on the north east tip with spa resorts and villas.",
+      "goodFor": "Couples, families",
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "name": "Lipa Noi and Taling Ngam",
+      "text": "Peaceful south western beaches with sunsets and secluded resorts.",
+      "goodFor": "Getting away, yoga",
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    }
+  ],
+  "food": [
+    {
+      "name": "Jay curries with rice",
+      "text": "Plant based Thai food without meat or seafood. A yellow flag with red lettering marks it.",
+      "veg": true,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Pad Thai with tofu",
+      "text": "Stir fried noodles with tofu. Ask them to leave out fish sauce, dried shrimp and egg.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Som tam",
+      "text": "Green papaya salad with lime, chilli and peanuts. Ask for it without fish sauce and dried shrimp.",
+      "veg": false,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Mango sticky rice",
+      "text": "A sweet favourite at the night markets.",
+      "veg": true,
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "name": "Gaeng som",
+      "text": "A sour and sweet southern fish curry with chilli and turmeric, sometimes with pineapple.",
+      "veg": false,
+      "source": "https://eatingthaifood.com/thai-food-in-koh-samui"
+    },
+    {
+      "name": "Gaeng gai baan",
+      "text": "Country style chicken curry with coconut milk and plenty of black pepper.",
+      "veg": false,
+      "source": "https://eatingthaifood.com/thai-food-in-koh-samui"
+    },
+    {
+      "name": "Nam prik kapi",
+      "text": "A shrimp paste chilli dip eaten with raw vegetables and herbs.",
+      "veg": false,
+      "source": "https://eatingthaifood.com/thai-food-in-koh-samui"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Chaweng Night Market",
+      "text": "Evening street food on Chaweng Beach Road.",
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "name": "Fisherman's Village Friday Market",
+      "text": "Street food along the old Bophut beach road on Friday evenings.",
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "name": "Lamai Sunday night market",
+      "text": "Street food stalls on Sunday evenings.",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "name": "Lamai Veggie",
+      "text": "A Jay place where you fill a plate with curries and sides, plus burgers.",
+      "source": "https://veggiesabroad.com/vegan-restaurants-on-koh-samui/"
+    },
+    {
+      "name": "Noodles Now",
+      "text": "Vegan Thai small plates and curries with noodles in Bophut.",
+      "source": "https://veggiesabroad.com/vegan-restaurants-on-koh-samui/"
+    },
+    {
+      "name": "MY Vegan Food Shop & Café",
+      "text": "House made vegan cheese and meat style plates in Taling Ngam, for adults only.",
+      "source": "https://veggiesabroad.com/vegan-restaurants-on-koh-samui/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Ang Thong Marine Park day trip",
+      "text": "Cruise out to the islands to kayak, snorkel and climb to viewpoints.",
+      "takes": "A full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ko-samui-l898/ang-thong-marine-park-full-day-kayaking-snorkeling-tour-t19282/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Koh-Samui/Angthong-National-Marine-Park-Tour-By-Big-Boat-From-Koh-Samui/d347-110534P402"
+        },
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ko-samui-l898/koh-samui-ang-thong-marine-park-day-tour-by-speedboat-t517143/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Bophut/Angthong-Marine-Park-by-Speed-Boat-from-Koh-Samui-Snorkeling-and-Kayaking/d51001-89944P4"
+        }
+      ],
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "name": "Elephant sanctuary visit",
+      "text": "Spend a few hours with elephants at a sanctuary on the island.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ko-samui-l898/koh-samui-ethical-elephant-home-guided-tour-with-transfers-t366255/"
+        }
+      ],
+      "source": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "name": "Thai cooking class",
+      "text": "Learn a few Thai dishes, sometimes after a market visit.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Bophut/Smiley-Cook-cooking-class-ko-samui-best-cooking-experience-small-group/d51001-60052P1"
+        }
+      ],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "name": "Koh Tao and Nang Yuan snorkel day",
+      "text": "Take a speedboat north to snorkel the reefs.",
+      "takes": "A full day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "name": "Koh Phangan day trip",
+      "text": "Cross by fast ferry to quieter northern coves.",
+      "takes": "A day",
+      "ahead": false,
+      "links": [],
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "name": "Muay Thai night",
+      "text": "Watch Thai boxing at a ring in Chaweng or Lamai.",
+      "takes": "An evening",
+      "ahead": false,
+      "links": [],
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "name": "Stand up paddleboarding",
+      "text": "Paddle out at sunrise or sunset on a calm bay.",
+      "takes": "An hour or two",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "name": "Thai massage",
+      "text": "Unwind at a local spa after a day on the beach.",
+      "takes": "An hour",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Shared taxi",
+      "title": "Songthaews",
+      "text": "Red pickups circle the ring road. Flag one down and agree the fare. They thin out after 8 pm.",
+      "when": "Daytime, few after 10 pm",
+      "source": "https://www.insidesamui.com/?p=633"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Taxis",
+      "text": "Fares are often not metered, so settle the price before getting in.",
+      "when": "",
+      "source": "https://www.insidesamui.com/?p=633"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "Works in the tourist areas.",
+      "when": "",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooter hire",
+      "text": "Popular but risky. Wear a helmet, carry a valid licence and photograph the bike first.",
+      "when": "",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly into Samui airport",
+      "text": "The airport is in the north east, near Chaweng. Bangkok Airways links it with Bangkok, often at higher fares.",
+      "when": "About 1 hour 10 minutes from Bangkok",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Through Surat Thani",
+      "text": "Fly or take a train to Surat Thani, then a bus and ferry from Donsak pier. Cheaper and slower.",
+      "when": "Ferry about 1.5 to 2 hours",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Koh Tao or Koh Phangan",
+      "text": "Lomprayah high speed boats run to piers on Samui.",
+      "when": "Check the timetable",
+      "source": "https://lomprayah.com"
+    },
+    {
+      "mode": "Taxi",
+      "title": "From the airport",
+      "text": "There is no public bus or songthaew from the terminal. Use a taxi, Grab or a booked car.",
+      "when": "",
+      "source": "https://www.insidesamui.com/?p=633"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Songthaews cover the ring road by day, but evenings and inland sights usually need a taxi, Grab or hired wheels.",
+    "source": "https://www.insidesamui.com/?p=633"
+  },
+  "know": [
+    {
+      "title": "Dress for temples",
+      "text": "Cover shoulders and knees, leave shoes outside and never point your feet at a Buddha image.",
+      "source": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/"
+    },
+    {
+      "title": "Save water",
+      "text": "A dry spell brought water rationing in mid 2026. Short showers help, and supply may be interrupted.",
+      "source": "https://www.bluewin.ch/en/news/water-is-running-short-koh-samui-is-rationing-supplies-li.3547969"
+    },
+    {
+      "title": "Vapes are illegal",
+      "text": "Vapes, e-cigarettes and e-liquid are banned, with heavy fines even for personal use.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements"
+    },
+    {
+      "title": "Drug laws are strict",
+      "text": "Even small amounts can bring fines or prison, and recreational cannabis is illegal.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Keep your passport",
+      "text": "Do not leave it as a deposit at a rental shop. A copy of the photo page is usually enough for police.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Carry small cash",
+      "text": "Markets, taxis and small cafes often prefer cash.",
+      "source": "https://pickyourtrail.com/tourism/thailand/things-to-do-in-koh-samui"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Jet ski and scooter damage claims",
+      "text": "An operator blames you for old marks and demands money. Film it first and call Tourist Police on 1155.",
+      "source": "https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/"
+    },
+    {
+      "title": "Inflated taxi fares",
+      "text": "A driver names a high price. Ask at the fare board at the airport and agree before you set off.",
+      "source": "https://www.insidesamui.com/?p=633"
+    },
+    {
+      "title": "Bar overcharging",
+      "text": "A bill comes out far above what you expected. Check prices before ordering in places you do not know.",
+      "source": "https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Scooter traffic",
+      "text": "Road crashes are a main risk. Ride only if experienced and always wear a helmet.",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "title": "Sea conditions",
+      "text": "Obey red flags and watch for strong currents, above all in the monsoon months.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Methanol and spiked drinks",
+      "text": "Tainted spirits can kill. Watch your glass and get medical help fast if you feel unwell.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Full moon party nights",
+      "text": "Attacks happen around the Koh Phangan parties and late night bars. Stay with friends.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Start temples early or late",
+      "text": "Midday heat is strong at the Big Buddha and Wat Plai Laem.",
+      "source": "https://pickyourtrail.com/tourism/thailand/things-to-do-in-koh-samui"
+    },
+    {
+      "title": "Morning boat trips",
+      "text": "Seas tend to be calmer and the air cooler in the morning.",
+      "source": "https://pickyourtrail.com/tourism/thailand/things-to-do-in-koh-samui"
+    },
+    {
+      "title": "Pick a base by mood",
+      "text": "Chaweng for nightlife, Lamai for a gentler pace and Mae Nam for quiet.",
+      "source": "https://pickyourtrail.com/tourism/thailand/things-to-do-in-koh-samui"
+    },
+    {
+      "title": "West coast sunsets",
+      "text": "Head to Lipa Noi, Taling Ngam or Nathon for sunset. The east coast gets the sunrise.",
+      "source": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "title": "Ordering vegetarian",
+      "text": "Say gin jay and check that no fish sauce or oyster sauce goes in.",
+      "source": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "title": "Smaller Ang Thong groups",
+      "text": "A small group boat makes the marine park far more relaxed.",
+      "source": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    }
+  ],
+  "months": {
+    "2": {
+      "why": [
+        {
+          "title": "The driest month",
+          "text": "February usually brings very little rain and plenty of sunshine, at around 27°C.",
+          "source": "https://www.thekohsamuiguide.com/koh-samui-february/"
+        },
+        {
+          "title": "Good for swimming",
+          "text": "The sea is about 27°C and usually pleasant, though rip currents and jellyfish can occur.",
+          "source": "https://www.thekohsamuiguide.com/koh-samui-february/"
+        },
+        {
+          "title": "Busier and dearer",
+          "text": "Chinese New Year can push up hotel rates and crowds, so book early.",
+          "source": "https://www.thekohsamuiguide.com/koh-samui-february/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Chinese New Year",
+          "when": "6 February 2027",
+          "text": "Lion and dragon processions centre on the Chinese temple in Mae Nam, with smaller events in Nathon and Hua Thanon.",
+          "source": "https://www.thekohsamuiguide.com/chinese-new-year-koh-samui/"
+        },
+        {
+          "title": "Makha Bucha Day",
+          "when": "21 February 2027",
+          "text": "A Buddhist holiday with candlelit temple processions. Monday 22 February is also a holiday.",
+          "source": "https://www.timeout.com/bangkok/news/the-thailand-2027-public-holidays-092326"
+        },
+        {
+          "title": "Limits on alcohol sales",
+          "when": "21 February 2027",
+          "text": "Alcohol is not sold on Makha Bucha except at some places, such as hotels and licensed entertainment venues.",
+          "source": "https://www.nationthailand.com/news/general/40073217"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Lomprayah: ferry routes",
+      "url": "https://lomprayah.com"
+    },
+    {
+      "label": "GOV.UK: Thailand safety and security",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "label": "GOV.UK: Thailand, items you cannot bring",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/entry-requirements"
+    },
+    {
+      "label": "Thailand Insider Guide: scams in Thailand",
+      "url": "https://thailandinsiderguide.com/en/travel-essentials/scams-in-thailand/"
+    },
+    {
+      "label": "TAT News: temple etiquette",
+      "url": "https://www.tatnews.org/2018/08/observing-temple-and-sacred-site-etiquette-while-in-thailand/"
+    },
+    {
+      "label": "Time Out: Thailand holidays 2027",
+      "url": "https://www.timeout.com/bangkok/news/the-thailand-2027-public-holidays-092326"
+    },
+    {
+      "label": "Nation Thailand: alcohol sales on Buddhist holidays",
+      "url": "https://www.nationthailand.com/news/general/40073217"
+    },
+    {
+      "label": "Pickyourtrail: vegetarian street food in Thailand",
+      "url": "https://pickyourtrail.com/tourism/thailand/vegetarian-street-food-thailand"
+    },
+    {
+      "label": "Nomadasaurus: things to do in Koh Samui",
+      "url": "https://www.nomadasaurus.com/things-to-do-in-koh-samui-thailand/"
+    },
+    {
+      "label": "Ryo: things to do in Koh Samui",
+      "url": "https://ryo.co/en/articles/thailand/bangkok/things-to-do-koh-samui/"
+    },
+    {
+      "label": "Global Gallivanting: where to stay in Koh Samui",
+      "url": "https://www.global-gallivanting.com/where-to-stay-in-koh-samui/"
+    },
+    {
+      "label": "Inside Samui: airport and road transport",
+      "url": "https://www.insidesamui.com/?p=633"
+    },
+    {
+      "label": "Veggies Abroad: vegan restaurants on Koh Samui",
+      "url": "https://veggiesabroad.com/vegan-restaurants-on-koh-samui/"
+    },
+    {
+      "label": "Pickyourtrail: things to do in Koh Samui",
+      "url": "https://pickyourtrail.com/tourism/thailand/things-to-do-in-koh-samui"
+    },
+    {
+      "label": "Eating Thai Food: food in Koh Samui",
+      "url": "https://eatingthaifood.com/thai-food-in-koh-samui"
+    },
+    {
+      "label": "blue News: water rationing on Koh Samui",
+      "url": "https://www.bluewin.ch/en/news/water-is-running-short-koh-samui-is-rationing-supplies-li.3547969"
+    },
+    {
+      "label": "The Koh Samui Guide: February",
+      "url": "https://www.thekohsamuiguide.com/koh-samui-february/"
+    },
+    {
+      "label": "The Koh Samui Guide: Chinese New Year",
+      "url": "https://www.thekohsamuiguide.com/chinese-new-year-koh-samui/"
+    },
+    {
+      "label": "Office Holidays: Chinese New Year in Thailand",
+      "url": "https://www.officeholidays.com/holidays/thailand/chinese-new-year"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

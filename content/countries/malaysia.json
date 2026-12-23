@@ -1,0 +1,240 @@
+{
+  "id": "malaysia",
+  "land": "Malaysia",
+  "checkedOn": "2026-12-23",
+  "tagline": "Food rich cities, tea highlands, island beaches and Borneo rainforest",
+  "intro": "Malay, Chinese and Indian cultures share the table here, with modern cities, old port towns and wild Borneo. An easy first trip for families and for vegetarians who know what to ask.",
+  "days": {
+    "from": 10,
+    "to": 14,
+    "text": "A good first trip. With one week choose either the west coast, meaning Kuala Lumpur, Melaka and Penang, or Borneo.",
+    "source": "https://www.roughguides.com/malaysia/travel-tips/"
+  },
+  "best": {
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "text": "Generally the drier part of the year. The east coast is very wet from November to March, while Penang and Langkawi are at their best in January and February and rainiest in September and October.",
+    "source": "https://www.roughguides.com/malaysia/when-to-go/"
+  },
+  "areas": [
+    {
+      "name": "West coast",
+      "text": "The most developed part of the peninsula, with Kuala Lumpur, George Town, Melaka, Ipoh and Langkawi.",
+      "goodFor": "First visits, food, heritage",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "name": "East coast",
+      "text": "More traditional, with islands, the Taman Negara rainforest and the Jungle Railway.",
+      "goodFor": "Islands and nature",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "name": "Johor",
+      "text": "The southern tip and the land gateway to Singapore by causeway and bridge.",
+      "goodFor": "Trips that include Singapore",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "name": "Sabah",
+      "text": "North Borneo, home of Mount Kinabalu and the dive islands of Sipadan and Mabul.",
+      "goodFor": "Diving, wildlife, mountains",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "name": "Sarawak",
+      "text": "Jungle, national parks and longhouses, with Kuching as the capital.",
+      "goodFor": "Rainforest and culture",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    }
+  ],
+  "food": [
+    {
+      "name": "Nasi lemak",
+      "text": "Coconut rice with sambal, usually with fried anchovies on the side. The sambal often has shrimp paste, so ask.",
+      "veg": false,
+      "source": "https://tripcabinet.com/blog/vegetarian-food-malaysia-guide"
+    },
+    {
+      "name": "Roti canai",
+      "text": "Flaky flatbread served with dal and curry. The plain one has no egg, while roti telur does. Check which curry comes with it.",
+      "veg": true,
+      "source": "https://tripcabinet.com/blog/vegetarian-food-malaysia-guide"
+    },
+    {
+      "name": "Banana leaf rice",
+      "text": "Rice on a banana leaf with vegetable curries, rasam, sambar, papad and pickles at Indian vegetarian places.",
+      "veg": true,
+      "source": "https://tripcabinet.com/blog/vegetarian-food-malaysia-guide"
+    },
+    {
+      "name": "Thosai and idli",
+      "text": "South Indian staples, found in Indian and mamak eateries, served with sambar and chutneys.",
+      "veg": true,
+      "source": "https://tripcabinet.com/blog/vegetarian-food-malaysia-guide"
+    },
+    {
+      "name": "Satay",
+      "text": "Grilled skewers of chicken, goat or beef with a spiced peanut sauce.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Cuisine_of_Malaysia,_Singapore_and_Brunei"
+    },
+    {
+      "name": "Char kway teow",
+      "text": "Fried flat rice noodles, a Penang favourite, usually with prawns and cockles and sometimes lard.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Cuisine_of_Malaysia,_Singapore_and_Brunei"
+    },
+    {
+      "name": "Teh tarik",
+      "text": "Sweet milky tea poured from a height, the national drink. Ask for less sugar with \"kurang manis\".",
+      "veg": true,
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Train",
+      "title": "ETS and KTM trains",
+      "text": "Trains link the main west coast cities, including fast ETS services, and a second line crosses the interior to the north east. Peninsula only.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "mode": "Train",
+      "title": "Booking KTMB trains",
+      "text": "ETS and intercity tickets open 60 days ahead. Arrive 30 minutes early and carry the ID that matches your ticket.",
+      "when": "",
+      "source": "https://www.ktmb.com.my/faqs/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Long distance coaches",
+      "text": "The cheapest way round, with a terminal in most towns. Book ahead for holidays and weekends and carry a layer, as some are very cold.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "mode": "Flight",
+      "title": "Flights to Borneo",
+      "text": "Flying is the only practical link between the peninsula and Sabah or Sarawak.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "Reliable in cities and saves haggling over fares.",
+      "when": "",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Island ferries",
+      "text": "Boats serve the islands, but can be unreliable during the monsoon.",
+      "when": "",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    }
+  ],
+  "know": [
+    {
+      "title": "Severe drug laws",
+      "text": "Drug offences bring harsh sentences, including death for trafficking. Traces in your body can also lead to charges.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "title": "Dress and shoes",
+      "text": "Cover shoulders and knees at religious sites and in rural areas. Take off shoes in homes, mosques and many temples.",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    },
+    {
+      "title": "Right hand",
+      "text": "Eat, give and receive with your right hand. Point with your thumb over a closed fist, not your forefinger.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "title": "During Ramadan",
+      "text": "Avoid eating or drinking in public in daylight. Dates move each year.",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    },
+    {
+      "title": "Plugs",
+      "text": "Sockets take the British three pin plug, at 240 volts.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "title": "Money and tipping",
+      "text": "The currency is the ringgit. Tipping is not customary, and many restaurants already add a service charge.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "title": "Water",
+      "text": "Views differ on tap water, so bottled, boiled or filtered water is the safer choice.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "title": "SIM cards",
+      "text": "Tourist SIMs are sold at airports and convenience stores and need your passport to register.",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Name what you do not eat",
+      "text": "Say no meat, no fish and no seafood. Vegetable dishes can hide shrimp paste, fish sauce or lard.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "title": "Look for Buddhist vegetarian stalls",
+      "text": "Chinese vegetarian eateries marked 斋 cook without meat, egg, onion or garlic.",
+      "source": "https://tripcabinet.com/blog/vegetarian-food-malaysia-guide"
+    },
+    {
+      "title": "Mind the mosquitoes",
+      "text": "Dengue is around all year, so use repellent and cover up at dawn and dusk.",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    },
+    {
+      "title": "Use licensed money changers",
+      "text": "Change money after landing at banks or licensed changers, not at mall booths.",
+      "source": "https://www.roughguides.com/malaysia/travel-tips/"
+    },
+    {
+      "title": "Late night taxis",
+      "text": "Book through an app or a phone service at night, as unregistered taxis have caused trouble.",
+      "source": "https://en.wikivoyage.org/wiki/Malaysia"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikivoyage: Malaysia",
+      "url": "https://en.wikivoyage.org/wiki/Malaysia"
+    },
+    {
+      "label": "Wikivoyage: cuisine of Malaysia, Singapore and Brunei",
+      "url": "https://en.wikivoyage.org/wiki/Cuisine_of_Malaysia,_Singapore_and_Brunei"
+    },
+    {
+      "label": "Rough Guides: Malaysia travel tips",
+      "url": "https://www.roughguides.com/malaysia/travel-tips/"
+    },
+    {
+      "label": "Rough Guides: when to go to Malaysia",
+      "url": "https://www.roughguides.com/malaysia/when-to-go/"
+    },
+    {
+      "label": "KTMB: frequently asked questions",
+      "url": "https://www.ktmb.com.my/faqs/"
+    },
+    {
+      "label": "TripCabinet: vegetarian food in Malaysia",
+      "url": "https://tripcabinet.com/blog/vegetarian-food-malaysia-guide"
+    }
+  ]
+}

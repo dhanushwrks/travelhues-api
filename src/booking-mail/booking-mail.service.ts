@@ -7,6 +7,7 @@ import { obj, text } from '../commerce/commerce.parse.js';
 import { ControlsService } from '../controls/controls.service.js';
 import { openFile, saveFile } from '../http/sealed-files.js';
 import { cleanFileName, filesDir, maxUploadBytes, uploadTypes } from '../http/uploads.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
 import { codeOf } from '../planner/entry-rules.js';
 import { otherCountries } from '../planner/country-names.js';
@@ -58,6 +59,7 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
     private readonly assistant: TripAssistantService,
     private readonly ai: TripAi,
     private readonly allowance: AiAllowance,
+    private readonly notifications: NotificationsService,
   ) {}
 
   onModuleInit() {
@@ -198,11 +200,21 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
     if (!found.bookings.length) {
       // An email sent only to prove an address has nothing to show.
       const onlyCode = !files.length && said.length < 400 && !!codeIn(`${decodeWords(mail.headers.get('subject')?.[0] ?? '')}\n${said}`);
-      return done({ status: onlyCode ? 'empty' : 'unreadable', fileName, closedAt: onlyCode ? new Date().toISOString() : null });
+      await done({ status: onlyCode ? 'empty' : 'unreadable', fileName, closedAt: onlyCode ? new Date().toISOString() : null });
+      if (!onlyCode) await this.tell(row, 'We could not read an email you sent', 'Add the booking yourself in a minute');
+      return;
     }
     const others = this.planner.filter('bookingEmails', (item) => item.userId === row.userId && item.status === 'ready' && item.change === found.change);
     const again = found.bookings.every((booking) => others.some((item) => item.bookings.some((other) => keyOf(other) === keyOf(booking))));
     await done({ ...found, fileName, status: again ? 'empty' : 'ready', closedAt: again ? new Date().toISOString() : null });
+    if (again) return;
+    const n = found.bookings.length;
+    const title = found.change === 'cancelled' ? (n === 1 ? 'A booking was cancelled' : `${n} bookings were cancelled`) : found.change === 'changed' ? (n === 1 ? 'A booking has changed' : `${n} bookings have changed`) : n === 1 ? 'We found a booking' : `We found ${n} bookings`;
+    await this.tell(row, title, `${[...new Set(found.bookings.map((item) => item.title || item.carrier || item.kind))].slice(0, 3).join(', ')}. ${found.change === 'cancelled' ? 'See what it was' : 'Check and add to your trip'}`);
+  }
+
+  private tell(row: BookingEmail, title: string, body: string) {
+    return this.notifications.tell(row.userId, { kind: 'booking_found', topic: `found:${row.id}`, title, body, go: `/found/${row.id}` });
   }
 
   private async ask(said: string, files: MailFile[], received: string) {
@@ -223,6 +235,7 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
     const age = (date: string | null) => (date ? now - Date.parse(date) : 0);
     const gone = this.planner.filter('bookingEmails', (row) => age(row.receivedAt) > keepMs || (row.status === 'unproven' && age(row.receivedAt) > unprovenMs) || !people.has(row.userId));
     if (gone.length) await this.planner.remove('bookingEmails', (row) => gone.some((item) => item.id === row.id));
+    if (gone.length) await this.notifications.drop((row) => gone.some((item) => row.topic === `found:${item.id}`));
     const answered = this.planner.filter('bookingEmails', (row) => (row.hasRaw || row.bookings.length > 0) && age(row.closedAt) > answeredMs);
     // The empty row stays, so the same email forwarded again is not read twice.
     if (answered.length) await this.planner.put('bookingEmails', answered.map((row) => ({ ...row, bookings: [], fileName: '', hasRaw: false })));
@@ -353,6 +366,7 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
       const file = await this.ticket(row);
       const saved = await this.assistant.saveBookings(user, planId, { startDate: input.startDate, bookings: input.bookings, ...(file ? { file } : {}) });
       await this.planner.put('bookingEmails', { ...row, status: 'added', closedAt: new Date().toISOString() });
+      await this.notifications.drop((item) => item.topic === `found:${id}`);
       return saved;
     } finally {
       this.busy.delete(id);
@@ -382,6 +396,7 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
     const row = this.own(user, id);
     if (this.busy.has(id)) throw new ConflictException('That is being added already');
     await this.planner.put('bookingEmails', { ...row, status: 'dismissed', closedAt: new Date().toISOString() });
+    await this.notifications.drop((item) => item.topic === `found:${id}`);
     return { ok: true };
   }
 
