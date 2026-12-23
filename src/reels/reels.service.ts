@@ -9,6 +9,7 @@ import {
   OnModuleInit,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { GeminiClient, GeminiError } from './gemini.client.js';
 import { PlacesSearch, confidentMatch } from './places-search.js';
@@ -68,6 +69,7 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     private readonly supadata: SupadataClient,
     private readonly gemini: GeminiClient,
     private readonly places: PlacesSearch,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async onModuleInit() {
@@ -450,6 +452,13 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       'reels',
       rows.map((row) => ({ ...row, status, country: source.analysis?.country ?? '', destination: source.analysis?.destination ?? '', updatedAt: now })),
     );
+    const found = source.analysis?.destination || source.analysis?.country;
+    for (const row of rows) {
+      await this.notifications.tell(row.userId, {
+        kind: 'reel', topic: `reel:${row.id}`, go: `/account/reels/${row.id}`,
+        ...(status === 'review' ? { title: found ? `Your reel about ${source.analysis?.destination || 'a trip'} is ready` : 'Your reel is ready', body: 'Pick the places to save' } : { title: 'We could not read a reel you saved', body: 'The link is kept. You can still watch it' }),
+      });
+    }
   }
 
   private retryable(source: ReelSource) {

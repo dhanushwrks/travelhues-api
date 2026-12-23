@@ -204,6 +204,7 @@ describe('saved from reels', () => {
 
     const review = await call('tara', 'GET', `/me/reels/${added.body.id}`);
     expect(review.body).toMatchObject({ status: 'review', country: 'TH', destination: 'Krabi', authorHandle: 'aarav.wanders' });
+    expect((await call('tara', 'GET', '/me/notifications')).body.items).toMatchObject([{ kind: 'reel', title: 'Your reel about Krabi is ready', go: `/account/reels/${added.body.id}` }]);
     const [day1, day2] = review.body.days;
     expect(day1.places[0]).toMatchObject({ name: 'Railay Beach', needsChoice: false, match: { placeId: 'railay', photoPath: expect.stringContaining('/places/photo?name=') } });
     expect(day1.places[1]).toMatchObject({ name: 'Jungle Cafe', needsChoice: true, match: null });
@@ -214,6 +215,8 @@ describe('saved from reels', () => {
     const placesCalls = calls.places;
     const other = await call('vik', 'POST', '/me/reels', { url: 'https://instagram.com/reel/KRABI3D' });
     expect(other.body.status).toBe('review');
+    // It was ready at once: there is nothing to tell.
+    expect((await call('vik', 'GET', '/me/notifications')).body.items).toEqual([]);
     expect(calls).toMatchObject({ metadata: 1, gemini: 1, places: placesCalls });
 
     // Tara picks the right Jungle Cafe and skips the viewpoint.

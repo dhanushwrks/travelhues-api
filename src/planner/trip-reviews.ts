@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { shownHandle } from '../controls/masking.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import { StoreService } from '../store/store.service.js';
 import { PlannerStore } from './planner.store.js';
 import type { TripReview } from './planner.types.js';
@@ -13,6 +14,7 @@ export class TripReviews {
   constructor(
     private readonly planner: PlannerStore,
     private readonly store: StoreService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   /** The average and how many, over one or more trips. No reviews: `rating` is null. */
@@ -73,6 +75,7 @@ export class TripReviews {
     const now = new Date().toISOString();
     const before = this.planner.find('reviews', (row) => row.templateId === trip.id && row.userId === user.id);
     await this.planner.put('reviews', { id: randomUUID(), templateId: trip.id, userId: user.id, hidden: false, createdAt: now, ...before, rating, text, updatedAt: now });
+    if (!before) await this.notifications.tell(trip.creatorId!, { kind: 'review', topic: `template:${trip.id}`, actorId: user.id, title: `${this.notifications.nameOf(user.id)} reviewed ${trip.title}`, body: `${rating} of 5 stars`, go: `/creator/trips/${trip.id}` });
     return this.list(trip.id, user.id);
   }
 
