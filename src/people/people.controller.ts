@@ -16,13 +16,14 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 import { AdminGuard } from '../admin/admin.guard.js';
 import { AuthService } from '../auth/auth.service.js';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { UserGuard, type AuthedRequest } from '../auth/user.guard.js';
 import { listCountries } from './countries.js';
-import { mediaDir } from '../http/uploads.js';
+import { sendFile } from '../http/sealed-files.js';
+import { mediaDir, mediaTypes } from '../http/uploads.js';
 import { publicJsonCacheHeader } from '../http/public-cache.js';
 import { PeopleService } from './people.service.js';
 
@@ -63,13 +64,12 @@ export class PeopleController {
     return this.people.storePhoto(body);
   }
 
-  /** `sendFile` answers byte ranges: iPhones will not play a video without them. */
   @Get('media/:name')
-  media(@Param('name') name: string, @Res() response: Response) {
+  async media(@Param('name') name: string, @Req() request: Request, @Res() response: Response) {
     if (!/^[a-f0-9]{16}\.(jpg|png|webp|mp4|webm|mov)$/.test(name) || !existsSync(join(mediaDir(), name))) {
       throw new NotFoundException('Media was not found');
     }
-    response.sendFile(name, { root: mediaDir(), maxAge: '1d' });
+    await sendFile(request, response, join(mediaDir(), name), mediaTypes[name.split('.')[1]]);
   }
 
   @Post('auth/session')

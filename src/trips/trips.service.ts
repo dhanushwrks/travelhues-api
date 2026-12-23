@@ -1,13 +1,14 @@
-import { decodeUpload, maxUploadBytes } from '../http/uploads.js';
+import { openFile, saveFile } from '../http/sealed-files.js';
+import { decodeUpload, filesDir, maxUploadBytes } from '../http/uploads.js';
 import {
   createHmac,
   randomBytes,
   randomUUID,
   timingSafeEqual,
 } from 'node:crypto';
-import { createReadStream, existsSync } from 'node:fs';
-import { mkdir, unlink, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { unlink } from 'node:fs/promises';
+import { join } from 'node:path';
 import {
   BadRequestException,
   ConflictException,
@@ -392,9 +393,7 @@ export class TripsService {
       uploadedBy: userId,
       createdAt: new Date().toISOString(),
     };
-    const path = this.filePath(row);
-    await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, bytes);
+    await saveFile(this.filePath(row), bytes);
     try {
       await this.trips.put('attachments', row);
     } catch (error) {
@@ -426,7 +425,7 @@ export class TripsService {
     };
   }
 
-  openAttachment(id: string, exp: string, sig: string) {
+  async openAttachment(id: string, exp: string, sig: string) {
     const expires = Number(exp);
     const row = this.trips.attachment(id);
     const expected = this.sign(id, expires);
@@ -443,7 +442,7 @@ export class TripsService {
     }
     const path = this.filePath(row);
     if (!existsSync(path)) throw new NotFoundException('That file was not found');
-    return { stream: createReadStream(path), mimeType: row.mimeType, fileName: row.fileName };
+    return { ...(await openFile(path)), mimeType: row.mimeType, fileName: row.fileName };
   }
 
   private sign(id: string, expires: number) {
@@ -459,15 +458,8 @@ export class TripsService {
     );
   }
 
-  private filesDir() {
-    return (
-      process.env.TRIP_FILES_DIR ??
-      join(dirname(process.env.STORE_PATH ?? 'data/store.json'), 'trip-files')
-    );
-  }
-
   private filePath(row: TripAttachment) {
-    return join(this.filesDir(), row.storageName);
+    return join(filesDir(), row.storageName);
   }
 
   private async deleteFile(row: TripAttachment) {

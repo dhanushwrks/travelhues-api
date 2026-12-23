@@ -11,14 +11,12 @@ import { baseCosts, tripBudget } from '../planner/trip-budget.js';
 import { StoreService } from '../store/store.service.js';
 import { ControlsService } from './controls.service.js';
 import { contentKinds, type ContentKind } from './controls.types.js';
+import { maskEmail, shownHandle, shownName } from './masking.js';
 
 const dayMs = 86_400_000;
 /** Rules older than this are due another look at the official site. */
 const recheckDays = 60;
 const listLength = 100;
-
-/** Enough to tell two accounts apart, not enough to copy an address from. */
-const masked = (email: string) => email.replace(/^([^@]{1,2})[^@]*/, '$1***');
 
 @Injectable()
 export class DeskService {
@@ -71,15 +69,16 @@ export class DeskService {
       .filter((row) => !row.deletedAt)
       .filter((row) => show !== 'suspended' || !!this.controls.suspension(row.id))
       .filter((row) => (show !== 'creators' || row.role === 'tcc') && (show !== 'travellers' || row.role === 'traveler'))
-      .filter((row) => !find || [row.username, row.displayName, row.email].some((value) => (value ?? '').toLowerCase().includes(find)))
+      // A whole address finds its account. Part of one finds nothing, or it could be guessed letter by letter.
+      .filter((row) => !find || [row.username, row.displayName].some((value) => (value ?? '').toLowerCase().includes(find)) || (row.email ?? '').toLowerCase() === find)
       .sort((a, b) => a.displayName.localeCompare(b.displayName));
     return {
       total: rows.length,
       people: rows.slice(0, listLength).map((row) => ({
         id: row.id,
-        username: row.username,
-        name: row.displayName,
-        email: masked(row.email ?? ''),
+        username: shownHandle(row),
+        name: shownName(row),
+        email: maskEmail(row.email ?? ''),
         creator: row.role === 'tcc',
         country: row.country,
         plans: plans.get(row.id) ?? 0,
@@ -96,7 +95,7 @@ export class DeskService {
     const profile = this.profile(id);
     if (this.controls.suspension(id)) throw new BadRequestException('That account is already suspended');
     const reason = this.reason(body);
-    await this.controls.change(`Suspended @${profile.username}: ${reason}`, (draft) => {
+    await this.controls.change(`Suspended @${shownHandle(profile)}: ${reason}`, (draft) => {
       draft.suspended[id] = { reason, at: new Date().toISOString(), wasDisabled: profile.disabled };
     });
     await this.setDisabled(id, true);
@@ -108,10 +107,28 @@ export class DeskService {
     const held = this.controls.suspension(id);
     if (!held) throw new BadRequestException('That account is not suspended');
     await this.setDisabled(id, held.wasDisabled);
-    await this.controls.change(`Restored @${profile.username}`, (draft) => {
+    await this.controls.change(`Restored @${shownHandle(profile)}`, (draft) => {
       delete draft.suspended[id];
     });
     return { suspended: false };
+  }
+
+  /** The full details of one account. Who looked, why and when stays in the history. */
+  async unmask(id: string, body: unknown) {
+    const row = this.profile(id);
+    const reason = this.reason(body);
+    // Written down first: nobody sees anything that is not in the history.
+    await this.controls.change(`Saw the personal details of @${shownHandle(row)} (${id.slice(0, 8)}): ${reason}`, () => undefined);
+    return { id, name: row.displayName, username: row.username, email: row.email ?? '', dateOfBirth: row.dateOfBirth ?? '', country: row.country ?? '', homeAirport: row.homeAirport ?? '' };
+  }
+
+  /** The same for someone who asked to be a creator. */
+  async unmaskRequest(id: string, body: unknown) {
+    const row = this.store.getWaitlist().find((item) => item.id === id);
+    if (!row) throw new NotFoundException('That request was not found');
+    const reason = this.reason(body);
+    await this.controls.change(`Saw the personal details of the creator request @${row.handle}: ${reason}`, () => undefined);
+    return { id, name: row.name, dateOfBirth: row.dateOfBirth };
   }
 
   private async setDisabled(id: string, disabled: boolean) {
@@ -264,7 +281,7 @@ export class DeskService {
   // ── AI ────────────────────────────────────────────────────────────────────
 
   async ai() {
-    const names = new Map(this.store.getProfiles().map((row) => [row.id, row.username]));
+    const names = new Map(this.store.getProfiles().map((row) => [row.id, shownHandle(row)]));
     const { top, ...today } = await this.allowance.today();
     return { limits: this.allowance.limits(), changed: !!this.controls.all.ai, today: { ...today, top: top.map((row) => ({ username: names.get(row.id) ?? 'deleted account', asks: row.asks })) } };
   }

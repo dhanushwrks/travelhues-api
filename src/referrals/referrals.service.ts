@@ -1,6 +1,7 @@
 import { ConflictException, HttpException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.user.js';
+import { shownHandle } from '../controls/masking.js';
 import { StoreService } from '../store/store.service.js';
 import { linkKey, parseReferral, parseReferralStatus } from './referrals.parse.js';
 import { ReferralsStore } from './referrals.store.js';
@@ -44,7 +45,10 @@ export class ReferralsService {
     const people = new Map(this.store.getProfiles().map((row) => [row.id, row]));
     const times = new Map<string, number>();
     for (const row of rows) times.set(row.linkKey, (times.get(row.linkKey) ?? 0) + 1);
-    return rows.map(({ userId, linkKey: key, ...row }) => ({ ...row, stage: stage({ ...row, userId, linkKey: key }), times: times.get(key) ?? 1, by: people.get(userId)?.username ?? '' }));
+    return rows.map(({ userId, linkKey: key, ...row }) => {
+      const by = people.get(userId);
+      return { ...row, stage: stage({ ...row, userId, linkKey: key }), times: times.get(key) ?? 1, by: by ? shownHandle(by) : '' };
+    });
   }
 
   async setStatus(id: string, body: unknown) {

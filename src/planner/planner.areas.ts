@@ -243,7 +243,8 @@ const legs: Record<string, Way[]> = {
 type Point = { name: string; lat: number | null; lng: number | null };
 
 export function directionsUrl(from: string, to: string, mode?: 'walking' | 'transit' | 'driving') {
-  const query = new URLSearchParams({ api: '1', origin: from, destination: to, ...(mode ? { travelmode: mode } : {}) });
+  // Without a start, Google Maps begins where the phone is.
+  const query = new URLSearchParams({ api: '1', ...(from ? { origin: from } : {}), destination: to, ...(mode ? { travelmode: mode } : {}) });
   return `https://www.google.com/maps/dir/?${query}`;
 }
 

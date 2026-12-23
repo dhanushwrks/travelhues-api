@@ -1,5 +1,4 @@
 import { randomBytes } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   BadRequestException,
@@ -9,6 +8,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { maskRequest } from '../controls/masking.js';
+import { saveFile } from '../http/sealed-files.js';
 import { mediaDir } from '../http/uploads.js';
 import { TripVideoFiles } from '../planner/trip-video-files.js';
 import type { AuthUser } from '../auth/auth.user.js';
@@ -67,9 +68,9 @@ export class PeopleService {
   }
 
   waitlist() {
-    return [...this.store.getWaitlist()].sort((left, right) =>
-      right.createdAt.localeCompare(left.createdAt),
-    );
+    return [...this.store.getWaitlist()]
+      .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
+      .map(maskRequest);
   }
 
   async setWaitlistStatus(id: string, body: unknown) {
@@ -84,7 +85,7 @@ export class PeopleService {
       request.status = status;
       updated = structuredClone(request);
     });
-    return updated;
+    return updated && maskRequest(updated);
   }
 
   invites() {
@@ -456,9 +457,10 @@ export class PeopleService {
       displayName: normalized.displayName,
       headline: normalized.headline,
       bio: normalized.bio,
-      country: normalized.country,
-      homeAirport: normalized.homeAirport ?? '',
-      countriesTraveled: normalized.countriesTraveled,
+      // A traveller's passport and airport are nobody else's business.
+      country: includePrivate || normalized.role === 'tcc' ? normalized.country : '',
+      homeAirport: includePrivate ? (normalized.homeAirport ?? '') : '',
+      countriesTraveled: includePrivate || normalized.role === 'tcc' ? normalized.countriesTraveled : [],
       hobbies: normalized.hobbies,
       socials: normalized.socials,
       avatarUrl: normalized.avatarUrl,
@@ -527,9 +529,7 @@ export class PeopleService {
     }
     const ext = matched[1].toLowerCase() === 'jpeg' ? 'jpg' : matched[1].toLowerCase();
     const name = `${randomBytes(8).toString('hex')}.${ext}`;
-    const directory = mediaDir();
-    await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, name), bytes);
+    await saveFile(join(mediaDir(), name), bytes);
     return `/media/${name}`;
   }
 
@@ -543,9 +543,7 @@ export class PeopleService {
     const kind = matched[1].toLowerCase();
     const ext = kind === 'quicktime' ? 'mov' : kind;
     const name = `${randomBytes(8).toString('hex')}.${ext}`;
-    const directory = mediaDir();
-    await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, name), bytes);
+    await saveFile(join(mediaDir(), name), bytes);
     return `/media/${name}`;
   }
 }

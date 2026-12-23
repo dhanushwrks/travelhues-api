@@ -67,7 +67,7 @@ describe('referrals and place guides over HTTP', () => {
     expect((await call('GET', '/admin/referrals')).status).toBe(401);
     const admin = { authorization: 'Bearer test-admin' };
     const [row] = (await call('GET', '/admin/referrals', undefined, admin)).body;
-    expect(row).toMatchObject({ name: 'Mina', by: 'dev', times: 1, note: 'Great island guides' });
+    expect(row).toMatchObject({ name: 'Mina', by: 'de***', times: 1, note: 'Great island guides' });
     expect(row).not.toHaveProperty('userId');
     await call('POST', `/admin/referrals/${row.id}/status`, { status: 'contacted' }, admin);
     expect((await call('GET', '/me/referrals')).body.items[0].stage).toBe('contacted');

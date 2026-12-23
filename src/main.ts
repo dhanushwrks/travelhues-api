@@ -1,8 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import compression from 'compression';
 import { json, urlencoded } from 'express';
 import { AppModule } from './app.module.js';
+import { sealFolder } from './http/sealed-files.js';
+import { filesDir, mediaDir } from './http/uploads.js';
 import { StoreService } from './store/store.service.js';
 
 function loadEnvFile() {
@@ -21,6 +25,19 @@ function loadEnvFile() {
       value = value.slice(1, -1);
     }
     if (process.env[key] === undefined) process.env[key] = value;
+  }
+}
+
+/** Uploads from before files were kept locked. They stay open for reading while this runs. */
+async function sealOldFiles() {
+  const logger = new Logger('Files');
+  for (const folder of [filesDir(), join(filesDir(), 'plans'), mediaDir()]) {
+    try {
+      const sealed = await sealFolder(folder);
+      if (sealed) logger.log(`Locked ${sealed} older files in ${folder}`);
+    } catch (error) {
+      logger.error(`Files in ${folder} are not all locked: ${(error as Error).message}`);
+    }
   }
 }
 
@@ -46,5 +63,6 @@ async function bootstrap() {
   });
   const port = Number(process.env.PORT ?? 4000);
   await app.listen(port, '0.0.0.0');
+  void sealOldFiles();
 }
 await bootstrap();

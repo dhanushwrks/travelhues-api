@@ -64,3 +64,12 @@ export function fileSignatureOk(id: string, exp: string, sig: string) {
 export function mediaDir() {
   return process.env.MEDIA_DIR ?? join(process.cwd(), 'data', 'media');
 }
+
+export const mediaTypes: Record<string, string> = {
+  mp4: 'video/mp4',
+  mov: 'video/quicktime',
+  webm: 'video/webm',
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};

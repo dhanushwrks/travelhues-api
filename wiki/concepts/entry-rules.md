@@ -66,6 +66,7 @@ A visa line with nothing to get is done on its own (`auto`), until the trip is l
 | `files`, `savedLinks` | PDFs, pictures and https links, 8 in all. Adding one marks the line done |
 | `partners`, `partnersTitle` | "Book now", "Get it now", "Buy forex". Gone once done, except eSIM |
 | `auto` | Done because of the trip: flights booked, first stay booked, every passport long enough. Nothing to untick |
+| `visas` | On the visa line, when one is needed and the trip has dates: who holds a visa for this country, `ok` (covers landing to the last day), `short` or `none`. The date only for the caller's own people |
 | `passports` | Who is going, and `ok`, `renew` or `missing` for each. Other people's travellers come with a name and how they stand, never a date |
 
 People who can only look at a trip get no files, links, choices or passports.
@@ -80,9 +81,11 @@ An open visa line that needs an application offers Atlys (`partnersTitle` "Get v
 
 ## Travellers
 
-`travelers`: a name, the passport country and the expiry date, owned by one user, with at most one marked as themselves. **Never a passport number.** They are deleted with the account. A trip keeps the ids on its passport line; each planner changes only their own.
+`travelers`: a name, the passport country, the expiry date and the visas they hold (`visas`: country or `EU` for the Schengen area, `single` or `multiple`, first and last day; 20 at most), owned by one user, with at most one marked as themselves. **Never a passport or visa number.** A body without `visas` leaves them as they are, for older apps. They are deleted with the account. A trip keeps the ids on its passport line; each planner changes only their own.
 
-Tables and columns: migration `20261227120000_before_you_go.sql`. It has to be applied before this version of the API is deployed: saving a tick writes the new columns.
+Tables and columns: migration `20261227120000_before_you_go.sql`. It has to be applied before this version of the API is deployed: saving a tick writes the new columns. `visas`: migration `20270102120000_traveler_visas.sql`, before the deploy.
+
+The visa line is done on its own when every traveller's saved visa covers the trip. Entries are shown, not counted. Which visas of *other* countries also let you in (a US or Schengen visa, say) is not checked.
 
 ## Routes
 
@@ -93,7 +96,7 @@ Tables and columns: migration `20261227120000_before_you_go.sql`. It has to be a
 | `POST /plans/:id/checks/:key/files`, `DELETE .../files/:fileId` | user | `{fileName, dataUrl}` |
 | `POST /plans/:id/checks/:key/links`, `DELETE .../links/:linkId` | user | `{url, label}`; also under `/plans/:id/items/:itemId` |
 | `PUT /plans/:id/travelers` | user | `{ids}` of your own travellers on this trip |
-| `GET`, `POST /me/travelers`, `PUT`, `DELETE /me/travelers/:id` | user | `{name, passportCountry, passportExpiry, isMe}` |
+| `GET`, `POST /me/travelers`, `PUT`, `DELETE /me/travelers/:id` | user | `{name, passportCountry, passportExpiry, isMe, visas?: [{country, entries, validFrom, validUntil}]}` |
 
 Plan views carry `entry` (headline, summary, passport, sources, checkedOn) and `checks`.
 

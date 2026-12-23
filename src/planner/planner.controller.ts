@@ -265,6 +265,15 @@ export class PlannerController {
     return this.planner.placeDetails(body, caller(request));
   }
 
+  /** One picture of a place, with who took it. Null when there is none. */
+  @Post('planner/photo')
+  @HttpCode(200)
+  @UseGuards(OptionalUserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  placePhoto(@Req() request: MaybeAuthedRequest, @Body() body: unknown) {
+    return this.planner.placePhoto(body, caller(request));
+  }
+
   /** What to expect there: our own guide. */
   @Post('planner/place-guide')
   @HttpCode(200)
@@ -408,15 +417,15 @@ export class PlannerController {
 
   /** Opened from the signed link above, so it needs no bearer token. */
   @Get('plan-files/:id')
-  openFile(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
-    const file = this.planner.openFile(id, exp, sig);
+  async openFile(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
+    const file = await this.planner.openFile(id, exp, sig);
     response.set({
       'Content-Type': file.mimeType,
       'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
       'Cache-Control': 'private, no-store',
       'X-Content-Type-Options': 'nosniff',
     });
-    return new StreamableFile(file.stream);
+    return new StreamableFile(file.stream, { length: file.size });
   }
 
   /** Creators' trips this person paid for or had made for them. */
