@@ -19,6 +19,7 @@ import { TripsModule } from './trips/trips.module.js';
 import { PartnersModule } from './partners/partners.module.js';
 import { ReferralsModule } from './referrals/referrals.module.js';
 import { PlannerModule } from './planner/planner.module.js';
+import { BookingMailModule } from './booking-mail/booking-mail.module.js';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { PlannerModule } from './planner/planner.module.js';
     CommerceModule,
     ReelsModule,
     PlannerModule,
+    BookingMailModule,
     PartnersModule,
     ReferralsModule,
     DeskModule,

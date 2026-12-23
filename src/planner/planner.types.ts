@@ -5,6 +5,7 @@
 
 import type { PackingLine } from './packing.js';
 import type { PlaceGuide } from './place-details.js';
+import type { FoundBooking } from './trip-ai.js';
 
 export const itemKinds = ['Flight', 'Train', 'Ferry', 'Stay', 'Activity', 'Food', 'Sight', 'Commute', 'Note'] as const;
 export type ItemKind = (typeof itemKinds)[number];
@@ -299,6 +300,35 @@ export type PackingItem = PackingLine & {
   createdAt: string;
 };
 
+/** One booking read from a forwarded email. */
+export type MailBooking = FoundBooking & { country: string };
+
+/** A confirmation someone forwarded to us, until they confirm what is in it. */
+export type BookingEmail = {
+  id: string;
+  userId: string;
+  /** Hash of the email's own id, so the same one twice counts once. */
+  messageKey: string;
+  sender: string;
+  /**
+   * `unproven`: the address is not known to be this person's yet, nothing is read.
+   * `waiting`: to be read. `ready`, `unreadable`: shown. `empty`: nothing new in it.
+   */
+  status: 'unproven' | 'waiting' | 'ready' | 'unreadable' | 'empty' | 'added' | 'dismissed';
+  change: '' | 'changed' | 'cancelled';
+  bookings: MailBooking[];
+  /** The ticket that came with it, '' when none did. */
+  fileName: string;
+  hasRaw: boolean;
+  attempts: number;
+  nextTryAt: string | null;
+  receivedAt: string;
+  closedAt: string | null;
+};
+
+/** An address someone has proven is theirs. */
+export type BookingSender = { id: string; userId: string; address: string; createdAt: string };
+
 export type GroupTrip = {
   id: string;
   creatorId: string;
@@ -381,6 +411,8 @@ export type PlannerData = {
   packing: PackingItem[];
   videos: TripVideo[];
   reviews: TripReview[];
+  bookingEmails: BookingEmail[];
+  bookingSenders: BookingSender[];
   groups: GroupTrip[];
   signups: GroupSignup[];
   products: CreatorProduct[];

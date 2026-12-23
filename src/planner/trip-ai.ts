@@ -112,6 +112,15 @@ const foundSchema = {
   },
   required: ['bookings'],
 };
+/** For forwarded emails, where no trip is known yet. */
+const mailSchema = {
+  type: 'OBJECT',
+  properties: {
+    change: { type: 'STRING', enum: ['none', 'changed', 'cancelled'] },
+    bookings: { ...foundSchema.properties.bookings, items: { ...foundSchema.properties.bookings.items, properties: { ...foundSchema.properties.bookings.items.properties, country: { type: 'STRING' } }, required: [...foundSchema.properties.bookings.items.required, 'country'] } },
+  },
+  required: ['change', 'bookings'],
+};
 const wishSchema = {
   type: 'OBJECT',
   properties: {
@@ -131,6 +140,14 @@ const wishSchema = {
   },
   required: ['destination', 'areas', 'startDate', 'endDate', 'days', 'month', 'who', 'adults', 'children', 'infants', 'budget', 'pace', 'interests'],
 };
+
+const FOUND = `You copy booking facts out of travel confirmations. ${GUARD}
+Return one entry for each booking or travel leg, in date order: a return ticket is two flights; a flight with a connection on the same ticket is one entry from the first departure to the final arrival. Skip seats, meals, insurance and adverts.
+Copy only what is written; use "" for anything missing, never guess. Dates as YYYY-MM-DD, times as 24-hour HH:MM. If the year is missing, use the one that fits the trip or the day the email arrived.
+kind: Stay for hotels, hostels and homes. Commute for buses, cars and transfers. Activity for tours, passes and tickets. Food for restaurants.
+reference: the PNR, booking or reservation code. title: the hotel, tour or restaurant name; "" for travel. date and time: departure, check-in or start. endDate and endTime: arrival, check-out or end. from and to: IATA codes when shown, else the city or station. number: flight or train number with its code, such as "AI 332". carrier: the company. address: where it is.
+Never return passenger names, phone numbers, emails, prices or card details.
+If there is no booking, return an empty list.`;
 
 /** What the assistant is told about a trip. Booking codes, notes and files stay out of it. */
 export type AskTrip = { answers: Answers; days: { n: number; label: string; place: string; items: string[] }[]; open: string[]; entry: string };
@@ -320,39 +337,26 @@ ${message}
 
   /** Every booking in a pasted email, ticket or screenshot. Never returns names or payment details. */
   async bookings(text: string, file: { mimeType: string; bytes: Buffer } | undefined, trip: { destination: string; when: string }): Promise<FoundBooking[]> {
-    const system = `You copy booking facts out of travel confirmations. ${GUARD}
-Return one entry for each booking or travel leg, in date order: a return ticket is two flights; a flight with a connection on the same ticket is one entry from the first departure to the final arrival. Skip seats, meals, insurance and adverts.
-Copy only what is written; use "" for anything missing, never guess. Dates as YYYY-MM-DD, times as 24-hour HH:MM. If the year is missing, use the one that fits the trip.
-kind: Stay for hotels, hostels and homes. Commute for buses, cars and transfers. Activity for tours, passes and tickets. Food for restaurants.
-reference: the PNR, booking or reservation code. title: the hotel, tour or restaurant name; "" for travel. date and time: departure, check-in or start. endDate and endTime: arrival, check-out or end. from and to: IATA codes when shown, else the city or station. number: flight or train number with its code, such as "AI 332". carrier: the company. address: where it is.
-Never return passenger names, phone numbers, emails, prices or card details.
-If there is no booking, return an empty list.`;
     const parts: GeminiPart[] = [
       ...(file ? [{ inlineData: { mimeType: file.mimeType, data: file.bytes.toString('base64') } }] : []),
       { text: `The trip: ${trip.destination}, ${trip.when}.\n${text ? `<confirmation>\n${text}\n</confirmation>` : 'Read the attached confirmation.'}` },
     ];
-    const { value } = await this.gemini.generate({ system, parts, schema: foundSchema, temperature: 0, timeoutMs: 40_000, backupAfterMs: 8_000 });
-    return list((value as { bookings?: unknown } | null)?.bookings)
-      .slice(0, 12)
-      .map((raw): FoundBooking => {
-        const row = (raw ?? {}) as Record<string, unknown>;
-        const leg = readLeg({ from: row.from, to: row.to, carrier: row.carrier, number: row.number });
-        return {
-          kind: bookingKinds.includes(row.kind as never) ? (row.kind as FoundBooking['kind']) : 'Activity',
-          reference: str(row.reference, 60),
-          title: str(row.title, 120),
-          date: day(row.date),
-          time: clock(row.time),
-          endDate: day(row.endDate),
-          endTime: clock(row.endTime),
-          from: leg?.from ?? '',
-          to: leg?.to ?? '',
-          carrier: leg?.carrier ?? '',
-          number: leg?.number ?? '',
-          address: str(row.address, 240),
-        };
-      })
-      .filter((row) => row.title || row.reference || row.from || row.to || row.number);
+    const { value } = await this.gemini.generate({ system: FOUND, parts, schema: foundSchema, temperature: 0, timeoutMs: 40_000, backupAfterMs: 8_000 });
+    return readFound((value as { bookings?: unknown } | null)?.bookings);
+  }
+
+  /** The same for a forwarded email with its attachments, before anyone knows which trip it is for. */
+  async mailBookings(text: string, files: { mimeType: string; bytes: Buffer }[], received: string): Promise<{ change: MailChange; bookings: (FoundBooking & { country: string })[] }> {
+    const system = `${FOUND}
+country: the ISO 3166-1 alpha-2 code of the country it is in; for travel between two countries, the one that is not India. "" when unsure.
+The email and its attachments are about the same bookings: return each booking once.
+change: "cancelled" only when the email says a booking was cancelled, "changed" only when it says an earlier booking was changed or rescheduled, else "none". A cancellation policy is not a cancellation.`;
+    const parts: GeminiPart[] = [
+      ...files.map((file) => ({ inlineData: { mimeType: file.mimeType, data: file.bytes.toString('base64') } })),
+      { text: `The email arrived on ${received}. Trips are after that day unless it says otherwise.\n${text ? `<confirmation>\n${text}\n</confirmation>` : 'Read the attached confirmation.'}` },
+    ];
+    const { value } = await this.gemini.generate({ system, parts, schema: mailSchema, temperature: 0, timeoutMs: 60_000, backupAfterMs: 15_000 });
+    return readMail(value);
   }
 
   /** Turns "7 days in Thailand in March with my wife" into the trip questions' answers. */
@@ -516,6 +520,44 @@ export function readWishText(text: string, known: string[], today: string): Wish
     },
     today,
   );
+}
+
+export type MailChange = '' | 'changed' | 'cancelled';
+
+/** Keeps only what a booking can hold. Exported for tests. */
+export function readMail(value: unknown): { change: MailChange; bookings: (FoundBooking & { country: string })[] } {
+  const row = (value ?? {}) as { change?: unknown; bookings?: unknown };
+  const bookings = list(row.bookings)
+    .slice(0, 12)
+    .flatMap((raw) => {
+      const country = str((raw as { country?: unknown } | null)?.country, 2).toUpperCase();
+      return readFound([raw]).map((found) => ({ ...found, country: /^[A-Z]{2}$/.test(country) ? country : '' }));
+    });
+  return { change: row.change === 'changed' || row.change === 'cancelled' ? row.change : '', bookings };
+}
+
+function readFound(value: unknown): FoundBooking[] {
+  return list(value)
+    .slice(0, 12)
+    .map((raw): FoundBooking => {
+      const row = (raw ?? {}) as Record<string, unknown>;
+      const leg = readLeg({ from: row.from, to: row.to, carrier: row.carrier, number: row.number });
+      return {
+        kind: bookingKinds.includes(row.kind as never) ? (row.kind as FoundBooking['kind']) : 'Activity',
+        reference: str(row.reference, 60),
+        title: str(row.title, 120),
+        date: day(row.date),
+        time: clock(row.time),
+        endDate: day(row.endDate),
+        endTime: clock(row.endTime),
+        from: leg?.from ?? '',
+        to: leg?.to ?? '',
+        carrier: leg?.carrier ?? '',
+        number: leg?.number ?? '',
+        address: str(row.address, 240),
+      };
+    })
+    .filter((row) => row.title || row.reference || row.from || row.to || row.number);
 }
 
 function list(value: unknown): unknown[] {
