@@ -19,6 +19,17 @@ A traveler answers a few questions (place, areas, dates, who, budget / pace / in
 | `ai` | The answers plus the traveler's own words (`brief`) go to the trip agent (`trip-ai.ts`, Gemini). `POST /planner/drafts` returns the draft; the same route takes `{current, change}` to edit it. Without the agent it returns the built-in draft with `source: catalog`; a `change` then answers 503. |
 | `self` | Empty days to fill. Bookings are added later in the trip (older app versions still send flights and stays here). |
 
+### Arrival and departure
+
+`getting-there.ts`. Day 1 starts with the way there and the last day ends with the way home. The app sends `answers.getting = {from, mode, arrive, leave}`, all optional; without it (older apps) nothing changes.
+
+- **Ways**: abroad only a flight. Inside India Flight, Train, Bus, Drive and Taxi, always all five; the islands (Andaman, Lakshadweep) only a flight. The agent adds the usual time of each in words and says which fits best. No fares, train numbers or timetables. The way home follows the way there, so a car they drove comes back.
+- **Saved** as a plan item with `details {leg, mode, ways, home, part}` and booking `none`. No own table or column. It moves with the route and the last day.
+- **A ticket takes its place**: a flight on that day (inside India also a train or a booked bus) hides it when the trip is read, so removing the ticket brings it back.
+- **To do**: open legs are `todo` rows with kind `Flight`, as older apps know it, plus `leg`, `mode` and `modes`. Their own car needs no booking.
+- Before the arrival and after the departure the agent's days stay empty.
+- `mapUrl` opens the route on Google Maps; a taxi gets the Savaari outstation page. The public page of a trip leaves the journey out.
+
 ### Answers
 
 - **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
@@ -153,8 +164,9 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `GET /planner/catalog?country&source&mood&q` | guest | Template cards; `source` All / TravelHues / Creators |
 | `GET /planner/templates/:id` | optional | Detail; days after `freeDays` locked until unlocked |
 | `POST /planner/templates/:id/unlock` | user | Mock unlock |
-| `GET /planner/areas?destination` | guest | Parts of a country to choose from |
-| `POST /planner/drafts` | guest | Draft from `{answers}`; `{answers, current, change}` edits it |
+| `GET /planner/areas?destination` | guest | Parts of a country to choose from, and `modes`: the ways to get there (more than one means inside India) |
+| `POST /planner/drafts` | guest | Draft from `{answers}`; `{answers, current, change}` edits it. With `answers.getting` it also returns `there` and `home` |
+| `PUT /plans/:id/journey/:leg` | user | `there` or `home`: `{mode, booked?}` picks how they travel, or marks it booked. 400 for a way that does not go there, 409 once booked |
 | `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Partner links for the route, or for the nights |
 | `POST /planner/read-booking` | user | `{kind: flight\|stay, text?, dataUrl?}` → booking facts to check |
 | `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |

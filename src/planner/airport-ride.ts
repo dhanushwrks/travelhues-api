@@ -74,6 +74,16 @@ export function transferLinks(airport: string, people: Pick<Answers, 'adults' | 
   ];
 }
 
+/** The airport of a town in India they start from, or ''. */
+export const homeAirportOf = (town: string) => inCity(town).find((id) => indian.has(id)) ?? '';
+/** What people call the town of an airport. */
+export const townOf = (airport: string) => (indian.has(airport) ? names[airport] : '');
+
+/** A taxi all the way, from one town to another. */
+export function longTaxi(from: string, people: Pick<Answers, 'adults' | 'children' | 'infants'>, start = ''): PartnerLink[] {
+  return indian.has(from) ? partnerLink('savaari', 'transfer', 'Cabs from town to town, with a driver', { place: names[from], from, words: 'outstation', ...(start ? { start } : {}), ...people }) : [];
+}
+
 /** Whether a taxi is the one to the airport. Ours carry its code. */
 const goesTo = (row: PlanItem, airport: string) => row.kind === 'Commute' && (row.details?.to === airport || /\bairport\b/i.test(row.title));
 

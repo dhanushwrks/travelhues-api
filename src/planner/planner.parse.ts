@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { bool, int, obj, oneOf, rupees, text } from '../commerce/commerce.parse.js';
+import { dayParts, legNames, travelModes, type Getting, type Journey, type LegChoice, type Way } from './getting-there.js';
 import { addDays, daysBetween, lengths, monthOf, startFromMonth } from './plan-builder.js';
 import {
   budgets,
@@ -71,6 +72,36 @@ export function parseAnswers(value: unknown): Answers {
   };
 }
 
+/** How they get there and back. Null from apps before 23 December 2026, which do not ask. */
+export function parseGetting(answers: unknown): Getting | null {
+  const raw = (answers as { getting?: unknown } | null)?.getting;
+  if (raw === undefined || raw === null) return null;
+  const body = obj(raw, 'Getting there');
+  const choice = <T extends string>(value: unknown, all: readonly T[], label: string): T | '' => (value === undefined || value === null || value === '' ? '' : oneOf(value, all, label));
+  return {
+    from: text(body.from, 'Where you start', 60),
+    mode: choice(body.mode, travelModes, 'How you travel'),
+    arrive: choice(body.arrive, dayParts, 'When you arrive'),
+    leave: choice(body.leave, dayParts, 'When you leave'),
+  };
+}
+
+export const parseMode = (value: unknown) => oneOf(value, travelModes, 'How you travel');
+
+/** The journeys of a draft, with the way the traveler left picked. */
+function parseJourney(value: unknown): Partial<Journey> {
+  if (value === undefined || value === null) return {};
+  const body = obj(value, 'Journeys');
+  return Object.fromEntries(
+    legNames.filter((leg) => body[leg]).map((leg): [string, LegChoice] => {
+      const row = obj(body[leg], 'Journey');
+      const ways = Array.isArray(row.ways) ? row.ways : [];
+      if (ways.length > travelModes.length) throw new BadRequestException('Too many ways to travel');
+      return [leg, { mode: parseMode(row.mode), ways: ways.map((raw): Way => ({ mode: parseMode(obj(raw, 'Way').mode), about: text(obj(raw, 'Way').about, 'Way', 160) })) }];
+    }),
+  );
+}
+
 /** Specific: first and last day. Flexible: a number of days and a month. */
 function parseWhen(body: Record<string, unknown>): Pick<Answers, 'dateMode' | 'month' | 'startDate' | 'days' | 'lengthLabel'> {
   const startDate = date(body.startDate, 'Start date');
@@ -138,6 +169,8 @@ export function parseCreatePlan(value: unknown) {
     mode: oneOf(body.mode, planModes, 'How to plan'),
     templateId: body.templateId === undefined || body.templateId === null ? null : text(body.templateId, 'Trip', 64, { required: true }),
     route: body.route === undefined || body.route === null ? undefined : parseRoute(body.route),
+    getting: parseGetting(body.answers),
+    journey: parseJourney(body.journey),
     /** Flights, stays and drafted days to save with the plan. `key` lets the app find an item again to add its files. */
     items: body.items === undefined ? undefined : (body.items as unknown[]).map((raw) => {
             const item = parseNewItem(raw);
@@ -153,6 +186,7 @@ export function parseDraftRequest(value: unknown) {
   return {
     answers: parseAnswers(body.answers),
     nights: parseNights(body.nights),
+    getting: parseGetting(body.answers),
     /** What to change in the draft on screen, in the traveler's words. */
     change: text(body.change, 'What to change', 500),
     previous: days.map((raw) => {
