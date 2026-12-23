@@ -28,7 +28,7 @@ export type PublicTrip = {
   days: { label: string; place: string; items: { time: string; title: string }[] }[];
 };
 
-function escapeHtml(value: string) {
+export function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }
 

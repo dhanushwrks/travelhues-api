@@ -193,3 +193,15 @@ A page for each of the 28 states and 8 union territories: places to visit, food,
 ## [2026-12-24] fix | Hotel search and missing map pins
 
 `GET /planner/search` takes `kind=Stay` (Google `includedType: lodging`, then once more with "hotel" when a name finds none). Names are compared without accents (`plainLetters`), so "Hoàn Kiếm Lake" matches "Hoan Kiem Lake"; pins for drafted places look at the first three answers instead of one. Trips saved before this keep their missing pins.
+
+## [2026-12-23] feature | During the trip
+
+Start a trip, tick or skip places, close each day with a line, move what was missed. New routes under `/plans/:id/start`, `/items/:itemId/visit` and `/days/:day/close`. Migration `20270105130000_trip_mode.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Trip journal
+
+Photos by day, a journal, and a link the owner can share. New routes `/plans/:id/journal`, `/plans/:id/photos`, `/trip-photos/:id` and `/journal/:code`. Photos are cleaned of location data and kept encrypted on disk. Migration `20270106120000_trip_journal.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] change | Photos sent twice are kept once
+
+The app sends photos and ticks later when there was no connection. `POST /plans/:id/photos` takes an optional `id` made on the phone. Closing a day, ticks and starting were already safe to send again. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

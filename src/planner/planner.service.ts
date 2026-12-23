@@ -29,6 +29,8 @@ import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraf
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { airportOf, flightLinks, flightOptions, hopLinks, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi, type AiTrip } from './trip-ai.js';
+import { progressView, shiftProgress } from './trip-mode.js';
+import { removePhotos } from './trip-photos.js';
 import { AiAllowance, today as indiaToday } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
 import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
@@ -787,6 +789,12 @@ export class PlannerService {
     };
   }
 
+  /** Its name, dates and places, for a page about it. */
+  about(plan: TripPlan) {
+    const { title, dateRange, places } = this.summary(plan);
+    return { title, dateRange, places };
+  }
+
   private summary(plan: TripPlan) {
     const stops = this.stopsOf(plan.id);
     const items = this.itemsOf(plan.id);
@@ -815,6 +823,7 @@ export class PlannerService {
       dateRange: flexible ? `${plan.month || 'Dates open'} · ${nights + 1} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
       daysToGo,
       bookings: this.bookingStats(items, open),
+      progress: progressView(this.planner, plan.id),
     };
   }
 
@@ -872,10 +881,13 @@ export class PlannerService {
     const items = this.itemsOf(id).map((row) => this.withNights(row, stops));
     const days = this.daysOf(plan, stops);
     const share = this.shareView(user, plan);
+    const visits = new Map(this.planner.filter('visits', (row) => row.planId === id).map((row) => [row.itemId, row.state]));
+    const logs = new Map(this.planner.filter('dayLogs', (row) => row.planId === id).map((row) => [row.onDate, row]));
     const names = new Map(share.people.map((row) => [row.id, row.you ? 'You' : row.name.split(' ')[0]]));
     const fullAnswers = this.answersOf(plan);
     const shown = (row: PlanItem) => ({
       ...this.itemView(row),
+      visit: visits.get(row.id) ?? '',
       ...(row.kind === 'Flight' && share.role !== 'viewer' ? this.rideTo(row, plan, fullAnswers, items, days, stops) : {}),
       ...this.bookAt(row, plan, fullAnswers, days, stops),
       ...(openLeg(row) ? { mapUrl: legMap(row, days[row.day - 1]?.place ?? '', days[row.day - 1]?.country || plan.destination) } : {}),
@@ -912,6 +924,9 @@ export class PlannerService {
         arrivals: items.filter((row) => landsAfter(row) > 0 && row.day + landsAfter(row) === day.n).map((row) => ({ itemId: row.id, kind: row.kind, title: row.title, time: row.details?.arrive ?? '' })),
         stay: day.last || day.overnight ? day.stay : (this.stayOn(items, day.n)?.title ?? day.stay),
         last: day.last,
+        closedAt: logs.get(day.date)?.closedAt ?? '',
+        // Theirs, like the notes: people who only look do not see it.
+        line: share.role === 'viewer' ? '' : (logs.get(day.date)?.line ?? ''),
         items: items.filter((row) => row.day === day.n).map(shown),
         hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination),
       })),
@@ -1273,6 +1288,11 @@ export class PlannerService {
     await this.planner.remove('files', (row) => row.planId === id);
     await Promise.all(files.map((row) => this.deleteFile(row)));
     await this.planner.remove('links', (row) => row.planId === id);
+    await removePhotos(this.planner, (row) => row.planId === id);
+    await this.planner.remove('journalLinks', (row) => row.planId === id);
+    await this.planner.remove('visits', (row) => row.planId === id);
+    await this.planner.remove('dayLogs', (row) => row.planId === id);
+    await this.planner.remove('progress', (row) => row.planId === id);
     await this.planner.remove('items', (row) => row.planId === id);
     await this.planner.remove('stops', (row) => row.planId === id);
     await this.planner.remove('checks', (row) => row.planId === id);
@@ -1487,6 +1507,7 @@ export class PlannerService {
     const plan = this.plan(user, id, 'edit');
     const startDate = parseStartDate(body);
     await this.planner.put('plans', { ...plan, dateMode: 'specific', startDate, month: monthOf(startDate), updatedAt: new Date().toISOString() });
+    if (plan.dateMode !== 'flexible') await shiftProgress(this.planner, id, plan.startDate, startDate);
     await this.changed(user, id, `It now starts on ${dayLabel(startDate).label}`);
     return this.view(user, id);
   }
@@ -1631,6 +1652,7 @@ export class PlannerService {
     await this.planner.remove('files', doomed);
     await this.planner.remove('links', doomed);
     await Promise.all(files.map((file) => this.deleteFile(file)));
+    await this.planner.remove('visits', (row) => ids.has(row.itemId));
     await this.planner.remove('items', (item) => ids.has(item.id));
   }
 

@@ -140,16 +140,24 @@ describe('deleting an account', () => {
     await planner.put('bookingEmails', [{ id: 'e1', userId: asha.id, hasRaw: true, status: 'ready', bookings: [], receivedAt: at } as never, { id: 'e2', userId: ben.id, hasRaw: true, status: 'ready', bookings: [], receivedAt: at } as never]);
     await planner.put('bookingSenders', [{ id: 's1', userId: asha.id, address: 'asha@x.test', createdAt: at }, { id: 's2', userId: ben.id, address: 'ben@x.test', createdAt: at }]);
     await planner.put('notifications', [{ id: 'n1', userId: asha.id, actorId: null } as never, { id: 'n2', userId: ben.id, actorId: asha.id, title: 'Asha Rao joined' } as never, { id: 'n3', userId: ben.id, actorId: null } as never]);
+    const photo = (id: string, planId: string, who: string) => ({ id, planId, uploadedBy: who, onDate: '2027-01-02', caption: '', shared: true, storageName: `${id}.jpg`, createdAt: at }) as never;
+    await planner.put('photos', [photo('ph1', 'mine', ben.id), photo('ph2', 'theirs', asha.id), photo('ph3', 'theirs', ben.id)]);
+    await planner.put('journalLinks', [{ planId: 'mine', code: 'a' } as never, { planId: 'theirs', code: 'b' } as never]);
+    await planner.put('progress', [{ planId: 'mine', startedBy: asha.id } as never, { planId: 'theirs', startedBy: asha.id } as never]);
+    await planner.put('dayLogs', [{ id: 'd1', planId: 'mine', closedBy: asha.id } as never, { id: 'd2', planId: 'theirs', closedBy: asha.id } as never]);
+    await planner.put('visits', [{ itemId: 'v1', planId: 'mine', markedBy: asha.id } as never, { itemId: 'v2', planId: 'theirs', markedBy: asha.id } as never]);
     const referrals = app.get(ReferralsStore);
     for (const [key, who] of [['a', asha.id], ['b', ben.id]]) await referrals.add({ id: key, userId: who, linkKey: key, createdAt: at } as never);
 
     expect((await remove('asha')).status).toBe(204);
 
-    const kinds = ['templates', 'unlocks', 'plans', 'members', 'stops', 'items', 'checks', 'files', 'links', 'travelers', 'packing', 'videos', 'reviews', 'bookingEmails', 'bookingSenders', 'monthGuides', 'notifications', 'groups', 'signups', 'products', 'offers', 'layouts'] as const;
+    const kinds = ['templates', 'unlocks', 'plans', 'members', 'stops', 'items', 'checks', 'files', 'links', 'travelers', 'packing', 'videos', 'reviews', 'bookingEmails', 'bookingSenders', 'monthGuides', 'notifications', 'groups', 'signups', 'products', 'offers', 'layouts', 'progress', 'dayLogs', 'visits', 'photos', 'journalLinks'] as const;
     // A kind added to the store has to be thought of here and in the removal.
     expect([...kinds].sort()).toEqual(Object.keys((planner as unknown as { data: object }).data).sort());
     for (const kind of kinds) expect(JSON.stringify(planner.all(kind)), kind).not.toMatch(new RegExp(`${asha.id}|asha`, 'i'));
     expect(['travelers', 'packing', 'links', 'reviews', 'bookingEmails', 'bookingSenders', 'notifications'].map((kind) => planner.all(kind as 'links').map((row) => row.id))).toEqual([['t2'], ['k3'], ['l2'], ['r2'], ['e2'], ['s2'], ['n3']]);
+    expect([planner.all('photos').map((row) => row.id), planner.all('journalLinks').map((row) => row.code)]).toEqual([['ph3'], ['b']]);
+    expect([planner.all('progress'), planner.all('dayLogs'), planner.all('visits')]).toMatchObject([[{ planId: 'theirs', startedBy: null }], [{ id: 'd2', closedBy: null }], [{ itemId: 'v2', markedBy: null }]]);
     expect([existsSync(mail('e1')), existsSync(mail('e2'))]).toEqual([false, true]);
     expect((await referrals.list()).map((row) => row.id)).toEqual(['b']);
   });

@@ -10,6 +10,7 @@ import { filesDir, mediaDir } from '../http/uploads.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import type { Profile } from '../people/people.types.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { removePhotos } from '../planner/trip-photos.js';
 import { TripVideoFiles } from '../planner/trip-video-files.js';
 import { ReelsStore } from '../reels/reels.store.js';
 import { ReferralsStore } from '../referrals/referrals.store.js';
@@ -139,6 +140,19 @@ export class AccountRemovalService {
     await planner.remove('links', (row) => plans.has(row.planId) || row.addedBy === id);
     await planner.remove('packing', (row) => plans.has(row.planId) || row.ownerId === id);
     await planner.remove('checks', (row) => plans.has(row.planId));
+    // Their pictures go from every trip, and their own trips with all of theirs.
+    await removePhotos(planner, (row) => plans.has(row.planId) || row.uploadedBy === id);
+    await planner.remove('journalLinks', (row) => plans.has(row.planId));
+    await planner.remove('visits', (row) => plans.has(row.planId));
+    await planner.remove('dayLogs', (row) => plans.has(row.planId));
+    await planner.remove('progress', (row) => plans.has(row.planId));
+    // What was ticked and closed on a trip they shared stays with that trip, without who did it.
+    const ticks = planner.filter('visits', (row) => row.markedBy === id);
+    if (ticks.length) await planner.put('visits', ticks.map((row) => ({ ...row, markedBy: null })));
+    const logs = planner.filter('dayLogs', (row) => row.closedBy === id);
+    if (logs.length) await planner.put('dayLogs', logs.map((row) => ({ ...row, closedBy: null })));
+    const begun = planner.filter('progress', (row) => row.startedBy === id);
+    if (begun.length) await planner.put('progress', begun.map((row) => ({ ...row, startedBy: null })));
     await planner.remove('items', (row) => plans.has(row.planId));
     await planner.remove('stops', (row) => plans.has(row.planId));
     await planner.remove('members', (row) => plans.has(row.planId) || row.userId === id);

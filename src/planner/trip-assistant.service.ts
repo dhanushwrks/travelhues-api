@@ -9,6 +9,7 @@ import { destinations } from './planner.catalog.js';
 import { landsAfter } from './getting-there.js';
 import { countriesIn, countryOf, homeOfArea, routeProblem, turnNight } from './trip-route.js';
 import { parseNewItem, parseStartDate } from './planner.parse.js';
+import { shiftProgress } from './trip-mode.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import { itemKinds, type ItemKind, type PlanItem, type PlanStop, type TripPlan } from './planner.types.js';
@@ -351,6 +352,7 @@ export class TripAssistantService {
     if (before.plan.startDate !== after.plan.startDate || before.plan.dateMode !== after.plan.dateMode || before.plan.lengthLabel !== after.plan.lengthLabel || before.plan.title !== after.plan.title) {
       const { startDate, dateMode, month, lengthLabel, title } = before.plan;
       await this.planner.put('plans', { ...this.planner.find('plans', (row) => row.id === id)!, startDate, dateMode, month, lengthLabel, ...(before.plan.title === after.plan.title ? {} : { title }) });
+      if (after.plan.dateMode !== 'flexible') await shiftProgress(this.planner, id, after.plan.startDate, startDate);
     }
     await this.plans.dropItems(new Set(after.items.filter((row) => !old.has(row.id)).map((row) => row.id)));
     if (back.length) await this.planner.put('items', back);

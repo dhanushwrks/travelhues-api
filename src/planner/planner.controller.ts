@@ -10,6 +10,8 @@ import { StudioService } from './studio.service.js';
 import { PackingService } from './packing.service.js';
 import { TravelersService } from './travelers.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripJournalService } from './trip-journal.service.js';
+import { TripModeService } from './trip-mode.service.js';
 import { TripReviews } from './trip-reviews.js';
 import { TripVideosService } from './trip-videos.service.js';
 import { seasonCards } from './seasons.js';
@@ -30,6 +32,8 @@ export class PlannerController {
     private readonly allowance: AiAllowance,
     private readonly videos: TripVideosService,
     private readonly reviews: TripReviews,
+    private readonly mode: TripModeService,
+    private readonly journal: TripJournalService,
   ) {}
 
   /** Reasons to go now, for Home. */
@@ -116,6 +120,99 @@ export class PlannerController {
   @UseGuards(UserGuard)
   order(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string, @Body() body: unknown) {
     return this.planner.setOrder(request.user, id, Number(day), body);
+  }
+
+  // During the trip.
+  @Put('plans/:id/start')
+  @UseGuards(UserGuard)
+  start(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.mode.start(request.user, id);
+  }
+
+  @Delete('plans/:id/start')
+  @UseGuards(UserGuard)
+  unstart(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.mode.unstart(request.user, id);
+  }
+
+  @Put('plans/:id/items/:itemId/visit')
+  @UseGuards(UserGuard)
+  visit(@Req() request: AuthedRequest, @Param('id') id: string, @Param('itemId') itemId: string, @Body() body: unknown) {
+    return this.mode.visit(request.user, id, itemId, body);
+  }
+
+  @Put('plans/:id/days/:day/close')
+  @UseGuards(UserGuard)
+  closeDay(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string, @Body() body: unknown) {
+    return this.mode.closeDay(request.user, id, Number(day), body);
+  }
+
+  @Delete('plans/:id/days/:day/close')
+  @UseGuards(UserGuard)
+  reopenDay(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string) {
+    return this.mode.reopenDay(request.user, id, Number(day));
+  }
+
+  // The journal: photos by day, and the link that shows it to others.
+  @Get('plans/:id/journal')
+  @UseGuards(UserGuard)
+  journalOf(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.journal.view(request.user, id);
+  }
+
+  @Put('plans/:id/journal/share')
+  @UseGuards(UserGuard)
+  shareJournal(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.journal.share(request.user, id, body);
+  }
+
+  @Post('plans/:id/photos')
+  @UseGuards(UserGuard)
+  addPhoto(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.journal.add(request.user, id, body);
+  }
+
+  @Patch('plans/:id/photos/:photoId')
+  @UseGuards(UserGuard)
+  changePhoto(@Req() request: AuthedRequest, @Param('id') id: string, @Param('photoId') photoId: string, @Body() body: unknown) {
+    return this.journal.change(request.user, id, photoId, body);
+  }
+
+  @Delete('plans/:id/photos/:photoId')
+  @UseGuards(UserGuard)
+  removePhoto(@Req() request: AuthedRequest, @Param('id') id: string, @Param('photoId') photoId: string) {
+    return this.journal.remove(request.user, id, photoId);
+  }
+
+  @Get('trip-photos/:id')
+  async openPhoto(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
+    const file = await this.journal.open(id, exp, sig);
+    // It never changes under its id.
+    response.set({ 'Content-Type': file.mimeType, 'Cache-Control': 'private, max-age=2592000', 'X-Content-Type-Options': 'nosniff' });
+    return new StreamableFile(file.stream, { length: file.size });
+  }
+
+  @Get('journal/:code')
+  journalPage(@Req() request: MaybeAuthedRequest, @Param('code') code: string, @Res() response: Response) {
+    const page = this.journal.page(code, clientAddress(request));
+    response
+      .status(page.found ? 200 : 404)
+      .set({
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'private, no-store',
+        'Referrer-Policy': 'no-referrer',
+        'X-Content-Type-Options': 'nosniff',
+        'X-Robots-Tag': 'noindex, noimageindex',
+        'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      })
+      .send(page.html);
+  }
+
+  @Get('journal/:code/photos/:id')
+  async sharedPhoto(@Req() request: MaybeAuthedRequest, @Param('code') code: string, @Param('id') id: string, @Res({ passthrough: true }) response: Response) {
+    const file = await this.journal.openShared(code, id, clientAddress(request));
+    response.set({ 'Content-Type': file.mimeType, 'Cache-Control': 'private, max-age=300', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' });
+    return new StreamableFile(file.stream, { length: file.size });
   }
 
   // Planning together.

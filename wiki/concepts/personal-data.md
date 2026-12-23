@@ -13,6 +13,7 @@ updated: 2026-12-23
 
 - **The key**: `FILE_KEY` (32 bytes, hex or base64). Without it the server makes one on first use in `FILE_KEY_PATH`, or `file.key` next to `STORE_PATH`, readable only by its own user. **Keep a copy somewhere else: without the key the files are lost.** A key next to the files protects a copied file or folder, not someone who has the whole disk; `FILE_KEY` from a secrets store does. When `FILE_KEY` is set later, files locked with `file.key` still open while that file is there.
 - **Older files** are locked when the server starts, and can be read meanwhile. After that, an older version of the API cannot read them, so going back means going back with this module.
+- **Trip photos** are cleaned first (`src/http/clean-photo.ts`): where, when and with which phone they were taken is not kept. They are in `plans/` with the tickets.
 - **Not locked by us**: creators' trip videos. They are public, and live in the `trip-videos` storage bucket.
 
 ## Personal data
