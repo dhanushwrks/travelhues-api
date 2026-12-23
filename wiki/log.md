@@ -153,3 +153,7 @@ People forward confirmations to `reservations@travelhues.in`; they are read, mat
 ## [2026-12-23] feature | Arrival and departure
 
 A planned trip starts with the way there and ends with the way home. Inside India people choose between flight, train, bus, their own car and a taxi. New `getting-there.ts`, `answers.getting`, `there` and `home` in a draft, `modes` in `GET /planner/areas`, `PUT /plans/:id/journey/:leg`. No migration: a leg is a plan item with `details.leg`. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-23] feature | Best places of the month
+
+A weekly job chooses up to 12 places for the coming month and writes a guide to each from open sources: map, when to visit, need to know, festivals, transport and how easy it is, scams, trending places, food. New module `src/month-guides/`, table `month_guides` (migration `20270104120000_month_guides.sql`), settings `MONTH_GUIDES` and `GUIDES_USER_AGENT`. `POST /planner/nearby` also takes `want: 'eat'`. Not deployed. Details: [concepts/month-guides.md](concepts/month-guides.md).

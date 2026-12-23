@@ -17,7 +17,7 @@ import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './plan
 import { airportRide, flightAirports, homeAirportOf, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
 import { inIndia, isLeg, isTicket, journeyView, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
-import { anyStay, ideaCard, notBooked, parseNearby, pick, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
+import { anyStay, ideaCard, notBooked, parseNearby, pick, placesToEat, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
 import { dailySpending, tripBudget } from './trip-budget.js';
 import { visaFreeCard } from './visa-free.js';
 import { activitiesIn, activityFor, destinations, ideasFor, partOf, spotsFor, systemTemplates } from './planner.catalog.js';
@@ -386,10 +386,10 @@ export class PlannerService {
       const center = around ? { lat: ask.lat!, lng: ask.lng! } : area ? { lat: area.lat, lng: area.lng } : await this.google.center(ask.place, country);
       if (center) {
         const same = ask.want === 'stay' ? sameKindOfStay(ask.name) : null;
-        const look = async (types: string[]) => pick(await this.google.nearby(types, center, reach(ask.want, around), ask.want === 'do' ? notBooked : []), ask);
+        const look = async (types: string[]) => pick(await this.google.nearby(types, center, reach(ask.want, around), { do: notBooked, eat: ['lodging'], stay: [] }[ask.want]), ask);
         let rows = same ? await look(same) : [];
         const similar = rows.length > 0;
-        if (!similar) rows = await look(ask.want === 'stay' ? anyStay : thingsToSee);
+        if (!similar) rows = await look({ stay: anyStay, do: thingsToSee, eat: placesToEat }[ask.want]);
         if (rows.length) {
           // Our own tour for the place comes first: it is something to book, and many sights are not.
           const tour = ask.want === 'do' && !around ? activitiesIn(ask.destination).find((row) => row.place === ask.place && row.title !== ask.name) : undefined;
@@ -399,7 +399,7 @@ export class PlannerService {
     } catch (error) {
       this.logger.warn(`No places nearby from Google: ${(error as Error).message}`);
     }
-    if (ask.want === 'stay') return { place: ask.place, source: 'none', similar: false, items: [] };
+    if (ask.want !== 'do') return { place: ask.place, source: 'none', similar: false, items: [] };
     const own = ideasFor(ask.place).filter((row) => row.tab === 'Activities' && row.title !== ask.name);
     return { place: ask.place, source: 'ours', similar: false, items: own.map((row) => ideaCard(row.title, ask)) };
   }
