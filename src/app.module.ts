@@ -22,6 +22,7 @@ import { PlannerModule } from './planner/planner.module.js';
 import { BookingMailModule } from './booking-mail/booking-mail.module.js';
 import { MonthGuidesModule } from './month-guides/month-guides.module.js';
 import { WebsiteModule } from './website/website.module.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { WebsiteModule } from './website/website.module.js';
     PlannerModule,
     BookingMailModule,
     MonthGuidesModule,
+    NotificationsModule,
     PartnersModule,
     ReferralsModule,
     DeskModule,

@@ -1,0 +1,275 @@
+{
+ "id": "chhattisgarh",
+ "name": "Chhattisgarh",
+ "region": "Central",
+ "capital": "Raipur",
+ "languages": "Chhattisgarhi and Hindi",
+ "culture": "Bastar's tribes, bell metal and waterfalls",
+ "tagline": "Forest, waterfalls and the long Dussehra of Bastar",
+ "intro": "One of India's most forested states and still quiet with visitors. Bastar in the south has the waterfalls, the tribal markets and the longest Dussehra.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Chhattisgarh",
+ "lat": 21.24,
+ "lng": 81.63,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.4,
+   0.5,
+   0.5,
+   0.8,
+   0.8,
+   7.1,
+   12.2,
+   10.9,
+   8.1,
+   1.8,
+   0.3,
+   0.3
+  ],
+  "high": [
+   26.0,
+   30.8,
+   36.3,
+   41.0,
+   43.1,
+   36.3,
+   30.4,
+   29.2,
+   29.4,
+   28.7,
+   26.3,
+   24.5
+  ],
+  "low": [
+   11.0,
+   14.5,
+   19.6,
+   24.8,
+   28.6,
+   26.8,
+   23.9,
+   23.4,
+   22.9,
+   19.6,
+   15.0,
+   11.4
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bastar_Dusshera_Unexplored_Bastar.jpg/500px-Bastar_Dusshera_Unexplored_Bastar.jpg",
+  "by": "Sushil.skk",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bastar_Dusshera_Unexplored_Bastar.jpg"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Chitrakote Falls",
+   "area": "Bastar",
+   "text": "A horseshoe fall on the Indravati, the widest in India.",
+   "lat": 19.2064,
+   "lng": 81.7,
+   "wiki": "Chitrakote Falls",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Chitrakot_waterfalls.JPG/500px-Chitrakot_waterfalls.JPG",
+    "by": "Iamg at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chitrakot_waterfalls.JPG"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Kanger Ghati National Park",
+   "area": "Bastar",
+   "text": "Forest, limestone caves and the Tirathgarh falls.",
+   "lat": 18.76667,
+   "lng": 81.98333,
+   "wiki": "Kanger Valley National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Kanger_valley_National_Park.png/500px-Kanger_valley_National_Park.png",
+    "by": "VishuN",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kanger_valley_National_Park.png"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Sirpur",
+   "area": "Mahasamund",
+   "text": "Ruins with a fine brick temple of the 7th century.",
+   "lat": 21.34522,
+   "lng": 82.18481,
+   "wiki": "Sirpur, Mahasamund",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/7th_-_9th_century_Surang_tila_mandapa_before_shrines%2C_Sirpur_monuments_Chhattisgarh.jpg/500px-7th_-_9th_century_Surang_tila_mandapa_before_shrines%2C_Sirpur_monuments_Chhattisgarh.jpg",
+    "by": "Ms Sarah Welch",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:7th_-_9th_century_Surang_tila_mandapa_before_shrines,_Sirpur_monuments_Chhattisgarh.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Bhoramdeo Temple",
+   "area": "Kabirdham",
+   "text": "Carved Shiva temples called the Khajuraho of Chhattisgarh.",
+   "lat": 22.116,
+   "lng": 81.148,
+   "wiki": "Bhoramdeo Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bhoramdeo_Temple%2C_Kawardha.jpg/500px-Bhoramdeo_Temple%2C_Kawardha.jpg",
+    "by": "Pankaj Oudhia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bhoramdeo_Temple,_Kawardha.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Barnawapara Wildlife Sanctuary",
+   "area": "Mahasamund",
+   "text": "Teak and sal forest with leopard, bison and deer.",
+   "lat": 21.4,
+   "lng": 82.46389,
+   "wiki": "Barnawapara Wildlife Sanctuary"
+  },
+  {
+   "type": "Town",
+   "name": "Jagdalpur",
+   "area": "Bastar",
+   "text": "The town of the Bastar palace and its Dussehra.",
+   "lat": 19.18,
+   "lng": 81.92,
+   "wiki": "Jagdalpur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/The_Chitrakote_Falls.jpg/500px-The_Chitrakote_Falls.jpg",
+    "by": "Shaswat Nimesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Chitrakote_Falls.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Chila",
+   "veg": true,
+   "text": "Thin pancakes of rice flour.",
+   "wiki": "Chhattisgarh"
+  },
+  {
+   "name": "Bafauri",
+   "veg": true,
+   "text": "Steamed gram dumplings, without oil.",
+   "wiki": "Chhattisgarh"
+  },
+  {
+   "name": "Khurmi",
+   "veg": true,
+   "text": "Sweet biscuits of wheat and jaggery, fried for festivals.",
+   "wiki": "Chhattisgarh"
+  },
+  {
+   "name": "Aamat",
+   "veg": true,
+   "text": "Vegetable stew with bamboo shoot from Bastar.",
+   "wiki": "Chhattisgarh"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Bastar Dussehra",
+   "when": "August to October",
+   "months": [
+    8,
+    9,
+    10
+   ],
+   "text": "Seventy-five days for the goddess Danteshwari, with a giant wooden chariot.",
+   "wiki": "Bastar Dussehra",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bastar_Dusshera_Unexplored_Bastar.jpg/500px-Bastar_Dusshera_Unexplored_Bastar.jpg",
+    "by": "Sushil.skk",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bastar_Dusshera_Unexplored_Bastar.jpg"
+   }
+  },
+  {
+   "title": "Hareli",
+   "when": "July or August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "Farmers worship their tools at the start of the green season.",
+   "wiki": "Festivals of Chhattisgarh"
+  },
+  {
+   "title": "Rajim Kumbh",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "A bathing fair where three rivers meet.",
+   "wiki": "Rajim",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/6th_to_7th_century_Rajivalochan_Vishnu_Temple%2C_Rajim%2C_Chhattisgarh_-_58.jpg/500px-6th_to_7th_century_Rajivalochan_Vishnu_Temple%2C_Rajim%2C_Chhattisgarh_-_58.jpg",
+    "by": "Ms Sarah Welch",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:6th_to_7th_century_Rajivalochan_Vishnu_Temple,_Rajim,_Chhattisgarh_-_58.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Sirpur",
+   "when": "7th century",
+   "text": "Xuanzang visited a busy Buddhist and Hindu capital.",
+   "wiki": "Sirpur Group of Monuments",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/8th_century_couple_embraced_and_mouth_kissing_at_Tivara_Deva_temple%2C_she_stands_on_his_feet%2C_Sirpur_monuments_Chhattisgarh_India.jpg/500px-8th_century_couple_embraced_and_mouth_kissing_at_Tivara_Deva_temple%2C_she_stands_on_his_feet%2C_Sirpur_monuments_Chhattisgarh_India.jpg",
+    "by": "Ms Sarah Welch",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:8th_century_couple_embraced_and_mouth_kissing_at_Tivara_Deva_temple,_she_stands_on_his_feet,_Sirpur_monuments_Chhattisgarh_India.jpg"
+   }
+  },
+  {
+   "title": "Kingdom of Bastar",
+   "when": "14th century",
+   "text": "A brother of the last Kakatiya king founded it. It joined India in 1948.",
+   "wiki": "Bastar State"
+  },
+  {
+   "title": "A state",
+   "when": "2000",
+   "text": "Chhattisgarh was formed from Madhya Pradesh on 1 November.",
+   "wiki": "Chhattisgarh"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Dhokra",
+   "text": "Metal figures cast with lost wax.",
+   "wiki": "Dhokra"
+  },
+  {
+   "title": "Panthi",
+   "text": "A fast devotional dance of the Satnami community.",
+   "wiki": "Chhattisgarh"
+  },
+  {
+   "title": "Pandavani",
+   "text": "Tales of the Mahabharata sung with a tambura.",
+   "wiki": "Pandavani",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Tijan_Bai_1.jpg/500px-Tijan_Bai_1.jpg",
+    "by": "Ashwini Kesharwani",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Tijan_Bai_1.jpg"
+   }
+  }
+ ]
+}

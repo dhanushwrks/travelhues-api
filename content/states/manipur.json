@@ -1,0 +1,335 @@
+{
+ "id": "manipur",
+ "name": "Manipur",
+ "region": "Northeast",
+ "capital": "Imphal",
+ "languages": "Meitei (Manipuri)",
+ "culture": "Ras Lila, polo and a floating park",
+ "tagline": "A floating lake, graceful dance and the oldest polo ground",
+ "intro": "A bowl of green ringed by hills, with a lake of floating islands and its own classical dance. Check the news and travel advice before you plan.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Manipur",
+ "lat": 24.81,
+ "lng": 93.94,
+ "best": [
+  1,
+  2,
+  3,
+  10,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   0.8,
+   1.7,
+   4.3,
+   5.8,
+   7.2,
+   7.5,
+   6.2,
+   5.4,
+   3.7,
+   0.8,
+   0.5
+  ],
+  "high": [
+   20.4,
+   23.1,
+   26.5,
+   28.1,
+   28.4,
+   28.1,
+   27.5,
+   27.6,
+   26.8,
+   25.1,
+   23.0,
+   20.8
+  ],
+  "low": [
+   7.4,
+   9.5,
+   13.1,
+   16.6,
+   18.7,
+   20.2,
+   20.5,
+   20.5,
+   19.7,
+   17.3,
+   12.8,
+   9.0
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Rasa_Lila_in_Manipuri_dance_style.jpg/500px-Rasa_Lila_in_Manipuri_dance_style.jpg",
+  "by": "https://www.flickr.com/photos/matsukin/",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rasa_Lila_in_Manipuri_dance_style.jpg"
+ },
+ "permit": {
+  "title": "Inner Line Permit",
+  "text": "Indians from other states need an Inner Line Permit. The state has a temporary one for tourists, for 30 days. Apply on its own site.",
+  "source": {
+   "label": "Government of Manipur: Inner Line Permit",
+   "url": "https://manipurilponline.mn.gov.in/"
+  }
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Loktak Lake",
+   "area": "Bishnupur",
+   "text": "A lake of floating islands called phumdis.",
+   "lat": 24.55,
+   "lng": 93.78333,
+   "wiki": "Loktak Lake",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/The_Loktak_Lake.jpg/500px-The_Loktak_Lake.jpg",
+    "by": "Sudiptorana",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Keibul Lamjao National Park",
+   "area": "Bishnupur",
+   "text": "The only floating national park, home of the sangai deer.",
+   "lat": 24.5,
+   "lng": 93.76667,
+   "wiki": "Keibul Lamjao National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/CervusEldiAMNH.jpg/500px-CervusEldiAMNH.jpg",
+    "by": "ideonexus",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CervusEldiAMNH.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Kangla Fort",
+   "area": "Imphal",
+   "text": "The old seat of the Meitei kings.",
+   "lat": 24.808,
+   "lng": 93.94,
+   "wiki": "Kangla Fort",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/The_sacred_idols_of_God_Pakhangba_and_his_divine_consort_kept_inside_the_Pakhangba_Temple_in_the_Kangla_Fort_in_Imphal.jpg/500px-The_sacred_idols_of_God_Pakhangba_and_his_divine_consort_kept_inside_the_Pakhangba_Temple_in_the_Kangla_Fort_in_Imphal.jpg",
+    "by": "Haoreima",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_sacred_idols_of_God_Pakhangba_and_his_divine_consort_kept_inside_the_Pakhangba_Temple_in_the_Kangla_Fort_in_Imphal.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Ima Keithel",
+   "area": "Imphal",
+   "text": "A great market run only by women.",
+   "lat": 24.808,
+   "lng": 93.935,
+   "wiki": "Ima Market",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Imphal%2C_Manipur_%2862%29.jpeg/500px-Imphal%2C_Manipur_%2862%29.jpeg",
+    "by": "PP Yoonus",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Imphal,_Manipur_(62).jpeg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Shirui Hills",
+   "area": "Ukhrul",
+   "text": "Where the rare Shirui lily flowers.",
+   "lat": 25.12889,
+   "lng": 94.41917,
+   "wiki": "Shirui"
+  },
+  {
+   "type": "Heritage",
+   "name": "INA War Museum",
+   "area": "Moirang",
+   "text": "Where the Indian National Army raised its flag in 1944.",
+   "lat": 24.5,
+   "lng": 93.77,
+   "wiki": "INA Martyrs' Memorial Complex",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/INA_Memorial%2C_Moirang%2C_Manipur_%2816%29.jpeg/500px-INA_Memorial%2C_Moirang%2C_Manipur_%2816%29.jpeg",
+    "by": "PP Yoonus",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:INA_Memorial,_Moirang,_Manipur_(16).jpeg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Eromba",
+   "veg": false,
+   "text": "Mashed vegetables with fermented fish and chilli.",
+   "wiki": "Eromba",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Yongchaak_eromba_%282%29.jpg/500px-Yongchaak_eromba_%282%29.jpg",
+    "by": "Punshiba18",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yongchaak_eromba_(2).jpg"
+   }
+  },
+  {
+   "name": "Chamthong",
+   "veg": true,
+   "text": "Vegetable stew of the season.",
+   "wiki": "Chamthong",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chamthong_%28alias_Kangshoi_or_Kangsoi%29_dish_-_Traditional_Meitei_cuisine_-_Gastronomic_cultural_heritage_of_Manipur_%26_domestic_and_international_Meitei_diasporas.jpg/500px-thumbnail.jpg",
+    "by": "User:Ishani Nath",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chamthong_(alias_Kangshoi_or_Kangsoi)_dish_-_Traditional_Meitei_cuisine_-_Gastronomic_cultural_heritage_of_Manipur_%26_domestic_and_international_Meitei_diasporas.jpg"
+   }
+  },
+  {
+   "name": "Singju",
+   "veg": false,
+   "text": "A fresh, spicy salad.",
+   "wiki": "Singju",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Yongchaak_Singju_with_Hawai_Maton.jpg/500px-Yongchaak_Singju_with_Hawai_Maton.jpg",
+    "by": "Punshiba18",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yongchaak_Singju_with_Hawai_Maton.jpg"
+   }
+  },
+  {
+   "name": "Chak-hao kheer",
+   "veg": true,
+   "text": "Pudding of black rice.",
+   "wiki": "Chak-Hao black rice",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Black_Rice.jpg/500px-Black_Rice.jpg",
+    "by": "Sanjay Acharya",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Black_Rice.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Yaoshang",
+   "when": "March",
+   "months": [
+    3
+   ],
+   "text": "Five days of the full moon, with thabal chongba dances.",
+   "wiki": "Yaosang",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kids_in_Traditional_Attire.jpg/500px-Kids_in_Traditional_Attire.jpg",
+    "by": "GuruBidya",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kids_in_Traditional_Attire.jpg"
+   }
+  },
+  {
+   "title": "Sangai Festival",
+   "when": "21 to 30 November",
+   "months": [
+    11
+   ],
+   "text": "Crafts, sport and food of the whole state.",
+   "wiki": "Sangai Festival",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Sangai_Deer_Replica_in_Manipur.jpg/500px-Sangai_Deer_Replica_in_Manipur.jpg",
+    "by": "Psushant577",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sangai_Deer_Replica_in_Manipur.jpg"
+   }
+  },
+  {
+   "title": "Lai Haraoba",
+   "when": "April and May",
+   "months": [
+    4,
+    5
+   ],
+   "text": "Rites and dance for the old gods.",
+   "wiki": "Lai Haraoba",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Lai_Haraoba-3_-_5571676820.jpg/500px-Lai_Haraoba-3_-_5571676820.jpg",
+    "by": "Ramesh Lalwani",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lai_Haraoba-3_-_5571676820.jpg"
+   }
+  },
+  {
+   "title": "Ningol Chakouba",
+   "when": "October or November",
+   "months": [
+    10,
+    11
+   ],
+   "text": "Married daughters are invited home for a feast.",
+   "wiki": "Ningol Chakkouba",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ningol-chakkouba.jpg/500px-Ningol-chakkouba.jpg",
+    "by": "Paste Media",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ningol-chakkouba.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Meitei kings",
+   "when": "33",
+   "text": "By tradition the first king, Pakhangba, was crowned at Kangla.",
+   "wiki": "Nongdā Lāiren Pākhangbā"
+  },
+  {
+   "title": "The Anglo-Manipur War",
+   "when": "1891",
+   "text": "The British took the kingdom.",
+   "wiki": "Anglo-Manipur War",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Kangla3.jpg",
+    "by": "Gazetteer of Manipur",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Kangla3.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1972",
+   "text": "Manipur became a full state on 21 January.",
+   "wiki": "Manipur"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Manipuri dance",
+   "text": "Ras Lila in stiff, mirrored skirts.",
+   "wiki": "Manipuri dance",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Rasa_Lila_in_Manipuri_dance_style.jpg/500px-Rasa_Lila_in_Manipuri_dance_style.jpg",
+    "by": "https://www.flickr.com/photos/matsukin/",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rasa_Lila_in_Manipuri_dance_style.jpg"
+   }
+  },
+  {
+   "title": "Thang-ta",
+   "text": "A martial art of sword and spear.",
+   "wiki": "Thang Ta",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Thang_Ta_Dancers.jpg/500px-Thang_Ta_Dancers.jpg",
+    "by": "Rameshgraphix",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thang_Ta_Dancers.jpg"
+   }
+  },
+  {
+   "title": "Sagol Kangjei",
+   "text": "The game that became modern polo.",
+   "wiki": "Sagol kāngjei"
+  }
+ ]
+}

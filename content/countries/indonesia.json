@@ -1,0 +1,234 @@
+{
+  "id": "indonesia",
+  "land": "Indonesia",
+  "checkedOn": "2026-12-23",
+  "tagline": "Thousands of islands with volcanoes, temples, rice terraces and reefs",
+  "intro": "A huge island nation where Bali is the usual first stop, with Java's temples and volcanoes, Lombok and Komodo close by. It suits beach lovers, hikers, divers and couples.",
+  "days": {
+    "from": 10,
+    "to": 14,
+    "text": "Enough for a solid taste of one to three regions, for example Bali with Yogyakarta and East Java, or with Lombok and Komodo.",
+    "source": "https://www.roughguides.com/indonesia/travel-tips/"
+  },
+  "best": {
+    "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "text": "The dry season, good for beaches, hikes and boats, with May, June and September quieter than the July and August peak. October to April is wetter, and many volcano hikes close.",
+    "source": "https://www.roughguides.com/indonesia/when-to-go/"
+  },
+  "areas": [
+    {
+      "name": "Bali",
+      "text": "The most visited island, with Ubud inland and beach areas such as Canggu, Seminyak and Uluwatu.",
+      "goodFor": "First visits, beaches, temples",
+      "source": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "name": "Java",
+      "text": "Yogyakarta, the Borobudur temple and Mount Bromo, on the island with Jakarta as another way in.",
+      "goodFor": "Temples and volcanoes",
+      "source": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "name": "Lombok and the Gili Islands",
+      "text": "Next door to Bali by boat or short flight, for a slower beach stretch.",
+      "goodFor": "Beaches, slower days",
+      "source": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "name": "Komodo and Flores",
+      "text": "Komodo National Park and its boat trips, further east.",
+      "goodFor": "Dragons, boats, diving",
+      "source": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "name": "Sumatra and farther islands",
+      "text": "Sumatra, Sulawesi, Maluku and Papua are far larger or remoter and see fewer visitors.",
+      "goodFor": "Return trips, wild nature",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    }
+  ],
+  "food": [
+    {
+      "name": "Nasi goreng",
+      "text": "Fried rice eaten at any hour, often topped with egg. Ask for it without meat or fish, and check for shrimp paste.",
+      "veg": false,
+      "source": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    },
+    {
+      "name": "Gado-gado",
+      "text": "Blanched vegetables with peanut sauce, often with egg. Ask for it without egg if you avoid it.",
+      "veg": true,
+      "source": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    },
+    {
+      "name": "Tempeh",
+      "text": "Fermented soybean cake, usually fried, sometimes with chilli paste.",
+      "veg": true,
+      "source": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    },
+    {
+      "name": "Sayur lodeh",
+      "text": "Vegetables, tofu and tempeh in coconut milk. Check that no meat stock goes into it.",
+      "veg": true,
+      "source": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    },
+    {
+      "name": "Nasi padang",
+      "text": "Rice with a choice of side dishes from West Sumatra. Fried aubergine, cassava leaves and jackfruit curry are meat free picks.",
+      "veg": false,
+      "source": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    },
+    {
+      "name": "Rendang",
+      "text": "A spicy, dry coconut curry from Padang, best known in its beef form.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Indonesian_cuisine"
+    },
+    {
+      "name": "Sate",
+      "text": "Skewers of chicken, beef or goat, usually with peanut sauce. Mushroom versions also exist.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Indonesian_cuisine"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Flight",
+      "title": "Domestic flights",
+      "text": "The only quick way over long distances. Delays can happen, so keep connections loose.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    },
+    {
+      "mode": "Boat",
+      "title": "Ferries and fast boats",
+      "text": "Fast boats between islands depend on the weather, so book ahead in the dry season and keep a spare day.",
+      "when": "",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "mode": "Train",
+      "title": "Trains on Java",
+      "text": "Trains link Jakarta with Yogyakarta, Surabaya and other cities, and a fast line reaches Bandung. Bali has no railway.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "The usual ride app in cities.",
+      "when": "",
+      "source": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "mode": "Car",
+      "title": "Car with driver",
+      "text": "Private drivers are a popular way to do day trips in Bali and Java.",
+      "when": "",
+      "source": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Ojek motorbike taxis",
+      "text": "Cheap and quick through traffic but risky, with one passenger and little luggage. Agree the fare first.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    }
+  ],
+  "know": [
+    {
+      "title": "Drug laws",
+      "text": "Drug offences can bring the death penalty, and even having soft drugs has led to long jail terms.",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    },
+    {
+      "title": "Temples and customs",
+      "text": "Cover shoulders and legs and take off shoes at temples. Give and receive with the right hand.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "title": "Ramadan",
+      "text": "In Muslim areas, avoid eating, drinking or smoking in public in daylight. Dates move each year.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "title": "Water and ice",
+      "text": "Tap water is generally not drinkable. Use bottled water and be careful with ice.",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    },
+    {
+      "title": "Money",
+      "text": "Carry enough cash and small notes, as smaller towns have few ATMs. Use banks or reputable changers.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "title": "Plugs",
+      "text": "Power is 220 volts with round two pin European sockets.",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    },
+    {
+      "title": "SIM cards",
+      "text": "Local prepaid plans are far cheaper than airport tourist plans. Stays over 90 days with a local SIM need the phone registered at customs.",
+      "source": "https://en.wikivoyage.org/wiki/Indonesia"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Do not cram in islands",
+      "text": "Pick one to three regions, because transfers between islands eat up days.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "title": "Book boats and flights early",
+      "text": "Reserve inter island boats and flights in advance, especially in the dry season.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "title": "Ask about shrimp paste",
+      "text": "Shrimp paste called terasi and meat stock are the usual hidden ingredients. \"Tanpa daging dan tanpa ikan\" means without meat or fish.",
+      "source": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    },
+    {
+      "title": "Ask before photos",
+      "text": "Ask permission before photographing people or religious rituals.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "title": "Insure for emergencies",
+      "text": "Choose travel cover that includes treatment and evacuation.",
+      "source": "https://www.roughguides.com/indonesia/travel-tips/"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikivoyage: Indonesia",
+      "url": "https://en.wikivoyage.org/wiki/Indonesia"
+    },
+    {
+      "label": "Wikivoyage: Indonesian cuisine",
+      "url": "https://en.wikivoyage.org/wiki/Indonesian_cuisine"
+    },
+    {
+      "label": "Rough Guides: Indonesia travel tips",
+      "url": "https://www.roughguides.com/indonesia/travel-tips/"
+    },
+    {
+      "label": "Rough Guides: when to go to Indonesia",
+      "url": "https://www.roughguides.com/indonesia/when-to-go/"
+    },
+    {
+      "label": "AirAsia: Indonesia travel guide",
+      "url": "https://www.airasia.com/blog/indonesia/indonesia-travel-guide/"
+    },
+    {
+      "label": "The Dragon Trip: vegetarian and vegan food in Indonesia",
+      "url": "https://thedragontrip.com/other/vegetarian-vegan-indonesia/"
+    }
+  ]
+}

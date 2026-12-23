@@ -1,0 +1,273 @@
+{
+ "id": "korea",
+ "land": "Korea",
+ "checkedOn": "2026-12-23",
+ "tagline": "Palaces, mountain temples, beach cities and a volcanic island",
+ "intro": "South Korea mixes a fast, modern capital with royal tombs, hillside temples, sea cities and Jeju Island. It suits travellers who like city life, food, history and walking, with quick trains linking the main stops.",
+ "days": {
+  "from": 7,
+  "to": 14,
+  "text": "A week covers Seoul and one trip south to Gyeongju or Busan. Two weeks add Jeju at an easier pace.",
+  "source": "https://roughguides.com/south-korea/travel-advice"
+ },
+ "best": {
+  "months": [
+   4,
+   5,
+   9,
+   10,
+   11
+  ],
+  "text": "Spring brings blossom and autumn brings crisp days and red leaves. Summer is hot and humid with monsoon rain in July, and winter is very cold but quieter.",
+  "source": "https://roughguides.com/south-korea/travel-advice"
+ },
+ "areas": [
+  {
+   "name": "Seoul and around",
+   "text": "Royal palaces, old hanok lanes and bright shopping districts, with Suwon fortress and border zone tours as day trips.",
+   "goodFor": "First visits, palaces, shopping",
+   "source": "https://www.roughguides.com/south-korea/itineraries/"
+  },
+  {
+   "name": "Gyeongju",
+   "text": "The old Silla capital, slower paced, with burial mounds, Bulguksa Temple and Seokguram Grotto.",
+   "goodFor": "History, temples, slow days",
+   "source": "https://lindagoeseast.com/2026/05/07/10-days-in-south-korea/"
+  },
+  {
+   "name": "Busan",
+   "text": "A relaxed coastal city with Haeundae and Gwangalli beaches, hillside Gamcheon village and a big fish market.",
+   "goodFor": "Beaches, city by the sea",
+   "source": "https://www.roughguides.com/south-korea/itineraries/"
+  },
+  {
+   "name": "Jeju Island",
+   "text": "A volcanic island with lava tubes, waterfalls, beaches and Hallasan, the highest peak in the country.",
+   "goodFor": "Nature, hikes, beaches",
+   "source": "https://www.roughguides.com/south-korea/itineraries/"
+  },
+  {
+   "name": "Gangwon and Seoraksan",
+   "text": "Granite peaks and hiking trails near the east coast, usually reached from the town of Sokcho. A cable car saves the climb.",
+   "goodFor": "Mountains, hiking, winter snow",
+   "source": "https://www.roughguides.com/south-korea/itineraries/"
+  },
+  {
+   "name": "Jeonju",
+   "text": "A food city known for bibimbap, with a large village of traditional hanok houses.",
+   "goodFor": "Food, traditional stays",
+   "source": "https://www.roughguides.com/south-korea/itineraries/"
+  }
+ ],
+ "food": [
+  {
+   "name": "Bibimbap",
+   "text": "A rice bowl with seasoned vegetables, egg and chilli sauce, often topped with beef. Ask for it without meat.",
+   "veg": false,
+   "source": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  },
+  {
+   "name": "Japchae",
+   "text": "Glass noodles stir fried with vegetables and mushrooms. Meat is sometimes added, so ask.",
+   "veg": false,
+   "source": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  },
+  {
+   "name": "Gimbap",
+   "text": "Rice and vegetables rolled in seaweed. It can be made vegetarian, but some rolls hide ham, tuna or crab sticks.",
+   "veg": false,
+   "source": "https://matadornetwork.com/read/south-korea-best-vegetarian-street-foods"
+  },
+  {
+   "name": "Kimchi jjigae",
+   "text": "A kimchi stew with tofu. Kimchi is usually made with fish sauce or shrimp, so ask for a vegetarian one.",
+   "veg": false,
+   "source": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  },
+  {
+   "name": "Temple food",
+   "text": "Buddhist cooking with seasonal mountain vegetables and no meat, onion or garlic.",
+   "veg": true,
+   "source": "https://www.koreajoongangdaily.com/korea/temple-food-without-the-hassle/10605758"
+  },
+  {
+   "name": "Yeonipbap",
+   "text": "Sticky rice steamed in a lotus leaf with chestnuts, jujubes and pine nuts, long served at temples.",
+   "veg": true,
+   "source": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  },
+  {
+   "name": "Gireum tteokbokki",
+   "text": "Chewy rice cakes stir fried in chilli oil. Ask for no fish cake on the side.",
+   "veg": true,
+   "source": "https://matadornetwork.com/read/south-korea-best-vegetarian-street-foods"
+  },
+  {
+   "name": "Hotteok",
+   "text": "A hot fried pancake filled with brown sugar, cinnamon and nuts.",
+   "veg": true,
+   "source": "https://matadornetwork.com/read/south-korea-best-vegetarian-street-foods"
+  },
+  {
+   "name": "Jeon",
+   "text": "Savoury pancakes such as the green onion pajeon. Some have meat or seafood, so check.",
+   "veg": false,
+   "source": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Train",
+   "title": "KTX high speed trains",
+   "text": "KTX links Seoul with Busan in under three hours and also serves Gyeongju. Book early in busy seasons as trains can sell out.",
+   "when": "",
+   "source": "https://lindagoeseast.com/2026/05/07/10-days-in-south-korea/"
+  },
+  {
+   "mode": "Flight",
+   "title": "Flying to Jeju",
+   "text": "Domestic flights reach Jeju from Seoul in about an hour. Flying is quicker than the ferry.",
+   "when": "",
+   "source": "https://roughguides.com/south-korea/travel-advice"
+  },
+  {
+   "mode": "Bus",
+   "title": "Intercity buses",
+   "text": "Buses run across the country in several classes and often cost less than the train.",
+   "when": "",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "mode": "Metro",
+   "title": "City subways",
+   "text": "Seoul and Busan have efficient subways with announcements in English.",
+   "when": "",
+   "source": "https://roughguides.com/south-korea/travel-advice"
+  },
+  {
+   "mode": "Ride app",
+   "title": "Kakao T and taxis",
+   "text": "Taxis usually run on meters. Booking through the Kakao taxi app helps avoid language trouble.",
+   "when": "",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "mode": "Ferry",
+   "title": "Island ferries",
+   "text": "Ferries serve Jeju and smaller islands. They are slow and depend on the weather.",
+   "when": "",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  }
+ ],
+ "know": [
+  {
+   "title": "Use Korean map apps",
+   "text": "Get Naver Map or KakaoMap before you go. Google Maps is limited here, especially for walking directions.",
+   "source": "https://lindagoeseast.com/2026/05/07/10-days-in-south-korea/"
+  },
+  {
+   "title": "Cards and cash",
+   "text": "Cards work widely in cities, though some machines refuse foreign ones. Carry small notes for stalls, markets and taxis.",
+   "source": "https://roughguides.com/south-korea/travel-advice"
+  },
+  {
+   "title": "Temples and manners",
+   "text": "Take shoes off indoors, dress modestly at temples, avoid selfies with Buddha statues and keep your voice down on transport.",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "title": "At the table",
+   "text": "Do not stand chopsticks upright in rice. Give and take things with two hands when dealing with an older person.",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "title": "Drug laws",
+   "text": "Drug laws are very strict and even a trace of cannabis can bring serious trouble.",
+   "source": "https://roughguides.com/south-korea/travel-advice"
+  },
+  {
+   "title": "Plugs",
+   "text": "Sockets are types C and F with two round pins, at 220V. Indian three pin plugs need an adapter.",
+   "source": "https://www.trip.com/guide/info/south-korea-plug.html"
+  },
+  {
+   "title": "SIM and data",
+   "text": "Tourist SIMs are sold at Incheon and other international airports. Bring your passport to register, or use an eSIM.",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "title": "Help on the phone",
+   "text": "The 1330 Korea Travel Helpline, from abroad +82 2 1330, offers help and text chat in several languages.",
+   "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226871"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Spring and autumn",
+   "text": "Spring and autumn are the easiest for a first visit, but blossom and leaf weeks are crowded and need early booking.",
+   "source": "https://lindagoeseast.com/2026/05/07/10-days-in-south-korea/"
+  },
+  {
+   "title": "Skip the big holidays",
+   "text": "Avoid Chuseok and Lunar New Year unless you have booked far ahead, as the whole country is on the move.",
+   "source": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "title": "Spell out vegetarian",
+   "text": "Say no meat, and also no egg, fish sauce or shrimp if you avoid them. Soups and sauces may hide seafood stock.",
+   "source": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  },
+  {
+   "title": "Carry a food backup",
+   "text": "Indian restaurants in big cities may share utensils with meat dishes. Ready meals or pickle from home help on lean days.",
+   "source": "https://www.enidhi.net/2023/11/how-manage-vegetarian-food-south-korea.html"
+  },
+  {
+   "title": "Get a transit card",
+   "text": "A rechargeable card such as Trip.PASS works on subways, buses, taxis and KTX, and tops up at convenience stores.",
+   "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226871"
+  }
+ ],
+ "sources": [
+  {
+   "label": "VISITKOREA: Trip.PASS card and 1330 helpline",
+   "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=226871"
+  },
+  {
+   "label": "Rough Guides: South Korea itineraries",
+   "url": "https://www.roughguides.com/south-korea/itineraries/"
+  },
+  {
+   "label": "Rough Guides: South Korea travel advice",
+   "url": "https://roughguides.com/south-korea/travel-advice"
+  },
+  {
+   "label": "Rough Guides: South Korea travel tips",
+   "url": "https://www.roughguides.com/south-korea/travel-tips/"
+  },
+  {
+   "label": "Outlook Traveller: vegetarian dishes in South Korea",
+   "url": "https://outlooktraveller.com/experiences/food-and-drink/planning-a-south-korea-trip-as-a-vegetarian-here-are-some-must-try-dishes"
+  },
+  {
+   "label": "Matador Network: vegetarian street food in South Korea",
+   "url": "https://matadornetwork.com/read/south-korea-best-vegetarian-street-foods"
+  },
+  {
+   "label": "eNidhi: vegetarian food in South Korea",
+   "url": "https://www.enidhi.net/2023/11/how-manage-vegetarian-food-south-korea.html"
+  },
+  {
+   "label": "Korea JoongAng Daily: temple food",
+   "url": "https://www.koreajoongangdaily.com/korea/temple-food-without-the-hassle/10605758"
+  },
+  {
+   "label": "Linda Goes East: 10 days in South Korea",
+   "url": "https://lindagoeseast.com/2026/05/07/10-days-in-south-korea/"
+  },
+  {
+   "label": "Trip.com: South Korea plugs",
+   "url": "https://www.trip.com/guide/info/south-korea-plug.html"
+  }
+ ]
+}

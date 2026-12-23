@@ -1,0 +1,562 @@
+{
+  "id": "port-blair",
+  "place": "Port Blair",
+  "land": "Andaman",
+  "checkedOn": "2026-12-23",
+  "tagline": "The island capital, now officially Sri Vijaya Puram, and the way into the Andamans",
+  "intro": "Port Blair, officially renamed Sri Vijaya Puram in 2024, mixes freedom struggle history with harbour views and easy boat trips. It suits history lovers, families and anyone starting an Andaman island trip.",
+  "days": {
+    "from": 2,
+    "to": 3,
+    "text": "Two days cover the jail, the museums and the nearby islands. A third allows a day at Baratang or Wandoor.",
+    "source": "https://tropicalandamans.com/port-blair-travel-guide"
+  },
+  "sights": [
+    {
+      "name": "Cellular Jail",
+      "text": "Colonial prison for freedom fighters, now a national memorial with an evening light and sound show.",
+      "area": "Atlanta Point",
+      "wiki": "Cellular Jail",
+      "ahead": false,
+      "source": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram",
+      "lat": 11.67444,
+      "lng": 92.74778
+    },
+    {
+      "name": "Netaji Subhas Chandra Bose Island",
+      "text": "Once called Ross Island: ruins of the old British headquarters, with deer wandering the grounds.",
+      "area": "Off Port Blair",
+      "wiki": "Ross Island, South Andaman district",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide",
+      "lat": 11.675,
+      "lng": 92.763
+    },
+    {
+      "name": "North Bay Island",
+      "text": "A short boat ride for snorkelling, sea walking and glass bottom boats.",
+      "area": "Off Port Blair",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Samudrika Naval Marine Museum",
+      "text": "Navy run museum on the sea life of the islands, a good hour with children.",
+      "area": "",
+      "wiki": "Samudrika Naval Marine Museum",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide",
+      "lat": 11.672,
+      "lng": 92.726
+    },
+    {
+      "name": "Anthropological Museum",
+      "text": "Exhibits and objects on the island communities.",
+      "area": "Middle Point",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide",
+      "lat": 11.66436,
+      "lng": 92.74023
+    },
+    {
+      "name": "Chidiya Tapu",
+      "text": "Forest tip south of town, liked for birds and the sunset.",
+      "area": "South Andaman",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram",
+      "lat": 11.50322,
+      "lng": 92.7013
+    },
+    {
+      "name": "Corbyn's Cove Beach",
+      "text": "The closest beach to town, popular at sunset.",
+      "area": "South of town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair",
+      "lat": 11.64529,
+      "lng": 92.74817
+    },
+    {
+      "name": "Chatham Saw Mill",
+      "text": "One of the oldest saw mills in Asia, on a small island that was once a penal settlement.",
+      "area": "Chatham Island",
+      "wiki": "Chatham Saw Mill",
+      "ahead": false,
+      "source": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram"
+    },
+    {
+      "name": "Mount Harriet National Park",
+      "text": "Forest trails and hill views, with a 3 km walk to Kala Pathar point.",
+      "area": "Across the harbour",
+      "wiki": "Mount Harriet National Park",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide",
+      "lat": 11.71639,
+      "lng": 92.73389
+    },
+    {
+      "name": "Mahatma Gandhi Marine National Park",
+      "text": "Protected reefs and small islands reached by boat from Wandoor.",
+      "area": "Wandoor",
+      "wiki": "Mahatma Gandhi Marine National Park",
+      "ahead": false,
+      "source": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram",
+      "lat": 11.53,
+      "lng": 92.6
+    },
+    {
+      "name": "Jolly Buoy Island",
+      "text": "Coral snorkelling island in the marine park. Islands open in rotation, so check first.",
+      "area": "Wandoor",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Baratang Island",
+      "text": "Mangrove creeks, limestone caves and mud volcanoes on a long day out.",
+      "area": "Middle Andaman",
+      "wiki": "Baratang Island",
+      "ahead": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide",
+      "lat": 12.18,
+      "lng": 92.8
+    }
+  ],
+  "areas": [
+    {
+      "name": "Aberdeen Bazaar",
+      "text": "The busy market quarter, with guesthouses and simple hotels within walking distance of food and shops.",
+      "goodFor": "Budget stays, food",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Haddo and Delanipur",
+      "text": "Mid range hotels with air conditioning, some with sea views and their own restaurants.",
+      "goodFor": "Comfort, families",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Marine Hill",
+      "text": "Hilltop resorts with pools and wide views over the water.",
+      "goodFor": "Couples, views",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Corbyn's Cove",
+      "text": "Quieter beach side stays, though autos can be hard to find out here.",
+      "goodFor": "Sea air, quiet",
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair"
+    }
+  ],
+  "food": [
+    {
+      "name": "Fish curry and rice",
+      "text": "The everyday island plate, found in the eating places around Aberdeen and the waterfront.",
+      "veg": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Coconut prawn curry",
+      "text": "Prawns cooked in a coconut gravy.",
+      "veg": false,
+      "source": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram"
+    },
+    {
+      "name": "Crab masala",
+      "text": "Crab in a spiced gravy, a harbour side favourite.",
+      "veg": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Grilled fish",
+      "text": "Fresh catch cooked over heat, easy to find near the harbour.",
+      "veg": false,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Dosa, idli and thali",
+      "text": "South Indian breakfasts and meals at vegetarian cafes around Aberdeen Bazaar.",
+      "veg": true,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Fresh coconut water",
+      "text": "Sold widely, and welcome in the humid heat.",
+      "veg": true,
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Annapurna, Aberdeen Bazaar",
+      "text": "A pure vegetarian place known for South Indian dishes.",
+      "source": "https://go2andaman.com/best-restaurants-port-blair/"
+    },
+    {
+      "name": "Icy Spicy, Junglighat",
+      "text": "Vegetarian North Indian food such as biryani, kulcha and paneer.",
+      "source": "https://go2andaman.com/best-restaurants-port-blair/"
+    },
+    {
+      "name": "Anju Coco, Aberdeen Bazaar",
+      "text": "A mixed menu with plenty of vegetarian choices, and pancakes and crepes.",
+      "source": "https://go2andaman.com/best-restaurants-port-blair/"
+    },
+    {
+      "name": "Aberdeen Bazaar evening stalls",
+      "text": "Momos, chaat, pani puri and fresh juice.",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Cellular Jail light and sound show",
+      "text": "Sit in the jail courtyard after dark and hear its story. Hindi and English shows are listed by the tourism portal.",
+      "takes": "An evening",
+      "ahead": true,
+      "links": [],
+      "source": "https://tourism.andamannicobar.gov.in/etourist/show-details"
+    },
+    {
+      "name": "Guided walk on Ross Island",
+      "text": "Walk through the overgrown church, offices and bungalows of the old colonial headquarters.",
+      "takes": "2 to 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Andaman-and-Nicobar-Islands/History-Buffs-Trails-to-Ross-Island-3-Hours-Guided-Walking-Tour/d23571-205224P101"
+        }
+      ],
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "City sightseeing by car",
+      "text": "See the jail, museums, saw mill and viewpoints with a driver.",
+      "takes": "A day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Andaman-and-Nicobar-Islands/Tourisct-Highlights-of-the-Port-Blair-Guided-Fullday-Sightseeing-Tour-by-Car/d23571-205224P102"
+        }
+      ],
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Baratang day trip",
+      "text": "Leave before dawn, cross by boat through mangroves and see the limestone caves and mud volcanoes.",
+      "takes": "A full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/port-blair-l206564/andaman-island-day-tour-to-baratang-island-t708980/"
+        }
+      ],
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "North Bay snorkelling and sea walk",
+      "text": "Take an early boat for the reef, a sea walk or a glass bottom boat ride.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "name": "Jolly Buoy snorkelling trip",
+      "text": "Boat out from Wandoor to the reef. Carry food and water, and leave plastic bags behind.",
+      "takes": "A day",
+      "ahead": true,
+      "links": [],
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair"
+    },
+    {
+      "name": "Sunset at Chidiya Tapu",
+      "text": "Drive south through the forest and arrive about an hour before sunset.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Walking",
+      "title": "On foot around Aberdeen",
+      "text": "Aberdeen Bazaar, Cellular Jail and Phoenix Bay Jetty are close together. Carry water and sun cover.",
+      "when": "",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Auto rickshaws",
+      "text": "Plentiful, but meters are rarely used, so agree the fare before you get in.",
+      "when": "",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "mode": "Bus",
+      "title": "Local buses",
+      "text": "The cheapest way to Corbyn's Cove, Wandoor and Chidiya Tapu, slow and crowded at busy hours.",
+      "when": "",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "mode": "Car",
+      "title": "Car with driver",
+      "text": "Handy for days to Wandoor, Chidiya Tapu and Baratang.",
+      "when": "",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Rented scooter",
+      "text": "Offered around Aberdeen Bazaar. Carry your driving licence.",
+      "when": "",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "mode": "Boat",
+      "title": "Island boats",
+      "text": "Boats to Ross and North Bay leave from the water sports complex side of town.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly to Veer Savarkar Airport",
+      "text": "Direct flights come from cities such as Chennai, Kolkata, Bengaluru and Delhi. The airport is about 2 km from the centre.",
+      "when": "Check the current season schedule",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Passenger ship from the mainland",
+      "text": "Government ships sail from Chennai, Kolkata and Visakhapatnam and take about three to four days.",
+      "when": "Once or twice a month at most",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "The central sights are close together, and autos, buses and hired cars reach the rest. Day trips need an early start.",
+    "source": "https://tropicalandamans.com/port-blair-travel-guide"
+  },
+  "know": [
+    {
+      "title": "Two names, one city",
+      "text": "The official name is Sri Vijaya Puram, though many signs, tickets and listings still say Port Blair.",
+      "source": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram"
+    },
+    {
+      "title": "Leave coral and shells",
+      "text": "Collecting or carrying coral is against the law. Leave shells and sea fans where they are, as bags are checked at the airport.",
+      "source": "https://tropicalandamans.com/andaman-permit-entry-requirements"
+    },
+    {
+      "title": "Tribal reserves are closed",
+      "text": "The road to Baratang crosses a reserve in a timed convoy. Do not stop, take photos or interact with anyone.",
+      "source": "https://tropicalandamans.com/andaman-permit-entry-requirements"
+    },
+    {
+      "title": "Single use plastic is banned",
+      "text": "Plastic carry bags, straws, cutlery and small water bottles are banned. Pack a refillable bottle and a cloth bag.",
+      "source": "https://tropicalandamans.com/andaman-permit-entry-requirements"
+    },
+    {
+      "title": "Jail fees and cameras",
+      "text": "Entry to the jail is 30 rupees for Indian visitors. Video cameras carry an extra charge.",
+      "source": "https://tourism.andamannicobar.gov.in/etourist/show-details"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Auto fare overcharging",
+      "text": "Visitors who seem new to town may be quoted high fares. Ask your hotel the usual rate and settle it first.",
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair"
+    },
+    {
+      "title": "Combined boat packages",
+      "text": "Agents push bundles of several islands. Ask which islands are included and compare before paying.",
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair"
+    },
+    {
+      "title": "Fake booking websites",
+      "text": "Copycat hotel sites take advance payments. Check official contact details and confirm with the hotel.",
+      "source": "https://www.andamanworldtravels.com/avoid-falling-victim-to-common-scams-in-andaman-comprehensive-guide.php"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Swim with care",
+      "text": "Currents can be strong at Corbyn's Cove. Ask locally before going in.",
+      "source": "https://en.wikivoyage.org/wiki/Port_Blair"
+    },
+    {
+      "title": "Some beaches restrict swimming",
+      "text": "Wandoor and Chidiya Tapu have had swimming limits, partly after crocodile sightings. Follow the signs.",
+      "source": "https://andamansheekha.com/139470/"
+    },
+    {
+      "title": "Sea creatures",
+      "text": "Official beach advice warns of jellyfish, sea snakes and stonefish. Wear sturdy sandals and do not touch.",
+      "source": "https://tourism.andamannicobar.gov.in/beach_details.php?data=IvtouDgZlClHOegnCDtGOzKb2e5pTnJeKOYwAlyAHTU9tA0UggfjhnqP"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Check closing days",
+      "text": "Several museums shut on Mondays and public holidays, and sources disagree about the jail. Confirm before a Monday visit.",
+      "source": "https://tropicalandamans.com/cellular-jail"
+    },
+    {
+      "title": "Book the evening show early",
+      "text": "Buy show seats on the official e-Tourist portal, as popular dates sell out.",
+      "source": "https://tropicalandamans.com/cellular-jail"
+    },
+    {
+      "title": "Sleep near the jetty",
+      "text": "Stay close to Phoenix Bay if you have an early ferry to another island.",
+      "source": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "title": "Carry your ferry papers",
+      "text": "For government ferries take the original photo ID and a printed ticket, and report well before sailing.",
+      "source": "https://go2andaman.com/government-ferry-andaman"
+    },
+    {
+      "title": "Leave slack before flights",
+      "text": "Sea crossings can be cancelled, so avoid a ferry and a flight home on the same day.",
+      "source": "https://offbeatpeak.com/destination/havelock-island/"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Calm, dry season",
+          "text": "January is around 23 to 30 degrees with calm seas and little rain, and water sports usually run.",
+          "source": "https://offbeatpeak.com/destination/best-time-to-visit-andaman/"
+        },
+        {
+          "title": "Peak season crowds",
+          "text": "It gets busy, more so from the middle of the month, so book ferries and stays early.",
+          "source": "https://offbeatpeak.com/destination/best-time-to-visit-andaman/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Subhash Mela",
+          "when": "Around 23 January 2027",
+          "text": "A fair with flag hoisting, culture and sport marks the birth anniversary of Netaji Subhas Chandra Bose.",
+          "source": "https://www.gktoday.in/subhash-mela/"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Driest month",
+          "text": "February is the driest of the three months, with calm seas and about 31 degrees by day.",
+          "source": "https://offbeatpeak.com/destination/best-time-to-visit-andaman/"
+        },
+        {
+          "title": "Good for crossings",
+          "text": "Very calm water makes it a comfortable month for boats to Havelock and Neil.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        }
+      ],
+      "festivals": []
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Still dry, getting hotter",
+          "text": "Days reach about 32 degrees with little rain and long beach hours.",
+          "source": "https://offbeatpeak.com/destination/best-time-to-visit-andaman/"
+        },
+        {
+          "title": "Strong sun",
+          "text": "Drink plenty of water and use reef safe sunscreen.",
+          "source": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+        }
+      ],
+      "festivals": []
+    }
+  },
+  "sources": [
+    {
+      "label": "Tropical Andamans: Port Blair travel guide",
+      "url": "https://tropicalandamans.com/port-blair-travel-guide"
+    },
+    {
+      "label": "Incredible India: Sri Vijaya Puram",
+      "url": "https://www.incredibleindia.gov.in/en/andaman-and-nicobar-islands/sri-vijaya-puram"
+    },
+    {
+      "label": "Wikivoyage: Port Blair",
+      "url": "https://en.wikivoyage.org/wiki/Port_Blair"
+    },
+    {
+      "label": "Go2Andaman: Port Blair restaurants",
+      "url": "https://go2andaman.com/best-restaurants-port-blair/"
+    },
+    {
+      "label": "Andaman Tourism: entry fees and shows",
+      "url": "https://tourism.andamannicobar.gov.in/etourist/show-details"
+    },
+    {
+      "label": "Tropical Andamans: island rules",
+      "url": "https://tropicalandamans.com/andaman-permit-entry-requirements"
+    },
+    {
+      "label": "Andaman World Travels: common scams",
+      "url": "https://www.andamanworldtravels.com/avoid-falling-victim-to-common-scams-in-andaman-comprehensive-guide.php"
+    },
+    {
+      "label": "Andaman Sheekha: swimming restrictions",
+      "url": "https://andamansheekha.com/139470/"
+    },
+    {
+      "label": "Andaman Tourism: Radhanagar Beach",
+      "url": "https://tourism.andamannicobar.gov.in/beach_details.php?data=IvtouDgZlClHOegnCDtGOzKb2e5pTnJeKOYwAlyAHTU9tA0UggfjhnqP"
+    },
+    {
+      "label": "Tropical Andamans: Cellular Jail",
+      "url": "https://tropicalandamans.com/cellular-jail"
+    },
+    {
+      "label": "Go2Andaman: government ferries",
+      "url": "https://go2andaman.com/government-ferry-andaman"
+    },
+    {
+      "label": "Offbeat Peak: Havelock guide",
+      "url": "https://offbeatpeak.com/destination/havelock-island/"
+    },
+    {
+      "label": "Offbeat Peak: best time to visit Andaman",
+      "url": "https://offbeatpeak.com/destination/best-time-to-visit-andaman/"
+    },
+    {
+      "label": "GKToday: Subhash Mela",
+      "url": "https://www.gktoday.in/subhash-mela/"
+    },
+    {
+      "label": "e Andaman Tourism: weather by month",
+      "url": "https://eandamantourism.com/weather-in-andaman-month-by-month/"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

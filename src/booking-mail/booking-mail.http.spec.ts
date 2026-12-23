@@ -111,6 +111,10 @@ describe('bookings by email', () => {
     expect(item.planOptions.map((row: any) => row.fits)).toEqual([true, false]);
     expect(item.bookings[0]).toMatchObject({ title: 'Riverside', day: 1, nights: 2, duplicate: false, existing: null });
 
+    // The bell says so, without the booking number.
+    const bell = async () => (await call('dev', 'GET', '/me/notifications')).body.items.filter((row: any) => row.topic === `found:${item.id}`);
+    expect(await bell()).toMatchObject([{ kind: 'booking_found', title: 'We found a booking', body: 'Riverside. Check and add to your trip', go: `/found/${item.id}`, read: false }]);
+
     // Nothing is on the trip until they say so, and nobody else sees it.
     expect((await call('dev', 'GET', `/plans/${plan.id}`)).body.days[0].items.map((row: any) => row.title)).not.toContain('Riverside');
     expect((await found('meera')).items).toEqual([]);
@@ -120,6 +124,7 @@ describe('bookings by email', () => {
     expect(twice.map((row) => row.status).sort()[0]).toBe(200);
     const saved = twice.find((row) => row.status === 200)!.body;
     const added = saved.days[0].items.filter((row: any) => row.title === 'Riverside');
+    expect(await bell()).toEqual([]);
     expect(added).toMatchObject([{ booking: 'attached', confirmation: '4821', files: [{ fileName: 'ticket.pdf' }] }]);
     expect((await found()).items).toEqual([]);
 
@@ -245,6 +250,7 @@ describe('bookings by email', () => {
     for (let n = 0; n < 5; n++) await due();
     expect(ask).toHaveBeenCalledTimes(6);
     expect((await found()).items).toMatchObject([{ status: 'unreadable', bookings: [] }]);
+    expect((await call('dev', 'GET', '/me/notifications')).body.items[0]).toMatchObject({ title: 'We could not read an email you sent' });
 
     // A PDF the AI cannot open does not stop the text from being read.
     ask.mockReset().mockRejectedValueOnce(new GeminiError('bad file', false)).mockResolvedValueOnce({ change: '', bookings: [stay] });

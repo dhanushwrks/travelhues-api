@@ -1,0 +1,695 @@
+{
+  "id": "chiang-mai",
+  "place": "Chiang Mai",
+  "land": "Thailand",
+  "checkedOn": "2026-12-23",
+  "tagline": "Old temples, night markets and green mountains in northern Thailand",
+  "intro": "A walkable old city ringed by a moat, with mountains close by. It suits temple lovers, food fans, families and slow travellers. Visit between November and February if you can, as smoke often spoils March.",
+  "days": {
+    "from": 3,
+    "to": 4,
+    "text": "Enough for the Old City, Doi Suthep, the night markets and one long day in the mountains.",
+    "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+  },
+  "sights": [
+    {
+      "name": "Wat Phra Singh",
+      "text": "One of the Old City's main temples, home to the Lion Buddha. Small entry fee.",
+      "area": "Old City",
+      "wiki": "Wat Phra Singh",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/",
+      "lat": 18.78875,
+      "lng": 98.98121
+    },
+    {
+      "name": "Wat Chedi Luang",
+      "text": "A great old brick stupa in the middle of the walled city. Small entry fee.",
+      "area": "Old City",
+      "wiki": "Wat Chedi Luang",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/",
+      "lat": 18.78694,
+      "lng": 98.98639
+    },
+    {
+      "name": "Wat Phra That Doi Suthep",
+      "text": "A hilltop temple reached by a 306 step serpent staircase or a cable car.",
+      "area": "Doi Suthep",
+      "wiki": "Wat Phra That Doi Suthep",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/",
+      "lat": 18.80498,
+      "lng": 98.92156
+    },
+    {
+      "name": "Wat Chiang Man",
+      "text": "The oldest temple in Chiang Mai, an easy walk inside the moat.",
+      "area": "Old City",
+      "wiki": "Wat Chiang Man",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/",
+      "lat": 18.79384,
+      "lng": 98.98899
+    },
+    {
+      "name": "Tha Phae Gate",
+      "text": "The old city's eastern gate, where the Sunday walking street begins.",
+      "area": "Old City",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/",
+      "lat": 18.78776,
+      "lng": 98.99327
+    },
+    {
+      "name": "Sunday Walking Street",
+      "text": "A long evening market for crafts and snacks, from about 4pm to 10pm on Sundays.",
+      "area": "Old City",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "name": "Warorot Market",
+      "text": "A big local market by the river, good for snacks and a slow browse.",
+      "area": "Riverside",
+      "wiki": "Warorot Market",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/",
+      "lat": 18.79022,
+      "lng": 99.00066
+    },
+    {
+      "name": "Doi Inthanon National Park",
+      "text": "Thailand's highest peak, with waterfalls, twin pagodas and cool air. A long day out.",
+      "area": "Chom Thong",
+      "wiki": "Doi Inthanon National Park",
+      "ahead": false,
+      "source": "https://www.visitthailandtoday.com/guides/doi-inthanon-national-park-guide",
+      "lat": 18.59222,
+      "lng": 98.48667
+    },
+    {
+      "name": "Wat Sri Suphan",
+      "text": "A temple on Wua Lai Road, near the Saturday walking street.",
+      "area": "Wua Lai",
+      "wiki": "Wat Sri Suphan",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/",
+      "lat": 18.7787,
+      "lng": 98.9834
+    },
+    {
+      "name": "Wat Pha Lat",
+      "text": "A quiet forest temple on the walking trail up to Doi Suthep.",
+      "area": "Doi Suthep",
+      "wiki": "Wat Pha Lat",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/",
+      "lat": 18.7992,
+      "lng": 98.934
+    },
+    {
+      "name": "Elephant Nature Park",
+      "text": "A sanctuary where you watch rescued elephants, with no riding or shows.",
+      "area": "Mae Taeng",
+      "wiki": "Elephant Nature Park",
+      "ahead": false,
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/",
+      "lat": 19.215,
+      "lng": 98.86056
+    },
+    {
+      "name": "Bua Tong Sticky Waterfalls",
+      "text": "A waterfall with rock you can walk up, about 50 kilometres from the city.",
+      "area": "Mae Taeng",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Old City",
+      "text": "Inside the moat, walkable, full of temples, cafes and markets.",
+      "goodFor": "First visits, temples",
+      "source": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    },
+    {
+      "name": "Nimman",
+      "text": "The modern cafe and nightlife quarter near the university, busiest in the evenings.",
+      "goodFor": "Cafes, nightlife",
+      "source": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    },
+    {
+      "name": "Riverside",
+      "text": "Quieter stays and cafes along the Ping River, still close to the sights.",
+      "goodFor": "Families, couples",
+      "source": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    },
+    {
+      "name": "Night Bazaar",
+      "text": "Evening stalls of crafts, clothes and street food east of the Old City.",
+      "goodFor": "Shopping",
+      "source": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    },
+    {
+      "name": "Santitham",
+      "text": "A local, less touristy area north of the Old City with cheap places to eat and sleep.",
+      "goodFor": "Budget, longer stays",
+      "source": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    },
+    {
+      "name": "Mae Rim",
+      "text": "Green countryside with resort stays, waterfalls and botanical gardens.",
+      "goodFor": "Nature, resorts",
+      "source": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    }
+  ],
+  "food": [
+    {
+      "name": "Khao soi",
+      "text": "Coconut curry noodle soup with crisp noodles, usually made with chicken.",
+      "veg": false,
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "name": "Vegan khao soi",
+      "text": "A plant based version, served at several vegetarian and vegan kitchens.",
+      "veg": true,
+      "source": "https://www.thaiholidayguide.com/vegan-restaurants-chiang-mai/"
+    },
+    {
+      "name": "Jay food",
+      "text": "Vegetarian cooking without meat, egg, dairy, onion or garlic. Look for the yellow sign.",
+      "veg": true,
+      "source": "https://www.thaiholidayguide.com/vegan-restaurants-chiang-mai/"
+    },
+    {
+      "name": "Sai ua",
+      "text": "A spiced northern pork sausage sold at markets.",
+      "veg": false,
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "name": "Nam prik ong",
+      "text": "A mild tomato and chilli dip, traditionally made with pork.",
+      "veg": false,
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "name": "Nam prik noom",
+      "text": "A fiery green chilli dip eaten with vegetables. Ask the seller what goes in it.",
+      "veg": false,
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "name": "Gaeng hung lay",
+      "text": "A rich pork belly curry with ginger and pickled garlic.",
+      "veg": false,
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Chang Phuak Gate Night Market",
+      "text": "Cheap street food from 5pm just north of the Old City.",
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/",
+      "lat": 18.79583,
+      "lng": 98.98594
+    },
+    {
+      "name": "Khao Soi Khun Yai",
+      "text": "A lunchtime khao soi shop near Chang Phuak Gate, closed Sundays.",
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/",
+      "lat": 18.79533,
+      "lng": 98.98329
+    },
+    {
+      "name": "Goodsouls Kitchen",
+      "text": "Plant based khao soi and pad thai in the Old City.",
+      "source": "https://www.thaiholidayguide.com/vegan-restaurants-chiang-mai/",
+      "lat": 18.79327,
+      "lng": 98.98209
+    },
+    {
+      "name": "Aum Vegetarian",
+      "text": "A long running vegetarian kitchen at Chiang Mai Gate. Check dishes for egg.",
+      "source": "https://www.thaiholidayguide.com/vegan-restaurants-chiang-mai/",
+      "lat": 18.77844,
+      "lng": 98.98794
+    },
+    {
+      "name": "Tong Tem Toh",
+      "text": "A sit down place in Nimman for northern dishes.",
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "name": "Warorot Market",
+      "text": "Stalls selling northern snacks and dips.",
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/",
+      "lat": 18.79024,
+      "lng": 99.00054
+    }
+  ],
+  "activities": [
+    {
+      "name": "Ethical elephant visit",
+      "text": "Spend time watching and feeding rescued elephants. Choose a place that offers no rides.",
+      "takes": "Half to full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Chiang-Mai/Chiang-Mai-1-Day-Elephant-Nature-Park-Exploration/d5267-7124P28"
+        },
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/chiang-mai-l271/chiang-mai-ethical-elephant-tour-pad-thai-cooking-t1016234/"
+        }
+      ],
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "name": "Doi Inthanon day trip",
+      "text": "Drive up to the summit, waterfalls and twin pagodas. Take a warm layer.",
+      "takes": "A full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Chiang-Mai/Private-Full-Day-Doi-Inthanon-National-Park-Chiang-Mai-Including-2-Hour-Trekking-and-Lunch/d5267-26152P2"
+        }
+      ],
+      "source": "https://www.visitthailandtoday.com/guides/doi-inthanon-national-park-guide"
+    },
+    {
+      "name": "Thai cooking class",
+      "text": "Visit a market or farm, then cook several dishes.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Chiang-Mai/Half-Day-Cooking-Class-Including-Market-Tour-from-Chiang-Mai/d5267-33823P12"
+        }
+      ],
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "name": "Evening street food tour",
+      "text": "Taste northern snacks at night markets with a guide.",
+      "takes": "2 to 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/chiang-mai-l271/chiang-mai-evening-local-street-food-market-tour-t165095/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Chiang-Mai/Chiang-Mai-Street-Food-Tours/d5267-43042P1"
+        }
+      ],
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "name": "Doi Suthep and Wat Pha Lat visit",
+      "text": "Go up the mountain to the forest temple and the golden hilltop shrine.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/chiang-mai-l271/chiang-mai-amazing-night-tour-doisuthep-phalad-temple-t812262/"
+        }
+      ],
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "name": "Old City temple walk",
+      "text": "Walk between Wat Phra Singh, Wat Chedi Luang and Wat Chiang Man.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "name": "Muay Thai night",
+      "text": "Watch Thai boxing at one of the city's small stadiums.",
+      "takes": "An evening",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    },
+    {
+      "name": "Thai massage",
+      "text": "An energetic massage, usually done with your clothes on.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Walking",
+      "title": "Old City on foot",
+      "text": "The walled square is about 1.5 kilometres on each side, easy to walk.",
+      "when": "",
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    },
+    {
+      "mode": "Shared taxi",
+      "title": "Red songthaews",
+      "text": "Shared red pickup trucks. Tell the driver where you are going and agree the fare first.",
+      "when": "",
+      "source": "https://www.thaizer.com/chiang-mai-transport/"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab and Bolt",
+      "text": "The fare shows in the app before you ride.",
+      "when": "",
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Tuk-tuks",
+      "text": "Handy for short hops. Agree the fare before you get in.",
+      "when": "",
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooter hire",
+      "text": "Only with a motorcycle licence and matching insurance. Hill roads catch out new riders.",
+      "when": "",
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Long distance bus stations",
+      "text": "Arcade station serves other provinces. Chang Puak station serves towns within the province.",
+      "when": "",
+      "source": "https://www.thaizer.com/chiang-mai-transport/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Flights from India via Bangkok",
+      "text": "Direct flights from India were only proposed as of July 2026, so plan to change planes.",
+      "when": "",
+      "source": "https://asianews.network/thailand-india-push-chiang-mai-flights-port-and-road-links/"
+    },
+    {
+      "mode": "Train",
+      "title": "Sleeper train from Bangkok",
+      "text": "An overnight ride in a berth. Book ahead, as sleepers are popular all year.",
+      "when": "",
+      "source": "https://www.thaizer.com/chiang-mai-transport/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Bus from Bangkok",
+      "text": "Long distance buses arrive at the Arcade terminal, northeast of the centre.",
+      "when": "",
+      "source": "https://www.thaizer.com/chiang-mai-transport/"
+    },
+    {
+      "mode": "Taxi",
+      "title": "From Chiang Mai airport",
+      "text": "Take a ticket at a taxi booth in arrivals. The centre is about 10 minutes away.",
+      "when": "",
+      "source": "https://www.thaizer.com/chiang-mai-transport/"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "Walk the Old City and use red songthaews or ride apps for the rest. Mountain trips need a tour or a driver.",
+    "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+  },
+  "know": [
+    {
+      "title": "Temple dress",
+      "text": "Cover shoulders and knees and take your shoes off where asked. A scarf or sarong helps.",
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "title": "No vaping",
+      "text": "E cigarettes and their liquids are illegal. Do not bring them, as you can be fined or arrested.",
+      "source": "https://london.thaiembassy.org/en/publicservice/86207-prohibition-of-e-cigarettes"
+    },
+    {
+      "title": "The monarchy",
+      "text": "The law against insulting the royal family applies to visitors too.",
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "title": "Elephants",
+      "text": "Pick a sanctuary that does not offer rides or shows.",
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Songthaew overcharging",
+      "text": "A driver names a high fare. Agree it before boarding or use a ride app.",
+      "source": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+    },
+    {
+      "title": "Passport as deposit",
+      "text": "A rental shop asks to keep your passport and may hold it over damage claims. Refuse.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Damage you did not cause",
+      "text": "Photograph the scooter before you ride and get the rental terms in writing.",
+      "source": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+    },
+    {
+      "title": "Luggage theft on cheap buses",
+      "text": "Some buses sold around Khao San Road in Bangkok have a name for bag theft. Keep valuables on you.",
+      "source": "https://www.thaizer.com/chiang-mai-transport/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Smoke season",
+      "text": "From February to April smoke can reach unhealthy levels. Check Air4Thai or IQAir daily and carry an N95 mask.",
+      "source": "https://www.visitthailandtoday.com/guides/burning-season-thailand"
+    },
+    {
+      "title": "Motorbike accidents",
+      "text": "The main physical risk here. Wear a helmet and avoid hill roads until you are confident.",
+      "source": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+    },
+    {
+      "title": "Bags in crowds",
+      "text": "Petty theft happens at night markets and tourist spots. Keep your bag in front.",
+      "source": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+    },
+    {
+      "title": "Fake alcohol",
+      "text": "Methanol in drinks has caused deaths in Thailand and cannot be tasted. Get medical help fast if ill.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Water and ice",
+      "text": "Drink bottled water, choose busy food stalls and go carefully with ice.",
+      "source": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Book early in cool season",
+      "text": "November to February is the pleasant and busy time, so reserve rooms ahead.",
+      "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "title": "Plan around the weekend",
+      "text": "Sunday evening brings the big walking street and Saturday the Wua Lai market.",
+      "source": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    },
+    {
+      "title": "Ask for jay",
+      "text": "Leaving out meat may not cover sauces or stock. Look for the yellow jay sign.",
+      "source": "https://www.thaiholidayguide.com/vegan-restaurants-chiang-mai/"
+    },
+    {
+      "title": "Khao soi early",
+      "text": "Popular lunch shops shut in the early afternoon and can sell out.",
+      "source": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "title": "Warm layers for peaks",
+      "text": "Doi Inthanon mornings are very cold in December and January, even when the city is warm.",
+      "source": "https://www.visitthailandtoday.com/guides/doi-inthanon-national-park-guide"
+    },
+    {
+      "title": "Smoky day plan",
+      "text": "Keep temples, cooking classes and massages for days when the air is poor.",
+      "source": "https://www.visitthailandtoday.com/guides/burning-season-thailand"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Cool and dry",
+          "text": "One of the pleasant months for walking and day trips, and a busy one.",
+          "source": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+        },
+        {
+          "title": "Cold on the mountains",
+          "text": "Doi Inthanon's summit averages about 6 degrees, so pack a fleece.",
+          "source": "https://www.visitthailandtoday.com/guides/doi-inthanon-national-park-guide"
+        },
+        {
+          "title": "Smoke can start",
+          "text": "The burning season is sometimes counted from January, so keep an eye on air readings.",
+          "source": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Bo Sang Umbrella Festival",
+          "text": "Painted parasols, lanterns, craft stalls and a bicycle parade in Bo Sang village.",
+          "source": "https://www.thailandnow.in.th/event/bo-sang-umbrella-festival/",
+          "when": "15 to 17 January 2027"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Flowers in the Old City",
+          "text": "The flower festival fills the start of the month, usually before the haze builds.",
+          "source": "https://www.visitthailandtoday.com/guides/chiang-mai-flower-festival"
+        },
+        {
+          "title": "Haze from mid month",
+          "text": "Smoke often begins around the middle of February, so early dates are the better pick.",
+          "source": "https://www.visitthailandtoday.com/guides/chiang-mai-flower-festival"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Chiang Mai Flower Festival",
+          "text": "Flower floats parade on Saturday and gardens open at Buak Haad Park. Dates not yet confirmed.",
+          "source": "https://www.visitthailandtoday.com/guides/chiang-mai-flower-festival",
+          "when": "Expected 5 to 7 February 2027"
+        },
+        {
+          "title": "Makha Bucha",
+          "text": "A Buddhist holy day when shops do not sell alcohol.",
+          "source": "https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/",
+          "when": "21 February 2027"
+        }
+      ]
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Worst smoke of the year",
+          "text": "March air often breaks health limits. Choose another month if you have children, elders or breathing trouble.",
+          "source": "https://www.visitthailandtoday.com/guides/burning-season-thailand"
+        },
+        {
+          "title": "Hidden mountain views",
+          "text": "Haze often hides the views from Doi Inthanon in March and April.",
+          "source": "https://www.visitthailandtoday.com/guides/doi-inthanon-national-park-guide"
+        },
+        {
+          "title": "If you still go",
+          "text": "Wear a sealed N95 mask outdoors, pick a room with air conditioning and keep bookings refundable.",
+          "source": "https://www.visitthailandtoday.com/guides/burning-season-thailand"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Poy Sang Long",
+          "text": "Shan boys in princely dress are ordained as novice monks, at Wat Ku Tao and Wat Pa Pao.",
+          "source": "https://www.thaiholidayguide.com/events/poy-sang-long/",
+          "when": "Dates move, usually March or early April"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "NOMADasaurus: 3 days in Chiang Mai",
+      "url": "https://www.nomadasaurus.com/3-days-in-chiang-mai-itinerary/"
+    },
+    {
+      "label": "Hostelworld: 3 days in Chiang Mai",
+      "url": "https://www.hostelworld.com/blog/3-days-in-chiang-mai-a-backpackers-itinerary/"
+    },
+    {
+      "label": "Rough Guides: where to stay in Chiang Mai",
+      "url": "https://roughguides.com/thailand/where-to-stay-in-chiang-mai"
+    },
+    {
+      "label": "Expique: northern Thai food in Chiang Mai",
+      "url": "https://www.expique.com/northern-thai-food-in-chiang-mai-what-and-where-to-eat/"
+    },
+    {
+      "label": "Thai Holiday Guide: vegan restaurants",
+      "url": "https://www.thaiholidayguide.com/vegan-restaurants-chiang-mai/"
+    },
+    {
+      "label": "Thaizer: Chiang Mai transport",
+      "url": "https://www.thaizer.com/chiang-mai-transport/"
+    },
+    {
+      "label": "Thailand Starter Kit: is Chiang Mai safe",
+      "url": "https://www.thailandstarterkit.com/health/is-chiang-mai-safe/"
+    },
+    {
+      "label": "Visit Thailand Today: burning season",
+      "url": "https://www.visitthailandtoday.com/guides/burning-season-thailand"
+    },
+    {
+      "label": "Visit Thailand Today: Doi Inthanon",
+      "url": "https://www.visitthailandtoday.com/guides/doi-inthanon-national-park-guide"
+    },
+    {
+      "label": "Visit Thailand Today: flower festival",
+      "url": "https://www.visitthailandtoday.com/guides/chiang-mai-flower-festival"
+    },
+    {
+      "label": "Thailand NOW: Bo Sang Umbrella Festival",
+      "url": "https://www.thailandnow.in.th/event/bo-sang-umbrella-festival/"
+    },
+    {
+      "label": "Thai Holiday Guide: Poy Sang Long",
+      "url": "https://www.thaiholidayguide.com/events/poy-sang-long/"
+    },
+    {
+      "label": "Thailand Starter Kit: 2027 holidays",
+      "url": "https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/"
+    },
+    {
+      "label": "Asia News Network: India Chiang Mai flights",
+      "url": "https://asianews.network/thailand-india-push-chiang-mai-flights-port-and-road-links/"
+    },
+    {
+      "label": "Royal Thai Embassy London: e cigarettes",
+      "url": "https://london.thaiembassy.org/en/publicservice/86207-prohibition-of-e-cigarettes"
+    },
+    {
+      "label": "The Poor Traveler: Thailand customs",
+      "url": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "label": "GOV.UK: Thailand safety and security",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

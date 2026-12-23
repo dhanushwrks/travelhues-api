@@ -382,6 +382,8 @@ export class PeopleService {
     await this.planner.remove('travelers', (row) => row.ownerId === user.id);
     await this.planner.remove('packing', (row) => row.ownerId === user.id);
     await this.planner.remove('reviews', (row) => row.userId === user.id);
+    // Their name is in what others were told, too.
+    await this.planner.remove('notifications', (row) => row.userId === user.id || row.actorId === user.id);
     await this.videoFiles.forget((row) => row.creatorId === user.id);
   }
 

@@ -1,0 +1,370 @@
+{
+ "id": "tamil-nadu",
+ "name": "Tamil Nadu",
+ "region": "South",
+ "capital": "Chennai",
+ "languages": "Tamil",
+ "culture": "Bharatanatyam, temple towers and Pongal",
+ "tagline": "Great temples, filter coffee and cool hills",
+ "intro": "The land of towering temple gates and some of the oldest living culture in India. Pair a temple route with the Nilgiri hills or the tip of the country.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Tamil Nadu",
+ "lat": 13.08,
+ "lng": 80.28,
+ "best": [
+  1,
+  2,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.5,
+   0.2,
+   0.5,
+   0.9,
+   1.8,
+   2.3,
+   3.5,
+   4.3,
+   4.8,
+   8.5,
+   9.7,
+   4.1
+  ],
+  "high": [
+   27.7,
+   30.2,
+   33.7,
+   35.4,
+   35.9,
+   34.7,
+   33.7,
+   32.8,
+   31.6,
+   30.1,
+   28.3,
+   27.3
+  ],
+  "low": [
+   20.5,
+   21.0,
+   23.1,
+   25.6,
+   27.2,
+   26.5,
+   25.7,
+   25.2,
+   25.0,
+   24.6,
+   23.2,
+   21.6
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Murugashankari_Leo.jpg/500px-Murugashankari_Leo.jpg",
+  "by": "Vivekh 1979",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Murugashankari_Leo.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Meenakshi Temple",
+   "area": "Madurai",
+   "text": "A temple city with towers covered in painted figures.",
+   "lat": 9.9197,
+   "lng": 78.1194,
+   "wiki": "Meenakshi Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/500px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+    "by": "எஸ்ஸார்",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Brihadisvara Temple",
+   "area": "Thanjavur",
+   "text": "The granite Chola temple of Rajaraja I, finished in 1010.",
+   "lat": 10.78278,
+   "lng": 79.13167,
+   "wiki": "Brihadisvara Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/500px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg",
+    "by": "Original: Rainer Halama Derivative work: UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Mahabalipuram",
+   "area": "Chengalpattu",
+   "text": "Pallava temples cut from rock beside the sea.",
+   "lat": 12.6167,
+   "lng": 80.1917,
+   "wiki": "Group of Monuments at Mahabalipuram",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mamallapuram_view.jpg/500px-Mamallapuram_view.jpg",
+    "by": "https://www.flickr.com/photos/pnglife/",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Ooty",
+   "area": "Nilgiris",
+   "text": "A hill station of gardens and tea, with a toy train.",
+   "lat": 11.41,
+   "lng": 76.7,
+   "wiki": "Ooty",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ooty_lake.jpg/500px-Ooty_lake.jpg",
+    "by": "Vinayaraj",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ooty_lake.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Rameswaram",
+   "area": "Ramanathapuram",
+   "text": "An island temple with long pillared corridors.",
+   "lat": 9.28811,
+   "lng": 79.31728,
+   "wiki": "Ramanathaswamy Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/500px-Ramanathaswamy_temple7.JPG",
+    "by": "Ssriram mt",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ramanathaswamy_temple7.JPG"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Kanyakumari",
+   "area": "Kanyakumari",
+   "text": "The southern tip of mainland India.",
+   "lat": 8.0883,
+   "lng": 77.5385,
+   "wiki": "Kanyakumari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg/500px-Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg",
+    "by": "Ravivg5",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vivekananda_Rock_Memorial,_Kanyakumari.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Kodaikanal",
+   "area": "Dindigul",
+   "text": "A lake town in the Palani hills.",
+   "lat": 10.23,
+   "lng": 77.48,
+   "wiki": "Kodaikanal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/500px-Boating_in_Kodaikanal_Lake_with_Mist.jpg",
+    "by": "KARTY JazZ",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Boating_in_Kodaikanal_Lake_with_Mist.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Dosa",
+   "veg": true,
+   "text": "A thin, crisp pancake of fermented rice and lentils.",
+   "wiki": "Dosa (food)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Dosa_at_Sri_Ganesha_Restauran%2C_Bangkok_%2844570742744%29.jpg/500px-Dosa_at_Sri_Ganesha_Restauran%2C_Bangkok_%2844570742744%29.jpg",
+    "by": "Vee Satayamas from Bangkok, Thailand",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg"
+   }
+  },
+  {
+   "name": "Idli",
+   "veg": true,
+   "text": "Soft steamed rice cakes with sambar and chutney.",
+   "wiki": "Idli",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Idli_Sambar.JPG/500px-Idli_Sambar.JPG",
+    "by": "Soumya dey at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Idli_Sambar.JPG"
+   }
+  },
+  {
+   "name": "Chettinad chicken",
+   "veg": false,
+   "text": "Chicken with freshly ground, strong spices.",
+   "wiki": "Chettinad cuisine",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/ChickenChettinad.JPG/500px-ChickenChettinad.JPG",
+    "by": "Maccess Corporation",
+    "licence": "CC BY-SA 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:ChickenChettinad.JPG"
+   }
+  },
+  {
+   "name": "Pongal",
+   "veg": true,
+   "text": "Rice and lentils cooked soft, sweet or peppery.",
+   "wiki": "Pongal (dish)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ven_pongal_with_sambar_and_chutney.jpg/500px-Ven_pongal_with_sambar_and_chutney.jpg",
+    "by": "Shafana jasmine",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ven_pongal_with_sambar_and_chutney.jpg"
+   }
+  },
+  {
+   "name": "Filter coffee",
+   "veg": true,
+   "text": "Strong coffee with frothy milk in a steel tumbler.",
+   "wiki": "Indian filter coffee",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Filter_kaapi.JPG/500px-Filter_kaapi.JPG",
+    "by": "Vallari.a",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Filter_kaapi.JPG"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Pongal",
+   "when": "January",
+   "months": [
+    1
+   ],
+   "text": "Four days of harvest thanks, with new rice boiling over.",
+   "wiki": "Pongal (festival)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Pongal_fest.jpg/500px-Pongal_fest.jpg",
+    "by": "Saral Shots",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pongal_fest.jpg"
+   }
+  },
+  {
+   "title": "Chennai Margazhi Season",
+   "when": "December and January",
+   "months": [
+    12,
+    1
+   ],
+   "text": "Weeks of Carnatic music and dance in halls across the city.",
+   "wiki": "Madras Music Season",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tanjore-style_Carnatic_tambura.JPG/500px-Tanjore-style_Carnatic_tambura.JPG",
+    "by": "Martin spaink",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tanjore-style_Carnatic_tambura.JPG"
+   }
+  },
+  {
+   "title": "Chithirai Festival",
+   "when": "April or May",
+   "months": [
+    4,
+    5
+   ],
+   "text": "Madurai celebrates the wedding of Meenakshi.",
+   "wiki": "Meenakshi Tirukalyanam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mariage_of_Shiva_and_Parvati_%28Meenakshi%29_witnessed_by_Vishnu%2C_Meenakshi_Temple%2C_Madurai_%282%29_%2836857653813%29.jpg/500px-Mariage_of_Shiva_and_Parvati_%28Meenakshi%29_witnessed_by_Vishnu%2C_Meenakshi_Temple%2C_Madurai_%282%29_%2836857653813%29.jpg",
+    "by": "Richard Mortel from Riyadh, Saudi Arabia",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mariage_of_Shiva_and_Parvati_(Meenakshi)_witnessed_by_Vishnu,_Meenakshi_Temple,_Madurai_(2)_(36857653813).jpg"
+   }
+  },
+  {
+   "title": "Karthigai Deepam",
+   "when": "November or December",
+   "months": [
+    11,
+    12
+   ],
+   "text": "Lamps in every home, and a great fire on the hill of Tiruvannamalai.",
+   "wiki": "Karthika Deepam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Special_Kolam_with_Agal_vilakku_%28Oil_Lamp%29_for_Kaarthigai_Deepam.jpg/500px-Special_Kolam_with_Agal_vilakku_%28Oil_Lamp%29_for_Kaarthigai_Deepam.jpg",
+    "by": "ItsShanMani",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Special_Kolam_with_Agal_vilakku_(Oil_Lamp)_for_Kaarthigai_Deepam.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "The Pallavas",
+   "when": "7th century",
+   "text": "Kings of Kanchipuram had the monuments of Mahabalipuram carved.",
+   "wiki": "Pallava dynasty"
+  },
+  {
+   "title": "The Cholas",
+   "when": "1010",
+   "text": "Rajaraja I finished his great temple at Thanjavur.",
+   "wiki": "Brihadisvara Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/500px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg",
+    "by": "Original: Rainer Halama Derivative work: UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg"
+   }
+  },
+  {
+   "title": "Madras",
+   "when": "1639",
+   "text": "The East India Company bought a strip of coast and built Fort St George.",
+   "wiki": "Fort St. George",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Fort_St._George%2C_Chennai_2.jpg/500px-Fort_St._George%2C_Chennai_2.jpg",
+    "by": "L.vivian.richard at English Wikipedia",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Fort_St._George,_Chennai_2.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Bharatanatyam",
+   "text": "A classical dance that grew up in the temples.",
+   "wiki": "Bharatanatyam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Murugashankari_Leo.jpg/500px-Murugashankari_Leo.jpg",
+    "by": "Vivekh 1979",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Murugashankari_Leo.jpg"
+   }
+  },
+  {
+   "title": "Kanjivaram sari",
+   "text": "Heavy silk with wide gold borders from Kanchipuram.",
+   "wiki": "Kanchipuram silk sari",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Kanchipuram_sarees_%287642282772%29.jpg/500px-Kanchipuram_sarees_%287642282772%29.jpg",
+    "by": "Kamal Venkit",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kanchipuram_sarees_(7642282772).jpg"
+   }
+  },
+  {
+   "title": "Tanjore painting",
+   "text": "Gods in rich colour with gold foil.",
+   "wiki": "Thanjavur painting",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Thanjavur_art_from_south_India.jpg/500px-Thanjavur_art_from_south_India.jpg",
+    "by": "Klien rai",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thanjavur_art_from_south_India.jpg"
+   }
+  }
+ ]
+}

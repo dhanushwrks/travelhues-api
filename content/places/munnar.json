@@ -1,0 +1,675 @@
+{
+  "id": "munnar",
+  "place": "Munnar",
+  "land": "Kerala",
+  "checkedOn": "2026-12-23",
+  "tagline": "Tea estates, misty viewpoints and Nilgiri tahr in the high hills of Kerala",
+  "intro": "A hill town wrapped in tea gardens, with viewpoints, lakes, waterfalls and forest walks around it. It suits couples, families and walkers who like cool air and slow drives.",
+  "days": {
+    "from": 2,
+    "to": 3,
+    "text": "Two days cover the main viewpoints, the tea museum and a lake if you start early. A third adds Kolukkumalai or a trek.",
+    "source": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+  },
+  "sights": [
+    {
+      "name": "Eravikulam National Park",
+      "text": "Protected grassland where you have a good chance of seeing the endangered Nilgiri tahr.",
+      "area": "Rajamala",
+      "wiki": "Eravikulam National Park",
+      "ahead": true,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/",
+      "lat": 10.2,
+      "lng": 77.083
+    },
+    {
+      "name": "Top Station",
+      "text": "High viewpoint on the Tamil Nadu border. Go early, before cloud and traffic build up.",
+      "area": "Tamil Nadu border",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/",
+      "lat": 10.12292,
+      "lng": 77.24499
+    },
+    {
+      "name": "KDHP Tea Museum",
+      "text": "Old tea machinery, the story of the estates and a tasting.",
+      "area": "Nallathanni",
+      "wiki": "KDHP Tea Museum",
+      "ahead": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/",
+      "lat": 10.09554,
+      "lng": 77.05072
+    },
+    {
+      "name": "Mattupetty Dam",
+      "text": "Reservoir with boating and hill views. Parking gets crowded.",
+      "area": "Top Station road",
+      "wiki": "Mattupetty Dam",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/",
+      "lat": 10.106,
+      "lng": 77.124
+    },
+    {
+      "name": "Kolukkumalai Tea Estate",
+      "text": "Very high tea estate known for sunrise, reached by a bumpy 4x4 ride from Suryanelli.",
+      "area": "Suryanelli",
+      "wiki": "Kolukkumalai",
+      "ahead": true,
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar",
+      "lat": 10.075,
+      "lng": 77.221
+    },
+    {
+      "name": "Kundala Lake",
+      "text": "A quieter lake for pedal boats, row boats and shikaras.",
+      "area": "Top Station road",
+      "wiki": "Kundala Dam",
+      "ahead": false,
+      "source": "https://www.savaari.com/blog/things-to-do-in-munnar/",
+      "lat": 10.14361,
+      "lng": 77.1875
+    },
+    {
+      "name": "Echo Point",
+      "text": "Lakeside stop where your shout comes back. It is often busy.",
+      "area": "Top Station road",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/",
+      "lat": 10.12054,
+      "lng": 77.15164
+    },
+    {
+      "name": "Lockhart Tea Factory",
+      "text": "Guided look at how tea is made, with a museum and tasting. No photos inside.",
+      "area": "Lockhart",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/",
+      "lat": 10.05342,
+      "lng": 77.10952
+    },
+    {
+      "name": "Pothamedu View Point",
+      "text": "Wide views over tea estates, lovely in the early morning mist.",
+      "area": "",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.savaari.com/blog/things-to-do-in-munnar/",
+      "lat": 10.05965,
+      "lng": 77.06408
+    },
+    {
+      "name": "Lakkam Waterfalls",
+      "text": "A cold pool below the falls where people swim. Come early to beat the crowd.",
+      "area": "Marayoor road",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+    },
+    {
+      "name": "Attukad Waterfalls",
+      "text": "Falls among the hills with a little walking, fullest during and after the rains.",
+      "area": "",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+    },
+    {
+      "name": "Chinnar Wildlife Sanctuary",
+      "text": "Drier forest with guided treks, grizzled giant squirrels and many birds.",
+      "area": "Chinnar",
+      "wiki": "Chinnar Wildlife Sanctuary",
+      "ahead": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/",
+      "lat": 10.3,
+      "lng": 77.175
+    },
+    {
+      "name": "CSI Christ Church Munnar",
+      "text": "The oldest church in the town, built in 1910. Remove your shoes and skip service times.",
+      "area": "Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+    }
+  ],
+  "areas": [
+    {
+      "name": "Old Munnar",
+      "text": "Quieter than the centre, with budget rooms a walk away from where buses pass.",
+      "goodFor": "Budget stays, bus travellers",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Munnar town",
+      "text": "Handy for buses and day trips, but noisy around the bazaar and bus stand.",
+      "goodFor": "Short stays, transport",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Chithirapuram",
+      "text": "A village about 10 km out, with homestays looking over the mountains.",
+      "goodFor": "Views, homestays",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/"
+    },
+    {
+      "name": "Devikulam",
+      "text": "A few kilometres from town, with a handful of hotels and resorts.",
+      "goodFor": "Quiet breaks",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/"
+    },
+    {
+      "name": "Out of town along the bypass",
+      "text": "Guesthouses 20 to 30 minutes out by taxi or auto, many of which arrange pick-ups.",
+      "goodFor": "Calm, valley views",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    }
+  ],
+  "food": [
+    {
+      "name": "Kerala thali on a banana leaf",
+      "text": "Rice with several small dishes and curries, often with free refills.",
+      "veg": false,
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Masala dosa",
+      "text": "A crisp South Indian favourite, easy to find in town.",
+      "veg": false,
+      "source": "https://traveltriangle.com/blog/munnar-travel-tips/"
+    },
+    {
+      "name": "Fried banana",
+      "text": "Ripe banana fried in batter, sold at tea shops as a snack.",
+      "veg": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+    },
+    {
+      "name": "Kerala fish curry",
+      "text": "A spiced fish curry found on many local menus.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Munnar"
+    },
+    {
+      "name": "Chilli bhaji and tea",
+      "text": "Battered fried chillies with a hot tea, good on a cold evening.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Munnar"
+    },
+    {
+      "name": "Iddiappam",
+      "text": "Soft strings of steamed rice flour, served at the evening food stalls.",
+      "veg": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Saravana Bhavan",
+      "text": "Inexpensive South Indian food served on banana leaves. It gets going after breakfast time.",
+      "source": "https://en.wikivoyage.org/wiki/Munnar",
+      "lat": 10.08754,
+      "lng": 77.0659
+    },
+    {
+      "name": "Hotel Gurubhavan",
+      "text": "A busy local lunch spot in town that often fills by 1 pm.",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Thattukada food stalls",
+      "text": "Street stalls south of the main bazaar for dosas and parathas, busy from about 7.30 pm.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/"
+    },
+    {
+      "name": "Top Station Road restaurants",
+      "text": "A few places to eat with wide valley views.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Half-day tea estate trek",
+      "text": "Walk through tea gardens and hill paths with a local guide. Do not wander the plantations alone.",
+      "takes": "About 4 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/munnar-l1555/munnar-half-day-guided-trek-t784719/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Munnar/Munnar-Trekking-Tour/d25293-8152P9"
+        }
+      ],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Tea factory, plantation walk and tasting",
+      "text": "See leaves turned into tea, walk the bushes, meet pickers and taste.",
+      "takes": "About 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/munnar-l1555/munnar-ruta-del-te-fabrica-de-te-y-degustacion-de-te-t790434/"
+        }
+      ],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Sightseeing drive to Top Station",
+      "text": "Mattupetty Dam, Echo Point, Kundala and Top Station in one run by car or auto.",
+      "takes": "A day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Munnar/Munnar-Tea-valley-Tour/d25293-139397P3"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Munnar/Munnar-Sightseeing-Tour/d25293-8152P3"
+        }
+      ],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Tea museum and national park day",
+      "text": "Pair a tea factory visit with a plantation walk and Eravikulam, when the park is open.",
+      "takes": "Full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/munnar-l1555/from-munnar-tea-factory-plantation-and-national-park-tour-t780867/"
+        }
+      ],
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-how-to-spend-the-perfect-3-days-in-munnar"
+    },
+    {
+      "name": "Kolukkumalai sunrise by jeep",
+      "text": "A rough 4x4 ride to a high tea estate for sunrise. Skip it if you are pregnant or have back trouble.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/munnar-l1555/munnar-kolukkumalai-tea-plantation-jeep-tour-t876679/"
+        }
+      ],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Guided mountain hike",
+      "text": "A longer climb through tea, forest and grassland to higher viewpoints.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Munnar/Full-day-Munnar-mountain-hiking/d25293-139397P8"
+        }
+      ],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Home cooking class",
+      "text": "Cook Kerala dishes with a host family in a village near town.",
+      "takes": "About 4 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Munnar/WE-COOKS-Home-Cooking-Class-in-Munnar/d25293-139397P19"
+        }
+      ],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Spice farm walk",
+      "text": "See pepper, cardamom, turmeric and ginger growing. Expect a shop at the end.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "Kathakali and Kalaripayattu show",
+      "text": "An evening of classical dance drama or Kerala martial art at a local centre.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "name": "KSRTC double decker sightseeing ride",
+      "text": "An open-view government bus along the Gap Road with short photo stops.",
+      "takes": "3 hours",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.onmanorama.com/travel/kerala/2026/01/05/munnar-gets-new-double-decker-bus-details.html"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Tuk-tuk",
+      "title": "Auto rickshaws",
+      "text": "Easy to find. You can hire one for a day of sightseeing; agree the fare and route first.",
+      "when": "",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Hired car with driver",
+      "text": "The simplest way to see the spread-out sights. Drivers know the narrow, winding roads.",
+      "when": "",
+      "source": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Royal View double decker",
+      "text": "Government bus tour from the KSRTC stand along the Gap Road, booked on the KSRTC SWIFT website.",
+      "when": "Six three-hour trips between 8 am and 7 pm, as of January 2026",
+      "source": "https://www.onmanorama.com/travel/kerala/2026/01/05/munnar-gets-new-double-decker-bus-details.html"
+    },
+    {
+      "mode": "Bus",
+      "title": "Shared day tour",
+      "text": "The district tourism council runs a shared tour that covers the main viewpoints at low cost.",
+      "when": "",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Rented scooter or bike",
+      "text": "Cheap and free-moving, but roads are steep and misty, so only for confident riders.",
+      "when": "",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly into Kochi",
+      "text": "Cochin International Airport is about 110 to 125 km away, roughly four hours by road.",
+      "when": "",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "mode": "Train",
+      "title": "Train to Aluva or Ernakulam",
+      "text": "Munnar has no railway. Aluva is the nearest useful station, then take a bus or taxi uphill.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Munnar"
+    },
+    {
+      "mode": "Bus",
+      "title": "KSRTC and private buses",
+      "text": "Buses climb from Kochi, Aluva and Coimbatore. From Kochi allow four to six hours.",
+      "when": "",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "mode": "Car",
+      "title": "Drive from Tamil Nadu",
+      "text": "The road up from the Coimbatore side is scenic and passes tea gardens and forest reserves.",
+      "when": "",
+      "source": "https://incredibleindia.gov.in/en/kerala/munnar/munnar-travel-blog-tourist-places"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Sights are spread along separate hill roads with thin public transport, so most people hire a car or auto for the day.",
+    "source": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+  },
+  "know": [
+    {
+      "title": "Eravikulam shuts for calving",
+      "text": "The park closes every year while the Nilgiri tahr have their young. In 2026 it was set for 1 February to 31 March. Check the 2027 notice before you plan on it.",
+      "source": "https://www.onmanorama.com/travel/kerala/2026/01/06/eravikulam-national-park-munnar-to-be-closed.html"
+    },
+    {
+      "title": "Single-use plastic is fined",
+      "text": "Plastic carry bags, bottles under 500 ml, straws and paper cups and plates are banned. Carry a refillable bottle.",
+      "source": "https://www.onmanorama.com/news/kerala/2026/06/30/munnar-cracks-down-on-plastic-violators-face-fines-up-to-2-5-lakh.html"
+    },
+    {
+      "title": "Pack for cold nights",
+      "text": "Temperatures drop after 5 pm and it is very cold by about 9 pm in winter. Bring warm layers.",
+      "source": "https://www.onmanorama.com/travel/kerala/2025/12/16/munnar-travel-tips-winter.html"
+    },
+    {
+      "title": "Book the park ahead",
+      "text": "Buy Eravikulam tickets online. The online queue is much shorter than the counter one.",
+      "source": "https://proxygeek.github.io/travel/munnar-trip-april-may-2023.html"
+    },
+    {
+      "title": "Parking is tight",
+      "text": "In busy weeks cars end up on the roadside, and bad parking can bring a fine on the spot.",
+      "source": "https://www.onmanorama.com/travel/kerala/2025/12/16/munnar-travel-tips-winter.html"
+    },
+    {
+      "title": "Carry some cash",
+      "text": "Cards work at many places, but small stalls and shops may want cash.",
+      "source": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "App cabs being stopped",
+      "text": "Local drivers have blocked online taxis, and some were arrested in 2025. Arrange a local car or ask your stay to do it.",
+      "source": "https://www.onmanorama.com/travel/travel-news/2025/11/04/taxi-driver-aggression-affects-munnar-tourism.html"
+    },
+    {
+      "title": "Spice garden sales pitch",
+      "text": "Some spice farm visits end in a hard sell of ayurvedic goods. Buy only what you want.",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Wild elephants on roads",
+      "text": "Do not stop, photograph or follow them. Avoid riding a two-wheeler or auto at night, when a tusker may charge.",
+      "source": "https://www.onmanorama.com/travel/travel-news/2026/12/03/keralam-elephant-munnar-padayappa-tourists-beware.html"
+    },
+    {
+      "title": "Fog on hill roads",
+      "text": "Mist can cut visibility at night and early morning. Drive slowly and plan to be back before dark.",
+      "source": "https://www.onmanorama.com/travel/kerala/2025/12/16/munnar-travel-tips-winter.html"
+    },
+    {
+      "title": "Treks need a guide",
+      "text": "Go with a guide or an official programme, and wear shoes with good grip.",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Start early",
+      "text": "Leave soon after breakfast or before. Mist and rain often arrive by mid-afternoon.",
+      "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "title": "One road a day",
+      "text": "Sights lie on different roads, so pick one direction each day and save hours in traffic.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+    },
+    {
+      "title": "Avoid holiday dates",
+      "text": "Holidays bring heavy crowds and rooms and rental bikes can run out, so book early.",
+      "source": "https://proxygeek.github.io/travel/munnar-trip-april-may-2023.html"
+    },
+    {
+      "title": "Vegetarians are well covered",
+      "text": "Vegetarian places in town serve Kerala dishes, many cooked with coconut milk.",
+      "source": "https://traveltriangle.com/blog/munnar-travel-tips/"
+    },
+    {
+      "title": "Skip elephant rides",
+      "text": "One traveller advises against elephant camps because of how the animals are trained.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+    },
+    {
+      "title": "Download maps",
+      "text": "Mobile internet can be patchy away from town.",
+      "source": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Cold, clear winter",
+          "text": "Cool days and very cold nights. In the coldest spells the estates can touch 0°C and turn white with frost.",
+          "source": "https://www.keralatourism.org/newsletter/news/2025/munnar-experiences-a-temperature-dip-to-zero-attracting-tourists/2286"
+        },
+        {
+          "title": "Peak season crowds",
+          "text": "Winter is the busiest time and room rates go up, so book well ahead.",
+          "source": "https://incredibleindia.gov.in/en/kerala/munnar/munnar-travel-blog-tourist-places"
+        },
+        {
+          "title": "Park usually open in January",
+          "text": "Eravikulam normally shuts around the start of February, so January is the safer month for seeing tahr.",
+          "source": "https://www.onmanorama.com/travel/kerala/2026/01/06/eravikulam-national-park-munnar-to-be-closed.html"
+        },
+        {
+          "title": "Thaipusam on 22 January",
+          "text": "Thaipusam falls on Friday 22 January in 2027, worth knowing if you like temple festivals.",
+          "source": "https://www.prokerala.com/festivals/thaipusam.html"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Thaipooyam at the Subramanya temple",
+          "when": "January or February 2027; dates move",
+          "text": "Kavadi dancers and women carrying milk pots go in procession, with music and a shared feast.",
+          "source": "https://templesofkerala.org/idukkifest/pranavasubrahmanyatemplethaipooyam.html"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Dry, cool days",
+          "text": "November to February is the driest stretch, good for viewpoints and walks.",
+          "source": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+        },
+        {
+          "title": "Eravikulam is closed",
+          "text": "The tahr calving break usually covers February, so plan on tea estates, lakes and other treks instead.",
+          "source": "https://www.onmanorama.com/travel/kerala/2026/01/06/eravikulam-national-park-munnar-to-be-closed.html"
+        }
+      ],
+      "festivals": []
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Cooler than the coast",
+          "text": "When March heat alerts cover lowland Kerala, the hills escape the worst of the hot, humid weather.",
+          "source": "https://www.onmanorama.com/news/kerala/2026/03/14/kerala-weather-today-maximum-temperature-to-rise.html"
+        },
+        {
+          "title": "Fewer crowds late on",
+          "text": "Late March is off-season, with lower prices and quieter sights.",
+          "source": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+        },
+        {
+          "title": "Park may still be shut",
+          "text": "In 2026 the calving closure was set to run to 31 March, so check before counting on Eravikulam.",
+          "source": "https://www.onmanorama.com/travel/kerala/2026/01/06/eravikulam-national-park-munnar-to-be-closed.html"
+        }
+      ],
+      "festivals": []
+    }
+  },
+  "sources": [
+    {
+      "label": "Along Dusty Roads: things to do in Munnar",
+      "url": "https://www.alongdustyroads.com/posts/things-to-do-in-munnar"
+    },
+    {
+      "label": "Third Eye Traveller: Munnar guide",
+      "url": "https://thirdeyetraveller.com/things-to-do-in-munnar-tourist-places-guide/"
+    },
+    {
+      "label": "Savaari: things to do in Munnar",
+      "url": "https://www.savaari.com/blog/things-to-do-in-munnar/"
+    },
+    {
+      "label": "Onmanorama: Eravikulam closure 2026",
+      "url": "https://www.onmanorama.com/travel/kerala/2026/01/06/eravikulam-national-park-munnar-to-be-closed.html"
+    },
+    {
+      "label": "Incredible India: Munnar travel blog",
+      "url": "https://incredibleindia.gov.in/en/kerala/munnar/munnar-travel-blog-tourist-places"
+    },
+    {
+      "label": "Rough Guides: Munnar",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/munnar/"
+    },
+    {
+      "label": "Outlook Traveller: 3 days in Munnar",
+      "url": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-how-to-spend-the-perfect-3-days-in-munnar"
+    },
+    {
+      "label": "Wikivoyage: Munnar",
+      "url": "https://en.wikivoyage.org/wiki/Munnar"
+    },
+    {
+      "label": "Onmanorama: Munnar double decker bus",
+      "url": "https://www.onmanorama.com/travel/kerala/2026/01/05/munnar-gets-new-double-decker-bus-details.html"
+    },
+    {
+      "label": "Onmanorama: wild tusker alert in Munnar",
+      "url": "https://www.onmanorama.com/travel/travel-news/2026/12/03/keralam-elephant-munnar-padayappa-tourists-beware.html"
+    },
+    {
+      "label": "Onmanorama: taxi drivers and app cabs in Munnar",
+      "url": "https://www.onmanorama.com/travel/travel-news/2025/11/04/taxi-driver-aggression-affects-munnar-tourism.html"
+    },
+    {
+      "label": "Onmanorama: Munnar plastic ban",
+      "url": "https://www.onmanorama.com/news/kerala/2026/06/30/munnar-cracks-down-on-plastic-violators-face-fines-up-to-2-5-lakh.html"
+    },
+    {
+      "label": "Kerala Tourism: Munnar dips to zero",
+      "url": "https://www.keralatourism.org/newsletter/news/2025/munnar-experiences-a-temperature-dip-to-zero-attracting-tourists/2286"
+    },
+    {
+      "label": "Onmanorama: Munnar winter travel tips",
+      "url": "https://www.onmanorama.com/travel/kerala/2025/12/16/munnar-travel-tips-winter.html"
+    },
+    {
+      "label": "Onmanorama: Kerala heat alert, March 2026",
+      "url": "https://www.onmanorama.com/news/kerala/2026/03/14/kerala-weather-today-maximum-temperature-to-rise.html"
+    },
+    {
+      "label": "Proxygeek: Munnar trip notes",
+      "url": "https://proxygeek.github.io/travel/munnar-trip-april-may-2023.html"
+    },
+    {
+      "label": "TravelTriangle: Munnar travel tips",
+      "url": "https://traveltriangle.com/blog/munnar-travel-tips/"
+    },
+    {
+      "label": "Temples of Kerala: Munnar Thaipooyam",
+      "url": "https://templesofkerala.org/idukkifest/pranavasubrahmanyatemplethaipooyam.html"
+    },
+    {
+      "label": "Prokerala: Thaipusam date",
+      "url": "https://www.prokerala.com/festivals/thaipusam.html"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+ "id": "lakshadweep",
+ "name": "Lakshadweep",
+ "region": "Islands",
+ "capital": "Kavaratti",
+ "languages": "Malayalam, Mahl and English",
+ "culture": "Coral lagoons, coconuts and fishing boats",
+ "tagline": "Thirty-six coral islands off Kerala",
+ "intro": "Small coral islands with clear lagoons, off the coast of Kerala. Only a few take visitors, and you need a permit before you book.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Lakshadweep",
+ "lat": 10.85,
+ "lng": 72.19,
+ "best": [
+  1,
+  2,
+  3,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   0.2,
+   0.5,
+   1.2,
+   5.7,
+   14.1,
+   11.3,
+   7.6,
+   6.0,
+   4.8,
+   2.8,
+   1.5
+  ],
+  "high": [
+   27.7,
+   27.7,
+   28.4,
+   29.2,
+   29.6,
+   29.0,
+   28.2,
+   28.0,
+   27.8,
+   28.1,
+   28.5,
+   28.3
+  ],
+  "low": [
+   27.0,
+   27.1,
+   27.8,
+   28.6,
+   28.9,
+   28.4,
+   27.7,
+   27.4,
+   27.2,
+   27.5,
+   27.7,
+   27.6
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Agatti_Airstrip.jpg/500px-Agatti_Airstrip.jpg",
+  "by": "Julio",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Agatti_Airstrip.jpg"
+ },
+ "permit": {
+  "title": "Entry permit",
+  "text": "You need an entry permit before you travel. Apply on the site of the islands' administration.",
+  "source": {
+   "label": "Administration of Lakshadweep: ePermit",
+   "url": "https://epermit.utl.gov.in/"
+  }
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Agatti",
+   "area": "Agatti",
+   "text": "The island with the airport, inside a long lagoon.",
+   "lat": 10.85,
+   "lng": 72.19,
+   "wiki": "Agatti Island",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Agatti_Airstrip.jpg/500px-Agatti_Airstrip.jpg",
+    "by": "Julio",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Agatti_Airstrip.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Bangaram",
+   "area": "Bangaram",
+   "text": "A small island known for its beach and diving.",
+   "lat": 10.95,
+   "lng": 72.29,
+   "wiki": "Bangaram Atoll"
+  },
+  {
+   "type": "Nature",
+   "name": "Kavaratti",
+   "area": "Kavaratti",
+   "text": "The capital, with a lagoon and old mosques.",
+   "lat": 10.57,
+   "lng": 72.64,
+   "wiki": "Kavaratti"
+  },
+  {
+   "type": "Nature",
+   "name": "Minicoy",
+   "area": "Minicoy",
+   "text": "The southern island with its own language and a lighthouse.",
+   "lat": 8.29523,
+   "lng": 73.06484,
+   "wiki": "Minicoy",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Minicoy_Island%2C_Lakshadweep.jpg/500px-Minicoy_Island%2C_Lakshadweep.jpg",
+    "by": "Anand.himani18",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Minicoy_Island,_Lakshadweep.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Kadmat",
+   "area": "Kadmat",
+   "text": "A long, thin island for water sports.",
+   "lat": 11.223,
+   "lng": 72.776,
+   "wiki": "Kadmat Island"
+  },
+  {
+   "type": "Nature",
+   "name": "Kalpeni",
+   "area": "Kalpeni",
+   "text": "Three islands in one lagoon.",
+   "lat": 10.09,
+   "lng": 73.64,
+   "wiki": "Kalpeni",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/ISS002-E-7261_-_View_of_Lakshadweep.jpg/500px-ISS002-E-7261_-_View_of_Lakshadweep.jpg",
+    "by": "Earth Science and Remote Sensing Unit , Lyndon B.…",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:ISS002-E-7261_-_View_of_Lakshadweep.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Tuna",
+   "veg": false,
+   "text": "Skipjack caught by pole and line, eaten fresh or dried.",
+   "wiki": "Lakshadweep"
+  },
+  {
+   "name": "Coconut",
+   "veg": true,
+   "text": "Coconut is in nearly every dish and sweet.",
+   "wiki": "Lakshadweep"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Eid al-Fitr",
+   "when": "Moves each year",
+   "months": [],
+   "text": "Most islanders are Muslim, and the end of Ramadan is the great feast.",
+   "wiki": "Eid al-Fitr"
+  },
+  {
+   "title": "Milad un-Nabi",
+   "when": "Moves each year",
+   "months": [],
+   "text": "The birthday of the Prophet, kept with processions.",
+   "wiki": "Mawlid"
+  }
+ ],
+ "history": [
+  {
+   "title": "Known to sailors",
+   "when": "1st century",
+   "text": "The Periplus speaks of islands off the coast of Malabar.",
+   "wiki": "Lakshadweep"
+  },
+  {
+   "title": "A union territory",
+   "when": "1956",
+   "text": "The islands were joined into one territory; the name came in 1973.",
+   "wiki": "Lakshadweep"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Mahl",
+   "text": "The language of Minicoy, written from right to left and shared with the Maldives.",
+   "wiki": "Minicoy"
+  }
+ ]
+}

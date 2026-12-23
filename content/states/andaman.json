@@ -1,0 +1,260 @@
+{
+ "id": "andaman",
+ "name": "Andaman and Nicobar Islands",
+ "region": "Islands",
+ "capital": "Sri Vijaya Puram (Port Blair)",
+ "languages": "Hindi, Bengali, Tamil and others",
+ "culture": "Coral reefs, a colonial jail and island quiet",
+ "tagline": "White beaches and reefs in the Bay of Bengal",
+ "intro": "Island beaches, coral and rainforest, closer to Thailand than to the mainland. Most trips join Port Blair, Havelock and Neil.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Andaman and Nicobar Islands",
+ "lat": 11.67,
+ "lng": 92.74,
+ "best": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "climate": {
+  "rain": [
+   1.3,
+   0.4,
+   1.3,
+   2.4,
+   11.6,
+   12.8,
+   11.9,
+   11.1,
+   13.7,
+   7.5,
+   6.3,
+   3.6
+  ],
+  "high": [
+   27.7,
+   28.3,
+   29.2,
+   30.1,
+   29.7,
+   28.9,
+   28.5,
+   28.4,
+   28.2,
+   28.3,
+   28.6,
+   28.0
+  ],
+  "low": [
+   26.3,
+   26.5,
+   27.4,
+   28.7,
+   28.8,
+   28.2,
+   27.9,
+   27.8,
+   27.5,
+   27.5,
+   27.7,
+   27.0
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Havelock%2C_Andaman_%26_Nicobar_Islands.JPG/500px-Havelock%2C_Andaman_%26_Nicobar_Islands.JPG",
+  "by": "Dr. K. Vedhagiri",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Havelock,_Andaman_%26_Nicobar_Islands.JPG"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Radhanagar Beach",
+   "area": "Swaraj Dweep (Havelock)",
+   "text": "A long white beach often named among Asia's best.",
+   "lat": 11.96,
+   "lng": 93,
+   "wiki": "Havelock Island",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Havelock%2C_Andaman_%26_Nicobar_Islands.JPG/500px-Havelock%2C_Andaman_%26_Nicobar_Islands.JPG",
+    "by": "Dr. K. Vedhagiri",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Havelock,_Andaman_%26_Nicobar_Islands.JPG"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Cellular Jail",
+   "area": "Port Blair",
+   "text": "The colonial prison where freedom fighters were held alone.",
+   "lat": 11.67445,
+   "lng": 92.74779,
+   "wiki": "Cellular Jail",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Front_View_of_Cellular_Jail%2C_Port_Blair.JPG/500px-Front_View_of_Cellular_Jail%2C_Port_Blair.JPG",
+    "by": "Jomesh",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_View_of_Cellular_Jail,_Port_Blair.JPG"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Neil Island",
+   "area": "Shaheed Dweep",
+   "text": "A small, flat island of farms and reefs.",
+   "lat": 11.83,
+   "lng": 93.04,
+   "wiki": "Neil Island",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Keshet_neal_island_india.jpg/500px-Keshet_neal_island_india.jpg",
+    "by": "Dorhodor",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Keshet_neal_island_india.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Ross Island",
+   "area": "Port Blair",
+   "text": "Ruins of the British headquarters, taken over by trees.",
+   "lat": 11.675,
+   "lng": 92.763,
+   "wiki": "Ross Island, South Andaman district",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ross_Island_%28Netaji_Subhas_Bose_Island%29.jpg/500px-Ross_Island_%28Netaji_Subhas_Bose_Island%29.jpg",
+    "by": "Travelira",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ross_Island_(Netaji_Subhas_Bose_Island).jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Mahatma Gandhi Marine National Park",
+   "area": "Wandoor",
+   "text": "Fifteen islands with coral, seen by glass-bottomed boat.",
+   "lat": 11.53,
+   "lng": 92.6,
+   "wiki": "Mahatma Gandhi Marine National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Mahatma_Gandhi_Marine_National_Park.jpg/500px-Mahatma_Gandhi_Marine_National_Park.jpg",
+    "by": "Nilanjan pathak",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mahatma_Gandhi_Marine_National_Park.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Barren Island",
+   "area": "South Andaman",
+   "text": "The only confirmed active volcano in South Asia, seen from a boat.",
+   "lat": 12.28,
+   "lng": 93.86,
+   "wiki": "Barren Island (Andaman Islands)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Barren_Island_Active_Volcano.jpg/500px-Barren_Island_Active_Volcano.jpg",
+    "by": "Rohitjahnavi",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Barren_Island_Active_Volcano.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Coconut prawn curry",
+   "veg": false,
+   "text": "Prawns in coconut milk, close to the Bengali dish.",
+   "wiki": "Chingri malai curry",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_%284477230448%29.jpg/500px-Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_%284477230448%29.jpg",
+    "by": "cyclonebill from Copenhagen, Denmark",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_(4477230448).jpg"
+   }
+  },
+  {
+   "name": "Fish curry",
+   "veg": false,
+   "text": "The day's catch with rice, in a light Bengali gravy.",
+   "wiki": "Machher jhol"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Durga Puja",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Kept by the islands' large Bengali community.",
+   "wiki": "Durga Puja",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg/500px-%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg",
+    "by": "Subhrajyoti07",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg"
+   }
+  },
+  {
+   "title": "Pongal",
+   "when": "January",
+   "months": [
+    1
+   ],
+   "text": "The harvest festival of the Tamil families.",
+   "wiki": "Pongal (festival)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Pongal_fest.jpg/500px-Pongal_fest.jpg",
+    "by": "Saral Shots",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pongal_fest.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "A first settlement",
+   "when": "1789",
+   "text": "The British set up a colony at Port Blair.",
+   "wiki": "Port Blair",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/View_from_South_Point%2C_%28Port_Blair%2C_India%29.jpg/500px-View_from_South_Point%2C_%28Port_Blair%2C_India%29.jpg",
+    "by": "(WT-en) Prateek4 at English Wikivoyage",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_South_Point,_(Port_Blair,_India).jpg"
+   }
+  },
+  {
+   "title": "Cellular Jail",
+   "when": "1906",
+   "text": "The prison for political prisoners was finished.",
+   "wiki": "Cellular Jail",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Front_View_of_Cellular_Jail%2C_Port_Blair.JPG/500px-Front_View_of_Cellular_Jail%2C_Port_Blair.JPG",
+    "by": "Jomesh",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_View_of_Cellular_Jail,_Port_Blair.JPG"
+   }
+  },
+  {
+   "title": "Subhas Chandra Bose",
+   "when": "1943",
+   "text": "He raised the flag of free India at Port Blair.",
+   "wiki": "Port Blair",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/View_from_South_Point%2C_%28Port_Blair%2C_India%29.jpg/500px-View_from_South_Point%2C_%28Port_Blair%2C_India%29.jpg",
+    "by": "(WT-en) Prateek4 at English Wikivoyage",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:View_from_South_Point,_(Port_Blair,_India).jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "The Jarawa",
+   "text": "One of the islands' first peoples. Visitors must leave them in peace.",
+   "wiki": "Jarawas (Andaman Islands)"
+  }
+ ]
+}

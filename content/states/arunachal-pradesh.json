@@ -1,0 +1,306 @@
+{
+ "id": "arunachal-pradesh",
+ "name": "Arunachal Pradesh",
+ "region": "Northeast",
+ "capital": "Itanagar",
+ "languages": "English, Hindi and many tribal languages",
+ "culture": "Tawang, Losar and 26 tribes",
+ "tagline": "The first sunrise of India, over snow and monasteries",
+ "intro": "High passes, big rivers and more than twenty major tribes. Roads are slow, so give it at least a week, and arrange the permit first.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Arunachal Pradesh",
+ "lat": 27.59,
+ "lng": 91.87,
+ "best": [
+  1,
+  2,
+  3,
+  4,
+  10,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.1,
+   0.4,
+   0.9,
+   3.6,
+   4.6,
+   6.4,
+   7.3,
+   5.4,
+   4.3,
+   2.0,
+   0.3,
+   0.1
+  ],
+  "high": [
+   5.6,
+   7.0,
+   9.8,
+   12.6,
+   15.3,
+   17.6,
+   17.8,
+   17.9,
+   16.6,
+   13.7,
+   10.1,
+   7.2
+  ],
+  "low": [
+   -4.9,
+   -4.2,
+   -2.4,
+   1.1,
+   4.7,
+   8.4,
+   9.5,
+   9.2,
+   7.6,
+   2.9,
+   -0.8,
+   -3.3
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/TawangMonastery.jpg/500px-TawangMonastery.jpg",
+  "by": "Rumelade",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TawangMonastery.jpg"
+ },
+ "permit": {
+  "title": "Inner Line Permit",
+  "text": "Indians from other states need an Inner Line Permit. Apply for the tourist permit on the state's own site before you travel.",
+  "source": {
+   "label": "Government of Arunachal Pradesh: eILP",
+   "url": "https://eilp.arunachal.gov.in/"
+  }
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Tawang Monastery",
+   "area": "Tawang",
+   "text": "The largest Buddhist monastery in India, founded in 1680.",
+   "lat": 27.58639,
+   "lng": 91.8575,
+   "wiki": "Tawang Monastery",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/TawangMonastery.jpg/500px-TawangMonastery.jpg",
+    "by": "Rumelade",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TawangMonastery.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Ziro Valley",
+   "area": "Lower Subansiri",
+   "text": "Rice fields and pine hills, home of the Apatani.",
+   "lat": 27.54167,
+   "lng": 93.81611,
+   "wiki": "Ziro",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/A_cross_section_of_luch_green_valley_of_Ziro.jpg/500px-A_cross_section_of_luch_green_valley_of_Ziro.jpg",
+    "by": "Arunachal2007",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_cross_section_of_luch_green_valley_of_Ziro.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Sela Pass",
+   "area": "Tawang",
+   "text": "A pass at over 4,100 metres beside a frozen lake.",
+   "lat": 27.50481,
+   "lng": 92.1047,
+   "wiki": "Sela Pass",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Tawang_Gate.jpg/500px-Tawang_Gate.jpg",
+    "by": "Dhrubazaanphotography",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tawang_Gate.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Namdapha National Park",
+   "area": "Changlang",
+   "text": "Rainforest from the plains up to snow, rich in rare animals.",
+   "lat": 27.48333,
+   "lng": 96.38333,
+   "wiki": "Namdapha National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Forest_snow_Namdapha_IMG_3373_04.jpg/500px-Forest_snow_Namdapha_IMG_3373_04.jpg",
+    "by": "Rohit Naniwadekar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Forest_snow_Namdapha_IMG_3373_04.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Bomdila",
+   "area": "West Kameng",
+   "text": "Orchards and monasteries on the road to Tawang.",
+   "lat": 27.265,
+   "lng": 92.42,
+   "wiki": "Bomdila",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bomdila.jpg/500px-Bomdila.jpg",
+    "by": "TassoRija",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bomdila.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Mechuka",
+   "area": "Shi Yomi",
+   "text": "A wide valley town close to the border.",
+   "lat": 28.605,
+   "lng": 94.12806,
+   "wiki": "Mechuka",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Mechuka_overview_2.jpg/500px-Mechuka_overview_2.jpg",
+    "by": "Quentin Talon & Mario Geiger",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mechuka_overview_2.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Thukpa",
+   "veg": false,
+   "text": "Noodle soup for cold evenings.",
+   "wiki": "Thukpa",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Thukpa%2C_Tibetan_noodle_in_Osaka%2C_Japan.jpg/500px-Thukpa%2C_Tibetan_noodle_in_Osaka%2C_Japan.jpg",
+    "by": "m-louis from Osaka",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thukpa,_Tibetan_noodle_in_Osaka,_Japan.jpg"
+   }
+  },
+  {
+   "name": "Bamboo shoot",
+   "veg": false,
+   "text": "Fresh or dried, cooked with meat, fish and greens.",
+   "wiki": "Arunachali cuisine"
+  },
+  {
+   "name": "Apong",
+   "veg": true,
+   "text": "Rice or millet beer of the tribes.",
+   "wiki": "Arunachali cuisine"
+  },
+  {
+   "name": "Momo",
+   "veg": false,
+   "text": "Steamed dumplings.",
+   "wiki": "Momo (food)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Momo_nepal.jpg/500px-Momo_nepal.jpg",
+    "by": "Kushal Goyal",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Momo_nepal.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Ziro Music Festival",
+   "when": "September",
+   "months": [
+    9
+   ],
+   "text": "Four days of independent music among the rice fields.",
+   "wiki": "Ziro Festival of Music"
+  },
+  {
+   "title": "Losar",
+   "when": "February or March",
+   "months": [
+    2,
+    3
+   ],
+   "text": "The Tibetan new year, also kept in the west of the state.",
+   "wiki": "Losar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Getting_ready_for_Losar.jpg/500px-Getting_ready_for_Losar.jpg",
+    "by": "Ailiajameel",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Getting_ready_for_Losar.jpg"
+   }
+  },
+  {
+   "title": "Dree",
+   "when": "July",
+   "months": [
+    7
+   ],
+   "text": "The Apatani pray for a good harvest.",
+   "wiki": "Dree Festival"
+  },
+  {
+   "title": "Nyokum",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "The Nyishi festival for prosperity.",
+   "wiki": "Nyokum"
+  }
+ ],
+ "history": [
+  {
+   "title": "Tawang",
+   "when": "1680",
+   "text": "Merag Lodre Gyatso founded the monastery.",
+   "wiki": "Tawang Monastery",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/TawangMonastery.jpg/500px-TawangMonastery.jpg",
+    "by": "Rumelade",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TawangMonastery.jpg"
+   }
+  },
+  {
+   "title": "The McMahon Line",
+   "when": "1914",
+   "text": "A border was drawn at the Simla conference.",
+   "wiki": "McMahon Line"
+  },
+  {
+   "title": "A state",
+   "when": "1987",
+   "text": "Arunachal Pradesh became a state on 20 February.",
+   "wiki": "Arunachal Pradesh"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Monpa handmade paper",
+   "text": "Mon shugu, made from the bark of a local shrub.",
+   "wiki": "Monpa people",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Aji_Lamu_Folk_Dance_of_Arunachal_Pradesh.jpg/500px-Aji_Lamu_Folk_Dance_of_Arunachal_Pradesh.jpg",
+    "by": "Ramesh Lalwani",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aji_Lamu_Folk_Dance_of_Arunachal_Pradesh.jpg"
+   }
+  },
+  {
+   "title": "Apatani weaving",
+   "text": "Bold zigzags in cotton shawls.",
+   "wiki": "Apatani people",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Apatani_tribal_women.jpg/500px-Apatani_tribal_women.jpg",
+    "by": "Doniv79 at English Wikipedia",
+    "licence": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Apatani_tribal_women.jpg"
+   }
+  }
+ ]
+}
