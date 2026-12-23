@@ -184,7 +184,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `PUT /plans/:id/journey/:leg` | user | `there` or `home`: `{mode, booked?}` picks how they travel, or marks it booked. 400 for a way that does not go there, 409 once booked |
 | `POST /planner/flight-options`, `POST /planner/stay-options` | guest | Partner links for the route, or for the nights |
 | `POST /planner/read-booking` | user | `{kind: flight\|stay, text?, dataUrl?}` → booking facts to check |
-| `GET /planner/search?destination&place&q` | guest | Place and stay search before a plan exists |
+| `GET /planner/search?destination&place&q&kind` | guest | Place and stay search before a plan exists. `kind=Stay` asks Google for places to sleep only, so "Lotte" finds the hotel and not the supermarket |
 | `POST /planner/deals` | guest | Tours with a partner's own prices: [partner-links.md](partner-links.md) |
 | `POST /planner/nearby` | guest | Real places around what is on screen, with where to book each: [partner-links.md](partner-links.md) |
 | `POST /plans/:id/items` | user | Adds to a day. `at` is the place in the day (0 is first; left out, by its time). `replaces` is the id of a stay nobody booked, which goes; a booked one is a 400. Notes and commutes may repeat |
