@@ -299,8 +299,8 @@ export class PlannerController {
 
   @Get('planner/search')
   @UseGuards(OptionalUserGuard)
-  search(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '', @Query('place') place = '', @Query('q') q = '') {
-    return this.planner.searchAround(destination, place, q, caller(request));
+  search(@Req() request: MaybeAuthedRequest, @Query('destination') destination = '', @Query('place') place = '', @Query('q') q = '', @Query('kind') kind = '') {
+    return this.planner.searchAround(destination, place, q, caller(request), kind === 'Stay');
   }
 
   /** Reads a pasted confirmation email or a ticket file into booking fields. */

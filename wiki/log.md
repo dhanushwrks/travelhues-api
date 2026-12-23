@@ -181,3 +181,7 @@ Added `src/notifications`: one inbox a person, told by trips (joined, changed, l
 ## [2026-12-23] feature | Explore India
 
 A page for each of the 28 states and 8 union territories: places to visit, food, festivals, arts and history, checked against Wikipedia, with free photos. `content/states/`, `src/places/states.ts`, `GET /planner/guide/states`, `/states/:id`, `/india/places`. Kerala and Andaman places now lead to their state. Named places to eat are on the map too. No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).
+
+## [2026-12-24] fix | Hotel search and missing map pins
+
+`GET /planner/search` takes `kind=Stay` (Google `includedType: lodging`, then once more with "hotel" when a name finds none). Names are compared without accents (`plainLetters`), so "Hoàn Kiếm Lake" matches "Hoan Kiem Lake"; pins for drafted places look at the first three answers instead of one. Trips saved before this keep their missing pins.
