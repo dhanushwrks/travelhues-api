@@ -12,6 +12,7 @@ import { codeOf, entryGuide, passportNeededUntil, storeApps } from './entry-rule
 import { ourName } from './country-names.js';
 import { countriesIn, countryOf, earlyChoices, isDayTrip, joinStops, leavesFrom, nightsIn, routeProblem, splitCountries, tripTitle, turnNight, type RouteStop } from './trip-route.js';
 import { daysIn, passportDay, tripChecks, tripEntries, tripRules, type TripRule, type TripVisit } from './trip-entry.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import type { Profile } from '../people/people.types.js';
 import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
@@ -75,6 +76,7 @@ export class PlannerService {
     private readonly controls: ControlsService,
     private readonly photos: PlacePhotos,
     private readonly weather: TripWeather,
+    private readonly notifications: NotificationsService,
   ) {}
 
   private readonly logger = new Logger(PlannerService.name);
@@ -255,6 +257,10 @@ export class PlannerService {
       createdAt: new Date().toISOString(),
     });
     await this.planner.put('templates', { ...template, buyers: template.buyers + 1, updatedAt: new Date().toISOString() });
+    if (template.creatorId) {
+      const name = this.notifications.nameOf(user.id);
+      await this.notifications.tell(template.creatorId, { kind: 'sale', topic: `template:${template.id}`, actorId: user.id, title: `${name} ${template.pricePaise > 0 ? 'unlocked' : 'is using'} ${template.title}`, go: `/creator/trips/${template.id}` });
+    }
     return this.templateDetail(id, user.id);
   }
 
@@ -363,8 +369,8 @@ export class PlannerService {
   }
 
   /** Place search before a plan exists, for a stay the traveler already booked. */
-  searchAround(destination: string, place: string, q: string, who: string) {
-    return this.searchPlaces(destination.trim(), place.trim().slice(0, 80) || destination.trim(), q, `places:${who}`, 30);
+  searchAround(destination: string, place: string, q: string, who: string, stays = false) {
+    return this.searchPlaces(destination.trim(), place.trim().slice(0, 80) || destination.trim(), q, `places:${who}`, 30, stays);
   }
 
   /**
@@ -521,14 +527,14 @@ export class PlannerService {
     }
   }
 
-  private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number) {
+  private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number, stays = false) {
     const query = q.trim().slice(0, 120);
     const country = codeOf(destination);
     if (!query) return { place, source: 'catalog', results: this.catalogPlaces(place, '') };
     this.limit.take(limitKey, perMinute);
     try {
       const near = await this.google.center(place, country);
-      const found = await this.google.search(query, country, near, 8);
+      const found = stays ? await this.google.stays(query, country, near) : await this.google.search(query, country, near, 8);
       return {
         place,
         source: 'google',
@@ -542,7 +548,7 @@ export class PlannerService {
           ratingCount: row.ratingCount,
           mapsUrl: row.mapsUrl,
           photoName: row.photoName,
-          kind: kindFor(row.types),
+          kind: stays ? 'Stay' as const : kindFor(row.types),
         })),
       };
     } catch (error) {
@@ -580,6 +586,21 @@ export class PlannerService {
     if (need === 'edit' && role === 'viewer') throw new ForbiddenException('You can look at this trip. Ask the owner to let you change it');
     if (need === 'owner' && role !== 'owner') throw new ForbiddenException('Only the person who made this trip can do that');
     return plan;
+  }
+
+  /** Tells the others on a shared trip what this person changed. Until they look, everything one person did is one line. */
+  async changed(user: Actor, id: string, what: string) {
+    const plan = this.planner.find('plans', (row) => row.id === id);
+    const others = plan ? this.others(plan, user.id) : [];
+    if (!plan || !others.length) return;
+    await this.notifications.tell(others, {
+      kind: 'trip_change', topic: `trip:${id}`, actorId: user.id, title: `${this.notifications.nameOf(user.id)} changed ${plan.title}`, body: what, go: `/trips/plan/${id}`,
+      joined: (count) => ({ body: `${what}, and ${count - 1} more ${count === 2 ? 'change' : 'changes'}` }),
+    });
+  }
+
+  private others(plan: TripPlan, but: string) {
+    return [plan.ownerId, ...this.planner.filter('members', (row) => row.planId === plan.id).map((row) => row.userId)].filter((id) => id !== but);
   }
 
   viewable(user: Actor, id: string) {
@@ -676,8 +697,10 @@ export class PlannerService {
           // On a day trip most things are there, not where they sleep.
           for (const at of [...(day?.trips ?? []), base]) {
             const code = codeOf(at.country);
-            const [match] = await this.google.search(`${officialName(row.title)}, ${at.place}`, code, null, 1);
-            if (!match || !confidentMatch(officialName(row.title), match, code)) continue;
+            // The first answer can be a stall or the local name; the place itself is often next.
+            const options = await this.google.search(`${officialName(row.title)}, ${at.place}`, code, null, 3);
+            const match = options.find((option) => confidentMatch(officialName(row.title), option, code));
+            if (!match) continue;
             found.set(row, { placeId: match.googlePlaceId, lat: match.lat, lng: match.lng, address: match.address, mapsUrl: match.mapsUrl, photoName: match.photoName });
             break;
           }
@@ -1259,7 +1282,8 @@ export class PlannerService {
   }
 
   async remove(user: Actor, id: string) {
-    this.plan(user, id, 'owner');
+    const plan = this.plan(user, id, 'owner');
+    const others = this.others(plan, user.id);
     const files = this.planner.filter('files', (row) => row.planId === id);
     await this.planner.remove('files', (row) => row.planId === id);
     await Promise.all(files.map((row) => this.deleteFile(row)));
@@ -1275,6 +1299,8 @@ export class PlannerService {
     await this.planner.remove('packing', (row) => row.planId === id);
     await this.planner.remove('members', (row) => row.planId === id);
     await this.planner.remove('plans', (row) => row.id === id);
+    await this.notifications.drop((row) => row.topic === `trip:${id}`);
+    if (others.length) await this.notifications.tell(others, { kind: 'trip_people', topic: 'trips', actorId: user.id, title: `${this.notifications.nameOf(user.id)} deleted ${plan.title}`, go: '/trips' });
     return { ok: true };
   }
 
@@ -1300,10 +1326,15 @@ export class PlannerService {
       await this.planner.put('stops', at);
       return this.view(user, id);
     }
-    if (typeof input.overnight !== 'boolean') return this.applyRoute(user, plan, stops);
+    const saved = async (view: Promise<unknown>) => {
+      const said = await view;
+      await this.changed(user, id, typeof input.overnight === 'boolean' ? `Changed the night before ${at.place}` : `${at.nights} ${at.nights === 1 ? 'night' : 'nights'} in ${at.place}`);
+      return said;
+    };
+    if (typeof input.overnight !== 'boolean') return saved(this.applyRoute(user, plan, stops));
     const turned = turnNight(stops, k, input.overnight, input.takes === 'here');
     await this.freeNight(plan, k, turned.free);
-    return this.applyRoute(user, plan, turned.stops);
+    return saved(this.applyRoute(user, plan, turned.stops));
   }
 
   /** Takes the night of a journey out of a stay the traveler planned but has not booked. Call it before the route changes. */
@@ -1335,7 +1366,9 @@ export class PlannerService {
         early: row.early ?? (same ? old!.early : ''),
       };
     });
-    return this.applyRoute(user, plan, stops);
+    const view = await this.applyRoute(user, plan, stops);
+    await this.changed(user, id, `New route: ${stops.map((row) => row.place).join(', ')}`);
+    return view;
   }
 
   /**
@@ -1465,6 +1498,7 @@ export class PlannerService {
     const [seed] = legSeeds({ [leg]: { mode, ways } }, { from, mode, arrive: old?.details.part ?? '', leave: old?.details.part ?? '' }, stops);
     const base = old ?? (this.legsFor(user.id, { plan, stops, items: saved, checks: [], keys: {} }, null, { [leg]: { mode, ways } }, 'self')[0] as PlanItem);
     await this.planner.put('items', { ...base, kind: seed.kind, title: seed.title, sub: seed.sub, details: { ...base.details, ...seed.details }, booking: booked === true ? 'booked' : base.booking });
+    await this.changed(user, id, booked === true ? `Booked: ${seed.title}` : `Changed how you get ${leg}`);
     return this.view(user, id);
   }
 
@@ -1474,6 +1508,7 @@ export class PlannerService {
     const startDate = parseStartDate(body);
     await this.planner.put('plans', { ...plan, dateMode: 'specific', startDate, month: monthOf(startDate), updatedAt: new Date().toISOString() });
     if (plan.dateMode !== 'flexible') await shiftProgress(this.planner, id, plan.startDate, startDate);
+    await this.changed(user, id, `It now starts on ${dayLabel(startDate).label}`);
     return this.view(user, id);
   }
 
@@ -1499,7 +1534,8 @@ export class PlannerService {
       createdAt: new Date().toISOString(),
     };
     await this.planner.put('items', input.time ? this.byTime(existing, row) : at !== undefined && at < existing.length ? [...existing.slice(0, at), row, ...existing.slice(at)].map((item, position) => ({ ...item, position })) : row);
-    if (old) await this.removeItem(user, id, old.id);
+    if (old) await this.takeOut(id, old);
+    await this.changed(user, id, old ? `${row.title} instead of ${old.title}` : `Added ${called(row)} to Day ${row.day}`);
     // What to expect there is saved too. Nobody waits for the AI: it fills in behind.
     if (guideKinds.has(row.kind)) {
       const known = this.knownGuide(this.askOf(row));
@@ -1548,6 +1584,8 @@ export class PlannerService {
     }
     const left = guest ? all.filter((row) => row.day === guest.day && row.id !== guest.id).map((row, position) => ({ ...row, position })) : [];
     await this.planner.put('items', [...next, ...left]);
+    // The order within a day is not worth a line.
+    if (guest) await this.changed(user, id, `Moved ${called(guest)} to Day ${dayNumber}`);
     return this.view(user, id);
   }
 
@@ -1585,18 +1623,27 @@ export class PlannerService {
       const pair = this.planner.find('items', (item) => item.planId === id && item.ref.startsWith('flight-') && item.id !== row.id);
       if (pair) await this.planner.put('items', { ...pair, booking: patch.booking, partner: next.partner, confirmation: next.confirmation });
     }
+    const booked = next.booking !== row.booking && (next.booking === 'booked' || next.booking === 'attached');
+    if (booked) await this.changed(user, id, `Booked: ${next.title}`);
+    else if (next.day !== row.day) await this.changed(user, id, `Moved ${called(next)} to Day ${next.day}`);
+    else if (next.time !== row.time) await this.changed(user, id, next.time ? `${called(next)} is now at ${next.time}` : `Changed ${called(next)}`);
+    else if (next.title !== row.title) await this.changed(user, id, `Changed ${called(next)}`);
     return this.view(user, id);
   }
 
   async removeItem(user: Actor, id: string, itemId: string) {
     this.plan(user, id, 'edit');
     const row = this.item(id, itemId);
-    await this.dropItems(new Set([itemId]));
-    if (row.ref.startsWith('stay-')) {
-      const stop = this.stopsOf(id)[Number(row.ref.split('-')[1])];
-      if (stop) await this.planner.put('stops', { ...stop, stayName: '', nightlyPaise: 0 });
-    }
+    await this.takeOut(id, row);
+    await this.changed(user, id, `Removed ${called(row)}`);
     return this.view(user, id);
+  }
+
+  private async takeOut(id: string, row: PlanItem) {
+    await this.dropItems(new Set([row.id]));
+    if (!row.ref.startsWith('stay-')) return;
+    const stop = this.stopsOf(id)[Number(row.ref.split('-')[1])];
+    if (stop) await this.planner.put('stops', { ...stop, stayName: '', nightlyPaise: 0 });
   }
 
   async dropItems(ids: Set<string>) {
@@ -1785,27 +1832,32 @@ export class PlannerService {
       if (members().some((item) => item.userId === user.id)) throw new ConflictException('You are already on this trip');
       if (members().length >= maxMembers) throw new ConflictException(`A trip can have up to ${maxMembers + 1} people`);
     });
+    await this.notifications.tell(this.others(plan, user.id), { kind: 'trip_people', topic: `trip:${plan.id}`, actorId: user.id, title: `${this.notifications.nameOf(user.id)} joined ${plan.title}`, body: plan.inviteRole === 'editor' ? 'You can plan it together now' : 'They can look at the plan', go: `/trips/plan/${plan.id}` });
     return { planId: plan.id };
   }
 
   async setMember(user: Actor, id: string, memberId: string, body: unknown) {
-    this.plan(user, id, 'owner');
+    const plan = this.plan(user, id, 'owner');
     const role = (body as { role?: unknown } | null)?.role;
     if (role !== 'editor' && role !== 'viewer') throw new BadRequestException('People can edit or only look');
     const row = this.planner.find('members', (item) => item.planId === id && item.userId === memberId);
     if (!row) throw new NotFoundException('That person is not on this trip');
     await this.planner.put('members', { ...row, role });
+    if (role !== row.role) await this.notifications.tell(memberId, { kind: 'trip_people', topic: `trip:${id}`, actorId: user.id, title: role === 'editor' ? `You can now change ${plan.title}` : `You can now only look at ${plan.title}`, go: `/trips/plan/${id}` });
     return this.view(user, id);
   }
 
   /** The owner removes someone, or a partner leaves. */
   async removeMember(user: Actor, id: string, memberId: string) {
     const leaving = memberId === user.id;
-    this.plan(user, id, leaving ? 'view' : 'owner');
+    const plan = this.plan(user, id, leaving ? 'view' : 'owner');
     const row = this.planner.find('members', (item) => item.planId === id && item.userId === memberId);
     if (!row) throw new NotFoundException('That person is not on this trip');
     await this.planner.remove('packing', (item) => item.planId === id && item.ownerId === memberId);
     await this.planner.remove('members', (item) => item.id === row.id);
+    await this.notifications.drop((item) => item.userId === memberId && item.topic === `trip:${id}`);
+    if (leaving) await this.notifications.tell(plan.ownerId, { kind: 'trip_people', topic: `trip:${id}`, actorId: user.id, title: `${this.notifications.nameOf(user.id)} left ${plan.title}`, go: `/trips/plan/${id}` });
+    else await this.notifications.tell(memberId, { kind: 'trip_people', topic: 'trips', actorId: user.id, title: `You are no longer on ${plan.title}`, go: '/trips' });
     return leaving ? { ok: true } : this.view(user, id);
   }
 
@@ -1946,4 +1998,9 @@ function kindFor(types: string[]): PlanItem['kind'] {
   if (has('airport', 'train_station', 'transit_station', 'bus_station', 'ferry_terminal')) return 'Commute';
   if (has('spa', 'amusement_park', 'aquarium', 'zoo', 'gym', 'travel_agency')) return 'Activity';
   return 'Sight';
+}
+
+/** An item in a line for the others. What a note says stays on the trip. */
+function called(row: Pick<PlanItem, 'kind' | 'title'>) {
+  return row.kind === 'Note' ? 'a note' : row.title;
 }

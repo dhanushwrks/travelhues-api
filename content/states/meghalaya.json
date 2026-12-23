@@ -1,0 +1,270 @@
+{
+ "id": "meghalaya",
+ "name": "Meghalaya",
+ "region": "Northeast",
+ "capital": "Shillong",
+ "languages": "Khasi, Garo and English",
+ "culture": "Root bridges, clouds and choirs",
+ "tagline": "Living bridges and some of the wettest hills on earth",
+ "intro": "The home of the clouds, with bridges grown from living roots, caves and waterfalls. Shillong is the base, and the roads are good for a first trip northeast.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Meghalaya",
+ "lat": 25.58,
+ "lng": 91.89,
+ "best": [
+  1,
+  2,
+  3,
+  4,
+  10,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.3,
+   1.0,
+   2.7,
+   10.6,
+   13.5,
+   19.1,
+   18.9,
+   14.4,
+   11.8,
+   6.2,
+   0.6,
+   0.5
+  ],
+  "high": [
+   16.7,
+   18.8,
+   22.0,
+   23.8,
+   24.8,
+   25.0,
+   25.0,
+   25.2,
+   24.5,
+   23.3,
+   20.5,
+   17.6
+  ],
+  "low": [
+   4.8,
+   6.9,
+   10.6,
+   14.6,
+   17.1,
+   19.2,
+   19.7,
+   19.5,
+   18.5,
+   15.1,
+   10.3,
+   6.8
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg/500px-Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg",
+  "by": "Arshiya Urveeja Bose",
+  "licence": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Living root bridges",
+   "area": "Nongriat",
+   "text": "Bridges grown over years from the roots of rubber figs.",
+   "lat": 25.25102,
+   "lng": 91.67138,
+   "wiki": "Living root bridge",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg/500px-Living_root_bridges%2C_Nongriat_village%2C_Meghalaya2.jpg",
+    "by": "Arshiya Urveeja Bose",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Living_root_bridges,_Nongriat_village,_Meghalaya2.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Cherrapunji",
+   "area": "East Khasi Hills",
+   "text": "One of the wettest places on earth, with great falls.",
+   "lat": 25.284,
+   "lng": 91.721,
+   "wiki": "Cherrapunji"
+  },
+  {
+   "type": "Nature",
+   "name": "Umngot River",
+   "area": "Dawki",
+   "text": "Water so clear that boats seem to float in the air.",
+   "lat": 25.18333,
+   "lng": 92.01667,
+   "wiki": "Dawki",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Umngot_river%2C_Dawki.jpg/500px-Umngot_river%2C_Dawki.jpg",
+    "by": "Vikramjit Kakati",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Umngot_river,_Dawki.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Mawlynnong",
+   "area": "East Khasi Hills",
+   "text": "A village known for being very clean.",
+   "lat": 25.20195,
+   "lng": 91.91551,
+   "wiki": "Mawlynnong",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mawlynnong_-_Cleanest_village_of_Asia.jpg/500px-Mawlynnong_-_Cleanest_village_of_Asia.jpg",
+    "by": "Madhumita Das",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mawlynnong_-_Cleanest_village_of_Asia.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Nohkalikai Falls",
+   "area": "Cherrapunji",
+   "text": "A plunge of 340 metres.",
+   "lat": 25.27556,
+   "lng": 91.68667,
+   "wiki": "Nohkalikai Falls",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/500px-NohKaLikai_Falls_V2_Wiki.jpg",
+    "by": "Vikramjit Kakati",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:NohKaLikai_Falls_V2_Wiki.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Shillong",
+   "area": "East Khasi Hills",
+   "text": "A hill city of music, once called the Scotland of the East.",
+   "lat": 25.58222,
+   "lng": 91.89444,
+   "wiki": "Shillong",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Elephant_Falls_II%2C_Shillong.jpg/500px-Elephant_Falls_II%2C_Shillong.jpg",
+    "by": "Prasanta Kr Dutta",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elephant_Falls_II,_Shillong.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Jadoh",
+   "veg": false,
+   "text": "Rice cooked with pork and turmeric.",
+   "wiki": "Meghalayan cuisine"
+  },
+  {
+   "name": "Tungrymbai",
+   "veg": false,
+   "text": "Fermented soybean cooked with pork.",
+   "wiki": "Tungrymbai"
+  },
+  {
+   "name": "Dohjem",
+   "veg": false,
+   "text": "Pork in sesame seeds, a Khasi dish.",
+   "wiki": "Meghalayan cuisine"
+  },
+  {
+   "name": "Dohkhlieh",
+   "veg": false,
+   "text": "Khasi pork salad.",
+   "wiki": "Meghalayan cuisine"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Wangala",
+   "when": "November",
+   "months": [
+    11
+   ],
+   "text": "A hundred drums for the Garo harvest.",
+   "wiki": "Wangala",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Wangala_drummer_of_garo_tribe.jpg/500px-Wangala_drummer_of_garo_tribe.jpg",
+    "by": "Government of India",
+    "licence": "GODL-India",
+    "page": "https://commons.wikimedia.org/wiki/File:Wangala_drummer_of_garo_tribe.jpg"
+   }
+  },
+  {
+   "title": "Shad Suk Mynsiem",
+   "when": "April",
+   "months": [
+    4
+   ],
+   "text": "The Khasi dance of the peaceful heart.",
+   "wiki": "Khasi people"
+  },
+  {
+   "title": "Cherry Blossom Festival",
+   "when": "November",
+   "months": [
+    11
+   ],
+   "text": "Pink trees, music and food in Shillong.",
+   "wiki": "Shillong Cherry Blossom Festival"
+  }
+ ],
+ "history": [
+  {
+   "title": "U Tirot Sing",
+   "when": "1829",
+   "text": "The Khasi chief fought the British over a road.",
+   "wiki": "Tirot Sing"
+  },
+  {
+   "title": "Shillong",
+   "when": "1874",
+   "text": "The town became the capital of Assam.",
+   "wiki": "Shillong",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Elephant_Falls_II%2C_Shillong.jpg/500px-Elephant_Falls_II%2C_Shillong.jpg",
+    "by": "Prasanta Kr Dutta",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elephant_Falls_II,_Shillong.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1972",
+   "text": "Meghalaya separated from Assam on 21 January.",
+   "wiki": "Meghalaya"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Khasi matrilineal life",
+   "text": "Family name and property pass from mother to daughter.",
+   "wiki": "Khasi people",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Khasi_Girls.jpg/500px-Khasi_Girls.jpg",
+    "by": "Bogman",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Khasi_Girls.jpg"
+   }
+  },
+  {
+   "title": "Eri silk",
+   "text": "Soft, warm silk spun in the hills.",
+   "wiki": "Eri silk",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Eri_cocoons.jpg/500px-Eri_cocoons.jpg",
+    "by": "Simtastic01",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Eri_cocoons.jpg"
+   }
+  }
+ ]
+}

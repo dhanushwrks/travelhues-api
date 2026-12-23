@@ -11,13 +11,10 @@ import {
 import { maskRequest } from '../controls/masking.js';
 import { saveFile } from '../http/sealed-files.js';
 import { mediaDir } from '../http/uploads.js';
-import { removePhotos } from '../planner/trip-photos.js';
-import { TripVideoFiles } from '../planner/trip-video-files.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
-import { PlannerStore } from '../planner/planner.store.js';
 import { StoreService } from '../store/store.service.js';
 import {
   parseInviteAccount,
@@ -39,8 +36,6 @@ export class PeopleService {
     private readonly store: StoreService,
     private readonly auth: AuthService,
     private readonly commerce: CommerceStore,
-    private readonly planner: PlannerStore,
-    private readonly videoFiles: TripVideoFiles,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -356,38 +351,6 @@ export class PeopleService {
       profile.disabled = true;
     });
     return { disabled: true };
-  }
-
-  async deleteMe(user: AuthUser) {
-    const deletedAt = new Date().toISOString();
-    await this.store.updateCommunity((draft) => {
-      const profile = draft.profiles.find((item) => item.id === user.id);
-      if (!profile) throw new NotFoundException('Profile was not found');
-      profile.deletedAt = deletedAt;
-      profile.disabled = false;
-      for (const story of draft.stories) {
-        const owned = story.ownerId === user.id || story.creator.username === profile.username;
-        if (!owned) continue;
-        story.deletedAt = deletedAt;
-        for (const spot of story.spots) spot.deletedAt = deletedAt;
-        for (const blog of story.blogs ?? []) blog.deletedAt = deletedAt;
-        for (const plan of story.itineraries) plan.deletedAt = deletedAt;
-      }
-      for (const glimpse of draft.glimpses) {
-        if (glimpse.creatorId === user.id || glimpse.username === profile.username) {
-          glimpse.deletedAt = deletedAt;
-        }
-      }
-    });
-    // Their pictures go, and so do the journals they showed to others.
-    await removePhotos(this.planner, (row) => row.uploadedBy === user.id);
-    const theirs = new Set(this.planner.filter('plans', (row) => row.ownerId === user.id).map((row) => row.id));
-    await this.planner.remove('journalLinks', (row) => theirs.has(row.planId));
-    // Names and passport dates of the people they travel with are not kept.
-    await this.planner.remove('travelers', (row) => row.ownerId === user.id);
-    await this.planner.remove('packing', (row) => row.ownerId === user.id);
-    await this.planner.remove('reviews', (row) => row.userId === user.id);
-    await this.videoFiles.forget((row) => row.creatorId === user.id);
   }
 
   publicProfile(username: string, viewer?: AuthUser | null) {

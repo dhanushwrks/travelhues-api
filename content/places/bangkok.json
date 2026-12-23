@@ -1,0 +1,695 @@
+{
+  "id": "bangkok",
+  "place": "Bangkok",
+  "land": "Thailand",
+  "checkedOn": "2026-12-23",
+  "tagline": "Temples, river boats, huge markets and street food in Thailand's capital",
+  "intro": "A big, busy city where riverside temples sit a train ride from giant malls and night markets. It suits first-time visitors abroad, food lovers, shoppers and families who do not mind heat and crowds.",
+  "days": {
+    "from": 3,
+    "to": 4,
+    "text": "Enough for the old temples, Chinatown, a market day and one trip out of the city.",
+    "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+  },
+  "sights": [
+    {
+      "name": "Grand Palace",
+      "text": "The royal palace complex by the river. Official entry for foreign visitors is 500 baht.",
+      "area": "Rattanakosin",
+      "wiki": "Grand Palace",
+      "ahead": false,
+      "source": "https://royalgrandpalace.th/en/visit/practical-information",
+      "lat": 13.7501,
+      "lng": 100.492
+    },
+    {
+      "name": "Wat Phra Kaew",
+      "text": "Home of the Emerald Buddha, inside the palace grounds and covered by the palace ticket.",
+      "area": "Rattanakosin",
+      "wiki": "Wat Phra Kaew",
+      "ahead": false,
+      "source": "https://royalgrandpalace.th/en/visit/practical-information",
+      "lat": 13.75139,
+      "lng": 100.4925
+    },
+    {
+      "name": "Wat Pho",
+      "text": "A 46 metre reclining Buddha, rows of seated Buddhas and a well known massage school.",
+      "area": "Rattanakosin",
+      "wiki": "Wat Pho",
+      "ahead": false,
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/",
+      "lat": 13.74639,
+      "lng": 100.49361
+    },
+    {
+      "name": "Wat Arun",
+      "text": "A riverside temple with a tall spire covered in porcelain, reached by boat from Tha Tien.",
+      "area": "Thonburi",
+      "wiki": "Wat Arun",
+      "ahead": false,
+      "source": "https://www.airasia.com/blog/thailand/bangkok/places-to-visit-in-bangkok/",
+      "lat": 13.74361,
+      "lng": 100.48889
+    },
+    {
+      "name": "Chatuchak Weekend Market",
+      "text": "Thousands of stalls in one place on Saturdays and Sundays. Carry cash.",
+      "area": "Chatuchak",
+      "wiki": "Chatuchak Weekend Market",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.80083,
+      "lng": 100.55139
+    },
+    {
+      "name": "Yaowarat Road",
+      "text": "The main street of Chinatown, crowded with street food stalls after dark.",
+      "area": "Chinatown",
+      "wiki": "Yaowarat Road",
+      "ahead": false,
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/",
+      "lat": 13.74114,
+      "lng": 100.50831
+    },
+    {
+      "name": "Jim Thompson House",
+      "text": "Teak houses built into one home by a silk trader, seen on a guided tour.",
+      "area": "Pathum Wan",
+      "wiki": "Jim Thompson House",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.74917,
+      "lng": 100.52833
+    },
+    {
+      "name": "Wat Saket",
+      "text": "The Golden Mount, a hilltop temple with 344 steps and a wide view over the old city.",
+      "area": "Old Town",
+      "wiki": "Wat Saket",
+      "ahead": false,
+      "source": "https://www.airasia.com/blog/thailand/bangkok/places-to-visit-in-bangkok/",
+      "lat": 13.75389,
+      "lng": 100.50833
+    },
+    {
+      "name": "Pak Khlong Talat",
+      "text": "The flower market, open all day and night and liveliest after midnight.",
+      "area": "Old Town",
+      "wiki": "Pak Khlong Talat",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.74221,
+      "lng": 100.49657
+    },
+    {
+      "name": "Lumphini Park",
+      "text": "A large green park with a lake and monitor lizards in the middle of the city.",
+      "area": "Silom",
+      "wiki": "Lumphini Park",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.73056,
+      "lng": 100.54167
+    },
+    {
+      "name": "King Power Mahanakhon",
+      "text": "A high observation deck with a glass floor, popular around sunset.",
+      "area": "Silom",
+      "wiki": "King Power Mahanakhon",
+      "ahead": false,
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/",
+      "lat": 13.72361,
+      "lng": 100.52833
+    },
+    {
+      "name": "ICONSIAM",
+      "text": "A riverside mall with an indoor market style food hall called SookSiam.",
+      "area": "Thonburi",
+      "wiki": "Iconsiam",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.72669,
+      "lng": 100.5105
+    },
+    {
+      "name": "Bangkok Art and Culture Centre",
+      "text": "Changing modern art shows and cafes, mostly free to enter.",
+      "area": "Pathum Wan",
+      "wiki": "Bangkok Art and Culture Centre",
+      "ahead": false,
+      "source": "https://www.airasia.com/blog/thailand/bangkok/places-to-visit-in-bangkok/",
+      "lat": 13.74667,
+      "lng": 100.53
+    },
+    {
+      "name": "Bang Krachao",
+      "text": "A leafy, quiet pocket across the river, best on a weekend morning.",
+      "area": "Phra Pradaeng",
+      "wiki": "Bang Kachao",
+      "ahead": false,
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.6807,
+      "lng": 100.5663
+    }
+  ],
+  "areas": [
+    {
+      "name": "Sukhumvit",
+      "text": "Busy and central, with hotels, malls, restaurants and nightlife along the train line.",
+      "goodFor": "First visits, families",
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    },
+    {
+      "name": "Siam",
+      "text": "Central shopping district, well linked by train and easy with children.",
+      "goodFor": "Families, shopping",
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "name": "Silom and Sathorn",
+      "text": "Office towers, smart hotels and rooftop bars. Silom is lively at night, Sathorn is calmer.",
+      "goodFor": "Nightlife, rooftops",
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    },
+    {
+      "name": "Banglamphu",
+      "text": "The backpacker area around Khao San Road, near the old temples but away from the train lines.",
+      "goodFor": "Budget stays, sightseeing",
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    },
+    {
+      "name": "Chinatown",
+      "text": "Street food crowds on Yaowarat Road, markets and a growing bar scene.",
+      "goodFor": "Food, atmosphere",
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    },
+    {
+      "name": "Ari",
+      "text": "A quieter neighbourhood of cafes and small restaurants, a little out of the centre.",
+      "goodFor": "Slow days, cafes",
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    }
+  ],
+  "food": [
+    {
+      "name": "Jay food",
+      "text": "Thai Chinese vegan cooking, sold at stalls with yellow and red signs. Check ingredients.",
+      "veg": true,
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "name": "Mango sticky rice",
+      "text": "Ripe mango with sweet sticky rice, an easy vegetarian dessert.",
+      "veg": true,
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "name": "Banana roti",
+      "text": "A thin pan fried flatbread filled with banana, sold as a sweet snack.",
+      "veg": true,
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "name": "Pad Thai",
+      "text": "Stir fried noodles. Ask for it without fish sauce and dried shrimp if you are vegetarian.",
+      "veg": false,
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "name": "Green curry",
+      "text": "A Thai curry that can be made vegetarian. Ask about fish sauce and shrimp paste.",
+      "veg": false,
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "name": "Boat noodles",
+      "text": "A noodle soup often tried from the boats at floating markets.",
+      "veg": false,
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+    },
+    {
+      "name": "Oyster omelette",
+      "text": "A Chinatown street food favourite.",
+      "veg": false,
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+    },
+    {
+      "name": "Tom yum",
+      "text": "A spicy Thai soup. Say clearly if you want it without chilli heat.",
+      "veg": false,
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Yaowarat Road",
+      "text": "Evening street food: dim sum, seafood satay and oyster omelette.",
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/",
+      "lat": 13.74115,
+      "lng": 100.50831
+    },
+    {
+      "name": "Phahurat",
+      "text": "Little India, with small Indian food stalls and fabric shops.",
+      "source": "https://www.timeout.com/bangkok/things-to-do/phahurat-road",
+      "lat": 13.74515,
+      "lng": 100.49916
+    },
+    {
+      "name": "Or Tor Kor Market",
+      "text": "A smart food market across from the north side of Chatuchak.",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok",
+      "lat": 13.79713,
+      "lng": 100.54757
+    },
+    {
+      "name": "SookSiam at ICONSIAM",
+      "text": "An indoor food hall with many Thai dishes in one place.",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+    },
+    {
+      "name": "Mall food courts",
+      "text": "Terminal 21, CentralWorld and Siam Paragon have English menus and easier vegetarian choices.",
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "name": "Talad Rot Fai Srinakarin",
+      "text": "A night market with street food and flea market finds.",
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Chinatown street food walk",
+      "text": "Follow a guide around Yaowarat in the evening, tasting from stall to stall.",
+      "takes": "3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/bangkok-l169/authentic-street-food-tour-in-chinatown-i-bangkok-t782501/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Bangkok/Bangkok-Chinatown-Street-Food-Experience/d343-30791P195"
+        }
+      ],
+      "source": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    },
+    {
+      "name": "Longtail boat canal tour",
+      "text": "Ride a narrow motor boat through the canals on the Thonburi side.",
+      "takes": "1 to 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/bangkok-l169/bangkok-longtail-boat-canal-tour-to-wat-arun-t432685/"
+        }
+      ],
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+    },
+    {
+      "name": "Floating market and railway market trip",
+      "text": "Leave early to see canal vendors and a market set out along a railway line.",
+      "takes": "Most of a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Bangkok/Maeklong-Railway-Market-and-Amphawa/d343-66869P7"
+        }
+      ],
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+    },
+    {
+      "name": "Ayutthaya day trip",
+      "text": "See the temple ruins of the old royal capital, about 80 kilometres away.",
+      "takes": "A full day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/bangkok-l169/from-bangkok-floating-market-and-ayutthaya-guided-day-tour-t433219/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Bangkok/Damnoen-Saduak-Floating-Market-and-Ayutthaya-Tour-from-Bangkok/d343-112650P53"
+        }
+      ],
+      "source": "https://www.visitthailandtoday.com/guides/bangkok-to-ayutthaya"
+    },
+    {
+      "name": "Thai cooking class",
+      "text": "Shop at a market, then cook your own dishes.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+    },
+    {
+      "name": "Thai massage at Wat Pho",
+      "text": "Have a traditional massage at the temple's own school.",
+      "takes": "30 to 60 minutes",
+      "ahead": false,
+      "links": [],
+      "source": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+    },
+    {
+      "name": "Muay Thai fight night",
+      "text": "Watch Thai boxing at Rajadamnern or Lumpinee stadium.",
+      "takes": "An evening",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+    },
+    {
+      "name": "Dinner cruise on the Chao Phraya",
+      "text": "Eat on board while the lit temples and towers go by.",
+      "takes": "An evening",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Train",
+      "title": "BTS Skytrain",
+      "text": "Raised trains on two main lines, the quickest way past road traffic. Its card does not work on the MRT.",
+      "when": "About 05:15 to midnight",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Metro",
+      "title": "MRT",
+      "text": "The Blue Line reaches Chinatown at Wat Mangkon and the palace area at Sanam Chai. Bank cards can be tapped.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Boat",
+      "title": "Chao Phraya river boats",
+      "text": "Express boats and a tourist boat link riverside piers. Sathorn pier is by Saphan Taksin station.",
+      "when": "Tourist boat 09:30 to 19:00",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Boat",
+      "title": "Saen Saep canal boat",
+      "text": "Runs east from Banglamphu and stops near Jim Thompson House.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "The fare is shown when you book. Prices rise at busy times.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Metered taxis",
+      "text": "Ask the driver to use the meter, or take another cab.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Tuk-tuks",
+      "text": "Fun for a short hop but usually dearer than a taxi. Agree the fare first.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Flights from India",
+      "text": "IndiGo lists Bangkok flights from Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Bhubaneswar and Gaya.",
+      "when": "",
+      "source": "https://www.businesstoday.in/latest/world/story/indigo-gaya-bangkok-direct-flights-from-october-26-check-timings-schedule-and-booking-details-551125-2026-08-25"
+    },
+    {
+      "mode": "Train",
+      "title": "Airport Rail Link from Suvarnabhumi",
+      "text": "Runs from the main airport to Phaya Thai, where you change to the Skytrain. About 30 minutes.",
+      "when": "About 06:00 to midnight",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Train",
+      "title": "From Don Mueang airport",
+      "text": "Take the SRT Red Line to Bang Sue for the MRT, or bus A1 or A2 to Mo Chit for the Skytrain.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Airport taxi",
+      "text": "A taxi into town works well with luggage. Tolls are extra and traffic can add time.",
+      "when": "",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "Trains, boats and ride apps cover most sights. Roads jam at rush hour, about 07:00 to 09:00 and 17:00 to 19:30 on weekdays.",
+    "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+  },
+  "know": [
+    {
+      "title": "Dress for the palace",
+      "text": "No sleeveless or short tops, shorts, mini skirts, or torn or tight trousers. Cover up before you go.",
+      "source": "https://royalgrandpalace.th/en/visit/practical-information"
+    },
+    {
+      "title": "The monarchy",
+      "text": "The law against insulting the royal family applies to visitors too.",
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "title": "No vaping",
+      "text": "E cigarettes and their liquids are illegal. Do not bring them, as you can be fined or arrested.",
+      "source": "https://london.thaiembassy.org/en/publicservice/86207-prohibition-of-e-cigarettes"
+    },
+    {
+      "title": "Dry days",
+      "text": "Shops stop selling alcohol on certain Buddhist holidays. Some hotels and licensed bars still serve.",
+      "source": "https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "The palace is closed",
+      "text": "A stranger says the sight is shut and offers a ride elsewhere. Walk on and check at the gate.",
+      "source": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    },
+    {
+      "title": "Cheap tuk-tuk to a gem shop",
+      "text": "A very low fare leads to shops selling overpriced stones. Turn it down.",
+      "source": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    },
+    {
+      "title": "Tailor shop push",
+      "text": "A helpful local steers you to a tailor who wants full payment first. Do not pay before you have the item.",
+      "source": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    },
+    {
+      "title": "Free show, huge bill",
+      "text": "Touts promise free entry or drinks, then the bill is enormous. Check all prices before going in.",
+      "source": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    },
+    {
+      "title": "No meter taxi",
+      "text": "A driver quotes a high flat fare. Use a metered cab, a ride app or the train.",
+      "source": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Roads and motorbikes",
+      "text": "Road accidents are common, especially on motorbikes. Wear a helmet and think twice before hiring one.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Watch your drink",
+      "text": "Drink spiking happens in tourist areas. Do not leave a drink unattended or accept one from a stranger.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Fake alcohol",
+      "text": "Methanol in drinks has caused deaths and cannot be tasted. Get medical help fast if you feel unwell.",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "title": "Pickpockets",
+      "text": "In crowded spots one person may distract you while another takes your wallet.",
+      "source": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Ride the river to the temples",
+      "text": "The palace has no rail station next to it, so combine the MRT or river boat with a short walk.",
+      "source": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "title": "Vegetarian ordering",
+      "text": "Fish sauce, oyster sauce and shrimp paste hide in many dishes. Ask even when a menu says vegetable.",
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "title": "Jain travellers",
+      "text": "Tell the restaurant in advance that you eat no onion or garlic, and carry a few snacks.",
+      "source": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "title": "Say not spicy",
+      "text": "Mild can still be very hot. Ask for no chilli if you need to.",
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "title": "VAT refund",
+      "text": "Look for the VAT refund for tourists sign on purchases of 2,000 baht or more.",
+      "source": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "title": "Ayutthaya by train",
+      "text": "Ordinary trains leave from Hua Lamphong and others from Krung Thep Aphiwat. Check times at the station.",
+      "source": "https://www.visitthailandtoday.com/guides/bangkok-to-ayutthaya"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Coolest, driest stretch",
+          "text": "The 2026 to 2027 cool season is at its coolest from late December to early February.",
+          "source": "https://www.nationthailand.com/news/general/40072315"
+        },
+        {
+          "title": "Hazy days happen",
+          "text": "Fine dust can build up in January when the air is still, as it did in 2026. Carry a good mask.",
+          "source": "https://www.timeout.com/bangkok/news/bangkok-pollution-forecast-shows-dust-building-up-all-week-011226"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "New Year weekend",
+          "text": "Offices and banks shut while malls, shops and restaurants stay open.",
+          "source": "https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/",
+          "when": "1 to 3 January 2027"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Still cool early on",
+          "text": "The cool season is forecast to last until about mid February, so sightsee early in the month.",
+          "source": "https://www.nationthailand.com/news/general/40072315"
+        },
+        {
+          "title": "Chinese New Year buzz",
+          "text": "Chinatown is at its most festive and most crowded around the new year.",
+          "source": "https://www.visitthailandtoday.com/guides/chinese-new-year-thailand"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Chinese New Year",
+          "text": "Red decorations and crowds in Chinatown. The Yaowarat street festival was not yet confirmed, so check in January.",
+          "source": "https://www.visitthailandtoday.com/guides/chinese-new-year-thailand",
+          "when": "6 February 2027"
+        },
+        {
+          "title": "Makha Bucha",
+          "text": "A Buddhist holy day. Shops do not sell alcohol, and banks close on Monday 22 February.",
+          "source": "https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/",
+          "when": "21 February 2027"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Grand Palace: practical information",
+      "url": "https://royalgrandpalace.th/en/visit/practical-information"
+    },
+    {
+      "label": "TourScanner: 3 days in Bangkok",
+      "url": "https://tourscanner.com/blog/3-days-bangkok-itinerary/"
+    },
+    {
+      "label": "In Your Pocket: getting around Bangkok",
+      "url": "https://www.inyourpocket.com/thailand/bangkok/articles/getting-around-bangkok"
+    },
+    {
+      "label": "In Your Pocket: things to do in Bangkok",
+      "url": "https://www.inyourpocket.com/thailand/bangkok/articles/things-to-do-in-bangkok"
+    },
+    {
+      "label": "Nomadic Matt: where to stay in Bangkok",
+      "url": "https://www.nomadicmatt.com/travel-blogs/where-to-stay-bangkok/"
+    },
+    {
+      "label": "AllBlogs: vegetarian guide for Indians",
+      "url": "https://allblogs.in/post/bangkok-vegetarian-food-guide-for-indian-travelers"
+    },
+    {
+      "label": "AirAsia: places to visit in Bangkok",
+      "url": "https://www.airasia.com/blog/thailand/bangkok/places-to-visit-in-bangkok/"
+    },
+    {
+      "label": "The Poor Traveler: Bangkok guide",
+      "url": "https://www.thepoortraveler.net/?p=57150"
+    },
+    {
+      "label": "12Go: Bangkok scams",
+      "url": "https://12go.asia/en/travel-guides/thailand/bangkok/bangkok-scams"
+    },
+    {
+      "label": "GOV.UK: Thailand safety and security",
+      "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+    },
+    {
+      "label": "Visit Thailand Today: Bangkok to Ayutthaya",
+      "url": "https://www.visitthailandtoday.com/guides/bangkok-to-ayutthaya"
+    },
+    {
+      "label": "Visit Thailand Today: Chinese New Year",
+      "url": "https://www.visitthailandtoday.com/guides/chinese-new-year-thailand"
+    },
+    {
+      "label": "Thailand Starter Kit: 2027 holidays",
+      "url": "https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/"
+    },
+    {
+      "label": "The Nation: winter forecast 2026 to 2027",
+      "url": "https://www.nationthailand.com/news/general/40072315"
+    },
+    {
+      "label": "Time Out: Bangkok dust forecast, January 2026",
+      "url": "https://www.timeout.com/bangkok/news/bangkok-pollution-forecast-shows-dust-building-up-all-week-011226"
+    },
+    {
+      "label": "Time Out: Phahurat Road",
+      "url": "https://www.timeout.com/bangkok/things-to-do/phahurat-road"
+    },
+    {
+      "label": "Royal Thai Embassy London: e cigarettes",
+      "url": "https://london.thaiembassy.org/en/publicservice/86207-prohibition-of-e-cigarettes"
+    },
+    {
+      "label": "Business Today: IndiGo Gaya to Bangkok",
+      "url": "https://www.businesstoday.in/latest/world/story/indigo-gaya-bangkok-direct-flights-from-october-26-check-timings-schedule-and-booking-details-551125-2026-08-25"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

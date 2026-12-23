@@ -13,6 +13,7 @@
 | Page | Summary |
 |------|---------|
 | [concepts/domain-glossary.md](concepts/domain-glossary.md) | Routes and module names |
+| [concepts/account-deletion.md](concepts/account-deletion.md) | What `DELETE /me` removes, what stays, and when it refuses |
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved places: from reels (Supadata transcript → Gemini day-wise places → Google Places) and any place kept with a heart |
 | [concepts/admin-desk.md](concepts/admin-desk.md) | What admins see and set: accounts, creator content, trip costs, AI limits, history |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs, creator referrals |
@@ -20,6 +21,8 @@
 | [concepts/personal-data.md](concepts/personal-data.md) | How uploads are encrypted, the file key, what is hidden from admins and the public, and unmasking with a reason |
 | [concepts/booking-emails.md](concepts/booking-emails.md) | Confirmations forwarded by email: who may send, reading, matching to a trip, confirming, what is deleted when |
 | [concepts/month-guides.md](concepts/month-guides.md) | Best places of the coming month: the weekly run, choosing, writing only from sources, licences, routes |
+| [concepts/place-pages.md](concepts/place-pages.md) | Pages about places, countries and the states of India: researched files, their rules, best months, Ask Niya, routes |
+| [concepts/notifications.md](concepts/notifications.md) | The bell: which events tell whom, one line per person and trip, reminders by date, what stays out of the text, routes, push later |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |
 | [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, starting a trip and closing its days, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
 

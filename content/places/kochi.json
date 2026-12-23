@@ -1,0 +1,631 @@
+{
+  "id": "kochi",
+  "place": "Kochi",
+  "land": "Kerala",
+  "checkedOn": "2026-12-23",
+  "tagline": "Old port city of fishing nets, spice streets and ferries across the harbour",
+  "intro": "A harbour city where the old lanes of Fort Kochi and Mattancherry face busy Ernakulam across the water. It suits people who like history, art, cafes and walking.",
+  "days": {
+    "from": 1,
+    "to": 2,
+    "text": "The main sights of Fort Kochi and Mattancherry fit in one busy day, or two relaxed ones.",
+    "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+  },
+  "sights": [
+    {
+      "name": "Chinese Fishing Nets",
+      "text": "Huge lever nets on the Fort Kochi shore, loveliest at sunset.",
+      "area": "Fort Kochi",
+      "wiki": "Chinese fishing nets",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/",
+      "lat": 9.96819,
+      "lng": 76.24217
+    },
+    {
+      "name": "Mattancherry Palace",
+      "text": "Also called the Dutch Palace, with fine murals. Shut some days, Friday among them.",
+      "area": "Mattancherry",
+      "wiki": "Mattancherry Palace",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/",
+      "lat": 9.958,
+      "lng": 76.259
+    },
+    {
+      "name": "Paradesi Synagogue",
+      "text": "Historic synagogue with blue and white tiles. Shut Saturdays and Jewish holidays.",
+      "area": "Jew Town",
+      "wiki": "Paradesi Synagogue",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/",
+      "lat": 9.95722,
+      "lng": 76.25944
+    },
+    {
+      "name": "St. Francis Church",
+      "text": "One of the oldest European churches in India, where Vasco da Gama was first buried.",
+      "area": "Fort Kochi",
+      "wiki": "Church of Saint Francis, Kochi",
+      "ahead": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/",
+      "lat": 9.96595,
+      "lng": 76.2411
+    },
+    {
+      "name": "Santa Cruz Cathedral Basilica",
+      "text": "Grand church with painted ceilings. No interior visits during mass.",
+      "area": "Fort Kochi",
+      "wiki": "Santa Cruz Cathedral Basilica, Kochi",
+      "ahead": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html",
+      "lat": 9.965,
+      "lng": 76.243
+    },
+    {
+      "name": "Jew Town",
+      "text": "A lane of antique shops and spice stalls near the synagogue.",
+      "area": "Mattancherry",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.outlooktraveller.com/amp/story/News/experiences/heritage/10-things-to-do-at-fort-kochi-kerala",
+      "lat": 9.95627,
+      "lng": 76.26012
+    },
+    {
+      "name": "Fort Kochi Beach",
+      "text": "Seafront walk beside the nets, with snack stalls.",
+      "area": "Fort Kochi",
+      "wiki": "Fort Kochi Beach",
+      "ahead": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html",
+      "lat": 9.968,
+      "lng": 76.244
+    },
+    {
+      "name": "Jewish Heritage Museum",
+      "text": "A new museum beside the synagogue on the life and history of the Jews of Kochi.",
+      "area": "Jew Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.onmanorama.com/news/kerala/2026/01/23/jewish-heritage-museum-mattancherry.html"
+    },
+    {
+      "name": "Indo-Portuguese Museum",
+      "text": "Church art and furniture from Kerala churches.",
+      "area": "Fort Kochi",
+      "wiki": "Indo-Portuguese Museum",
+      "ahead": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html",
+      "lat": 9.96288,
+      "lng": 76.24005
+    },
+    {
+      "name": "Kerala Folklore Museum",
+      "text": "Three floors of carvings, masks and dance costumes in a Kerala style building.",
+      "area": "Thevara",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html",
+      "lat": 9.93302,
+      "lng": 76.29917
+    },
+    {
+      "name": "Dutch Cemetery",
+      "text": "Old European graves, mostly seen from outside the gate.",
+      "area": "Fort Kochi",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/",
+      "lat": 9.96419,
+      "lng": 76.23827
+    },
+    {
+      "name": "Dhobi Khana",
+      "text": "A working community laundry where clothes are still washed by hand.",
+      "area": "Fort Kochi",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.outlooktraveller.com/amp/story/News/experiences/heritage/10-things-to-do-at-fort-kochi-kerala",
+      "lat": 9.95004,
+      "lng": 76.24388
+    },
+    {
+      "name": "Hill Palace Museum",
+      "text": "Museum in a former royal palace at Tripunithura.",
+      "area": "Tripunithura",
+      "wiki": "Hill Palace, Kochi",
+      "ahead": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/",
+      "lat": 9.95264,
+      "lng": 76.36417
+    },
+    {
+      "name": "Cherai Beach",
+      "text": "Beach about 25 km north on Vypin Island. Mind the strong undertow.",
+      "area": "Vypin",
+      "wiki": "Cherai Beach",
+      "ahead": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/",
+      "lat": 10.14227,
+      "lng": 76.17825
+    }
+  ],
+  "areas": [
+    {
+      "name": "Fort Kochi",
+      "text": "Old colonial streets, cafes and homestays. Rooms cost more, especially around New Year.",
+      "goodFor": "First visits, walking, art",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "name": "Mattancherry",
+      "text": "Spice warehouses, the palace and Jew Town, about half an hour on foot from the nets.",
+      "goodFor": "History, shopping",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "name": "Ernakulam",
+      "text": "The modern city, with more choice of rooms, better value and easy trains and buses.",
+      "goodFor": "Value, late arrivals",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "name": "Vypin Island",
+      "text": "A quiet island a short ferry ride away, with a lighthouse and working nets.",
+      "goodFor": "Slow days, beaches",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "name": "Tripunithura",
+      "text": "Old royal town with palaces, museums and temples.",
+      "goodFor": "Temples, heritage",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    }
+  ],
+  "food": [
+    {
+      "name": "Appam with stew",
+      "text": "Soft-centred rice pancakes with a mild coconut stew.",
+      "veg": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+    },
+    {
+      "name": "Puttu and kadala",
+      "text": "Steamed rice flour and coconut with a black chickpea curry, a classic breakfast.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "name": "Kurukku kalan",
+      "text": "A thick yoghurt curry with banana, a traditional vegetarian speciality.",
+      "veg": true,
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "name": "Avial",
+      "text": "Mixed vegetables in a coconut sauce, eaten with appam or rice.",
+      "veg": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+    },
+    {
+      "name": "Meen molagitta",
+      "text": "A fiery red fish curry.",
+      "veg": false,
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "name": "Banana leaf meal",
+      "text": "Rice and several Kerala dishes served on a plantain leaf.",
+      "veg": false,
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+    },
+    {
+      "name": "Paratha and mutton curry",
+      "text": "Layered flatbread with a rich curry, a budget favourite in Mattancherry.",
+      "veg": false,
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Fish stalls by the Chinese nets",
+      "text": "Buy fish from the sellers and have a stall nearby cook it for you.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "name": "Kayees Rahmathulla Cafe",
+      "text": "Paratha and mutton curry in Mattancherry.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "name": "Kashi Art Cafe",
+      "text": "Breakfast and coffee among artworks in Fort Kochi.",
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html",
+      "lat": 9.96664,
+      "lng": 76.24303
+    },
+    {
+      "name": "Pepper House",
+      "text": "Coffee in a former pepper trading house.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/",
+      "lat": 9.96903,
+      "lng": 76.2502
+    },
+    {
+      "name": "Broadway, Ernakulam",
+      "text": "Street food such as dosas and idlis in the market street.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "name": "Marine Drive",
+      "text": "Waterfront restaurants looking over the backwaters.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/",
+      "lat": 9.97848,
+      "lng": 76.27577,
+      "pin": true
+    }
+  ],
+  "activities": [
+    {
+      "name": "Heritage walk",
+      "text": "A guided walk past the nets, old churches, spice streets and Jew Town.",
+      "takes": "About 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/fort-kochi-l118230/fort-kochi-mattanchery-3-hour-walking-tour-t48715/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kochi/A-walk-with-a-Local-Fort-kochi-and-Mattancherry/d952-45873P7"
+        }
+      ],
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "name": "Kathakali performance",
+      "text": "Watch dancers put on their make-up, then see the dance drama.",
+      "takes": "About 2 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kochi/Private-Tour-Kochi-City-Tour-and-Kathakali-Dance-Performance/d952-5353KATHAKALI"
+        }
+      ],
+      "source": "https://www.outlooktraveller.com/amp/story/News/experiences/heritage/10-things-to-do-at-fort-kochi-kerala"
+    },
+    {
+      "name": "Cycle tour",
+      "text": "Ride through Fort Kochi and Mattancherry and out along the backwaters.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/kochi-l743/fort-kochi-heritage-day-cycling-tour-t506485/"
+        }
+      ],
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+    },
+    {
+      "name": "Cooking class",
+      "text": "Learn Kerala dishes in a local home and eat them after.",
+      "takes": "2 to 3 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kochi/Kerala-Culinary-Experience-with-Local-Host-Family/d952-68006P1"
+        }
+      ],
+      "source": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+    },
+    {
+      "name": "Backwater village trip",
+      "text": "Leave the city for canals, small boats and village life, with a meal.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/kochi-l743/kochi-backwater-village-guided-visit-with-meal-t1021302/"
+        }
+      ],
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "name": "Ferry to Vypin",
+      "text": "A cheap crossing of under ten minutes from Fort Kochi, sometimes with dolphins about.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.outlooktraveller.com/amp/story/News/experiences/heritage/10-things-to-do-at-fort-kochi-kerala"
+    },
+    {
+      "name": "Sunset harbour cruise",
+      "text": "An evening boat ride past the harbour and backwaters.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Walking",
+      "title": "Fort Kochi on foot",
+      "text": "The old quarter is small and flat enough to stroll. Mattancherry is about 30 minutes from the nets.",
+      "when": "",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Harbour ferries",
+      "text": "Cheap boats link Ernakulam with Fort Kochi, Mattancherry and Vypin.",
+      "when": "",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "mode": "Boat",
+      "title": "Kochi Water Metro",
+      "text": "Modern boats run from High Court to Fort Kochi, Mattancherry and other stops.",
+      "when": "Frequent by day; holiday timings differ",
+      "source": "https://www.onmanorama.com/travel/travel-news/2026/12/21/kochi-water-metro-christmas-services.html"
+    },
+    {
+      "mode": "Metro",
+      "title": "Kochi Metro",
+      "text": "Runs from Aluva through the city to Tripunithura, useful for Ernakulam.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Auto rickshaws",
+      "text": "Handy between Fort Kochi and Mattancherry. Agree the fare first.",
+      "when": "",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Uber, Ola and Rapido",
+      "text": "Ride-hailing apps work in the city alongside autos and metered taxis.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "mode": "Bicycle",
+      "title": "Hired cycle",
+      "text": "Many Fort Kochi guesthouses rent bicycles.",
+      "when": "",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Cochin International Airport",
+      "text": "At Nedumbassery, about 36 km from Fort Kochi. It takes flights from cities across India.",
+      "when": "",
+      "source": "https://ernakulam.nic.in/en/tourist-place/fort-kochi/"
+    },
+    {
+      "mode": "Train",
+      "title": "Ernakulam Junction and Town",
+      "text": "Long-distance trains stop at these two. Junction is about 12 km from Fort Kochi.",
+      "when": "",
+      "source": "https://ernakulam.nic.in/en/tourist-place/fort-kochi/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Interstate buses",
+      "text": "KSRTC buses link Kochi with cities in Kerala, Tamil Nadu and Karnataka.",
+      "when": "",
+      "source": "https://ernakulam.nic.in/en/how-to-reach/"
+    },
+    {
+      "mode": "Bus",
+      "title": "Airport bus to Aluva Metro",
+      "text": "Electric buses connect the airport with Aluva Metro station.",
+      "when": "6.45 am to 11 pm, as of January 2025",
+      "source": "https://www.onmanorama.com/travel/travel-news/2025/01/10/kochi-metro-launch-electric-bus-service-next-week-routes-fares.html"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "Fort Kochi is walkable, and ferries, the metro, buses, autos and app cabs cover the rest of the city.",
+    "source": "https://en.wikivoyage.org/wiki/Kochi"
+  },
+  "know": [
+    {
+      "title": "Dress modestly",
+      "text": "Kerala is more conservative than Goa, so cover up away from the beach.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "title": "No photos inside",
+      "text": "Photography is banned in the synagogue and strictly limited at the palace.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "title": "Mass times at churches",
+      "text": "Visitors cannot go in or take pictures of the Basilica interior during mass.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "title": "No smoking in public",
+      "text": "Smoking in public places is banned and fined.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "title": "New Year rush",
+      "text": "The Fort Kochi carnival draws huge crowds, and some Water Metro services stop early on 31 December.",
+      "source": "https://www.onmanorama.com/travel/travel-news/2026/12/21/kochi-water-metro-christmas-services.html"
+    },
+    {
+      "title": "Museum closed Saturdays",
+      "text": "The Jewish Heritage Museum opens Sunday to Thursday 10 am to 6 pm, Friday to 2 pm.",
+      "source": "https://www.onmanorama.com/news/kerala/2026/01/23/jewish-heritage-museum-mattancherry.html"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Tips at the fishing nets",
+      "text": "Fishermen may invite you to pull the net, then ask each for a tip. Agree an amount first or just watch.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "title": "Newly made antiques",
+      "text": "Touts earn commission from dealers and many antiques are recent. Bargain hard or walk away.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "title": "Auto fares that grow",
+      "text": "Some drivers ask for more than agreed. Settle the full fare clearly before you set off.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Mosquitoes",
+      "text": "They are common, so carry repellent.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "title": "Crossing roads",
+      "text": "Vehicles often do not stop for people on foot, so cross with care.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "title": "Late nights",
+      "text": "Few buses run late in the evening. Arrange your ride back in advance.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "title": "Rough sea at Cherai",
+      "text": "The undertow can be strong, so stay close to shore.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Start with a walk",
+      "text": "Fort Kochi is best explored slowly on foot or by cycle.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "title": "Sunset at the nets",
+      "text": "Come in the early evening, when the light is best.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "title": "Stay over the water to save",
+      "text": "Ernakulam often gives better value than Fort Kochi.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "title": "Plan few stops",
+      "text": "City traffic is slow at peak hours, so keep to three or four places a day.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "title": "Use the ferries",
+      "text": "Ferries are very cheap and run through most of the day, a good way to see the harbour.",
+      "source": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    }
+  ],
+  "months": {
+    "3": {
+      "why": [
+        {
+          "title": "Hot and humid",
+          "text": "Ernakulam was forecast to reach 36°C in mid March 2026. Stay out of the sun from 11 am to 3 pm.",
+          "source": "https://www.onmanorama.com/news/kerala/2026/03/14/kerala-weather-today-maximum-temperature-to-rise.html"
+        },
+        {
+          "title": "No Biennale this March",
+          "text": "The Kochi-Muziris Biennale is not on. Its next edition is due to open in December 2027.",
+          "source": "https://www.onmanorama.com/news/kerala/2026/05/09/french-algerian-artist-kader-attia-to-curate-seventh-kochi-muziris-biennale.html"
+        },
+        {
+          "title": "Shivaratri on 6 March",
+          "text": "Maha Shivaratri falls on Saturday 6 March in 2027, a big night in nearby Aluva.",
+          "source": "https://www.prokerala.com/festivals/maha-shivaratri.html"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Aluva Shivaratri",
+          "when": "6 March 2027",
+          "text": "All-night worship on the sandbanks of the Periyar at Aluva, with stalls and cultural shows. Very crowded.",
+          "source": "https://www.incredibleindia.gov.in/en/festivals-and-events/kerala/aluva-shivaratri"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Third Eye Traveller: Fort Kochi",
+      "url": "https://thirdeyetraveller.com/things-to-do-in-fort-kochi-fort-cochin-mattancherry/"
+    },
+    {
+      "label": "Thrilling Travel: Fort Kochi",
+      "url": "https://thrillingtravel.in/2017/05/10-reasons-fort-kochi-kerala.html"
+    },
+    {
+      "label": "Rough Guides: Kochi",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/kochi-cochin/"
+    },
+    {
+      "label": "Wikivoyage: Kochi",
+      "url": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    {
+      "label": "Outlook Traveller: Fort Kochi",
+      "url": "https://www.outlooktraveller.com/amp/story/News/experiences/heritage/10-things-to-do-at-fort-kochi-kerala"
+    },
+    {
+      "label": "Ernakulam district: how to reach",
+      "url": "https://ernakulam.nic.in/en/how-to-reach/"
+    },
+    {
+      "label": "Onmanorama: Kochi Water Metro services",
+      "url": "https://www.onmanorama.com/travel/travel-news/2026/12/21/kochi-water-metro-christmas-services.html"
+    },
+    {
+      "label": "Onmanorama: Jewish heritage museum",
+      "url": "https://www.onmanorama.com/news/kerala/2026/01/23/jewish-heritage-museum-mattancherry.html"
+    },
+    {
+      "label": "Onmanorama: Kochi Metro electric buses",
+      "url": "https://www.onmanorama.com/travel/travel-news/2025/01/10/kochi-metro-launch-electric-bus-service-next-week-routes-fares.html"
+    },
+    {
+      "label": "Onmanorama: Kerala heat alert, March 2026",
+      "url": "https://www.onmanorama.com/news/kerala/2026/03/14/kerala-weather-today-maximum-temperature-to-rise.html"
+    },
+    {
+      "label": "Onmanorama: seventh Kochi-Muziris Biennale",
+      "url": "https://www.onmanorama.com/news/kerala/2026/05/09/french-algerian-artist-kader-attia-to-curate-seventh-kochi-muziris-biennale.html"
+    },
+    {
+      "label": "Prokerala: Maha Shivaratri date",
+      "url": "https://www.prokerala.com/festivals/maha-shivaratri.html"
+    },
+    {
+      "label": "Incredible India: Aluva Shivaratri",
+      "url": "https://www.incredibleindia.gov.in/en/festivals-and-events/kerala/aluva-shivaratri"
+    },
+    {
+      "label": "Ernakulam district: Fort Kochi",
+      "url": "https://ernakulam.nic.in/en/tourist-place/fort-kochi/"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

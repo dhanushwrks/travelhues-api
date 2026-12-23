@@ -7,7 +7,7 @@ import type { ContentKind, Controls } from './controls.types.js';
 
 const historyLength = 300;
 
-const blank = (): Controls => ({ suspended: {}, takenDown: { trips: {}, groups: {}, products: {} }, featured: [], costs: {}, ai: null, history: [] });
+const blank = (): Controls => ({ suspended: {}, takenDown: { trips: {}, groups: {}, products: {} }, featured: [], website: [], costs: {}, ai: null, history: [] });
 
 /**
  * What the admin desk has set, held in memory so any request can ask. Kept in

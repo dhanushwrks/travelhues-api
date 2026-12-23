@@ -32,15 +32,23 @@ export class PlacesSearch {
     return first ? { lat: first.lat, lng: first.lng } : null;
   }
 
-  async search(query: string, country: string, near: Center | null, max = 3): Promise<PlaceMatch[]> {
-    const key = `${query.toLowerCase()}|${country}|${near ? `${near.lat.toFixed(2)},${near.lng.toFixed(2)}` : ''}|${max}`;
+  async search(query: string, country: string, near: Center | null, max = 3, only: { includedType?: string; strictTypeFiltering?: boolean } = {}): Promise<PlaceMatch[]> {
+    const key = `${query.toLowerCase()}|${country}|${near ? `${near.lat.toFixed(2)},${near.lng.toFixed(2)}` : ''}|${max}|${only.includedType ?? ''}`;
     return this.ask(key, 'searchText', {
+      ...only,
       textQuery: query,
       languageCode: 'en',
       maxResultCount: max,
       ...(country ? { regionCode: country } : {}),
       ...(near ? { locationBias: { circle: { center: { latitude: near.lat, longitude: near.lng }, radius: 50_000 } } } : {}),
     });
+  }
+
+  /** Places to sleep by name, also half a name: "Lotte" finds the hotel, not the supermarket. */
+  async stays(query: string, country: string, near: Center | null, max = 8): Promise<PlaceMatch[]> {
+    const only = { includedType: 'lodging', strictTypeFiltering: true };
+    const found = await this.search(query, country, near, max, only);
+    return found.length || /\bhotel\b/i.test(query) ? found : this.search(`${query} hotel`, country, near, max, only);
   }
 
   /** The most popular places of these kinds around a point. */
@@ -108,14 +116,15 @@ const officialNames: [RegExp, string][] = [[/\bwat pho\b/i, 'Wat Phra Chetuphon'
 /** The name to look a place up by, and to check the answer against. */
 export const officialName = (name: string) => officialNames.find(([said]) => said.test(name))?.[1] ?? name;
 
+/** Lower case without accents: "Hoàn Kiếm" and "Đồng Xuân" are typed "Hoan Kiem" and "Dong Xuan". */
+export const plainLetters = (text: string) => text.toLowerCase().normalize('NFKD').replace(/\p{M}+/gu, '').replace(/đ/g, 'd').replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/ı/g, 'i');
+
 /** True when Google's top result is clearly the place the reel meant. */
 export function confidentMatch(mentioned: string, match: PlaceMatch, country: string) {
   if (country && match.country && match.country !== country) return false;
   const words = (text: string) =>
     new Set(
-      text
-        .toLowerCase()
-        .normalize('NFKD')
+      plainLetters(text)
         .replace(/[^a-z0-9 ]+/g, ' ')
         .split(/\s+/)
         .filter((word) => word.length > 1 && !['the', 'of', 'and'].includes(word)),

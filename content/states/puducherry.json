@@ -1,0 +1,235 @@
+{
+ "id": "puducherry",
+ "name": "Puducherry",
+ "region": "South",
+ "capital": "Puducherry",
+ "languages": "Tamil, French, Telugu and Malayalam",
+ "culture": "French streets, Auroville and the sea",
+ "tagline": "A French quarter by the Bay of Bengal",
+ "intro": "A small seaside town with a French quarter of yellow houses, good bakeries and Auroville next door. Two or three days from Chennai is about right.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Puducherry (union territory)",
+ "lat": 11.93,
+ "lng": 79.83,
+ "best": [
+  1,
+  2,
+  3
+ ],
+ "climate": {
+  "rain": [
+   0.6,
+   0.3,
+   0.6,
+   1.0,
+   2.2,
+   2.0,
+   2.6,
+   3.5,
+   4.1,
+   7.6,
+   9.1,
+   4.2
+  ],
+  "high": [
+   27.0,
+   28.3,
+   30.6,
+   32.3,
+   33.2,
+   32.9,
+   32.4,
+   31.8,
+   30.9,
+   29.6,
+   28.2,
+   27.2
+  ],
+  "low": [
+   23.0,
+   23.5,
+   25.2,
+   27.3,
+   28.0,
+   27.5,
+   27.0,
+   26.6,
+   26.4,
+   26.2,
+   25.1,
+   23.8
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Puducherry_Sacred_Heart_Cathedral_2.JPG/500px-Puducherry_Sacred_Heart_Cathedral_2.JPG",
+  "by": "BishkekRocks",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Puducherry_Sacred_Heart_Cathedral_2.JPG"
+ },
+ "sights": [
+  {
+   "type": "Town",
+   "name": "White Town",
+   "area": "Puducherry",
+   "text": "Streets of French houses near the seafront.",
+   "lat": 11.93401,
+   "lng": 79.82903,
+   "wiki": "Pondicherry"
+  },
+  {
+   "type": "Heritage",
+   "name": "Auroville",
+   "area": "Villupuram",
+   "text": "An experimental town around the golden Matrimandir.",
+   "lat": 12.00694,
+   "lng": 79.81056,
+   "wiki": "Auroville",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Town_Hall_of_Auroville.jpg/500px-Town_Hall_of_Auroville.jpg",
+    "by": "Kaspar Konrad",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Town_Hall_of_Auroville.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Manakula Vinayagar Temple",
+   "area": "Puducherry",
+   "text": "A Ganesh temple in the middle of the French quarter.",
+   "lat": 11.93583,
+   "lng": 79.83361,
+   "wiki": "Manakula Vinayagar Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Manakula_vinayagar_temple_north_entrance.JPG/500px-Manakula_vinayagar_temple_north_entrance.JPG",
+    "by": "Prabhupuducherry",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Manakula_vinayagar_temple_north_entrance.JPG"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Sri Aurobindo Ashram",
+   "area": "Puducherry",
+   "text": "The community founded by Sri Aurobindo in 1926.",
+   "lat": 11.93671,
+   "lng": 79.83404,
+   "wiki": "Sri Aurobindo Ashram"
+  },
+  {
+   "type": "Heritage",
+   "name": "Basilica of the Sacred Heart of Jesus",
+   "area": "Puducherry",
+   "text": "A Gothic church with stained glass.",
+   "lat": 11.92626,
+   "lng": 79.82704,
+   "wiki": "Basilica of the Sacred Heart of Jesus, Pondicherry",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Puducherry_Sacred_Heart_Cathedral_2.JPG/500px-Puducherry_Sacred_Heart_Cathedral_2.JPG",
+    "by": "BishkekRocks",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Puducherry_Sacred_Heart_Cathedral_2.JPG"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Arikamedu",
+   "area": "Ariyankuppam",
+   "text": "The site of a port that traded with Rome.",
+   "lat": 11.90083,
+   "lng": 79.82028,
+   "wiki": "Arikamedu"
+  }
+ ],
+ "food": [
+  {
+   "name": "Dosa",
+   "veg": true,
+   "text": "Thin, crisp pancakes, as all over the Tamil country.",
+   "wiki": "Dosa (food)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Dosa_at_Sri_Ganesha_Restauran%2C_Bangkok_%2844570742744%29.jpg/500px-Dosa_at_Sri_Ganesha_Restauran%2C_Bangkok_%2844570742744%29.jpg",
+    "by": "Vee Satayamas from Bangkok, Thailand",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg"
+   }
+  },
+  {
+   "name": "Bouillabaisse",
+   "veg": false,
+   "text": "The French fish soup, with local fish and spice.",
+   "wiki": "Bouillabaisse",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Bullabessa.jpg/500px-Bullabessa.jpg",
+    "by": "Slastic",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bullabessa.jpg"
+   }
+  },
+  {
+   "name": "Baguette",
+   "veg": true,
+   "text": "French bread is still baked in town.",
+   "wiki": "Baguette",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Baguettes%2C_Paris%2C_France_-_panoramio.jpg/500px-Baguettes%2C_Paris%2C_France_-_panoramio.jpg",
+    "by": "Nick Thweatt",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Baguettes,_Paris,_France_-_panoramio.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Bastille Day",
+   "when": "14 July",
+   "months": [
+    7
+   ],
+   "text": "War veterans and a lantern parade in the French quarter.",
+   "wiki": "Bastille Day"
+  },
+  {
+   "title": "Masi Magam",
+   "when": "February or March",
+   "months": [
+    2,
+    3
+   ],
+   "text": "Gods are carried to the sea for a bath.",
+   "wiki": "Masi (month)"
+  }
+ ],
+ "history": [
+  {
+   "title": "Trade with Rome",
+   "when": "1st century",
+   "text": "Arikamedu sold beads and cloth to Roman traders.",
+   "wiki": "Arikamedu"
+  },
+  {
+   "title": "The French",
+   "when": "1674",
+   "text": "Puducherry became a French colony.",
+   "wiki": "Puducherry (union territory)"
+  },
+  {
+   "title": "Joined to India",
+   "when": "1954",
+   "text": "French rule ended on 1 November.",
+   "wiki": "French India"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Terracotta of Villianur",
+   "text": "Clay figures made by hand.",
+   "wiki": "Villianur",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Kameeswarar_temple_%288%29.jpg/500px-Kameeswarar_temple_%288%29.jpg",
+    "by": "Ssriram mt",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kameeswarar_temple_(8).jpg"
+   }
+  }
+ ]
+}

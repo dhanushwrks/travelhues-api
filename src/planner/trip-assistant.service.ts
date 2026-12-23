@@ -225,6 +225,7 @@ export class TripAssistantService {
       .map((row) => ({ day: Math.min(row.day, total), time: row.time, kind: row.kind, title: row.title, sub: row.sub, pricePaise: 0, booking: 'none' as const, source: 'ai' as const }));
     const pinned = await this.plans.pinned(seeds, this.plans.answersOf(plan), this.plans.stopsOf(id));
     for (const seed of pinned) await this.put(id, this.newItem(user, id, seed));
+    await this.plans.changed(user, id, changes.length > 1 ? `${changes.length} changes with Niya` : changes[0].type === 'add' ? `Added ${changes[0].title} with Niya` : 'A change with Niya');
     return this.done(user, id, before);
   }
 
@@ -330,6 +331,7 @@ export class TripAssistantService {
     }
     // Files are stored after everything is on the plan, so a full disk cannot lose a booking.
     if (ticket) for (const itemId of saved.slice(0, 4)) await this.plans.addFile(user, id, { itemId }, ticket);
+    await this.plans.changed(user, id, saved.length === 1 ? `Booked: ${rows[0].title}` : `Added ${saved.length} bookings`);
     return this.done(user, id, before);
   }
 

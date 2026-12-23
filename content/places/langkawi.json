@@ -1,0 +1,654 @@
+{
+  "id": "langkawi",
+  "place": "Langkawi",
+  "land": "Malaysia",
+  "checkedOn": "2026-12-23",
+  "tagline": "Duty free island of beaches, mangroves and a famous sky bridge",
+  "intro": "Langkawi mixes easy beach days at Cenang with mangrove boat rides, waterfalls and a cable car up into old rainforest hills. It suits couples and families happy to hire wheels or book rides.",
+  "days": {
+    "from": 2,
+    "to": 3,
+    "text": "Two days cover the cable car, a boat trip and Cenang. A third adds waterfalls and quieter beaches.",
+    "source": "https://pickyourtrail.com/tourism/malaysia/things-to-do-in-langkawi"
+  },
+  "sights": [
+    {
+      "name": "Langkawi SkyCab",
+      "text": "A very steep cable car up Gunung Machinchang with wide island views.",
+      "area": "Machinchang",
+      "wiki": "Langkawi Cable Car",
+      "ahead": false,
+      "source": "https://www.timeout.com/kuala-lumpur/travel/beginners-guide-to-langkawi",
+      "lat": 6.38644,
+      "lng": 99.66241
+    },
+    {
+      "name": "Langkawi Sky Bridge",
+      "text": "A hanging walkway high above the forest, reached from the cable car.",
+      "area": "Machinchang",
+      "wiki": "Langkawi Sky Bridge",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.38656,
+      "lng": 99.66197
+    },
+    {
+      "name": "Kilim Karst Geoforest Park",
+      "text": "Mangroves, limestone cliffs and caves, explored by boat.",
+      "area": "North east",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.timeout.com/kuala-lumpur/travel/beginners-guide-to-langkawi",
+      "lat": 6.38534,
+      "lng": 99.89621
+    },
+    {
+      "name": "Pantai Cenang",
+      "text": "The busiest beach, with water sports, food and sunsets.",
+      "area": "Cenang",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.29576,
+      "lng": 99.72239
+    },
+    {
+      "name": "Tanjung Rhu Beach",
+      "text": "A lovely quieter beach for sunset. Check the tide before walking to the sandbar.",
+      "area": "North",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://backpackingislife.com/things-to-do-in-langkawi/",
+      "lat": 6.45747,
+      "lng": 99.82444
+    },
+    {
+      "name": "Telaga Tujuh Waterfall",
+      "text": "Seven natural pools, reached by more than 600 steps through forest.",
+      "area": "Pantai Kok",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.38177,
+      "lng": 99.67289
+    },
+    {
+      "name": "Dayang Bunting Lake",
+      "text": "A green freshwater lake ringed by limestone, on an island trip. Small entry fee.",
+      "area": "Pulau Dayang Bunting",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.20654,
+      "lng": 99.78627
+    },
+    {
+      "name": "Gunung Raya",
+      "text": "The highest point, 881 metres, by a winding road. Go early to avoid mist.",
+      "area": "Centre",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/",
+      "lat": 6.3689,
+      "lng": 99.81852
+    },
+    {
+      "name": "Temurun Waterfall",
+      "text": "A tall fall a short walk from the car park, best after rain.",
+      "area": "Datai road",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.43185,
+      "lng": 99.70679
+    },
+    {
+      "name": "Pantai Tengah",
+      "text": "A calmer beach just south of Cenang, good for a swim.",
+      "area": "Tengah",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/",
+      "lat": 6.2817,
+      "lng": 99.7294
+    },
+    {
+      "name": "Underwater World Langkawi",
+      "text": "A large aquarium with an underwater tunnel, handy with children.",
+      "area": "Cenang",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.28799,
+      "lng": 99.7289
+    },
+    {
+      "name": "Laman Padi",
+      "text": "A rice museum among paddy fields and water buffaloes.",
+      "area": "Cenang",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.29861,
+      "lng": 99.72248
+    },
+    {
+      "name": "Durian Perangin Waterfall",
+      "text": "Tiers of rock pools in forest, reached over a hanging bridge.",
+      "area": "North east",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.40171,
+      "lng": 99.82054
+    },
+    {
+      "name": "Pantai Pasir Hitam",
+      "text": "A beach streaked with dark sand, more a photo stop than a swimming spot.",
+      "area": "North",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/",
+      "lat": 6.42775,
+      "lng": 99.79493
+    },
+    {
+      "name": "Eagle Square",
+      "text": "The giant eagle statue by the water, an easy free stop near the jetty.",
+      "area": "Kuah",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://pickyourtrail.com/tourism/malaysia/things-to-do-in-langkawi",
+      "lat": 6.30884,
+      "lng": 99.85143
+    }
+  ],
+  "areas": [
+    {
+      "name": "Pantai Cenang",
+      "text": "The most popular base, with many shops and restaurants within walking distance.",
+      "goodFor": "First visits, food",
+      "source": "https://www.nomadicnotes.com/where-to-stay-in-langkawi"
+    },
+    {
+      "name": "Pantai Tengah",
+      "text": "Next door to Cenang and quieter, with more resorts.",
+      "goodFor": "Couples, calm",
+      "source": "https://www.nomadicnotes.com/where-to-stay-in-langkawi"
+    },
+    {
+      "name": "Kuah",
+      "text": "The main town and ferry port. It has no beach, so most people only pass through.",
+      "goodFor": "Ferries, shopping",
+      "source": "https://www.nomadicnotes.com/where-to-stay-in-langkawi"
+    },
+    {
+      "name": "Tanjung Rhu and Datai Bay",
+      "text": "Secluded beaches with mostly luxury resorts, where you need a car.",
+      "goodFor": "Splurges, quiet",
+      "source": "https://www.nomadicnotes.com/where-to-stay-in-langkawi"
+    }
+  ],
+  "food": [
+    {
+      "name": "Roti canai",
+      "text": "A flaky flatbread made with flour, water and ghee. Fillings may include egg.",
+      "veg": true,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "name": "Nasi lemak",
+      "text": "Coconut rice with sambal, usually with fried anchovies and egg.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "name": "Laksa utara",
+      "text": "Northern noodle soup in a fish broth with fresh herbs.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "name": "Nasi campur",
+      "text": "Rice with your pick of dishes from a spread of meat, seafood and vegetables.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "name": "Nasi dagang",
+      "text": "Coconut rice served with fish curry and pickles.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "name": "Ikan bakar",
+      "text": "Spiced fish grilled in banana leaf.",
+      "veg": false,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "name": "Coconut ice cream",
+      "text": "Often served in the shell with peanuts, sweetcorn or palm sugar.",
+      "veg": true,
+      "source": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Night markets",
+      "text": "A different spot each evening, including Kuah on Wednesday and Saturday and Temoyong on Thursday.",
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "name": "The Fat Frog",
+      "text": "A vegetarian kitchen with falafel bowls and vegan rendang.",
+      "source": "https://www.veganfoodquest.com/vegan-guide-to-langkawi",
+      "lat": 6.32274,
+      "lng": 99.78901
+    },
+    {
+      "name": "Indiana Cafe",
+      "text": "Vegan leaning brunch in Cenang. Some dishes have milk or yoghurt.",
+      "source": "https://www.veganfoodquest.com/vegan-guide-to-langkawi",
+      "lat": 6.29529,
+      "lng": 99.72836
+    },
+    {
+      "name": "Indian Fusion",
+      "text": "Dal, roti and aloo gobi in Cenang, made vegan if you ask.",
+      "source": "https://www.veganfoodquest.com/vegan-guide-to-langkawi"
+    },
+    {
+      "name": "Taj Palace",
+      "text": "An Indian restaurant in Kuah with vegetarian biryani and breads.",
+      "source": "https://www.slurrp.com/article/exploring-langkawi-as-a-vegetarian-learnings-to-explore-malaysian-island-like-a-pro-1747557737580"
+    },
+    {
+      "name": "Nasi Dagang Pak Malau",
+      "text": "Malay rice plates with rice field views.",
+      "source": "https://www.timeout.com/kuala-lumpur/travel/beginners-guide-to-langkawi",
+      "lat": 6.33726,
+      "lng": 99.77789
+    }
+  ],
+  "activities": [
+    {
+      "name": "Kilim mangrove boat tour",
+      "text": "Glide through mangroves past caves and eagles by boat.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Langkawi/Langkawi-Mangrove-Boat-Tour/d338-118394P1"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Langkawi/Mangrove-Boat-Tour-Langkawi-3-hours/d338-461586P3"
+        }
+      ],
+      "source": "https://www.timeout.com/kuala-lumpur/travel/beginners-guide-to-langkawi"
+    },
+    {
+      "name": "Island hopping by boat",
+      "text": "Visit the Dayang Bunting lake, watch eagles and stop on Beras Basah beach.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/langkawi-l903/langkawi-island-hopping-tour-ticket-t592423/"
+        }
+      ],
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "name": "Cable car and Sky Bridge",
+      "text": "Ride up early for the clearest views, then walk the bridge if the weather allows.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/kuah-l206030/langkawi-skycab-skybridge-and-island-hopping-adventure-t1519352/"
+        }
+      ],
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/"
+    },
+    {
+      "name": "Mangrove kayaking",
+      "text": "Paddle quiet creeks with a guide.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "name": "Sunset cruise",
+      "text": "Sail out for the evening, often with barbecue food.",
+      "takes": "An evening",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/"
+    },
+    {
+      "name": "Jet ski island tour",
+      "text": "Drive your own jet ski behind a guide between islands.",
+      "takes": "2 to 4 hours",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "name": "Paddy field cycle ride",
+      "text": "An easy flat ride past rice fields, buffaloes and village houses.",
+      "takes": "About 3 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/"
+    },
+    {
+      "name": "Rainforest zipline course",
+      "text": "Ziplines and rope obstacles among the trees.",
+      "takes": "A few hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.penang-insider.com/3-days-langkawi-itinerary/"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Car",
+      "title": "Hire a car",
+      "text": "The easiest way round, with good roads. Visitors are told to bring an International Driving Permit.",
+      "when": "",
+      "source": "https://naturallylangkawi.my/getting-around/"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Hire a scooter",
+      "text": "Cheap to hire if you hold the right licence. Helmets are required by law.",
+      "when": "",
+      "source": "https://naturallylangkawi.my/getting-around/"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "Cars only, useful for the airport and jetty. Book ahead for early starts.",
+      "when": "",
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Fixed rate taxis",
+      "text": "Taxis are not metered and carry a rate card. Night rides after midnight cost half as much again.",
+      "when": "",
+      "source": "https://naturallylangkawi.my/getting-around/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly into Langkawi",
+      "text": "AirAsia, Batik Air and Malaysia Airlines fly from Kuala Lumpur and Penang.",
+      "when": "About 1 hour from Kuala Lumpur",
+      "source": "https://malaysiauncovered.com/how-to-get-to-langkawi/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Kuala Perlis",
+      "text": "Boats to Kuah jetty from the mainland.",
+      "when": "About 1 hour 20 minutes",
+      "source": "https://malaysiauncovered.com/how-to-get-to-langkawi/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Kuala Kedah",
+      "text": "Boats to Kuah jetty, near Alor Setar.",
+      "when": "About 1 hour 45 minutes",
+      "source": "https://malaysiauncovered.com/how-to-get-to-langkawi/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Koh Lipe in Thailand",
+      "text": "A seasonal crossing that runs from mid October to mid June.",
+      "when": "About 1.5 hours",
+      "source": "https://malaysiauncovered.com/how-to-get-to-langkawi/"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "There are no public buses, so plan on Grab, taxis or your own hired car or scooter.",
+    "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+  },
+  "know": [
+    {
+      "title": "Ramadan in 2027",
+      "text": "Fasting is expected from 8 February to 9 March. Across Malaysia most restaurants stay open by day, though not all. Eat discreetly.",
+      "source": "https://blog.wego.com/ramadan-in-malaysia/"
+    },
+    {
+      "title": "Dress modestly",
+      "text": "Cover shoulders and knees at mosques and Ramadan bazaars. A scarf helps for mosque visits.",
+      "source": "https://blog.wego.com/ramadan-in-malaysia/"
+    },
+    {
+      "title": "Carry ringgit",
+      "text": "Night markets, small stalls and the lake fee on island trips want cash.",
+      "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+    },
+    {
+      "title": "Drug laws are severe",
+      "text": "Malaysia has zero tolerance for drugs, with very harsh penalties.",
+      "source": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+    },
+    {
+      "title": "Licence for hired wheels",
+      "text": "Rent only from licensed operators and check the vehicle has road tax.",
+      "source": "https://naturallylangkawi.my/getting-around/"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Jet ski damage claims",
+      "text": "You are blamed for marks on return. Film the jet ski first, use a licensed firm and keep your passport.",
+      "source": "https://tabiji.ai/scams/langkawi/"
+    },
+    {
+      "title": "Airport taxi touts",
+      "text": "Unlicensed drivers quote high fares. Use the official coupon counter or book a ride yourself.",
+      "source": "https://tabiji.ai/scams/langkawi/"
+    },
+    {
+      "title": "Cheap bottles",
+      "text": "Very cheap spirits from unmarked shops may be refilled or fake. Buy from licensed duty free stores.",
+      "source": "https://tabiji.ai/scams/langkawi/"
+    },
+    {
+      "title": "Beach tour touts",
+      "text": "Cheap boats can be crowded and short of life jackets. Book a known operator and check before boarding.",
+      "source": "https://tabiji.ai/scams/langkawi/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Bag snatching",
+      "text": "Riders on motorbikes may grab bags. Carry yours on the side away from the road.",
+      "source": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+    },
+    {
+      "title": "Boats and water sports",
+      "text": "Use licensed operators, wear a life jacket and check that your insurance covers you.",
+      "source": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+    },
+    {
+      "title": "Slippery falls",
+      "text": "Wear shoes with grip at waterfalls and stay out of the pools after heavy rain.",
+      "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+    },
+    {
+      "title": "Drink spiking",
+      "text": "Strangers have offered spiked drinks even in good venues. Watch your glass.",
+      "source": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Clear morning for the SkyCab",
+      "text": "Cloud can hide the view, so go on the first clear morning you get.",
+      "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+    },
+    {
+      "title": "Strict vegetarians",
+      "text": "Ask for fresh cookware and oil, as fried rice may share a wok with seafood.",
+      "source": "https://www.slurrp.com/article/exploring-langkawi-as-a-vegetarian-learnings-to-explore-malaysian-island-like-a-pro-1747557737580"
+    },
+    {
+      "title": "Choose a breakfast rate",
+      "text": "Hotel breakfast is a reliable source of meat free food.",
+      "source": "https://www.slurrp.com/article/exploring-langkawi-as-a-vegetarian-learnings-to-explore-malaysian-island-like-a-pro-1747557737580"
+    },
+    {
+      "title": "Keep a spare day",
+      "text": "Boat trips can be called off at short notice.",
+      "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+    },
+    {
+      "title": "Watch the monkeys",
+      "text": "Some beaches have monkeys that grab things, so keep food and bags close.",
+      "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "title": "Book peak dates early",
+      "text": "Rooms go quickly around Christmas, New Year and Chinese New Year.",
+      "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Dry and calm",
+          "text": "December to March is the driest, calmest stretch, good for beaches and boats.",
+          "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+        },
+        {
+          "title": "Peak season",
+          "text": "Expect the highest prices and the most people, so book rooms and cars early.",
+          "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Royal Langkawi International Regatta",
+          "when": "18 to 23 January 2027",
+          "text": "A sailing week with racing yachts off the island.",
+          "source": "https://www.langkawiregatta.com/"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Sunny beach weather",
+          "text": "February is still in the dry, calm season.",
+          "source": "https://backpackingislife.com/things-to-do-in-langkawi/"
+        },
+        {
+          "title": "Some waterfalls run dry",
+          "text": "Falls can shrink or dry up between February and April.",
+          "source": "https://www.indietraveller.co/langkawi-travel-guide/"
+        },
+        {
+          "title": "Ramadan changes the day",
+          "text": "Fasting starts around 8 February. Evening food bazaars appear, including one in Kuah.",
+          "source": "https://blog.wego.com/ramadan-in-malaysia/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Chinese New Year",
+          "when": "6 and 7 February 2027",
+          "text": "A national holiday, so expect a busy weekend on the island.",
+          "source": "https://www.officeholidays.com/countries/malaysia/kedah/2027"
+        },
+        {
+          "title": "Ramadan bazaars",
+          "when": "From about 8 February 2027",
+          "text": "Open air food stalls set up from mid afternoon until the fast is broken at sunset.",
+          "source": "https://blog.wego.com/ramadan-in-malaysia/"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Indie Traveller: Langkawi travel guide",
+      "url": "https://www.indietraveller.co/langkawi-travel-guide/"
+    },
+    {
+      "label": "Penang Insider: three days in Langkawi",
+      "url": "https://www.penang-insider.com/3-days-langkawi-itinerary/"
+    },
+    {
+      "label": "Backpacking is Life: things to do in Langkawi",
+      "url": "https://backpackingislife.com/things-to-do-in-langkawi/"
+    },
+    {
+      "label": "Nomadic Notes: where to stay in Langkawi",
+      "url": "https://www.nomadicnotes.com/where-to-stay-in-langkawi"
+    },
+    {
+      "label": "Malaysia Uncovered: how to get to Langkawi",
+      "url": "https://malaysiauncovered.com/how-to-get-to-langkawi/"
+    },
+    {
+      "label": "Naturally Langkawi: getting around",
+      "url": "https://naturallylangkawi.my/getting-around/"
+    },
+    {
+      "label": "AirAsia: Langkawi food guide",
+      "url": "https://www.airasia.com/blog/malaysia/langkawi/must-try-langkawi-food/"
+    },
+    {
+      "label": "Vegan Food Quest: Langkawi guide",
+      "url": "https://www.veganfoodquest.com/vegan-guide-to-langkawi"
+    },
+    {
+      "label": "Slurrp: Langkawi as a vegetarian",
+      "url": "https://www.slurrp.com/article/exploring-langkawi-as-a-vegetarian-learnings-to-explore-malaysian-island-like-a-pro-1747557737580"
+    },
+    {
+      "label": "Time Out: beginner's guide to Langkawi",
+      "url": "https://www.timeout.com/kuala-lumpur/travel/beginners-guide-to-langkawi"
+    },
+    {
+      "label": "Wego: Ramadan in Malaysia",
+      "url": "https://blog.wego.com/ramadan-in-malaysia/"
+    },
+    {
+      "label": "Office Holidays: Kedah holidays 2027",
+      "url": "https://www.officeholidays.com/countries/malaysia/kedah/2027"
+    },
+    {
+      "label": "Royal Langkawi International Regatta",
+      "url": "https://www.langkawiregatta.com/"
+    },
+    {
+      "label": "GOV.UK: Malaysia safety and security",
+      "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+    },
+    {
+      "label": "Tabiji: Langkawi scams",
+      "url": "https://tabiji.ai/scams/langkawi/"
+    },
+    {
+      "label": "Pickyourtrail: things to do in Langkawi",
+      "url": "https://pickyourtrail.com/tourism/malaysia/things-to-do-in-langkawi"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

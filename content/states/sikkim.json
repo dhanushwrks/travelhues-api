@@ -1,0 +1,309 @@
+{
+ "id": "sikkim",
+ "name": "Sikkim",
+ "region": "Northeast",
+ "capital": "Gangtok",
+ "languages": "Nepali, Sikkimese, Lepcha and English",
+ "culture": "Monasteries, masked dances and Kangchenjunga",
+ "tagline": "The third highest mountain on earth, over orchids and monasteries",
+ "intro": "A small mountain state under Kangchenjunga, clean and easy to travel. April and May bring rhododendrons, autumn the clearest views.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Sikkim",
+ "lat": 27.33,
+ "lng": 88.61,
+ "best": [
+  3,
+  4,
+  5
+ ],
+ "climate": {
+  "rain": [
+   0.2,
+   0.4,
+   1.0,
+   1.9,
+   3.6,
+   5.4,
+   9.2,
+   7.3,
+   5.1,
+   1.6,
+   0.1,
+   0.1
+  ],
+  "high": [
+   5.4,
+   6.9,
+   9.7,
+   12.8,
+   15.3,
+   17.4,
+   17.2,
+   17.0,
+   15.7,
+   12.7,
+   9.5,
+   7.0
+  ],
+  "low": [
+   -5.8,
+   -4.4,
+   -1.6,
+   1.5,
+   5.0,
+   8.7,
+   10.0,
+   9.7,
+   8.2,
+   3.8,
+   -0.1,
+   -3.3
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Gumpa.jpg/500px-Gumpa.jpg",
+  "by": "Unknown",
+  "licence": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gumpa.jpg"
+ },
+ "sights": [
+  {
+   "type": "Town",
+   "name": "Gangtok",
+   "area": "Gangtok",
+   "text": "The capital on a ridge, with a ropeway and monasteries.",
+   "lat": 27.33,
+   "lng": 88.62,
+   "wiki": "Gangtok",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kangch-Goechala.jpg/500px-Kangch-Goechala.jpg",
+    "by": "Ashinpt at enwiki",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Tsomgo Lake",
+   "area": "Gangtok",
+   "text": "A glacial lake at 3,753 metres, frozen in winter.",
+   "lat": 27.37528,
+   "lng": 88.76389,
+   "wiki": "Lake Tsomgo",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tsongmo_Lake_or_Changu_Lake_-_East_Sikkim.jpg/500px-Tsongmo_Lake_or_Changu_Lake_-_East_Sikkim.jpg",
+    "by": "Indrajit Das",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsongmo_Lake_or_Changu_Lake_-_East_Sikkim.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Rumtek Monastery",
+   "area": "Gangtok",
+   "text": "The seat of the Karmapa, with golden stupa and rich halls.",
+   "lat": 27.28861,
+   "lng": 88.56139,
+   "wiki": "Rumtek Monastery",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Rumtek_Monastery_alias_Dharma_Chakra_Centre_near_Gangtok%2C_East_Sikkim_09.jpg/500px-Rumtek_Monastery_alias_Dharma_Chakra_Centre_near_Gangtok%2C_East_Sikkim_09.jpg",
+    "by": "Anjan Kumar Kundu",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rumtek_Monastery_alias_Dharma_Chakra_Centre_near_Gangtok,_East_Sikkim_09.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Pelling",
+   "area": "Gyalshing",
+   "text": "A hill town known for sunrise over Kangchenjunga.",
+   "lat": 27.18,
+   "lng": 88.14,
+   "wiki": "Pelling",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Sunrise_over_Kangchenjunga.jpg/500px-Sunrise_over_Kangchenjunga.jpg",
+    "by": "Santanu Paul",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunrise_over_Kangchenjunga.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Gurudongmar Lake",
+   "area": "Mangan",
+   "text": "One of the highest lakes in the world, above 5,000 metres.",
+   "lat": 28.02,
+   "lng": 88.71,
+   "wiki": "Gurudongmar Lake",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gurudongmar_Lake_Sikkim%2C_India_%28edit%29.jpg/500px-Gurudongmar_Lake_Sikkim%2C_India_%28edit%29.jpg",
+    "by": "Original: Yoghya Derivative work: UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gurudongmar_Lake_Sikkim,_India_(edit).jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Yumthang Valley",
+   "area": "Mangan",
+   "text": "Rhododendrons and hot springs in a river valley.",
+   "lat": 27.8268,
+   "lng": 88.6959,
+   "wiki": "Yumthang Valley of Flowers",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Yumthang_valley%2C_Lachung_Sikkim_India_2012.jpg/500px-Yumthang_valley%2C_Lachung_Sikkim_India_2012.jpg",
+    "by": "Joginder Pathak",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yumthang_valley,_Lachung_Sikkim_India_2012.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Khangchendzonga National Park",
+   "area": "North Sikkim",
+   "text": "A World Heritage park of glaciers and forest.",
+   "lat": 27.65631,
+   "lng": 88.31231,
+   "wiki": "Khangchendzonga National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kangch-Goechala.jpg/500px-Kangch-Goechala.jpg",
+    "by": "Ashinpt at enwiki",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Momo",
+   "veg": false,
+   "text": "Steamed dumplings with meat, cheese or vegetables.",
+   "wiki": "Momo (food)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Momo_nepal.jpg/500px-Momo_nepal.jpg",
+    "by": "Kushal Goyal",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Momo_nepal.jpg"
+   }
+  },
+  {
+   "name": "Phagshapa",
+   "veg": false,
+   "text": "Strips of pork fat with radish and dried chilli.",
+   "wiki": "Sikkimese cuisine"
+  },
+  {
+   "name": "Gundruk",
+   "veg": true,
+   "text": "Fermented leafy greens, for soup.",
+   "wiki": "Gundruk",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Gundruk_NP.jpg/500px-Gundruk_NP.jpg",
+    "by": "Krish Dulal",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gundruk_NP.jpg"
+   }
+  },
+  {
+   "name": "Sel roti",
+   "veg": true,
+   "text": "Ring-shaped fried rice bread.",
+   "wiki": "Sel roti",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Sel_Roti.jpg/500px-Sel_Roti.jpg",
+    "by": "Swapnil Acharya",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sel_Roti.jpg"
+   }
+  },
+  {
+   "name": "Tongba",
+   "veg": true,
+   "text": "Warm millet beer drunk through a bamboo straw.",
+   "wiki": "Tongba",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/ChangeDrink.JPG/500px-ChangeDrink.JPG",
+    "by": "James Heilman",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ChangeDrink.JPG"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Losoong",
+   "when": "December",
+   "months": [
+    12
+   ],
+   "text": "The Bhutia new year after harvest, with cham dances.",
+   "wiki": "Losoong Festival",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Gumpa.jpg/500px-Gumpa.jpg",
+    "by": "Unknown",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gumpa.jpg"
+   }
+  },
+  {
+   "title": "Saga Dawa",
+   "when": "May or June",
+   "months": [
+    5,
+    6
+   ],
+   "text": "The month of the Buddha's birth, enlightenment and death.",
+   "wiki": "Vesak"
+  }
+ ],
+ "history": [
+  {
+   "title": "The Chogyals",
+   "when": "1642",
+   "text": "Phuntsog Namgyal was crowned the first king at Yuksom.",
+   "wiki": "Phuntsog Namgyal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Norbugang_8a.jpg/500px-Norbugang_8a.jpg",
+    "by": "Rangan Datta Wiki",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Norbugang_8a.jpg"
+   }
+  },
+  {
+   "title": "Darjeeling",
+   "when": "1835",
+   "text": "The Chogyal gave the hill to the British.",
+   "wiki": "History of Sikkim",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Gururinpochen.jpg/500px-Gururinpochen.jpg",
+    "by": "Unknown",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gururinpochen.jpg"
+   }
+  },
+  {
+   "title": "A state",
+   "when": "1975",
+   "text": "Sikkim became the 22nd state of India.",
+   "wiki": "Sikkim"
+  }
+ ],
+ "arts": [
+  {
+   "title": "Singhi Chham",
+   "text": "A masked dance of the snow lion.",
+   "wiki": "Singhi Chham"
+  },
+  {
+   "title": "Thangka",
+   "text": "Buddhist paintings on cloth.",
+   "wiki": "Thangka",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Buddha_Vairocana_-_Google_Art_Project.jpg/500px-Buddha_Vairocana_-_Google_Art_Project.jpg",
+    "by": "Unknown author Unknown author",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Buddha_Vairocana_-_Google_Art_Project.jpg"
+   }
+  }
+ ]
+}

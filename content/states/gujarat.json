@@ -1,0 +1,333 @@
+{
+ "id": "gujarat",
+ "name": "Gujarat",
+ "region": "West",
+ "capital": "Gandhinagar",
+ "languages": "Gujarati",
+ "culture": "Garba nights, white salt desert and lions",
+ "tagline": "Lions, stepwells and nine nights of dance",
+ "intro": "Asia's only wild lions, a white salt desert and some of the finest stepwells in India. The food is mostly vegetarian, and Navratri is the loudest time to come.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Gujarat",
+ "lat": 23.02,
+ "lng": 72.57,
+ "best": [
+  1,
+  2,
+  11,
+  12
+ ],
+ "climate": {
+  "rain": [
+   0.0,
+   0.0,
+   0.1,
+   0.1,
+   0.1,
+   3.2,
+   8.6,
+   8.3,
+   4.0,
+   0.3,
+   0.1,
+   0.0
+  ],
+  "high": [
+   28.8,
+   32.6,
+   37.4,
+   41.7,
+   43.5,
+   39.2,
+   33.8,
+   31.6,
+   32.3,
+   33.8,
+   32.1,
+   29.3
+  ],
+  "low": [
+   11.1,
+   14.0,
+   18.8,
+   23.4,
+   26.7,
+   28.0,
+   25.8,
+   24.5,
+   23.7,
+   20.6,
+   16.4,
+   12.4
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Garba_%28dance%29.jpg/500px-Garba_%28dance%29.jpg",
+  "by": "AKS.9955",
+  "licence": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garba_(dance).jpg"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Gir National Park",
+   "area": "Junagadh",
+   "text": "The only wild home of the Asiatic lion.",
+   "lat": 21.13556,
+   "lng": 70.79667,
+   "wiki": "Gir National Park",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Gir_lion-Gir_forest%2Cjunagadh%2Cgujarat%2Cindia.jpeg/500px-Gir_lion-Gir_forest%2Cjunagadh%2Cgujarat%2Cindia.jpeg",
+    "by": "Mayankvagadiya",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gir_lion-Gir_forest,junagadh,gujarat,india.jpeg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Rann of Kutch",
+   "area": "Kutch",
+   "text": "A vast salt marsh that dries to a white desert in winter.",
+   "lat": 24.08639,
+   "lng": 70.63778,
+   "wiki": "Great Rann of Kutch"
+  },
+  {
+   "type": "Heritage",
+   "name": "Statue of Unity",
+   "area": "Kevadia",
+   "text": "Vallabhbhai Patel in bronze, at 182 metres the tallest statue in the world.",
+   "lat": 21.838,
+   "lng": 73.7191,
+   "wiki": "Statue of Unity",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statue_of_Unity.jpg/500px-Statue_of_Unity.jpg",
+    "by": "Snehrashmi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Rani ki Vav",
+   "area": "Patan",
+   "text": "An 11th-century stepwell with seven levels of carved walls.",
+   "lat": 23.85889,
+   "lng": 72.10167,
+   "wiki": "Rani ki Vav",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/500px-Rani_ki_vav_02.jpg",
+    "by": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rani_ki_vav_02.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Somnath Temple",
+   "area": "Prabhas Patan",
+   "text": "A Shiva temple by the sea, destroyed and rebuilt many times.",
+   "lat": 20.88803,
+   "lng": 70.40139,
+   "wiki": "Somnath Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Somanath_mandir_%28cropped%29.jpg/500px-Somanath_mandir_%28cropped%29.jpg",
+    "by": "B. SurajPatro1997",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Somanath_mandir_(cropped).jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Sabarmati Ashram",
+   "area": "Ahmedabad",
+   "text": "Gandhi's home, from where he set out on the Salt March.",
+   "lat": 23.06017,
+   "lng": 72.58064,
+   "wiki": "Sabarmati Ashram",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/GANDHI_ASHRAM_03.jpg/500px-GANDHI_ASHRAM_03.jpg",
+    "by": "Umar",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:GANDHI_ASHRAM_03.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Dholavira",
+   "area": "Kutch",
+   "text": "A walled city of the Indus Valley civilisation with great reservoirs.",
+   "lat": 23.88861,
+   "lng": 70.21364,
+   "wiki": "Dholavira",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/DHOLAVIRA_SITE_%2824%29.jpg/500px-DHOLAVIRA_SITE_%2824%29.jpg",
+    "by": "Lalit Gajjer",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DHOLAVIRA_SITE_(24).jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Dhokla",
+   "veg": true,
+   "text": "Soft steamed cakes of fermented batter with mustard seeds.",
+   "wiki": "Dhokla",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Dhokla_on_Gujrart.jpg/500px-Dhokla_on_Gujrart.jpg",
+    "by": "Samirluhar99",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dhokla_on_Gujrart.jpg"
+   }
+  },
+  {
+   "name": "Undhiyu",
+   "veg": true,
+   "text": "Winter vegetables slow-cooked upside down in clay pots.",
+   "wiki": "Undhiyu",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Undhiyu.jpg/500px-Undhiyu.jpg",
+    "by": "Jatan1992",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Undhiyu.jpg"
+   }
+  },
+  {
+   "name": "Thepla",
+   "veg": true,
+   "text": "Thin fenugreek flatbread that travels well.",
+   "wiki": "Thepla",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Thepla_main.jpg/500px-Thepla_main.jpg",
+    "by": "Rocky231293",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Thepla_main.jpg"
+   }
+  },
+  {
+   "name": "Khandvi",
+   "veg": true,
+   "text": "Rolled strips of gram flour and yogurt.",
+   "wiki": "Khandvi (food)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Khandvi_%2810497367994%29.jpg/500px-Khandvi_%2810497367994%29.jpg",
+    "by": "Devika",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Khandvi_(10497367994).jpg"
+   }
+  },
+  {
+   "name": "Fafda",
+   "veg": true,
+   "text": "Crisp gram flour strips, eaten with jalebi.",
+   "wiki": "Fafda"
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Navratri",
+   "when": "September or October",
+   "months": [
+    9,
+    10
+   ],
+   "text": "Nine nights of garba in circles that fill whole grounds.",
+   "wiki": "Navaratri"
+  },
+  {
+   "title": "Uttarayan",
+   "when": "14 January",
+   "months": [
+    1
+   ],
+   "text": "Kites fill the sky from every roof.",
+   "wiki": "International Kite Festival in Gujarat – Uttarayan",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/MANJA_2667855f.jpg/500px-MANJA_2667855f.jpg",
+    "by": "Parin309",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MANJA_2667855f.jpg"
+   }
+  },
+  {
+   "title": "Rann Utsav",
+   "when": "Winter",
+   "months": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "text": "A tent city, crafts and music beside the white desert.",
+   "wiki": "Great Rann of Kutch"
+  }
+ ],
+ "history": [
+  {
+   "title": "Indus Valley ports",
+   "when": "Around 2600 BCE",
+   "text": "Lothal had one of the oldest known docks.",
+   "wiki": "Lothal",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/The_drainage_system_at_Lothal_2.JPG/500px-The_drainage_system_at_Lothal_2.JPG",
+    "by": "Abhilashdvbk",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_drainage_system_at_Lothal_2.JPG"
+   }
+  },
+  {
+   "title": "Ahmedabad",
+   "when": "1411",
+   "text": "Sultan Ahmad Shah founded the city on the Sabarmati.",
+   "wiki": "Ahmedabad",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sabarmati_riverside.jpg/500px-Sabarmati_riverside.jpg",
+    "by": "Tarun802",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sabarmati_riverside.jpg"
+   }
+  },
+  {
+   "title": "The Salt March",
+   "when": "1930",
+   "text": "Gandhi walked from Ahmedabad to Dandi to break the salt law.",
+   "wiki": "Salt March",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Marche_sel.jpg/500px-Marche_sel.jpg",
+    "by": "Yann ( talk )",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Marche_sel.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Garba",
+   "text": "A circle dance around a lamp or an image of the goddess.",
+   "wiki": "Garba (dance)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Garba_%28dance%29.jpg/500px-Garba_%28dance%29.jpg",
+    "by": "AKS.9955",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Garba_(dance).jpg"
+   }
+  },
+  {
+   "title": "Patola",
+   "text": "Double ikat silk saris from Patan.",
+   "wiki": "Patola sari"
+  },
+  {
+   "title": "Kutch embroidery",
+   "text": "Bright stitches and small mirrors, by the women of Kutch.",
+   "wiki": "Kutch embroidery",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Antique_Kutch_Embroidery.jpg/500px-Antique_Kutch_Embroidery.jpg",
+    "by": "Jainamishra",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Antique_Kutch_Embroidery.jpg"
+   }
+  }
+ ]
+}

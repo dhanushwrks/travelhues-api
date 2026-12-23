@@ -1,0 +1,254 @@
+{
+ "id": "chandigarh",
+ "name": "Chandigarh",
+ "region": "North",
+ "capital": "Chandigarh",
+ "languages": "Hindi, Punjabi and English",
+ "culture": "Le Corbusier, a rock garden and roses",
+ "tagline": "India's planned modern city at the foot of the hills",
+ "intro": "A green, orderly city drawn by Le Corbusier in the 1950s, and capital to both Punjab and Haryana. Good for a day or two on the way to the hills.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Chandigarh",
+ "lat": 30.73,
+ "lng": 76.78,
+ "best": [
+  1,
+  2
+ ],
+ "climate": {
+  "rain": [
+   1.1,
+   1.4,
+   1.1,
+   0.9,
+   1.3,
+   4.5,
+   9.0,
+   8.9,
+   5.2,
+   0.4,
+   0.2,
+   0.4
+  ],
+  "high": [
+   19.6,
+   23.1,
+   29.2,
+   35.9,
+   40.4,
+   40.1,
+   35.0,
+   32.2,
+   31.3,
+   29.9,
+   25.5,
+   21.2
+  ],
+  "low": [
+   6.7,
+   9.5,
+   14.4,
+   20.5,
+   25.5,
+   27.6,
+   26.3,
+   24.9,
+   22.2,
+   17.5,
+   12.5,
+   8.3
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Palace_of_Assembly_Chandigarh_2006.jpg/500px-Palace_of_Assembly_Chandigarh_2006.jpg",
+  "by": "duncid",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Assembly_Chandigarh_2006.jpg"
+ },
+ "sights": [
+  {
+   "type": "Heritage",
+   "name": "Rock Garden",
+   "area": "Sector 1",
+   "text": "Nek Chand's secret garden of statues made from waste.",
+   "lat": 30.752,
+   "lng": 76.807,
+   "wiki": "Rock Garden of Chandigarh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Chandigarh_Rock_Garden_4.jpg/500px-Chandigarh_Rock_Garden_4.jpg",
+    "by": "Ijon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chandigarh_Rock_Garden_4.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Capitol Complex",
+   "area": "Sector 1",
+   "text": "Le Corbusier's assembly, court and secretariat, a World Heritage site.",
+   "lat": 30.75917,
+   "lng": 76.80472,
+   "wiki": "Chandigarh Capitol Complex",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Palace_of_Assembly_Chandigarh_2006.jpg/500px-Palace_of_Assembly_Chandigarh_2006.jpg",
+    "by": "duncid",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Assembly_Chandigarh_2006.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Sukhna Lake",
+   "area": "Sector 1",
+   "text": "A lake below the Shivalik hills for a walk or a boat.",
+   "lat": 30.73333,
+   "lng": 76.81667,
+   "wiki": "Sukhna Lake",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Sukhna_Lake_Chandigarh_India.jpg/500px-Sukhna_Lake_Chandigarh_India.jpg",
+    "by": "Unpetitprole",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sukhna_Lake_Chandigarh_India.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Zakir Hussain Rose Garden",
+   "area": "Sector 16",
+   "text": "A large rose garden with hundreds of kinds.",
+   "lat": 30.74611,
+   "lng": 76.78194,
+   "wiki": "Zakir Husain Rose Garden",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rose_Garden_%2CChandigarh%2CIndia.jpg/500px-Rose_Garden_%2CChandigarh%2CIndia.jpg",
+    "by": "Harvinder Chandigarh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rose_Garden_,Chandigarh,India.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Government Museum and Art Gallery",
+   "area": "Sector 10",
+   "text": "Gandharan sculpture and Pahari paintings.",
+   "lat": 30.74889,
+   "lng": 76.7875,
+   "wiki": "Government Museum and Art Gallery, Chandigarh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Chandigarh_Museum_and_Art_Gallery.jpg/500px-Chandigarh_Museum_and_Art_Gallery.jpg",
+    "by": "UnpetitproleX",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chandigarh_Museum_and_Art_Gallery.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Chole bhature",
+   "veg": true,
+   "text": "Spicy chickpeas with puffed fried bread.",
+   "wiki": "Chole bhature",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Chole_Bhature_from_Nagpur.JPG/500px-Chole_Bhature_from_Nagpur.JPG",
+    "by": "Dheerajk88",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_from_Nagpur.JPG"
+   }
+  },
+  {
+   "name": "Tandoori chicken",
+   "veg": false,
+   "text": "Chicken in yogurt and spices, roasted in a clay oven.",
+   "wiki": "Tandoori chicken",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Chickentandoori.jpg",
+    "by": "kspoddar",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chickentandoori.jpg"
+   }
+  },
+  {
+   "name": "Paratha",
+   "veg": true,
+   "text": "Layered or stuffed flat bread, with butter and curd.",
+   "wiki": "Paratha",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Triangle_paratha_%28cropped%29.JPG/500px-Triangle_paratha_%28cropped%29.JPG",
+    "by": "Nithyasrm",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Triangle_paratha_(cropped).JPG"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Rose Festival",
+   "when": "February",
+   "months": [
+    2
+   ],
+   "text": "Three days of flowers and music in the Rose Garden.",
+   "wiki": "Zakir Husain Rose Garden",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rose_Garden_%2CChandigarh%2CIndia.jpg/500px-Rose_Garden_%2CChandigarh%2CIndia.jpg",
+    "by": "Harvinder Chandigarh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rose_Garden_,Chandigarh,India.jpg"
+   }
+  },
+  {
+   "title": "Lohri",
+   "when": "January",
+   "months": [
+    1
+   ],
+   "text": "Bonfires and songs on a winter night.",
+   "wiki": "Lohri",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Lohri_bonfire.png",
+    "by": "Ms0801",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lohri_bonfire.png"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "A new capital",
+   "when": "1950s",
+   "text": "Le Corbusier planned the city after Lahore went to Pakistan.",
+   "wiki": "Chandigarh"
+  },
+  {
+   "title": "Two states, one capital",
+   "when": "1966",
+   "text": "Chandigarh became a union territory and the capital of Punjab and Haryana.",
+   "wiki": "Chandigarh"
+  },
+  {
+   "title": "World Heritage",
+   "when": "2016",
+   "text": "The Capitol Complex was listed with other works of Le Corbusier.",
+   "wiki": "Chandigarh Capitol Complex",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Palace_of_Assembly_Chandigarh_2006.jpg/500px-Palace_of_Assembly_Chandigarh_2006.jpg",
+    "by": "duncid",
+    "licence": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Assembly_Chandigarh_2006.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Nek Chand's art",
+   "text": "A road inspector who built a garden of figures from broken tiles and bangles.",
+   "wiki": "Nek Chand",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Neck_Chand_in_1984.jpg/500px-Neck_Chand_in_1984.jpg",
+    "by": "Forlornandshorn",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neck_Chand_in_1984.jpg"
+   }
+  }
+ ]
+}

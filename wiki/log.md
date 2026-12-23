@@ -86,6 +86,10 @@ New partner `tripcom`, with settings `TRIPCOM_AFFILIATE_LINK` or `TRIPCOM_AFFILI
 
 `POST /planner/nearby`: real places around what is on screen, each with its partner links. `PlaceMatch` gains `photoBy` and `photoByUrl`. No migration. Details: [concepts/partner-links.md](concepts/partner-links.md). Not deployed.
 
+## [2026-12-22] feature | Delete account really deletes
+
+`DELETE /me` used to mark the profile as deleted and kept everything, and the email could not be used again. It now removes the person's data, files and sign-in, and refuses while a paid order or group trip is unfinished. No migration. Details: [concepts/account-deletion.md](concepts/account-deletion.md). Not deployed.
+
 ## [2026-12-22] feature | Tours with prices
 
 `POST /planner/deals` (Viator, needs `VIATOR_API_KEY`) and `GET /partners/price-card/:tour` (GetYourGuide's own card). Partner links gain `card`, and a link can name one Viator tour (`product`). No migration. Checked on a phone against a local server; Viator only with made-up answers. The click numbers, Trip.com and nearby cards above were deployed on 2026-12-22; this is not deployed. Details: [concepts/partner-links.md](concepts/partner-links.md).
@@ -170,9 +174,29 @@ A weekly job chooses up to 12 places for the coming month and writes a guide to 
 
 `POST /me/saved/places` keeps any stay, food, activity or sight in the list reels already used. No migration, no new setting. Google ratings, photos and partner prices are not stored. Not deployed. Details: [concepts/reel-places.md](concepts/reel-places.md).
 
+## [2026-12-23] feature | Pages about places and countries
+
+`src/places/` serves researched guides from `content/`: 19 places for January to March 2027 and the 12 countries, each line with its source, and tours by name on GetYourGuide and Viator. Best months, and Niya about a place without a trip. The three months show on Home; the weekly run only adds what is trending. A partner link can open one tour (`tour`). No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).
+
+## [2026-12-23] feature | Notifications inbox
+
+Added `src/notifications`: one inbox a person, told by trips (joined, changed, left, deleted), orders (paid, answered, delivered, refunded, deadlines, calls), reels, forwarded emails and reviews, plus reminders by the dates of a trip (`trip-reminders.ts`). Migration `20270105120000_notifications.sql`. Routes `GET /me/notifications` and `POST /me/notifications/read`. Push is planned, not built. Details: [concepts/notifications.md](concepts/notifications.md). Not deployed.
+
+## [2026-12-23] feature | Explore India
+
+A page for each of the 28 states and 8 union territories: places to visit, food, festivals, arts and history, checked against Wikipedia, with free photos. `content/states/`, `src/places/states.ts`, `GET /planner/guide/states`, `/states/:id`, `/india/places`. Kerala and Andaman places now lead to their state. Named places to eat are on the map too. No migration, no new setting. Not deployed. Details: [concepts/place-pages.md](concepts/place-pages.md).
+
+## [2026-12-23] feature | Trips picked for the website
+
+`GET /website/trips` gives app.travelhues.in only the creators' trips an admin picked: trips made in the app and trips in stories. `GET` and `POST /admin/website-trips` (`{id, on}`) list and pick them. Kept in `admin_controls` under `website`, so no migration. A picked trip drops out by itself while it is taken down, paid or incomplete. Not deployed. Details: [concepts/admin-desk.md](concepts/admin-desk.md).
+
+## [2026-12-24] fix | Hotel search and missing map pins
+
+`GET /planner/search` takes `kind=Stay` (Google `includedType: lodging`, then once more with "hotel" when a name finds none). Names are compared without accents (`plainLetters`), so "Hoàn Kiếm Lake" matches "Hoan Kiem Lake"; pins for drafted places look at the first three answers instead of one. Trips saved before this keep their missing pins.
+
 ## [2026-12-23] feature | During the trip
 
-Start a trip, tick or skip places, close each day with a line, move what was missed. New routes under `/plans/:id/start`, `/items/:itemId/visit` and `/days/:day/close`. Migration `20270105120000_trip_mode.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+Start a trip, tick or skip places, close each day with a line, move what was missed. New routes under `/plans/:id/start`, `/items/:itemId/visit` and `/days/:day/close`. Migration `20270105130000_trip_mode.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 
 ## [2026-12-23] feature | Trip journal
 

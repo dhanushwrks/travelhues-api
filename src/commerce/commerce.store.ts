@@ -142,6 +142,19 @@ export class CommerceStore implements OnModuleInit {
     });
   }
 
+  /** Kit events are not held in memory, so this goes straight to where they are kept. */
+  async forgetKitEvents(userId: string): Promise<void> {
+    await this.run(async () => {
+      if (this.supabase) {
+        const result = await this.supabase.from('kit_events').update({ user_id: null }).eq('user_id', userId);
+        if (result.error) throw new Error(result.error.message);
+        return;
+      }
+      for (const row of this.data.kitEvents) if (row.userId === userId) row.userId = null;
+      await this.persistFile();
+    });
+  }
+
   private countKitEvent(kitId: string, event: 'view' | 'click' | 'add_to_list') {
     const counts = { ...this.kitCount(kitId) };
     counts[event] += 1;

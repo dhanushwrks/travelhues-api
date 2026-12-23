@@ -1,0 +1,319 @@
+{
+ "id": "jammu-and-kashmir",
+ "name": "Jammu and Kashmir",
+ "region": "North",
+ "capital": "Srinagar and Jammu",
+ "languages": "Kashmiri, Dogri, Urdu and Hindi",
+ "culture": "Houseboats, saffron and carved walnut",
+ "tagline": "Lakes, meadows and Mughal gardens below the Pir Panjal",
+ "intro": "A valley of lakes, gardens and high meadows, with the temples of Jammu to the south. It suits slow days on the water, families, and skiing in winter.",
+ "checkedOn": "2026-12-23",
+ "wiki": "Jammu and Kashmir (union territory)",
+ "lat": 34.09,
+ "lng": 74.79,
+ "best": [
+  5,
+  6,
+  7,
+  8
+ ],
+ "climate": {
+  "rain": [
+   2.2,
+   3.3,
+   3.4,
+   3.3,
+   1.9,
+   1.9,
+   2.5,
+   2.7,
+   1.4,
+   0.7,
+   1.2,
+   1.0
+  ],
+  "high": [
+   3.0,
+   4.4,
+   9.4,
+   14.9,
+   19.9,
+   23.7,
+   24.8,
+   23.6,
+   21.2,
+   16.5,
+   10.6,
+   5.9
+  ],
+  "low": [
+   -7.7,
+   -6.1,
+   -1.6,
+   3.4,
+   7.6,
+   11.1,
+   13.3,
+   12.7,
+   9.0,
+   3.7,
+   -0.6,
+   -4.9
+  ]
+ },
+ "photo": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Shikara_-_Sukhna_Lake_-_Chandigarh_2016-08-07_%28edit%29.jpg/500px-Shikara_-_Sukhna_Lake_-_Chandigarh_2016-08-07_%28edit%29.jpg",
+  "by": "Original: Biswarup Ganguly Derivative work: UnpetitproleX",
+  "licence": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shikara_-_Sukhna_Lake_-_Chandigarh_2016-08-07_(edit).jpg"
+ },
+ "sights": [
+  {
+   "type": "Nature",
+   "name": "Dal Lake",
+   "area": "Srinagar",
+   "text": "A city lake with houseboats to sleep on and shikaras to get about.",
+   "lat": 34.12,
+   "lng": 74.87,
+   "wiki": "Dal Lake",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/500px-Dal_Lake_Hazratbal_Srinagar.jpg",
+    "by": "Suhail Skindar Sofi",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Shalimar Bagh",
+   "area": "Srinagar",
+   "text": "A terraced Mughal garden built by Jahangir in 1619.",
+   "lat": 34.14236,
+   "lng": 74.86291,
+   "wiki": "Shalimar Bagh, Srinagar",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Shalimar_Bagh_1.jpg/500px-Shalimar_Bagh_1.jpg",
+    "by": "ANSAR AHMAD",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shalimar_Bagh_1.jpg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Gulmarg",
+   "area": "Baramulla",
+   "text": "A meadow in summer and a ski slope in winter, with a gondola up the mountain.",
+   "lat": 34.05,
+   "lng": 74.38,
+   "wiki": "Gulmarg",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Ancient_Temple%2C_Gulmarg.jpg/500px-Ancient_Temple%2C_Gulmarg.jpg",
+    "by": "Anurag Kumar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ancient_Temple,_Gulmarg.jpg"
+   }
+  },
+  {
+   "type": "Town",
+   "name": "Pahalgam",
+   "area": "Anantnag",
+   "text": "A hill town on the Lidder River, and the start of the walk to Amarnath.",
+   "lat": 34.01,
+   "lng": 75.19,
+   "wiki": "Pahalgam",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/LiddarRiverJhelum.jpeg/500px-LiddarRiverJhelum.jpeg",
+    "by": "Unknown",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:LiddarRiverJhelum.jpeg"
+   }
+  },
+  {
+   "type": "Nature",
+   "name": "Sonamarg",
+   "area": "Ganderbal",
+   "text": "A high meadow with glaciers around it, reached from Srinagar.",
+   "lat": 34.30146,
+   "lng": 75.29252,
+   "wiki": "Sonamarg",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Sonmarg_rishav7336.jpg/500px-Sonmarg_rishav7336.jpg",
+    "by": "Wikiditot",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sonmarg_rishav7336.jpg"
+   }
+  },
+  {
+   "type": "Heritage",
+   "name": "Vaishno Devi",
+   "area": "Katra",
+   "text": "A cave temple in the hills above Katra, reached on foot by pilgrims.",
+   "lat": 33.0299,
+   "lng": 74.9482,
+   "wiki": "Vaishno Devi Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Snowfall_in_Vaishno_Devi.jpg/500px-Snowfall_in_Vaishno_Devi.jpg",
+    "by": "Yatin. 123",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Snowfall_in_Vaishno_Devi.jpg"
+   }
+  }
+ ],
+ "food": [
+  {
+   "name": "Rogan josh",
+   "veg": false,
+   "text": "Lamb in a red gravy coloured with Kashmiri chilli or alkanet root.",
+   "wiki": "Rogan josh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Rogan_Josh_Kashmiri.jpg/500px-Rogan_Josh_Kashmiri.jpg",
+    "by": "Spice Eats",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg"
+   }
+  },
+  {
+   "name": "Wazwan",
+   "veg": false,
+   "text": "A Kashmiri wedding feast of many courses, most of them meat.",
+   "wiki": "Wazwan",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Wazwan_trami_full.jpg/500px-Wazwan_trami_full.jpg",
+    "by": "wazwanksa.com",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wazwan_trami_full.jpg"
+   }
+  },
+  {
+   "name": "Gushtaba",
+   "veg": false,
+   "text": "Soft balls of pounded mutton in a yogurt gravy, near the end of a wazwan.",
+   "wiki": "Goshtaab",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Goshtaba_wazwan.jpg/500px-Goshtaba_wazwan.jpg",
+    "by": "Oniongas",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Goshtaba_wazwan.jpg"
+   }
+  },
+  {
+   "name": "Noon chai",
+   "veg": true,
+   "text": "Pink, salted tea made with milk and a pinch of baking soda.",
+   "wiki": "Noon chai",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Great_Kashmiri_Salt_tea.png/500px-The_Great_Kashmiri_Salt_tea.png",
+    "by": "Jamee937",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Great_Kashmiri_Salt_tea.png"
+   }
+  },
+  {
+   "name": "Kahwah",
+   "veg": true,
+   "text": "Green tea with saffron, cardamom and almonds.",
+   "wiki": "Kahwah",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Kashmir%27s_Kahwah_Tea.jpg/500px-Kashmir%27s_Kahwah_Tea.jpg",
+    "by": "Antara Sarkar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kashmir%27s_Kahwah_Tea.jpg"
+   }
+  }
+ ],
+ "festivals": [
+  {
+   "title": "Tulip Festival",
+   "when": "March and April",
+   "months": [
+    3,
+    4
+   ],
+   "text": "Srinagar opens its large tulip garden for a few weeks each spring.",
+   "wiki": "Indira Gandhi Memorial Tulip Garden",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Tulip_Garden_india_%28cropped%29.jpg/500px-Tulip_Garden_india_%28cropped%29.jpg",
+    "by": "Aman Sachan",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tulip_Garden_india_(cropped).jpg"
+   }
+  },
+  {
+   "title": "Amarnath Yatra",
+   "when": "July and August",
+   "months": [
+    7,
+    8
+   ],
+   "text": "Pilgrims walk to the ice lingam in the Amarnath cave.",
+   "wiki": "Amarnath Temple",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Cave_Temple_of_Lord_Amarnath.jpg/500px-Cave_Temple_of_Lord_Amarnath.jpg",
+    "by": "Gktambe at English Wikipedia",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cave_Temple_of_Lord_Amarnath.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "title": "Sultans in the valley",
+   "when": "14th century",
+   "text": "Shah Mir founded the first Muslim dynasty of Kashmir.",
+   "wiki": "Shah Mir dynasty"
+  },
+  {
+   "title": "Part of the Mughal Empire",
+   "when": "1586",
+   "text": "Akbar took Kashmir, and the emperors who followed laid out its gardens.",
+   "wiki": "History of Kashmir",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Martanda_sun_temple.jpg/500px-Martanda_sun_temple.jpg",
+    "by": "Shaurya",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Martanda_sun_temple.jpg"
+   }
+  },
+  {
+   "title": "A princely state",
+   "when": "1846",
+   "text": "Gulab Singh became the first Maharaja of Jammu and Kashmir under the Treaty of Amritsar.",
+   "wiki": "Gulab Singh",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Maharaja_Gulab_Singh_of_Jammu_and_Kashmir.jpg/500px-Maharaja_Gulab_Singh_of_Jammu_and_Kashmir.jpg",
+    "by": "Unknown (production)",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Maharaja_Gulab_Singh_of_Jammu_and_Kashmir.jpg"
+   }
+  }
+ ],
+ "arts": [
+  {
+   "title": "Kashmir papier-mâché",
+   "text": "Boxes and vases of paper pulp, painted by hand in fine patterns.",
+   "wiki": "Kashmir papier-mâché",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Pen_Box_%28qalamdan%29_LACMA_M.89.160a-b.jpg/500px-Pen_Box_%28qalamdan%29_LACMA_M.89.160a-b.jpg",
+    "by": "Unknown",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Pen_Box_(qalamdan)_LACMA_M.89.160a-b.jpg"
+   }
+  },
+  {
+   "title": "Pashmina",
+   "text": "Fine shawls spun from the wool of Changthangi goats.",
+   "wiki": "Pashmina (material)",
+   "photo": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Mandala_Chandar%2C_Kashmir_1840.jpg/500px-Mandala_Chandar%2C_Kashmir_1840.jpg",
+    "by": "Unknown Kashmiri weaver. Photo by gallery?",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Mandala_Chandar,_Kashmir_1840.jpg"
+   }
+  },
+  {
+   "title": "Rouf",
+   "text": "A folk dance of women in two facing rows, seen at festivals.",
+   "wiki": "Kashmiris"
+  }
+ ]
+}

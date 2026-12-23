@@ -1,0 +1,603 @@
+{
+  "id": "alleppey",
+  "place": "Alleppey",
+  "land": "Kerala",
+  "checkedOn": "2026-12-23",
+  "tagline": "Houseboats, narrow canals and paddy fields on the Kerala backwaters",
+  "intro": "A canal town on the edge of Vembanad Lake, with a beach and village waterways all around. It suits couples and families who want a slow day or a night on the water.",
+  "days": {
+    "from": 2,
+    "to": 2,
+    "text": "Enough for a houseboat cruise or night aboard, a canoe ride through the villages and an evening on the beach.",
+    "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+  },
+  "sights": [
+    {
+      "name": "Vembanad Lake",
+      "text": "The great lake of the backwaters, with houseboats, birds and sunsets.",
+      "area": "",
+      "wiki": "Vembanad",
+      "ahead": false,
+      "source": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days",
+      "lat": 9.85,
+      "lng": 76.35
+    },
+    {
+      "name": "Kuttanad",
+      "text": "Farmland lying below sea level, best seen by canoe along its canals.",
+      "area": "Kuttanad",
+      "wiki": "Kuttanad",
+      "ahead": false,
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey",
+      "lat": 9.425,
+      "lng": 76.46389
+    },
+    {
+      "name": "Alappuzha Beach",
+      "text": "Sandy beach with an old pier, made for sunset walks and snacks.",
+      "area": "Town",
+      "wiki": "Alappuzha Beach",
+      "ahead": false,
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey",
+      "lat": 9.49299,
+      "lng": 76.3177
+    },
+    {
+      "name": "Alappuzha Lighthouse",
+      "text": "Climb for views near the beach. Go before late afternoon.",
+      "area": "Beach",
+      "wiki": "Alappuzha Lighthouse",
+      "ahead": false,
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide",
+      "lat": 9.49393,
+      "lng": 76.32094
+    },
+    {
+      "name": "Marari Beach",
+      "text": "A quieter beach next to a fishing village, about 11 km from town.",
+      "area": "Mararikulam",
+      "wiki": "Marari Beach",
+      "ahead": false,
+      "source": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days",
+      "lat": 9.60253,
+      "lng": 76.29988
+    },
+    {
+      "name": "Ambalappuzha Sree Krishna Swamy Temple",
+      "text": "Old Krishna temple in Kerala style, known for its sweet milk payasam.",
+      "area": "Ambalapuzha",
+      "wiki": "Ambalappuzha Sree Krishna Swamy Temple",
+      "ahead": false,
+      "source": "https://dtpcalappuzha.com/destination/sree-krishna-swamy-temple-ambalappuzha",
+      "lat": 9.3836,
+      "lng": 76.3695
+    },
+    {
+      "name": "Pathiramanal",
+      "text": "Small island in the lake, reached by boat and loved by birdwatchers.",
+      "area": "Muhamma",
+      "wiki": "Pathiramanal",
+      "ahead": false,
+      "source": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days",
+      "lat": 9.61861,
+      "lng": 76.385
+    },
+    {
+      "name": "Punnamada Lake",
+      "text": "Where most houseboats set off and the famous snake boat race is rowed each August.",
+      "area": "Punnamada",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/",
+      "lat": 9.50164,
+      "lng": 76.35475
+    },
+    {
+      "name": "St. Mary's Forane Church Champakulam",
+      "text": "An old riverside church in a backwater village.",
+      "area": "Champakulam",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha"
+    },
+    {
+      "name": "Krishnapuram Palace",
+      "text": "Palace museum with a large mural, about 47 km south near Kayamkulam.",
+      "area": "Kayamkulam",
+      "wiki": "Krishnapuram Palace",
+      "ahead": false,
+      "source": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days",
+      "lat": 9.15,
+      "lng": 76.50861
+    },
+    {
+      "name": "Revi Karunakaran Museum",
+      "text": "Private collection of crystal, glass and art.",
+      "area": "Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days"
+    },
+    {
+      "name": "Karumadikkuttan",
+      "text": "An old stone statue of the Buddha a short trip from town.",
+      "area": "Karumady",
+      "wiki": "Karumadikkuttan",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha",
+      "lat": 9.38001,
+      "lng": 76.38647
+    }
+  ],
+  "areas": [
+    {
+      "name": "Alappuzha Beach area",
+      "text": "Sea views, beach road restaurants and evening walks.",
+      "goodFor": "Sunsets, food",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "name": "Town around Mullakkal Street",
+      "text": "Local eateries, small cafes and shops selling spices and handicrafts.",
+      "goodFor": "Shopping, cheap eats",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "name": "Punnamada and the lakeside",
+      "text": "Stays on the water close to the houseboat departure points.",
+      "goodFor": "Houseboats, lake views",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "name": "Backwater villages of Kuttanad",
+      "text": "Homestays among paddy fields and canals, open all year.",
+      "goodFor": "Quiet, village life",
+      "source": "https://www.thomascook.in/blog/alleppey-houseboat/"
+    },
+    {
+      "name": "Mararikulam",
+      "text": "A calm coastal stretch with a fishing village and beach.",
+      "goodFor": "Slow beach days",
+      "source": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days"
+    }
+  ],
+  "food": [
+    {
+      "name": "Karimeen pollichathu",
+      "text": "Pearl spot fish with spices, cooked in a banana leaf.",
+      "veg": false,
+      "source": "https://www.thehosteller.com/blogs/dishes-you-just-cant-miss-in-alleppey"
+    },
+    {
+      "name": "Kappa and meen curry",
+      "text": "Soft boiled tapioca with a tangy, hot fish curry.",
+      "veg": false,
+      "source": "https://www.thehosteller.com/blogs/dishes-you-just-cant-miss-in-alleppey"
+    },
+    {
+      "name": "Chemmeen ularthiyathu",
+      "text": "Prawns fried dry in coconut oil with shallots and curry leaves.",
+      "veg": false,
+      "source": "https://www.thehosteller.com/blogs/dishes-you-just-cant-miss-in-alleppey"
+    },
+    {
+      "name": "Kerala sadhya",
+      "text": "A spread of vegetarian dishes served on a banana leaf.",
+      "veg": true,
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey"
+    },
+    {
+      "name": "Appam and stew",
+      "text": "Lacy rice pancakes with a mild stew, a common houseboat breakfast.",
+      "veg": false,
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey"
+    },
+    {
+      "name": "Pal payasam",
+      "text": "Sweet milk and rice pudding, famous at Ambalapuzha temple.",
+      "veg": false,
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey"
+    },
+    {
+      "name": "Pazham pori and chai",
+      "text": "Ripe banana fritters with milky tea, a good evening snack.",
+      "veg": false,
+      "source": "https://www.thehosteller.com/blogs/dishes-you-just-cant-miss-in-alleppey"
+    },
+    {
+      "name": "Toddy",
+      "text": "Mildly alcoholic palm sap drink, best fresh at a licensed toddy shop.",
+      "veg": false,
+      "source": "https://www.thehosteller.com/blogs/dishes-you-just-cant-miss-in-alleppey"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Indian Coffee House",
+      "text": "Dosa, idli and filter coffee for breakfast.",
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "name": "Halais Restaurant",
+      "text": "Kerala meals at lunchtime.",
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "name": "Aavees Puttu House",
+      "text": "Puttu and Kerala meals.",
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "name": "Thaff",
+      "text": "Fish curry meals and other seafood, with Chinese dishes too.",
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide",
+      "lat": 9.44771,
+      "lng": 76.34258
+    },
+    {
+      "name": "Alappuzha Beach Road",
+      "text": "A row of places serving Kerala food and fresh seafood.",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Houseboat day cruise",
+      "text": "A few hours on a converted rice boat with lunch cooked on board.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/alappuzha-l2626/from-kochi-alleppey-houseboat-day-cruise-t941070/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kochi/Private-Alleppey-Backwater-Houseboat-Day-Cruise-in-Kerala/d952-5832P79"
+        }
+      ],
+      "source": "https://www.thomascook.in/blog/alleppey-houseboat/"
+    },
+    {
+      "name": "Overnight houseboat stay",
+      "text": "Sleep on the water, with meals on board. Boats tie up for the night.",
+      "takes": "Overnight",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/alappuzha-l2626/alleppey-overnight-private-houseboat-cruise-with-canoe-ride-t1291056/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kochi/One-day-alleppey-backwater-trip/d952-120066P10"
+        }
+      ],
+      "source": "https://www.sreestours.com/blog/?p=1703"
+    },
+    {
+      "name": "Village canoe ride",
+      "text": "A small canoe slips into narrow canals that houseboats cannot enter.",
+      "takes": "2 to 3 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "name": "Sunrise kayaking",
+      "text": "Paddle through quiet canals as the villages wake up.",
+      "takes": "3 to 4 hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Kochi/Backwaters-Kayaking-Tour-at-Alleppey/d952-390011P1"
+        }
+      ],
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "name": "Shikara ride",
+      "text": "A covered open boat for a few hours on the canals. Book ahead on weekends.",
+      "takes": "About 3 hours",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "name": "Government sunset cruise",
+      "text": "Two hours on Vembanad Lake aboard the double deck See Kuttanad boat, daily from 5.30 pm.",
+      "takes": "2 hours",
+      "ahead": true,
+      "links": [],
+      "source": "https://www.onmanorama.com/news/kerala/2026/10/06/sunset-cruise-tourism-boat-service-alappuzha.html"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Boat",
+      "title": "Government ferries",
+      "text": "State water transport boats link the town jetty with backwater villages for very little.",
+      "when": "",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "mode": "Tuk-tuk",
+      "title": "Auto rickshaws",
+      "text": "Best for short hops. Agree the fare before you get in.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha"
+    },
+    {
+      "mode": "Bus",
+      "title": "Local buses",
+      "text": "Cheap buses run in town and to nearby places.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Rented scooter",
+      "text": "A popular way to reach beaches and villages. Your stay can arrange one.",
+      "when": "",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "mode": "Bicycle",
+      "title": "Cycle hire",
+      "text": "A gentle way to ride through Kuttanad.",
+      "when": "",
+      "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Ferry to Kottayam",
+      "text": "A two to three hour ride through the backwaters on an ordinary passenger boat.",
+      "when": "Several a day; check at the jetty",
+      "source": "https://www.touristsecrets.com/destinations/india/how-to-take-the-kerala-backwaters-ferry-from-alleppey-to-kottayam/"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly into Kochi",
+      "text": "Cochin International Airport is the nearest, about 83 km away.",
+      "when": "",
+      "source": "https://dtpcalappuzha.com/destination/boating-in-alappuzha"
+    },
+    {
+      "mode": "Train",
+      "title": "Alappuzha station",
+      "text": "On the Ernakulam to Thiruvananthapuram line, about 3 km from the centre. Not every train stops.",
+      "when": "",
+      "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "mode": "Bus",
+      "title": "KSRTC buses",
+      "text": "State buses from Kochi and Thiruvananthapuram stop close to the boat jetty.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "The bus stand and boat jetty sit close together, and autos, buses and ferries cover the town and nearby villages.",
+    "source": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+  },
+  "know": [
+    {
+      "title": "Houseboat hours",
+      "text": "District tourism packages board overnight guests at noon and end at 9 am. Day cruises run 11.30 am to 5 pm.",
+      "source": "https://alappuzha.nic.in/en/tourist-packages/"
+    },
+    {
+      "title": "Boats stop at night",
+      "text": "Houseboats are not allowed to cruise after dark and moor at set spots.",
+      "source": "https://www.atdcalleppey.com/?p=2104"
+    },
+    {
+      "title": "Air conditioning is limited",
+      "text": "Many boats run it only at night while moored, so ask for the hours before paying.",
+      "source": "https://www.thomascook.in/blog/alleppey-houseboat/"
+    },
+    {
+      "title": "Temple manners",
+      "text": "Dress modestly and take off footwear at temples.",
+      "source": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey"
+    },
+    {
+      "title": "Temple hours at Ambalapuzha",
+      "text": "Open 4 am to 12.30 pm and 5 pm to 8 pm.",
+      "source": "https://dtpcalappuzha.com/destination/sree-krishna-swamy-temple-ambalappuzha"
+    },
+    {
+      "title": "Swim with care",
+      "text": "Deep water and strong currents make the town beach suitable only for strong swimmers.",
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Touts at the jetty",
+      "text": "Book a houseboat directly with a known operator or the tourism council counter, not through a tout.",
+      "source": "https://en.wikivoyage.org/wiki/Alappuzha"
+    },
+    {
+      "title": "A different boat on the day",
+      "text": "Some guests get a plainer or dirtier boat than booked. Ask for real photos or a video and the boat name.",
+      "source": "https://www.onmanorama.com/travel/travel-news/2026/01/21/kerala-houseboats-defy-guidelines.html"
+    },
+    {
+      "title": "Vague luxury labels",
+      "text": "Premium and deluxe have no fixed meaning. Get meals, air conditioning hours and route in writing.",
+      "source": "https://www.onmanorama.com/travel/travel-news/2026/01/21/kerala-houseboats-defy-guidelines.html"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Check the boat papers",
+      "text": "Some boats run without proper papers. Ask about registration, survey and fire certificates, and look for life jackets.",
+      "source": "https://www.onmanorama.com/travel/travel-news/2026/01/21/kerala-houseboats-defy-guidelines.html"
+    },
+    {
+      "title": "Fire on board",
+      "text": "Boats are largely wood and coir. A houseboat burned in 2026, possibly from a repellent coil left alight.",
+      "source": "https://www.onmanorama.com/news/kerala/2026/09/21/alappuzha-houseboat-fire.html"
+    },
+    {
+      "title": "Stay safe on deck",
+      "text": "Wear a life jacket in open areas, do not lean far over the side and do not swim from the boat.",
+      "source": "https://www.atdcalleppey.com/?p=2104"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Book early in winter",
+      "text": "November to February is busiest and prices rise, so reserve well ahead.",
+      "source": "https://www.sreestours.com/blog/?p=1703"
+    },
+    {
+      "title": "Use the official counter",
+      "text": "The district tourism council runs a prepaid houseboat counter in Alappuzha with set rates.",
+      "source": "https://www.keralatourism.org/houseboat/"
+    },
+    {
+      "title": "Say if you are vegetarian",
+      "text": "Ask for the menu before booking and say whether you want only vegetarian food.",
+      "source": "https://www.thomascook.in/blog/alleppey-houseboat/"
+    },
+    {
+      "title": "Carry mosquito repellent",
+      "text": "Open boats draw insects in the evening. Glass or part covered boats help.",
+      "source": "https://www.sreestours.com/blog/?p=1703"
+    },
+    {
+      "title": "Pick weekdays",
+      "text": "Weekdays are less crowded than weekends.",
+      "source": "https://www.sreestours.com/blog/?p=1703"
+    },
+    {
+      "title": "Consider a day cruise",
+      "text": "Boats anchor by early evening, so a day cruise plus a night ashore can be better value.",
+      "source": "https://www.sreestours.com/blog/?p=1703"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Cool season",
+          "text": "October to February is the advised time for the backwaters and the beach.",
+          "source": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+        },
+        {
+          "title": "Peak demand",
+          "text": "Houseboats are in high demand from November to February, so expect fuller canals and higher rates.",
+          "source": "https://www.sreestours.com/blog/?p=1703"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Arthunkal Perunnal",
+          "when": "10 to 27 January 2027, main day 20 January",
+          "text": "Feast of St Sebastian at St Andrew's Basilica, with a procession to the beach and very large crowds.",
+          "source": "https://www.keralatourism.org/event/arthunkal-perunnal/26/"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Still cool and pleasant",
+          "text": "November to February is the comfortable stretch, though boats are still in high demand.",
+          "source": "https://www.sreestours.com/blog/?p=1703"
+        },
+        {
+          "title": "Before the heat",
+          "text": "March to May turns hot and dry, so February is a good last window for long hours on the water.",
+          "source": "https://www.sreestours.com/blog/?p=1703"
+        }
+      ],
+      "festivals": []
+    }
+  },
+  "sources": [
+    {
+      "label": "Rough Guides: Alappuzha",
+      "url": "https://www.roughguides.com/destinations/asia/india/kerala/alappuzha-alleppey/"
+    },
+    {
+      "label": "The Hosteller: Alleppey guide",
+      "url": "https://www.thehosteller.com/blogs/your-no-nonsense-alleppey-travel-guide"
+    },
+    {
+      "label": "The Hosteller: dishes in Alleppey",
+      "url": "https://www.thehosteller.com/blogs/dishes-you-just-cant-miss-in-alleppey"
+    },
+    {
+      "label": "Outlook Traveller: 2 days in Alleppey",
+      "url": "https://www.outlooktraveller.com/destinations/india/ot-itinerary-your-perfect-2-day-guide-to-alleppey"
+    },
+    {
+      "label": "Wikivoyage: Alappuzha",
+      "url": "https://en.wikivoyage.org/wiki/Alappuzha"
+    },
+    {
+      "label": "Thrillophilia: 2 days in Alleppey",
+      "url": "https://www.thrillophilia.com/places-to-visit-in-alleppey-in-two-days"
+    },
+    {
+      "label": "Thomas Cook: Alleppey houseboats",
+      "url": "https://www.thomascook.in/blog/alleppey-houseboat/"
+    },
+    {
+      "label": "Srees Tours: houseboat booking tips",
+      "url": "https://www.sreestours.com/blog/?p=1703"
+    },
+    {
+      "label": "Alappuzha district: boat packages",
+      "url": "https://alappuzha.nic.in/en/tourist-packages/"
+    },
+    {
+      "label": "DTPC Alappuzha: boating",
+      "url": "https://dtpcalappuzha.com/destination/boating-in-alappuzha"
+    },
+    {
+      "label": "DTPC Alappuzha: Ambalapuzha temple",
+      "url": "https://dtpcalappuzha.com/destination/sree-krishna-swamy-temple-ambalappuzha"
+    },
+    {
+      "label": "Kerala Tourism: houseboats",
+      "url": "https://www.keralatourism.org/houseboat/"
+    },
+    {
+      "label": "Kerala Tourism: Arthunkal Perunnal",
+      "url": "https://www.keralatourism.org/event/arthunkal-perunnal/26/"
+    },
+    {
+      "label": "Onmanorama: houseboats and the rules",
+      "url": "https://www.onmanorama.com/travel/travel-news/2026/01/21/kerala-houseboats-defy-guidelines.html"
+    },
+    {
+      "label": "Onmanorama: houseboat fire",
+      "url": "https://www.onmanorama.com/news/kerala/2026/09/21/alappuzha-houseboat-fire.html"
+    },
+    {
+      "label": "Onmanorama: Vembanad sunset cruise",
+      "url": "https://www.onmanorama.com/news/kerala/2026/10/06/sunset-cruise-tourism-boat-service-alappuzha.html"
+    },
+    {
+      "label": "ATDC Alleppey: houseboat safety",
+      "url": "https://www.atdcalleppey.com/?p=2104"
+    },
+    {
+      "label": "Tourist Secrets: Alleppey to Kottayam ferry",
+      "url": "https://www.touristsecrets.com/destinations/india/how-to-take-the-kerala-backwaters-ferry-from-alleppey-to-kottayam/"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AdminGuard } from '../admin/admin.guard.js';
 import { AppModule } from '../app.module.js';
+import { PlaceContent } from '../places/place-content.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { GeminiClient, GeminiError } from '../reels/gemini.client.js';
 import { guidePlaces } from './places.js';
@@ -80,6 +81,9 @@ describe('best places of the coming month', () => {
     };
     ai = async () => ({ value: answer, tokens: 1, model: 'test' });
     const module = await Test.createTestingModule({ imports: [AppModule] })
+      // Nothing researched: every month is written by the weekly run.
+      .overrideProvider(PlaceContent)
+      .useValue({ places: new Map(), countries: new Map(), states: new Map(), dishes: {}, months: {}, climate: {} })
       .overrideProvider(GuideSources)
       .useValue(sources)
       .overrideProvider(GeminiClient)

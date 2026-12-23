@@ -41,12 +41,12 @@ export function growthOf(reads: Candidate['reads']) {
   return Math.round((reads.now / reads.before - 1) * 100);
 }
 
-/** Our own dated reasons to go, when they fall in this month. */
-export function seasonsIn(land: string, month: string) {
+/** Our own dated reasons to go, when they fall in this month. With `place`: only those that happen there. */
+export function seasonsIn(land: string, month: string, place = '') {
   const names = land === 'Indonesia' ? ['Indonesia', 'Bali'] : [land];
   const [year, m] = month.split('-').map(Number);
   return seasons.filter((row) => {
-    if (!names.includes(row.country)) return false;
+    if (!names.includes(row.country) || (place && row.places && !row.places.includes(place))) return false;
     // Short enough to be an event, not a dry season.
     if (row.on) return row.on.some((dates) => dates.from.slice(0, 7) <= month && dates.to.slice(0, 7) >= month);
     const { from, to } = row.every!;
@@ -66,7 +66,7 @@ export function choose(candidates: Candidate[], month: string, max = 12): Choice
   const scored = candidates.map((row): Choice => {
     const growth = growthOf(row.reads);
     const known = row.reads ? clamp((Math.log10(Math.max(1, row.reads.now)) - 3) / 2) : 0;
-    const event = seasonsIn(row.place.land, month).length > 0;
+    const event = seasonsIn(row.place.land, month, row.place.name).length > 0;
     const score = 3 * weatherScore(row.climate, m) + (growth === null ? 0 : clamp((growth + 20) / 80)) + 0.5 * known + (event ? 0.5 : 0);
     const reason = [weatherWords(row.climate, m), growth !== null && growth >= 15 ? `${growth}% more people reading about it` : ''].filter(Boolean).join(', ');
     return { ...row, score, reason, growth };
@@ -86,6 +86,12 @@ export function choose(candidates: Candidate[], month: string, max = 12): Choice
 export function comingMonth(today: string) {
   const [y, m] = today.split('-').map(Number);
   return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+}
+
+/** "2027-01" and the months after it. */
+export function monthAfter(month: string, steps = 1) {
+  const at = Number(month.slice(0, 4)) * 12 + Number(month.slice(5)) - 1 + steps;
+  return `${Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, '0')}`;
 }
 
 export const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

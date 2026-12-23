@@ -14,6 +14,8 @@ import { tripBudget } from './trip-budget.js';
 export type Season = {
   id: string;
   country: string;
+  /** Where in the country, when it is not everywhere. */
+  places?: string[];
   /** Reads on after "Plan your trip to Japan ". */
   why: string;
   when: string;
@@ -26,7 +28,7 @@ export type Season = {
 
 /** The best known first: that is the order on Home. */
 export const seasons: Season[] = [
-  { id: 'japan-blossom', country: 'Japan', cover: 'sakura', why: 'to see the cherry blossoms', when: 'Usually late March to early April', every: { from: '03-22', to: '04-08', start: '03-27' } },
+  { id: 'japan-blossom', country: 'Japan', places: ['Tokyo', 'Hakone', 'Kyoto', 'Osaka', 'Nara', 'Hiroshima'], cover: 'sakura', why: 'to see the cherry blossoms', when: 'Usually late March to early April', every: { from: '03-22', to: '04-08', start: '03-27' } },
   { id: 'songkran', country: 'Thailand', cover: 'songkran', why: 'for Songkran, the water festival', when: '13 to 15 April', every: { from: '04-13', to: '04-15', start: '04-11' } },
   { id: 'paro-tshechu', country: 'Bhutan', why: 'for the masked dances of Paro', when: '18 to 22 March, dates can still move', on: [{ from: '2027-03-18', to: '2027-03-22', start: '2027-03-17' }] },
   { id: 'nepal-rhododendron', country: 'Nepal', cover: 'rhododendron', why: 'to walk under red rhododendrons', when: 'Usually mid March to mid April', every: { from: '03-15', to: '04-15', start: '03-28' } },
@@ -34,7 +36,7 @@ export const seasons: Season[] = [
   { id: 'kazakhstan-tulips', country: 'Kazakhstan', cover: 'tulips', why: 'to find wild tulips in the hills', when: 'Usually late April to mid May', every: { from: '04-18', to: '05-20', start: '04-26' } },
   { id: 'onam', country: 'Kerala', why: 'for Onam, the harvest festival', when: 'Main day 12 September', on: [{ from: '2027-09-03', to: '2027-09-13', start: '2027-09-09' }] },
   { id: 'loy-krathong', country: 'Thailand', cover: 'lanterns', why: 'for the lanterns of Loy Krathong', when: 'Around 13 November, dates can still move', on: [{ from: '2027-11-13', to: '2027-11-14', start: '2027-11-11' }] },
-  { id: 'japan-autumn', country: 'Japan', cover: 'autumn', why: 'to see the red maples', when: 'Usually late November to early December', every: { from: '11-20', to: '12-10', start: '11-27' } },
+  { id: 'japan-autumn', country: 'Japan', places: ['Tokyo', 'Hakone', 'Kyoto', 'Osaka', 'Nara', 'Hiroshima'], cover: 'autumn', why: 'to see the red maples', when: 'Usually late November to early December', every: { from: '11-20', to: '12-10', start: '11-27' } },
   { id: 'korea-autumn', country: 'Korea', cover: 'autumn', why: 'for the autumn colours', when: 'Usually late October to early November', every: { from: '10-22', to: '11-12', start: '10-28' } },
   { id: 'nepal-clear', country: 'Nepal', why: 'to see the Himalayas at their clearest', when: 'October and November', every: { from: '10-05', to: '11-25', start: '10-12' } },
   { id: 'bali-dry', country: 'Indonesia', why: 'for Bali in its sunny months', when: 'May to September', every: { from: '05-01', to: '09-30', start: '05-16' } },

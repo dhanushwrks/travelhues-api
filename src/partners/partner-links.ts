@@ -38,6 +38,8 @@ export type Search = {
   business?: boolean;
   /** One tour on Viator, by its product code. */
   product?: string;
+  /** The page of one tour we picked: what comes after the partner's own address. */
+  tour?: string;
 };
 
 export type PartnerLink = {
@@ -106,6 +108,21 @@ const visaPages: Record<string, string> = { japan: 'japan', korea: 'south-korea'
 
 /** Savaari's page for the city of an airport. Any other name in its address shows a general page. */
 const savaariCities: Record<string, string> = { BLR: 'bangalore', BOM: 'mumbai', HYD: 'hyderabad', DEL: 'delhi', MAA: 'chennai', COK: 'kochi', CCU: 'kolkata' };
+
+/** What the page of one tour looks like. Anything else is not opened. */
+const tourPages: Partial<Record<PartnerKey, { site: string; path: RegExp }>> = {
+  getyourguide: { site: 'https://www.getyourguide.com/', path: /^[a-z0-9-]+-l\d+\/[a-z0-9-]+-t\d+\/$/ },
+  viator: { site: 'https://www.viator.com/', path: /^tours\/[A-Za-z0-9-]+\/[A-Za-z0-9-]+\/d\d+-[A-Z0-9]+$/ },
+};
+
+/** The part of a tour's address we keep, or '' when it is not one. */
+export function tourPath(id: PartnerKey, address: string) {
+  const known = tourPages[id];
+  const path = known ? address.replace(known.site, '') : '';
+  return known?.path.test(path) ? path : '';
+}
+
+const tourPage = (id: PartnerKey, search: Search) => (search.tour && tourPath(id, search.tour) ? `${tourPages[id]!.site}${search.tour}` : '');
 
 const key = (value = '') => value.trim().toLowerCase();
 const compact = (date: string) => date.slice(2).replaceAll('-', '');
@@ -191,13 +208,13 @@ export const partners: Record<PartnerKey, Partner> = {
     name: 'GetYourGuide',
     env: 'GETYOURGUIDE',
     verticals: ['activity'],
-    page: (s) => (guidePlace(s) ? `https://www.getyourguide.com/${guidePages[key(guidePlace(s))]}/` : ''),
+    page: (s) => tourPage('getyourguide', s) || (guidePlace(s) ? `https://www.getyourguide.com/${guidePages[key(guidePlace(s))]}/` : ''),
   },
   viator: {
     name: 'Viator',
     env: 'VIATOR',
     verticals: ['activity'],
-    page: (s) => (s.words ? `https://www.viator.com/searchResults/all?text=${encodeURIComponent(s.words)}` : ''),
+    page: (s) => tourPage('viator', s) || (s.words ? `https://www.viator.com/searchResults/all?text=${encodeURIComponent(s.words)}` : ''),
   },
   airalo: {
     name: 'Airalo',

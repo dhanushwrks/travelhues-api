@@ -1,0 +1,599 @@
+{
+  "id": "hoi-an",
+  "place": "Hoi An",
+  "land": "Vietnam",
+  "checkedOn": "2026-12-23",
+  "tagline": "A lantern lit old trading town with rice fields and beaches close by",
+  "intro": "A small, walkable old town beside the river, known for lanterns, heritage houses and tailors, with farms and sandy beaches a short ride away. It suits couples, families and anyone happy to slow down on foot or by bicycle.",
+  "days": {
+    "from": 2,
+    "to": 3,
+    "text": "Two or three days give you the Old Town by day and night, the countryside and the beach.",
+    "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+  },
+  "sights": [
+    {
+      "name": "Hoi An Ancient Town",
+      "text": "UNESCO listed streets of old houses, temples and lanterns, at their best on foot after dark.",
+      "area": "Old Town",
+      "wiki": "Hội An",
+      "ahead": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an",
+      "lat": 15.87795,
+      "lng": 108.32399
+    },
+    {
+      "name": "Japanese Covered Bridge",
+      "text": "The town's landmark bridge with a small temple inside, restored in 2024.",
+      "area": "Old Town",
+      "wiki": "Japanese Bridge",
+      "ahead": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an",
+      "lat": 15.87707,
+      "lng": 108.32601
+    },
+    {
+      "name": "Tan Ky Old House",
+      "text": "A well known ancestral house that shows how merchant families lived in the old port.",
+      "area": "Old Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+    },
+    {
+      "name": "Fujian Assembly Hall",
+      "text": "Phuc Kien, one of the ornate halls of the old town. Cover shoulders and knees.",
+      "area": "Old Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an",
+      "lat": 15.87814,
+      "lng": 108.33099
+    },
+    {
+      "name": "Quan Cong Temple",
+      "text": "A temple in the old town and one of the two headline sights on the town ticket.",
+      "area": "Old Town",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://danangfantasticity.com/en/discovery/hoi-an-ancient-town-entrance-tickets-2026",
+      "lat": 15.87753,
+      "lng": 108.33106
+    },
+    {
+      "name": "Nguyen Hoang Night Market",
+      "text": "The evening market across the river in An Hoi, good for a stroll among lantern stalls.",
+      "area": "An Hoi",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "An Bang Beach",
+      "text": "The beach to choose, about 10 minutes from the old town. Nearby Cua Dai has suffered erosion.",
+      "area": "An Bang",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an",
+      "lat": 15.9137,
+      "lng": 108.34074
+    },
+    {
+      "name": "Tra Que Vegetable Village",
+      "text": "Neat herb and vegetable plots between town and sea, lovely to reach by bicycle.",
+      "area": "Tra Que",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an",
+      "lat": 15.90218,
+      "lng": 108.33773
+    },
+    {
+      "name": "Bay Mau Coconut Forest",
+      "text": "Water palm channels at Cam Thanh explored in round basket boats.",
+      "area": "Cam Thanh",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Thanh Ha Pottery Village",
+      "text": "A village where potters still work, with its own entry ticket.",
+      "area": "Thanh Ha",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "lat": 15.88326,
+      "lng": 108.33147
+    },
+    {
+      "name": "Kim Bong Carpentry Village",
+      "text": "A woodworking village across the river, a change from the busy old streets.",
+      "area": "Cam Kim",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites",
+      "lat": 15.86559,
+      "lng": 108.32562
+    },
+    {
+      "name": "My Son Sanctuary",
+      "text": "UNESCO listed Cham temple ruins about 40 km inland. Go early to beat heat and buses.",
+      "area": "Outside town",
+      "wiki": "Mỹ Sơn",
+      "ahead": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Cham Islands",
+      "text": "Islands off the coast with coral and beaches, reached by boat from Cua Dai in the calm months.",
+      "area": "Offshore",
+      "wiki": "Chàm Islands",
+      "ahead": false,
+      "source": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an",
+      "lat": 15.95411,
+      "lng": 108.52239
+    }
+  ],
+  "areas": [
+    {
+      "name": "Old Town edges",
+      "text": "Stay near Nguyen Du or Le Loi streets for simple rooms within an easy walk of the lantern lit centre.",
+      "goodFor": "Short stays, budget travellers",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "name": "Cam Nam and An Bang road",
+      "text": "Smaller hotels and guesthouses between the old town and the coast.",
+      "goodFor": "Quiet nights, small stays",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "name": "An Bang and Cua Dai coast",
+      "text": "Beach resorts and calmer sands, a short ride from town.",
+      "goodFor": "Beach breaks, families",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "name": "Cam Thanh and Tra Que",
+      "text": "Countryside of vegetable farms and ponds with lanes made for cycling.",
+      "goodFor": "Cyclists, a slow pace",
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+    }
+  ],
+  "food": [
+    {
+      "name": "Meat free local dishes",
+      "text": "Hoi An's regional specialities are often adapted into vegetarian versions. Ask for chay.",
+      "veg": true,
+      "source": "https://hoiandaytrip.com/best-vegetarian-restaurants-in-hoi-an/"
+    },
+    {
+      "name": "Vegetarian chay food",
+      "text": "Look for places marked chay. Elsewhere fish sauce often hides in broths and dips.",
+      "veg": true,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    },
+    {
+      "name": "Cao lau",
+      "text": "The town's signature noodle dish. Ask what goes into it before ordering.",
+      "veg": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "White rose dumplings",
+      "text": "Delicate local dumplings, known as banh bao banh vac.",
+      "veg": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Hoanh thanh",
+      "text": "The local take on wontons.",
+      "veg": false,
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+    },
+    {
+      "name": "Mi quang",
+      "text": "A central Vietnamese noodle dish found all over town. Ask for a meat free bowl.",
+      "veg": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Banh mi",
+      "text": "A filled baguette and a Hoi An favourite. Say chay if you want no meat.",
+      "veg": false,
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Banh Mi Phuong",
+      "text": "A well known stop for banh mi.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an",
+      "lat": 15.87848,
+      "lng": 108.33201
+    },
+    {
+      "name": "Madam Khanh",
+      "text": "Another well known banh mi counter.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an",
+      "lat": 15.88063,
+      "lng": 108.32791
+    },
+    {
+      "name": "Mot herbal tea stall",
+      "text": "A cool herbal tea on Tran Phu street between sights.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Reaching Out Teahouse",
+      "text": "A teahouse for a quiet break from the crowds.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an",
+      "lat": 15.87704,
+      "lng": 108.32724
+    },
+    {
+      "name": "Dhaba 21",
+      "text": "Indian food on Phan Chau Trinh Street in the old town.",
+      "source": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/indian-restaurants-in-da-nang-top-places-to-enjoy-authentic-flavours-34262"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Lantern boat ride on the river",
+      "text": "Glide past the lit old town and float a paper lantern. Buy at a counter with posted fares.",
+      "takes": "About 20 minutes",
+      "ahead": false,
+      "links": [],
+      "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+    },
+    {
+      "name": "Basket boat in the coconut forest",
+      "text": "Spin and paddle through water palms in a round bamboo boat, often paired with lantern release.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Hoi-An/Hoi-An-City-and-Basket-Boat-Tour/d5229-11793P56"
+        }
+      ],
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Cooking class with basket boat",
+      "text": "Cook local dishes in a hands on class, often with a basket boat ride. Ask for a meat free menu when booking.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/hoi-an-l831/hoi-an-basket-boat-with-lantern-making-cooking-class-tour-t540267/"
+        },
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Hoi-An/Basket-Boat-And-Cooking-Class-Tour/d5229-383247P1"
+        }
+      ],
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Lantern making workshop",
+      "text": "Stretch silk over a bamboo frame and take your own lantern home.",
+      "takes": "A few hours",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/da-nang-l939/hoi-an-lantern-workshop-cooking-class-with-coconut-boat-t202690/"
+        }
+      ],
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Cycle through the rice fields",
+      "text": "Borrow a bicycle and ride out to Tra Que and An Bang beach.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [],
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+    },
+    {
+      "name": "Have clothes tailored",
+      "text": "Order made to measure clothes early in your stay and allow time for fittings.",
+      "takes": "2 to 4 days",
+      "ahead": true,
+      "links": [],
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "My Son Sanctuary trip",
+      "text": "Tour the Cham temple ruins with a guide, best started early in the day.",
+      "takes": "Half a day",
+      "ahead": false,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/da-nang-l939/hoi-anda-nang-marble-mountains-lady-buddha-my-son-trip-t782029/"
+        }
+      ],
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "name": "Cham Islands boat trip",
+      "text": "Take a speedboat of about 25 minutes to snorkel and see the island road and pagoda.",
+      "takes": "Full day",
+      "ahead": false,
+      "links": [],
+      "source": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Walking",
+      "title": "On foot in the Old Town",
+      "text": "The old town is compact and largely car free, with most sights within 15 minutes on foot.",
+      "when": "",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "mode": "Bicycle",
+      "title": "Cycling",
+      "text": "Ideal for the beach and villages. Many places to stay lend bikes free.",
+      "when": "",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Grab",
+      "text": "Handy for trips to the beach or the airport.",
+      "when": "",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Motorbike hire",
+      "text": "Useful for My Son or country rides if you are licensed to ride.",
+      "when": "",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "mode": "Boat",
+      "title": "Speedboats to the Cham Islands",
+      "text": "Boats leave Cua Dai pier daily in the calm season and take about 25 minutes.",
+      "when": "March to September",
+      "source": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "Fly into Da Nang",
+      "text": "Hoi An has no airport. Da Nang International Airport is the gateway, about 50 minutes away by road.",
+      "when": "",
+      "source": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+    },
+    {
+      "mode": "Ride app",
+      "title": "Car from Da Nang",
+      "text": "Book Grab or Xanh SM, take a metered taxi or arrange a private car. Easiest for families.",
+      "when": "About 40 to 50 minutes",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/da-nang-to-hoi-an"
+    },
+    {
+      "mode": "Shared taxi",
+      "title": "Airport shuttle",
+      "text": "Shared vans run from Da Nang airport to Hoi An for a fare per seat.",
+      "when": "Roughly hourly, 6 am to 9 pm, about an hour or more",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/da-nang-to-hoi-an"
+    },
+    {
+      "mode": "Bus",
+      "title": "Bus LK02 from south Da Nang",
+      "text": "A cheap bus to Hoi An bus station. It does not serve the airport, so you need a taxi to reach it.",
+      "when": "Every 15 to 30 minutes, about 5.45 am to 6 pm",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/da-nang-to-hoi-an"
+    }
+  ],
+  "ease": {
+    "level": "Easy",
+    "text": "Once there you can walk or cycle almost everywhere. Getting in takes a car, shuttle or bus from Da Nang.",
+    "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+  },
+  "know": [
+    {
+      "title": "Old Town ticket",
+      "text": "A ticket for 80,000 or 120,000 dong opens the heritage sites and lasts up to three days. Keep the stub.",
+      "source": "https://danangfantasticity.com/en/discovery/hoi-an-ancient-town-entrance-tickets-2026"
+    },
+    {
+      "title": "Walking street hours",
+      "text": "The old town is kept for people on foot from 9 am until about 9 or 9.30 pm, depending on the season.",
+      "source": "https://danangfantasticity.com/en/discovery/hoi-an-ancient-town-entrance-tickets-2026"
+    },
+    {
+      "title": "Cover up at temples",
+      "text": "Keep shoulders and knees covered in temples and assembly halls.",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "title": "No plastic bags on the Cham Islands",
+      "text": "Plastic bags are banned there and visitors are checked at the pier.",
+      "source": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+    },
+    {
+      "title": "Get cash early",
+      "text": "Cash machines near the old town draw long queues on lantern nights, so withdraw in the afternoon.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+    }
+  ],
+  "scams": [
+    {
+      "title": "The friendly tailor tout",
+      "text": "Free tea and design chats steer you to one shop at a higher price. Pick your own tailor, pay half down and allow fittings.",
+      "source": "https://tabiji.ai/scams/hoi-an/"
+    },
+    {
+      "title": "The boat price that rises",
+      "text": "A helper quotes a low fare, then asks far more at the end. Buy at the counters with posted fares.",
+      "source": "https://tabiji.ai/scams/hoi-an/"
+    },
+    {
+      "title": "The photo with the fruit basket",
+      "text": "A vendor puts a hat or basket on you for a photo, then wants money. Do not take the props.",
+      "source": "https://tabiji.ai/scams/hoi-an/"
+    },
+    {
+      "title": "Fake ticket checkers",
+      "text": "Someone asks for extra money although you have a ticket. Buy at official booths and pay nothing more.",
+      "source": "https://tabiji.ai/scams/hoi-an/"
+    },
+    {
+      "title": "The damaged bike claim",
+      "text": "A rental shop keeps your deposit over old scratches. Photograph the bike first and never leave your passport.",
+      "source": "https://tabiji.ai/scams/hoi-an/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Night market pockets",
+      "text": "The town is generally safe, but petty theft happens in market crowds. Keep phone and wallet in front pockets.",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "title": "Bags on beach roads",
+      "text": "Motorbike bag snatching is rare but has been reported near the beach.",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "title": "Lantern night crowds",
+      "text": "The riverfront gets packed. Hold children's hands on Bach Dang Street and keep bags in front.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Order tailoring first",
+      "text": "Suits can take three to four days, so start on your first day.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "title": "Reach My Son early",
+      "text": "An early start avoids the heat and the tour buses.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "title": "Arrive before sunset on lantern night",
+      "text": "Come about 30 to 45 minutes before sunset to see the town by daylight, then watch the lanterns take over.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+    },
+    {
+      "title": "Book dinner around the rush",
+      "text": "On lantern night reserve before 6 pm or after 9 pm, as riverside tables fill fast.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+    },
+    {
+      "title": "Haggle only at stalls",
+      "text": "Shops tend to have fixed prices. At markets and street stalls a polite counter offer is normal.",
+      "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "title": "Jain travellers",
+      "text": "Ask Indian restaurants in advance to cook without onion and garlic, and tell tour operators a week early.",
+      "source": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    }
+  ],
+  "months": {
+    "3": {
+      "why": [
+        {
+          "title": "One of the best months",
+          "text": "The February to April stretch is warm and dry with low humidity.",
+          "source": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+        },
+        {
+          "title": "Good beach and boat weather",
+          "text": "Seas turn calm from March, so boats to the Cham Islands run and the beach is pleasant.",
+          "source": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+        },
+        {
+          "title": "Busy on lantern night",
+          "text": "The March lantern night in 2027 falls on a Sunday, so expect extra visitors from Da Nang.",
+          "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Full Moon Lantern Festival",
+          "text": "Electric lights are dimmed, lanterns glow and paper lanterns are floated on the river.",
+          "when": "21 March 2027",
+          "source": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+        },
+        {
+          "title": "Avalokitesvara (Quan The Am) Festival",
+          "text": "A Buddhist festival with processions and lanterns at the Marble Mountains, between Hoi An and Da Nang.",
+          "when": "Usually 17th to 19th day of the second lunar month, dates move",
+          "source": "https://danangfantasticity.com/en/culture-en/the-avalokitesvara-festival-at-marble-mountains"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Jungle Boss: things to do in Hoi An",
+      "url": "https://junglebosstours.com/explorer/tourism-blog/things-to-do-in-hoi-an"
+    },
+    {
+      "label": "Vietnam Travel (tourism board): Hoi An",
+      "url": "https://vietnam.travel/places-to-go/central-vietnam/hoi-an"
+    },
+    {
+      "label": "Da Nang tourism portal: Hoi An tickets 2026",
+      "url": "https://danangfantasticity.com/en/discovery/hoi-an-ancient-town-entrance-tickets-2026"
+    },
+    {
+      "label": "Da Nang tourism portal: 2026 hours and admissions",
+      "url": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites"
+    },
+    {
+      "label": "Vietnam Travel: Cu Lao Cham",
+      "url": "https://vietnam.travel/things-to-do/cu-lao-cham-an-eco-paradise-near-hoi-an"
+    },
+    {
+      "label": "Vietnam Tourism: Hoi An travel guide",
+      "url": "https://vietnamtourism.com/en/visiting-hoi-an-the-complete-travel-guide-to-vietnam-s-lantern-city"
+    },
+    {
+      "label": "Hoi An Day Trip: vegetarian food",
+      "url": "https://hoiandaytrip.com/best-vegetarian-restaurants-in-hoi-an/"
+    },
+    {
+      "label": "Jungle Boss: Vietnam from India",
+      "url": "https://junglebosstours.com/explorer/tourism-blog/vietnam-trip-from-india"
+    },
+    {
+      "label": "Sun Paradise Land: Indian restaurants",
+      "url": "https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/indian-restaurants-in-da-nang-top-places-to-enjoy-authentic-flavours-34262"
+    },
+    {
+      "label": "Jungle Boss: Hoi An Lantern Festival",
+      "url": "https://junglebosstours.com/explorer/tourism-blog/hoi-an-lantern-festival"
+    },
+    {
+      "label": "Jungle Boss: Da Nang to Hoi An",
+      "url": "https://junglebosstours.com/explorer/tourism-blog/da-nang-to-hoi-an"
+    },
+    {
+      "label": "Tabiji: Hoi An scams",
+      "url": "https://tabiji.ai/scams/hoi-an/"
+    },
+    {
+      "label": "Da Nang tourism portal: Avalokitesvara Festival",
+      "url": "https://danangfantasticity.com/en/culture-en/the-avalokitesvara-festival-at-marble-mountains"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
