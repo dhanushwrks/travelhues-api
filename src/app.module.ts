@@ -21,6 +21,7 @@ import { ReferralsModule } from './referrals/referrals.module.js';
 import { PlannerModule } from './planner/planner.module.js';
 import { BookingMailModule } from './booking-mail/booking-mail.module.js';
 import { MonthGuidesModule } from './month-guides/month-guides.module.js';
+import { WebsiteModule } from './website/website.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 
 @Module({
@@ -46,6 +47,7 @@ import { NotificationsModule } from './notifications/notifications.module.js';
     PartnersModule,
     ReferralsModule,
     DeskModule,
+    WebsiteModule,
   ],
   controllers: [AppController],
   providers: [AppService],
