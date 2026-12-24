@@ -1,3 +1,4 @@
+import { isHeld } from '../controls/held.js';
 import type { Profile } from '../people/people.types.js';
 import { listCountries } from '../people/countries.js';
 import type { Story } from './content.types.js';
@@ -65,7 +66,7 @@ export function listCreatorsCatalog(
   const seen = new Set<string>();
 
   for (const profile of profiles) {
-    if (profile.role !== 'tcc' || profile.hidden || profile.disabled || profile.deletedAt) continue;
+    if (profile.role !== 'tcc' || profile.hidden || isHeld(profile.id) || profile.disabled || profile.deletedAt) continue;
     if (!profile.username) continue;
     seen.add(profile.username);
     const owned = stories.filter((story) => story.creator.username === profile.username);

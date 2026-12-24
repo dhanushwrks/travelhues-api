@@ -29,3 +29,5 @@ updated: 2026-12-23
 `POST /admin/desk/people/:id/unmask` and `POST /admin/desk/waitlist/:id/unmask`, both `{reason}`, answer with the full details. The reason is written to the history first. Everyone signs in with the same admin account, so the history says why and when, not who.
 
 A new admin route that returns a person uses `shownName`, `shownHandle` and `maskEmail`. Trips, tickets, and passport and visa dates are never on an admin route.
+
+Invite emails and callback requests also hold names, addresses and phone numbers. They are hidden the same way and deleted on their own dates: [[concepts/partner-invites]].

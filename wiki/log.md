@@ -24,7 +24,6 @@ Added `GET /me/glimpses` (creator only) and the `maps` module: `GET /maps/places
 
 Added `commerce` module and migration `20261213120000_creator_commerce.sql` for the v2.0 creator app: creator services with admin-set price bands and a platform-fee setting (15% default), weekly availability with blocks and computed call slots, orders for content and services with mock payments, 100% refunds on creator decline / missed deadline / cancelled call, order messages, recorded payouts, storefront settings, affiliate kits with logged redirects and a per-trip packing list, and reel extraction jobs with worker routes. Existing purchases migrate into `orders`; paid content orders still write `content_purchases`. Invite preview gains the admin prefill (name, handle, one social link); `tiktok` and `x` social links allowed. JSON-file fallback via `COMMERCE_PATH`. Details: [concepts/creator-commerce.md](concepts/creator-commerce.md). Not deployed.
 
-
 ## [2026-12-13] feature | Reel draft to story, storefront stats
 
 Added `POST /me/extractions/:id/story`: builds a story, spots and a `from-reels` itinerary from a reviewed `reel_extraction/1.1` draft (`src/commerce/draft-story.ts`), rolling the story back if a spot or itinerary fails. Storefront responses gain `stats {completedOrders, replyHours}`. Migration `20261213120000_creator_commerce.sql` applied to the travelhues Supabase project.
@@ -32,7 +31,6 @@ Added `POST /me/extractions/:id/story`: builds a story, spots and a `from-reels`
 ## [2026-12-14] feature | Saved from reels
 
 Added `reels` module and migration `20261214120000_reel_places.sql`. A signed-in user posts a reel link; the API reads it with Supadata (metadata + transcript, polling async jobs), asks Gemini for day-wise places as forced JSON, pins each with Google Places text search (auto-pick on a clear name match in the same country, otherwise the user chooses), and saves the chosen places per user, grouped by country for Saved → From reels. Analyses are cached per reel URL for 30 days and shared across users. In-process queue (3 at a time) with retries and resume on restart; JSON fallback via `REELS_PATH`. Photo proxy at `GET /places/photo`. Details: [concepts/reel-places.md](concepts/reel-places.md). Not deployed. Migration applied to the travelhues Supabase project on 2026-12-13 via MCP (recorded as `reel_places`).
-
 
 ## [2026-12-21] feature | Trip planner and creator studio
 
@@ -207,6 +205,16 @@ Photos by day, a journal, and a link the owner can share. New routes `/plans/:id
 The app sends photos and ticks later when there was no connection. `POST /plans/:id/photos` takes an optional `id` made on the phone. Closing a day, ticks and starting were already safe to send again. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 
 ## [2026-12-24] feature | Niya during a trip, and a help page
+
+`POST /plans/:id/ask` takes `now`, the clock of the phone: on a started trip Niya plans from that hour and cannot touch what has happened. Twice the daily questions while travelling. Every plan carries `help`: checked emergency numbers for 41 countries and Schengen, and the Indian missions of 15. No migration, no new setting. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] feature | Invite emails and callback requests
+
+`POST /admin/invites` can email the creator from partner-invites@travelhues.in, and `POST /callback-requests` takes requests for a call. Needs migration `20270108120000_partner_invites.sql` first and `RESEND_API_KEY` to send. See [[concepts/partner-invites]]. `people.json` now sits next to `STORE_PATH`, so test files no longer share it.
+
+## [2026-12-24] feature | Creators join on the website and wait for approval
+
+Invites carry a name, country, Instagram and YouTube. Joining checks the email, can connect Instagram and reads YouTube numbers. New accounts are pending until an admin approves; until then nothing of theirs is public. The invite routes moved to `join.controller.ts`; the app's calls are unchanged. Details: [concepts/partner-invites.md](concepts/partner-invites.md).
 
 `POST /plans/:id/ask` takes `now`, the clock of the phone: on a started trip Niya plans from that hour and cannot touch what has happened. Twice the daily questions while travelling. Every plan carries `help`: checked emergency numbers for 41 countries and Schengen, and the Indian missions of 15. No migration, no new setting. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 

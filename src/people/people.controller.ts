@@ -46,17 +46,6 @@ export class PeopleController {
     return this.people.submitWaitlist(body);
   }
 
-  @Get('invites/:token')
-  invite(@Param('token') token: string) {
-    return this.people.previewInvite(token);
-  }
-
-  @Post('invites/:token/redeem')
-  @HttpCode(201)
-  redeem(@Param('token') token: string, @Body() body: unknown) {
-    return this.people.redeemInvite(token, body);
-  }
-
   @Post('media')
   @HttpCode(201)
   @UseGuards(UserGuard)

@@ -46,6 +46,24 @@ export class DeskController {
     return this.desk.unmaskRequest(id, body);
   }
 
+  @Get('applications')
+  @Header('Cache-Control', 'private, no-store')
+  applications() {
+    return this.desk.applications();
+  }
+
+  @Post('applications/:id/approve')
+  @HttpCode(200)
+  approve(@Param('id') id: string) {
+    return this.desk.approve(id);
+  }
+
+  @Post('applications/:id/decline')
+  @HttpCode(200)
+  decline(@Param('id') id: string, @Body() body: unknown) {
+    return this.desk.decline(id, body);
+  }
+
   @Get('content')
   content() {
     return this.desk.content();

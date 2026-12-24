@@ -20,6 +20,9 @@ export const maskName = (name: string) =>
 
 export const maskHandle = (handle: string) => (handle ? `${handle.slice(0, 2)}${dots}` : '');
 
+/** "+919876543210" becomes "+91***10". */
+export const maskPhone = (phone: string) => `${phone.slice(0, 3)}${dots}${phone.slice(-2)}`;
+
 export const maskDate = (date: string) => (date ? dots : '');
 
 /** Creators publish their name and username on their own page. A traveller never did. */

@@ -1,6 +1,10 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { int, obj, text } from '../commerce/commerce.parse.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { CallbacksService } from '../partner-invites/callbacks.service.js';
+import { noticeEmail } from '../partner-invites/invite-template.js';
+import { Mailer } from '../partner-invites/mailer.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
 import type { Profile } from '../people/people.types.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
 import { entryGuide } from '../planner/entry-rules.js';
@@ -10,7 +14,7 @@ import { rupeesOf } from '../planner/planner.types.js';
 import { baseCosts, tripBudget } from '../planner/trip-budget.js';
 import { StoreService } from '../store/store.service.js';
 import { ControlsService } from './controls.service.js';
-import { contentKinds, type ContentKind } from './controls.types.js';
+import { contentKinds, type Application, type ContentKind } from './controls.types.js';
 import { maskEmail, shownHandle, shownName } from './masking.js';
 
 const dayMs = 86_400_000;
@@ -26,6 +30,9 @@ export class DeskService {
     private readonly commerce: CommerceStore,
     private readonly controls: ControlsService,
     private readonly allowance: AiAllowance,
+    private readonly callbacks: CallbacksService,
+    private readonly notifications: NotificationsService,
+    private readonly mailer: Mailer,
   ) {}
 
   async overview() {
@@ -48,6 +55,8 @@ export class DeskService {
       suspended: Object.keys(this.controls.all.suspended).length,
       plans: { total: plans.length, week: made(7).length, month: made(30).length, shared: new Set(this.planner.all('members').map((row) => row.planId)).size, daily },
       waiting: this.store.getWaitlist().filter((row) => row.status === 'pending').length,
+      calls: await this.callbacks.waiting(),
+      applications: this.applications().filter((row) => row.status === 'pending').length,
       topPlaces: [...places].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, count]) => ({ name, count })),
       creatorTrips: this.planner.filter('templates', (row) => !!row.creatorId && row.status === 'live').length,
       takenDown: contentKinds.reduce((sum, kind) => sum + Object.keys(this.controls.all.takenDown[kind]).length, 0),
@@ -142,6 +151,68 @@ export class DeskService {
     const found = this.store.getProfiles().find((row) => row.id === id && !row.deletedAt);
     if (!found) throw new NotFoundException('That account was not found');
     return found;
+  }
+
+  // ── New creators ──────────────────────────────────────────────────────────
+
+  /** Waiting first, oldest at the top; then the latest answers. */
+  applications() {
+    const profiles = new Map(this.store.getProfiles().filter((row) => !row.deletedAt).map((row) => [row.id, row]));
+    const bands = new Map(this.commerce.all('creators').map((row) => [row.creatorId, row.followerBand]));
+    return Object.entries(this.controls.all.applications)
+      .flatMap(([id, row]) => {
+        const profile = profiles.get(id);
+        if (!profile) return [];
+        const { username, displayName: name, avatarUrl, country, bio, socials } = profile;
+        return [{ id, ...row, username, name, avatarUrl, country, bio, socials, email: maskEmail(profile.email ?? ''), followerBand: bands.get(id) ?? 'default', trips: this.planner.filter('templates', (item) => item.creatorId === id && item.status === 'live').length }];
+      })
+      .sort((a, b) => Number(b.status === 'pending') - Number(a.status === 'pending') || (a.status === 'pending' ? a.at.localeCompare(b.at) : (b.decidedAt ?? '').localeCompare(a.decidedAt ?? '')))
+      .slice(0, listLength);
+  }
+
+  /** Shows their page and trips to travellers, and tells them. */
+  approve(id: string) {
+    return this.decide(id, 'approved', '');
+  }
+
+  /** They keep the account and read the reason. It can still be approved later. */
+  decline(id: string, body: unknown) {
+    return this.decide(id, 'declined', this.reason(body));
+  }
+
+  private async decide(id: string, status: Exclude<Application['status'], 'pending'>, reason: string) {
+    const profile = this.profile(id);
+    const yes = status === 'approved';
+    await this.controls.change(yes ? `Approved the creator @${profile.username}` : `Declined the creator @${profile.username}: ${reason}`, (draft) => {
+      const row = draft.applications[id];
+      if (!row) throw new NotFoundException('That creator did not ask to be approved');
+      if (row.status === status) throw new BadRequestException(yes ? 'Already approved' : 'Already declined');
+      Object.assign(row, { status, reason, decidedAt: new Date().toISOString() });
+    });
+    const title = yes ? 'You are approved' : 'Your creator page is not approved yet';
+    const text = yes ? 'Travellers can now find your page. Open the app, add your trips and services, and go live.' : `Here is why: ${reason}`;
+    await this.notifications.tell(id, { kind: 'account', topic: 'approval', title, body: text, go: yes ? '/creator/setup' : '/creator' });
+    return { applications: this.applications(), emailed: await this.write(profile, { title, text, yes }) };
+  }
+
+  /** False when it did not go out: the answer stands, and the app shows it. */
+  private async write(profile: Profile, { title, text, yes }: { title: string; text: string; yes: boolean }) {
+    if (!this.mailer.configured() || !profile.email) return false;
+    try {
+      const siteUrl = this.store.getSettings().app.publicUrl.replace(/\/$/, '');
+      const first = profile.displayName.trim().split(/\s+/)[0];
+      const mail = await noticeEmail(siteUrl, {
+        subject: yes ? `${first}, you are approved on Travelhues` : 'About your Travelhues creator page',
+        label: 'YOUR CREATOR PAGE',
+        heading: yes ? `Welcome aboard, ${first}` : title,
+        text: yes ? text : `${text}. Reply to this email if something has changed, and we will look again.`,
+        button: yes ? { label: 'Get the app', url: `${siteUrl}/partners#app` } : undefined,
+      });
+      await this.mailer.send({ to: profile.email, ...mail, key: `decision:${profile.id}:${Date.now()}` });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   // ── Creator content ───────────────────────────────────────────────────────

@@ -6,8 +6,12 @@ import {
   ForbiddenException,
   GoneException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
+import { ControlsService } from '../controls/controls.service.js';
+import type { Channel } from '../controls/controls.types.js';
+import { isHeld } from '../controls/held.js';
 import { maskRequest } from '../controls/masking.js';
 import { saveFile } from '../http/sealed-files.js';
 import { mediaDir } from '../http/uploads.js';
@@ -15,6 +19,11 @@ import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { Channels, instagramHandle, youtubeChannel } from '../partner-invites/channels.js';
+import { EmailCodes } from '../partner-invites/email-codes.js';
+import { InviteDetailsService } from '../partner-invites/invite-details.service.js';
+import { asEmail } from '../partner-invites/partner-invites.parse.js';
+import { InviteMailService } from '../partner-invites/invite-mail.service.js';
 import { StoreService } from '../store/store.service.js';
 import {
   parseInviteAccount,
@@ -32,10 +41,17 @@ import type {
 
 @Injectable()
 export class PeopleService {
+  private readonly logger = new Logger(PeopleService.name);
+
   constructor(
     private readonly store: StoreService,
     private readonly auth: AuthService,
     private readonly commerce: CommerceStore,
+    private readonly inviteMail: InviteMailService,
+    private readonly details: InviteDetailsService,
+    private readonly channels: Channels,
+    private readonly codes: EmailCodes,
+    private readonly controls: ControlsService,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -84,12 +100,14 @@ export class PeopleService {
     return updated && maskRequest(updated);
   }
 
-  invites() {
+  async invites() {
+    const mails = await this.inviteMail.shownByToken();
     return [...this.store.getInvites()]
       .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
-      .map((invite) => ({ ...invite, url: this.inviteUrl(invite.token) }));
+      .map((invite) => ({ ...invite, url: this.inviteUrl(invite.token), mail: mails.get(invite.token) ?? null }));
   }
 
+  /** With an `email` the creator is written to. The link works either way. */
   async createInvite(body: unknown) {
     const record = asObject(body);
     const days = record.expiresInDays;
@@ -100,6 +118,8 @@ export class PeopleService {
       typeof record.waitlistId === 'string' && record.waitlistId
         ? record.waitlistId
         : null;
+    const recipient = await this.inviteMail.readRecipient(record);
+    const known = await this.details.read(record);
     const token = randomBytes(18).toString('base64url');
     const now = new Date();
     const invite: CreatorInvite = {
@@ -119,7 +139,9 @@ export class PeopleService {
       }
       draft.invites.push(invite);
     });
-    return { ...invite, url: this.inviteUrl(token) };
+    if (recipient && !recipient.name && waitlistId) recipient.name = this.store.getWaitlist().find((item) => item.id === waitlistId)?.name.trim().split(/\s+/)[0]?.slice(0, 40) ?? '';
+    if (known) await this.details.save(token, known);
+    return { ...invite, url: this.inviteUrl(token), mail: recipient ? await this.inviteMail.send(invite, recipient) : null };
   }
 
   async revokeInvite(token: string) {
@@ -129,16 +151,23 @@ export class PeopleService {
       if (invite.usedAt) throw new BadRequestException('That link has already been used');
       draft.invites = draft.invites.filter((item) => item.token !== token);
     });
+    await this.inviteMail.forget(token);
   }
 
-  previewInvite(token: string) {
+  async previewInvite(token: string) {
     const invite = this.requireOpenInvite(token);
     const request = invite.waitlistId
       ? this.store.getWaitlist().find((item) => item.id === invite.waitlistId)
       : undefined;
     const creator = this.commerce.find('prefills', (item) => item.token === token);
+    const [known, address] = await Promise.all([this.details.find(token), this.inviteMail.addressOf(token)]);
     return {
       expiresAt: invite.expiresAt,
+      /** For the join page. The address is shown only to who holds the link, which we sent there. */
+      email: address,
+      known: known && { name: known.name, country: known.country, instagram: known.instagram, youtube: known.youtube },
+      channels: known?.channels ?? [],
+      connect: { instagram: this.channels.instagramReady() },
       /** Name, handle and one social link the admin entered with the invite. */
       creator: creator
         ? {
@@ -162,9 +191,98 @@ export class PeopleService {
     };
   }
 
+  /** Whether this address can have the account. The invited one is proven by the link; another gets a code. */
+  async checkEmail(token: string, body: unknown) {
+    this.requireOpenInvite(token);
+    const email = asEmail(asObject(body).email);
+    this.requireNewEmail(email);
+    if (await this.isInvited(token, email)) return { checked: true, sent: false };
+    return { checked: false, ...(await this.codes.send(token, email, this.siteUrl())) };
+  }
+
+  checkEmailCode(token: string, body: unknown) {
+    this.requireOpenInvite(token);
+    const record = asObject(body);
+    if (!this.codes.check(token, asEmail(record.email), record.code)) throw new BadRequestException('That code is not right, or it is too old');
+    return { checked: true };
+  }
+
+  handleFree(token: string, handle: string) {
+    const invite = this.requireOpenInvite(token);
+    const username = parseUsernameQuery(handle);
+    const draft = { profiles: this.store.getProfiles(), waitlist: this.store.getWaitlist(), invites: this.store.getInvites() };
+    return { username, available: !handleTaken(draft, username, undefined, invite.waitlistId ?? undefined) };
+  }
+
+  async readYoutube(token: string, body: unknown) {
+    this.requireOpenInvite(token);
+    const handle = youtubeChannel(asObject(body).channel);
+    if (!handle) throw new BadRequestException('Type your YouTube channel');
+    const found = await this.channels.youtube(handle);
+    if (found) await this.details.keepChannel(token, found);
+    return { handle, channel: found };
+  }
+
+  instagramLogin(token: string) {
+    this.requireOpenInvite(token);
+    return { url: this.channels.instagramLogin(token) };
+  }
+
+  /** Back from Instagram. Says which invite it was, so the page can go on there. */
+  async finishInstagram(body: unknown) {
+    const { code, state } = asObject(body);
+    const token = this.channels.takeState(state);
+    if (!token) throw new GoneException('That took too long. Open your invite link and connect again');
+    this.requireOpenInvite(token);
+    // Without a code they said no on Instagram.
+    if (typeof code !== 'string' || !code) return { token, connected: false };
+    try {
+      await this.details.keepChannel(token, await this.channels.instagram(code));
+      return { token, connected: true };
+    } catch (error) {
+      this.logger.warn(`Instagram not connected: ${error instanceof Error ? error.message : 'unknown'}`);
+      return { token, connected: false };
+    }
+  }
+
+  private async isInvited(token: string, email: string) {
+    const invited = await this.inviteMail.addressOf(token);
+    return !!invited?.proven && invited.email === email;
+  }
+
+  private requireNewEmail(email: string) {
+    if (this.store.getProfiles().some((row) => !row.deletedAt && row.email?.toLowerCase() === email)) {
+      throw new ConflictException('That email already has a Travelhues account. Use another one for your creator page');
+    }
+  }
+
+  /** What they connected or looked up here; else what YouTube says now. A link we cannot read is only a link. */
+  private async channelsOf(token: string, socials: ProfileDraft['socials']) {
+    const kept = (await this.details.find(token))?.channels ?? [];
+    const rows: Channel[] = [];
+    for (const { platform, url } of socials) {
+      if ((platform !== 'instagram' && platform !== 'youtube') || rows.some((row) => row.platform === platform)) continue;
+      try {
+        const handle = platform === 'instagram' ? instagramHandle(url) : youtubeChannel(url);
+        const known = kept.find((row) => row.platform === platform && row.handle === handle);
+        const row = known ?? (platform === 'youtube' ? await this.channels.youtube(handle) : null);
+        rows.push(row ?? { platform, handle, name: '', followers: null, posts: null, likes: null, connected: false, at: new Date().toISOString() });
+      } catch {
+        // Shown to the admin as the link it is.
+      }
+    }
+    return rows;
+  }
+
+  /** Makes the account. Nothing of it is public until an admin approves it. */
   async redeemInvite(token: string, body: unknown) {
     const input = parseInviteAccount(body);
     this.requireOpenInvite(token);
+    this.requireNewEmail(input.email);
+    const invited = await this.inviteMail.addressOf(token);
+    const emailChecked = (invited?.proven && invited.email === input.email) || this.codes.check(token, input.email, input.emailCode);
+    if (!emailChecked && invited?.proven) throw new BadRequestException('Use the email we invited, or open the invite link in your browser to use another one');
+    const channels = await this.channelsOf(token, input.socials);
     const avatarUrl = input.avatarDataUrl ? await this.saveImage(input.avatarDataUrl) : '';
     const coverUrl = input.coverDataUrl ? await this.saveImage(input.coverDataUrl) : '';
     await this.store.updateCommunity((draft) => {
@@ -183,6 +301,11 @@ export class PeopleService {
       displayName: input.displayName,
       role: 'tcc',
     });
+    // Before the profile exists, so it is never public in between.
+    const application = { status: 'pending' as const, at: new Date().toISOString(), decidedAt: null, reason: '', emailChecked: !!emailChecked, offers: input.offers, channels };
+    await this.controls.change(null, (draft) => {
+      draft.applications[session.user.id] = application;
+    });
     await this.store.updateCommunity((draft) => {
       const current = draft.invites.find((item) => item.token === token);
       if (!current || current.usedAt) throw new GoneException('This link is no longer valid');
@@ -197,7 +320,9 @@ export class PeopleService {
       );
       current.usedAt = new Date().toISOString();
     });
-    return session;
+    await this.inviteMail.forget(token);
+    this.codes.forget(token);
+    return { ...session, approval: this.approval(session.user.id) };
   }
 
   async ensureProfile(user: AuthUser) {
@@ -363,7 +488,7 @@ export class PeopleService {
     if (profile) {
       if (profile.role !== 'tcc') throw new NotFoundException('Profile was not found');
       if (profile.deletedAt || profile.disabled) throw new NotFoundException('Profile was not found');
-      if (profile.hidden && profile.id !== viewer?.id) {
+      if ((profile.hidden || isHeld(profile.id)) && profile.id !== viewer?.id) {
         throw new NotFoundException('Profile was not found');
       }
       return this.present(profile, Boolean(viewer && profile.id === viewer.id), viewer?.id);
@@ -399,6 +524,12 @@ export class PeopleService {
       false,
       viewer?.id,
     );
+  }
+
+  /** Creators from before approvals have no application, and are approved. */
+  private approval(id: string) {
+    const row = this.controls.all.applications[id];
+    return { status: row?.status ?? 'approved', reason: row?.status === 'declined' ? row.reason : '' };
   }
 
   private present(profile: Profile, includePrivate: boolean, viewerId?: string) {
@@ -443,6 +574,7 @@ export class PeopleService {
       introVideoUrl: normalized.introVideoUrl,
       role: normalized.role,
       hidden: normalized.hidden,
+      approval: includePrivate && normalized.role === 'tcc' ? this.approval(normalized.id) : undefined,
       hasPassword: includePrivate ? normalized.hasPassword : undefined,
       canChangeUsername: includePrivate
         ? normalized.role === 'tcc' || normalized.usernameChangedAt === null
@@ -477,8 +609,11 @@ export class PeopleService {
   }
 
   private inviteUrl(token: string) {
-    const base = this.store.getSettings().app.publicUrl.replace(/\/$/, '');
-    return `${base}/join/${token}`;
+    return `${this.siteUrl()}/join/${token}`;
+  }
+
+  private siteUrl() {
+    return this.store.getSettings().app.publicUrl.replace(/\/$/, '');
   }
 
   async storePhoto(body: unknown) {
