@@ -10,6 +10,7 @@ import { AiAllowance } from '../planner/ai-allowance.js';
 import { entryGuide } from '../planner/entry-rules.js';
 import { destinations } from '../planner/planner.catalog.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { ProService } from '../planner/pro.service.js';
 import { rupeesOf } from '../planner/planner.types.js';
 import { baseCosts, tripBudget } from '../planner/trip-budget.js';
 import { StoreService } from '../store/store.service.js';
@@ -33,6 +34,7 @@ export class DeskService {
     private readonly callbacks: CallbacksService,
     private readonly notifications: NotificationsService,
     private readonly mailer: Mailer,
+    private readonly pro: ProService,
   ) {}
 
   async overview() {
@@ -94,6 +96,7 @@ export class DeskService {
         plans: plans.get(row.id) ?? 0,
         trips: trips.get(row.id) ?? 0,
         followerBand: row.role === 'tcc' ? (bands.get(row.id) ?? 'default') : null,
+        pro: this.pro.pass(row.id) ? { endsAt: this.pro.pass(row.id)!.endsAt } : null,
         switchedOff: row.disabled && !this.controls.suspension(row.id),
         suspended: this.mark(this.controls.suspension(row.id)),
       })),
@@ -121,6 +124,23 @@ export class DeskService {
       delete draft.suspended[id];
     });
     return { suspended: false };
+  }
+
+  /** Pro as a gift, for `days` or until it is taken back. */
+  async givePro(id: string, body: unknown) {
+    const profile = this.profile(id);
+    const raw = obj(body).days;
+    const days = raw === undefined || raw === null ? null : int(raw, 'days', 1, 3650);
+    const view = await this.pro.give(id, days);
+    await this.controls.change(`Gave Pro to @${shownHandle(profile)}${days ? ` for ${days} days` : ''}`, () => undefined);
+    return view;
+  }
+
+  async endPro(id: string) {
+    const profile = this.profile(id);
+    const view = await this.pro.end(id);
+    await this.controls.change(`Ended Pro for @${shownHandle(profile)}`, () => undefined);
+    return view;
   }
 
   /** The full details of one account. Who looked, why and when stays in the history. */

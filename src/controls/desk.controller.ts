@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, HttpCode, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { AdminGuard } from '../admin/admin.guard.js';
 import { DeskService } from './desk.service.js';
 
@@ -30,6 +30,16 @@ export class DeskController {
   @HttpCode(200)
   restore(@Param('id') id: string) {
     return this.desk.restore(id);
+  }
+
+  @Put('people/:id/pro')
+  givePro(@Param('id') id: string, @Body() body: unknown) {
+    return this.desk.givePro(id, body);
+  }
+
+  @Delete('people/:id/pro')
+  endPro(@Param('id') id: string) {
+    return this.desk.endPro(id);
   }
 
   @Post('people/:id/unmask')

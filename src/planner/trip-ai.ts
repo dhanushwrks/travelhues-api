@@ -1,3 +1,4 @@
+import type { LikeDay } from './creator-days.js';
 import { Injectable, Logger } from '@nestjs/common';
 import { GeminiClient, type GeminiPart } from '../reels/gemini.client.js';
 import { crowdLevels, toGuide, type PlaceGuide } from './place-details.js';
@@ -73,6 +74,11 @@ const travelSchema = {
   properties: { ...tripSchema.properties, inIndia: { type: 'BOOLEAN' }, there: journeySchema, home: journeySchema },
   required: [...tripSchema.required, 'inIndia', 'there', 'home'],
 };
+const CREATORS = `<creator_days> are days that travel creators planned in the same places. Learn from them what goes well together, the order and the practical tips. What this traveler asked for always comes first. Do not copy a whole day, and do not name the creators.
+- used: the numbers of the creator days that a place, the order or a tip in your days comes from. Empty when none.`;
+/** Only asked when there are examples, so other requests stay as short as they were. */
+const withUsed = (schema: typeof tripSchema | typeof travelSchema, on: number) =>
+  on ? { ...schema, propertyOrdering: [...schema.propertyOrdering, 'used'], properties: { ...schema.properties, used: { type: 'ARRAY', items: { type: 'INTEGER' } } }, required: [...schema.required, 'used'] } : schema;
 const TRAVEL = `Also fill in how they travel:
 - inIndia: whether the destination is in India.
 - there: from their home to the first area. home: from the last area back.
@@ -324,7 +330,7 @@ export type Wish = {
   interests: string[];
 };
 
-export type AiTrip = { wishes?: PlanWish[]; question?: PlanQuestion | null; summary: string; route: RouteStop[]; days: DraftItem[][]; travel?: { india: boolean; there: { best: TravelMode | ''; ways: Way[] }; home: { best: TravelMode | ''; ways: Way[] } } };
+export type AiTrip = { used?: LikeDay[]; wishes?: PlanWish[]; question?: PlanQuestion | null; summary: string; route: RouteStop[]; days: DraftItem[][]; travel?: { india: boolean; there: { best: TravelMode | ''; ways: Way[] }; home: { best: TravelMode | ''; ways: Way[] } } };
 export type FlightLeg = { from: string; to: string; date: string; depart: string; arrive: string; carrier: string; number: string };
 export type ReadFlight = { reference: string; out: FlightLeg | null; home: FlightLeg | null };
 export type ReadStay = { reference: string; name: string; address: string; checkIn: string; checkOut: string };
@@ -347,12 +353,13 @@ export class TripAi {
     return this.gemini.configured();
   }
 
-  async trip(answers: Answers, edit?: { previous: PreviousDay[]; change: string }, getting: Getting | null = null): Promise<AiTrip> {
+  async trip(answers: Answers, edit?: { previous: PreviousDay[]; change: string }, getting: Getting | null = null, like: LikeDay[] = []): Promise<AiTrip> {
     const last = edit?.previous.length
       ? `\n\nNights now: ${nightsNow(edit.previous)}. Count nights from these numbers.\nCurrent itinerary:\n<current>\n${edit.previous.map((day, i) => `Day ${i + 1}, ${day.home ? 'at home, leaving in the evening' : day.place}${day.overnight && !day.home ? `, then overnight to ${day.overnight}` : ''}: ${day.items.join('; ') || 'free'}`).join('\n')}\n</current>\n\nChange only what this asks for and keep the rest. You may add or remove days only if it asks for that:\n<change>\n${edit.change}\n</change>`
       : '';
-    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, getting ? TRAVEL : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}` }], schema: getting ? travelSchema : tripSchema, temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
-    return readTrip(value, answers, !!last, getting);
+    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, getting ? TRAVEL : '', like.length ? CREATORS : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}${like.length ? `\n\n<creator_days>\n${like.map((row, i) => `${i + 1}. ${row.text}`).join('\n')}\n</creator_days>` : ''}` }], schema: withUsed(getting ? travelSchema : tripSchema, like.length), temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
+    const used = list((value as { used?: unknown } | null)?.used);
+    return { ...readTrip(value, answers, !!last, getting), used: like.filter((_, i) => used.includes(i + 1)) };
   }
 
   /** One more try at the days our own checks found a problem with. Only those days go out and come back. */

@@ -9,7 +9,9 @@ import { RateLimit } from '../maps/rate-limit.js';
 import { GeminiClient } from '../reels/gemini.client.js';
 import { PlacesSearch } from '../reels/places-search.js';
 import { AiAllowance } from './ai-allowance.js';
+import { CreatorDays } from './creator-days.js';
 import { CreatorGuard } from './creator.guard.js';
+import { DayVectors } from './day-vectors.js';
 import { PlannerController, PackingController, StudioController, StudioVideosController, TravelersController, TripReviewsAdminController, TripVideosAdminController } from './planner.controller.js';
 import { PlannerService } from './planner.service.js';
 import { PackingService } from './packing.service.js';
@@ -27,7 +29,7 @@ import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule, ControlsModule],
   controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController, TripReviewsAdminController],
-  providers: [PlannerService, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, TripModeService, TripJournalService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck, TripWeather],
+  providers: [PlannerService, CreatorDays, DayVectors, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, TripModeService, TripJournalService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck, TripWeather],
   exports: [AiAllowance, PlannerService, TripAssistantService, TripAi],
 })
 export class PlannerModule {}

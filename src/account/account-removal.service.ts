@@ -170,6 +170,7 @@ export class AccountRemovalService {
     await planner.remove('travelers', (row) => row.ownerId === id);
     await planner.remove('reviews', (row) => row.userId === id);
     await planner.remove('unlocks', (row) => row.userId === id);
+    await planner.remove('passes', (row) => row.userId === id);
     await planner.remove('signups', (row) => row.userId === id && row.paidPaise === 0);
     const seats = planner.filter('signups', (row) => row.userId === id);
     if (seats.length) await planner.put('signups', seats.map((row) => ({ ...row, name: '' })));
