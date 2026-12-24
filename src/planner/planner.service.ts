@@ -38,7 +38,7 @@ import { airportOf, flightLinks, flightOptions, hopLinks, stayLinks, stayOptions
 import { readBookingText, TripAi, type AiTrip } from './trip-ai.js';
 import { progressView, shiftProgress } from './trip-mode.js';
 import { removePhotos } from './trip-photos.js';
-import { AiAllowance, today as indiaToday } from './ai-allowance.js';
+import { AiAllowance, aiStop, today as indiaToday, type AiStop } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
 import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
 import { ViatorDeals } from '../partners/viator.js';
@@ -329,10 +329,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   /**
    * An itinerary from the answers and the traveler's own words, or a change to
-   * the draft on screen. Nothing is saved. `source` tells the app who wrote it.
+   * the draft on screen. Nothing is saved. `source` tells the app who wrote it,
+   * and `stopped` why it was not the AI when the day's requests are used up.
    */
   async draft(body: unknown, who: string) {
     const input = parseDraftRequest(body);
+    let stopped: AiStop | null = null;
     if (this.ai.configured()) {
       this.limit.take(`ai-draft:${who}`, 5, undefined, slowDown);
       // A new trip falls back to our own draft. A change cannot, so say why.
@@ -347,12 +349,13 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         return { ...draftView(input.answers, trip.route, 'ai', trip.summary, days), wishes, question: trip.question ?? null, inspiredBy: this.credits(like, trip.used ?? [], days), ...this.travels(input.answers, input.getting, trip.route, trip.travel) };
       } catch (error) {
         this.ai.warn('The itinerary', error);
+        stopped = aiStop(error);
       }
     }
     // A change cannot be made without the AI; keep the traveler's draft instead of replacing it.
     if (input.change) throw new ServiceUnavailableException('The trip assistant is not available right now. Your draft is unchanged');
     const draft = builtInDraft(input.answers, input.nights, input.getting?.overnight);
-    return { ...draft, ...this.travels(input.answers, input.getting, draft.stops) };
+    return { ...draft, stopped, ...this.travels(input.answers, input.getting, draft.stops) };
   }
 
   /** Creators to thank: the days Niya says she used, and those with a place that is in the plan. */
@@ -1833,19 +1836,21 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const today = items.map((row) => row.title);
     const at = focus(day);
     const elsewhere = this.itemsOf(id).filter((row) => row.day !== dayNumber && !transport.has(row.kind) && row.kind !== 'Stay').map((row) => row.title);
+    let stopped: AiStop | null = null;
     if (this.ai.configured()) {
       this.limit.take(`ai-ideas:${user.id}`, 10, undefined, slowDown);
       try {
         return { source: 'ai', place: at.place, ideas: await this.allowance.use(user.id, () => this.ai.ideas(this.answersOf(plan), { n: day.n, label: day.label, place: at.place, items: today, stay: stayOfNight(this.itemsOf(id), this.daysOf(plan), day.n)?.title }, elsewhere, ask)) };
       } catch (error) {
         this.ai.warn('Day ideas', error);
+        stopped = aiStop(error);
       }
     }
     const taken = new Set([...today, ...elsewhere]);
     const ideas = [...spotsFor(at.place), { name: activityFor(at.place), sub: 'Half or full day', kind: 'Activity' as const }]
       .filter((row) => !taken.has(row.name))
       .map((row) => ({ time: '', kind: row.kind, title: row.name, sub: row.sub }));
-    return { source: 'builtin', place: at.place, ideas };
+    return { source: 'builtin', place: at.place, ideas, stopped };
   }
 
   /** How to get around on a day: into this place, from the airport, and between its pinned places. */

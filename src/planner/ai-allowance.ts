@@ -21,6 +21,19 @@ const fromEnv = (name: string, fallback: number) => {
 /** The app launches in India, so a day ends at midnight there. */
 const indiaMs = 5.5 * 3_600_000;
 export const today = () => new Date(Date.now() + indiaMs).toISOString().slice(0, 10);
+/** Why the AI was not asked, for the traveler. `signIn` when an account gives them more. */
+export type AiStop = { message: string; signIn: boolean };
+
+/** Thrown when nobody may ask the AI now: the day is used up, or AI help is switched off for a while. */
+class AiStopped extends HttpException {
+  constructor(readonly stop: AiStop) {
+    super(stop.message, HttpStatus.TOO_MANY_REQUESTS);
+  }
+}
+
+/** For answers that go on without the AI: the reason, or null when it failed for another one. */
+export const aiStop = (error: unknown): AiStop | null => (error instanceof AiStopped ? error.stop : null);
+
 const isMember = (who: string) => /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(who);
 
 /**
@@ -94,13 +107,14 @@ export class AiAllowance {
 
   private assertLeft(who: string, use: AiUse) {
     // The same answer as a used-up day, which every screen already knows how to show.
-    if (this.limits().paused) throw new HttpException('AI help is taking a break. Everything else still works.', HttpStatus.TOO_MANY_REQUESTS);
+    if (this.limits().paused) throw new AiStopped({ message: 'AI help is taking a break. Everything else still works.', signIn: false });
     const limit = this.limitFor(who, use);
     if ((this.counts[this.keyOf(who)]?.[use] ?? 0) < limit) return;
-    const message = isMember(who)
+    const member = isMember(who);
+    const message = member
       ? `You have used today's ${limit} AI requests. You get ${limit} more after midnight, India time.`
-      : `You have used today's ${limit} free AI requests. Sign in for more.`;
-    throw new HttpException(message, HttpStatus.TOO_MANY_REQUESTS);
+      : `Today's ${limit} free AI requests are used up. Sign in for more.`;
+    throw new AiStopped({ message, signIn: !member });
   }
 
   /** Runs one AI request. It only counts when it gave an answer. */
