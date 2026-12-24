@@ -22,7 +22,7 @@ import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, d
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
 import { bestSlot, dayEnds, stayOfNight } from './day-base.js';
 import type { DraftItem } from './planner.types.js';
-import { problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
+import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
 import { inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
@@ -363,7 +363,7 @@ export class PlannerService {
     let days = await look(trip.days);
     const problems = problemsIn(days);
     // Nobody waits a minute and a half: after a slow answer the plan stays as it is.
-    if (problems.length && tookMs < 30_000) {
+    if (!onlyUnsure(problems) && tookMs < 30_000) {
       const wrong = new Set(problems.map((row) => Number(/^Day (\d+)/.exec(row)?.[1])));
       try {
         const better = await this.ai.mend(answers, days.filter((row) => wrong.has(row.n)), problems, days.filter((row) => !wrong.has(row.n)).flatMap((row) => row.items.map((item) => item.title)), 25_000);

@@ -101,6 +101,13 @@ describe('Niya plans, checks and acts', () => {
     expect(draft.days[1].items).toHaveLength(3);
   });
 
+  it('does not ask again only because Google knows a place by another name', async () => {
+    replies = [{ wishes: [], checks: [], question: { ask: '', options: [] }, summary: 'Fine.', days: [day([spot('Nowhere Cafe', '', 'Food')]), day([spot('Museum')]), day([])] }];
+    const draft = (await call('POST', '/planner/drafts', { answers })).body;
+    expect(asked).toHaveLength(1);
+    expect(draft.days[0].items[0].unsure).toBe(true);
+  });
+
   it('acts on a saved trip: swaps in one step, avoids bookings and finds the best spot', async () => {
     const at = (title: string) => ({ placeId: `g-${title.replace(" ", "-")}`, lat: known[title], lng: 100.5 });
     const plan = (await call('POST', '/plans', { mode: 'self', answers, items: [

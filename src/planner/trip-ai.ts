@@ -38,7 +38,8 @@ const WISHES = `Start with what they want:
 - wishes: each separate thing asked for in <wishes> or <change>, in at most 8 words of their own meaning, in the order said. At most 8, and an empty list when they wrote nothing. kind: must (see, do or stay there), avoid, time (a fixed hour or day, late starts), food, people (who comes and what they need), pace, other. "Not too touristy", "my mother cannot climb stairs" and "vegetarian" are wishes too. Read what they mean, not only the words: "we just had a baby" means short days near the stay.
 - Then write the days so that every wish is met. An avoid counts for every day. When two wishes clash, the later or more exact one wins.
 - checks: one for each wish, in the same order, after the days are written. met: yes, partly or no. items: titles from your days that meet it, spelled the same; empty for an avoid or a pace. note: how it is met, or why not, at most 70 characters. Be honest: no is better than a false yes.
-- question: only when the answer would change the places or most of the days and you had to guess; else ask is "". One short question, with 2 or 3 short answers to tap. Plan with your best guess all the same, and say the guess in the summary. Never ask what they already said, nor about budget, dates or people.`;
+- A limit such as stairs, heat, a baby or a bad knee counts for every place: leave out what is known for it, and say in the note where some of it is left.
+- question: only when their own words leave open which places to go to, or two wishes clash, and the answer would change most of the days; else ask is "". When their wishes are clear there is no question, and never ask whether they want more of one place. One short question, with 2 or 3 short answers to tap. Plan with your best guess all the same, and say the guess in the summary. Never ask what they already said, nor about budget, dates or people.`;
 
 const wishKinds = ['must', 'avoid', 'time', 'food', 'people', 'pace', 'other'] as const;
 export type PlanWish = { wish: string; kind: (typeof wishKinds)[number]; met: 'yes' | 'partly' | 'no'; note: string; items: string[] };
@@ -366,7 +367,7 @@ ${problems.map((row) => `- ${row}`).join('\n')}
 
 On other days, do not repeat: ${elsewhere.join('; ') || 'nothing'}.
 Return these days again, complete, with the problems solved. Keep everything that is not part of a problem, with its title and time, and keep all travel items.`;
-    const { value } = await this.gemini.generate({ system: PLANNER.replace(wholeTrip, 'Return only the days given, each with its number "n".'), parts: [{ text }], schema: mendSchema, temperature: 0.3, timeoutMs });
+    const { value } = await this.gemini.generate({ system: PLANNER.replace(wholeTrip, 'Return only the days given, each with its number "n".'), parts: [{ text }], schema: mendSchema, temperature: 0.3, timeoutMs, backupAfterMs: 8_000 });
     const wanted = new Set(days.map((row) => row.n));
     return new Map(
       list((value as { days?: unknown } | null)?.days).flatMap((raw) => {
