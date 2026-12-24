@@ -250,6 +250,7 @@ function emptyProfile(profile: Profile): Profile {
     dateOfBirth: '',
     country: '',
     homeAirport: '',
+    homeCity: '',
     hobbies: [],
     countriesTraveled: [],
     socials: [],

@@ -46,6 +46,7 @@ export class AuthService {
         dateOfBirth: '',
         country: '',
         homeAirport: '',
+        homeCity: '',
         hobbies: [],
         countriesTraveled: [],
         socials: [],

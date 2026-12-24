@@ -19,7 +19,7 @@ import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { airportRide, flightAirports, homeAirportOf, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
+import { airportRide, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
 import { inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, placesToEat, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
@@ -625,7 +625,7 @@ export class PlannerService {
       this.requireVisible(template, user.id);
       if (!this.unlocked(template, user.id)) throw new ForbiddenException('Unlock this trip first');
     }
-    const profile = this.store.getProfiles().find((row) => row.id === user.id) as (Profile & { homeAirport?: string }) | undefined;
+    const profile = this.store.getProfiles().find((row) => row.id === user.id) as Profile | undefined;
     const built = buildPlan({
       ownerId: user.id,
       answers: input.answers,
@@ -634,7 +634,7 @@ export class PlannerService {
       route: input.route,
       overnight: input.getting?.overnight,
       items: input.items && input.mode !== 'creator' ? await this.pinned(input.items, input.answers, input.route) : undefined,
-      homeAirport: homeAirportOf(input.getting?.from ?? '') || profile?.homeAirport || 'BLR',
+      homeAirport: startAirport(input.getting?.from ?? '', profile),
     });
     built.items.push(...this.legsFor(user.id, built, input.getting, input.mode === 'creator' ? {} : input.journey, input.mode));
     const total = nightsIn(built.stops) + 1;
@@ -1511,8 +1511,8 @@ export class PlannerService {
     if (!modes.includes(mode)) throw new BadRequestException(`There is no way to ${plan.destination} like that`);
     const stops = this.stopsOf(id);
     const other = saved.find((row) => row.details?.leg && row !== old);
-    const owner = this.store.getProfiles().find((row) => row.id === plan.ownerId) as (Profile & { homeAirport?: string }) | undefined;
-    const from = old?.details.home ?? other?.details.home ?? townOf(owner?.homeAirport ?? '');
+    const owner = this.store.getProfiles().find((row) => row.id === plan.ownerId) as Profile | undefined;
+    const from = old?.details.home ?? other?.details.home ?? (owner?.homeCity || townOf(owner?.homeAirport ?? ''));
     const ways = waysFor(modes, old?.details.ways ?? []);
     const [seed] = legSeeds({ [leg]: { mode, ways } }, { from, mode, arrive: old?.details.part ?? '', leave: old?.details.part ?? '' }, stops);
     const base = old ?? (this.legsFor(user.id, { plan, stops, items: saved, checks: [], keys: {} }, null, { [leg]: { mode, ways } }, 'self')[0] as PlanItem);

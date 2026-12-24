@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { airportRide, flightAirports } from './airport-ride.js';
+import { airportRide, flightAirports, homeAirportOf, startAirport, townOf } from './airport-ride.js';
 import type { PlanItem } from './planner.types.js';
 
 const item = (row: Partial<PlanItem>) => ({ kind: 'Flight', title: 'Flight', time: '', booking: 'attached', details: {}, id: 'f', ...row }) as PlanItem;
@@ -50,5 +50,24 @@ describe('the ride there', () => {
     // A pickup after landing is another ride.
     expect(airportRide(flight, [flight, { ...taxi, title: 'Airport pickup' }], airports, about)!.itemId).toBeNull();
     expect(airportRide(flight, [flight], { from: 'BKK', to: 'BLR', sure: true }, about)!.bookAt.map((row) => row.partner)).toEqual(['Booking.com Taxi']);
+  });
+});
+
+describe('where a trip starts', () => {
+  it('is the airport they chose when they start from home', () => {
+    const me = { homeAirport: 'BLR', homeCity: 'Mysuru' };
+    expect(startAirport('mysuru', me)).toBe('BLR');
+    expect(startAirport('Mysuru')).toBe('MYQ');
+    expect(startAirport('Delhi', me)).toBe('DEL');
+    expect(startAirport('Udupi', { homeAirport: 'IXE', homeCity: 'Udupi' })).toBe('IXE');
+    expect(startAirport('', me)).toBe('BLR');
+    expect(startAirport('')).toBe('BLR');
+  });
+
+  it('knows the smaller towns of India, and none abroad', () => {
+    expect([homeAirportOf('Jaipur'), homeAirportOf('Bangkok')]).toEqual(['JAI', '']);
+    expect([townOf('VTZ'), townOf('BKK')]).toEqual(['Visakhapatnam', '']);
+    const out = item({ time: '12:30' });
+    expect(airportRide(out, [out], { from: 'JAI', to: 'BLR', sure: true }, about)).toMatchObject({ airport: { name: 'Jaipur' }, hoursBefore: 2 });
   });
 });
