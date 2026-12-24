@@ -233,3 +233,7 @@ The live API answers at `https://api.travelhues.in`. DNS is a plain A record in 
 ## [2026-12-24] feature | Creator setup for admins
 
 `GET /admin/creator-setup` and a test email; `GET /admin/desk` has `emailOn`. Details: [concepts/partner-invites.md](concepts/partner-invites.md).
+
+## [2026-12-24] feature | Days from stay to stay, and Niya checks her plan
+
+Plan days have `start` and `end`. Drafts have `wishes`, `question`, and `way` and `unsure` on items; places are checked by our own code and days with a problem written once more. Niya has a short guide to every action and gets only the parts of a trip a question needs. No migration. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
