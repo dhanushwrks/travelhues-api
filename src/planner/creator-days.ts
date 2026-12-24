@@ -9,7 +9,7 @@ export type LikeDay = { template: TripTemplate; day: number; place: string; text
 const plain = (value: string) => value.trim().toLowerCase();
 /** The model reads about 500 tokens. */
 const maxText = 1500;
-/** How many days Niya sees, and how alike they must be. This model scores even unlike texts around 0.7. */
+/** How many days Niya sees, and how alike they must be. Real days in the same place score 0.86 to 0.94 whatever was asked, so the order says more than the score. */
 const shown = 3;
 const alike = 0.78;
 
@@ -17,7 +17,8 @@ const alike = 0.78;
 export function openDays(template: TripTemplate): (Omit<LikeDay, 'template'> & { hash: string })[] {
   const open = template.pricePaise > 0 ? template.dayPlan.slice(0, template.freeDays) : template.dayPlan;
   return open.flatMap((row, i) => {
-    if (!row.items.length || !row.place) return [];
+    // A day with only tips, such as the flight home, teaches nothing and crowds out better ones.
+    if (!row.place || row.items.every((at) => at.kind === 'Tip')) return [];
     const about = [template.who, template.mood, ...template.styles].filter(Boolean).join(', ');
     const text = `${row.place}, ${template.country}. For: ${about}. ${row.title}${row.sub ? `, ${row.sub}` : ''}. ${row.items.map((at) => `${at.kind}: ${at.name}${at.sub ? ` (${at.sub})` : ''}`).join('; ')}`.replace(/[<>]/g, '').slice(0, maxText);
     return [{ day: i + 1, place: row.place, text, names: row.items.map((at) => at.name), hash: createHash('sha256').update(`${template.country}|${text}`).digest('hex').slice(0, 24) }];

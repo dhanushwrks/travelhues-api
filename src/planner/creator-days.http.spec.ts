@@ -101,6 +101,7 @@ describe("creators' days and Pro", () => {
     const keys = () => vectors.rows.map((row) => `${row.templateId}:${row.day}`).sort();
     expect(keys()).toEqual(['free:1', 'free:2', 'paid:1']);
     expect(openDays(trip('free'))[0].text).toBe('Bangkok, Thailand. For: Couple, Food, Slow. Old town. Food: free place 1 (Go early)');
+    expect(openDays(trip('x', { dayPlan: trip('x').dayPlan.map((day) => ({ ...day, items: [{ kind: 'Tip', name: 'Leave early', sub: '' }] })) as never }))).toEqual([]);
     const before = vectors.embedded.length;
     await sync();
     expect(vectors.embedded).toHaveLength(before);
