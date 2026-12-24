@@ -24,7 +24,7 @@
 | [concepts/place-pages.md](concepts/place-pages.md) | Pages about places, countries and the states of India: researched files, their rules, best months, Ask Niya, routes |
 | [concepts/notifications.md](concepts/notifications.md) | The bell: which events tell whom, one line per person and trip, reminders by date, what stays out of the text, routes, push later |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |
-| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, starting a trip and closing its days, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
+| [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, starting a trip and closing its days, Niya during a trip, emergency numbers and embassies, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
 
 ## Reference
 

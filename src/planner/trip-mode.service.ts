@@ -2,6 +2,8 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import { canStart, dayLogId, latestToday, movable, parseClosedDay, parseVisit } from './trip-mode.js';
+import { AiAllowance } from './ai-allowance.js';
+import { isTravelling } from './under-way.js';
 import type { ItemVisit, PlanItem } from './planner.types.js';
 
 type Actor = Parameters<PlannerService['viewable']>[0];
@@ -12,7 +14,10 @@ export class TripModeService {
   constructor(
     private readonly planner: PlannerStore,
     private readonly plans: PlannerService,
-  ) {}
+    allowance: AiAllowance,
+  ) {
+    allowance.travelling = (who) => isTravelling(planner, who, (plan) => plans.daysOf(plan).at(-1)?.date ?? '');
+  }
 
   /** For everyone on the trip. Starting twice changes nothing. */
   async start(user: Actor, id: string) {

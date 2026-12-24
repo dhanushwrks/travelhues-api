@@ -10,6 +10,7 @@ import { landsAfter } from './getting-there.js';
 import { countriesIn, countryOf, homeOfArea, routeProblem, turnNight } from './trip-route.js';
 import { parseNewItem, parseStartDate } from './planner.parse.js';
 import { shiftProgress } from './trip-mode.js';
+import { keepsThePast, leftToday, parseClock, stillPossible, underWay, type UnderWay } from './under-way.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import { itemKinds, type ItemKind, type PlanItem, type PlanStop, type TripPlan } from './planner.types.js';
@@ -87,6 +88,8 @@ export class TripAssistantService {
     // Already on a day but not paid for: as open as what is missing altogether.
     const toBook = this.plans.itemsOf(id).filter((row) => row.booking === 'to_book' && !row.details?.leg).map((row) => `book ${row.title} on day ${row.day}`);
     const open = [...missing, ...toBook];
+    const now = underWay(this.planner, id, view.days, parseClock(input.now));
+    const left = now ? leftToday(now, this.plans.itemsOf(id)) : [];
     if (this.ai.configured()) {
       this.limit.take(`ai-ask:${user.id}`, 10, undefined, slowDown);
       await this.allowance.check(user.id);
@@ -102,23 +105,28 @@ export class TripAssistantService {
               n: day.n,
               label: day.label,
               place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : [])].join(', '),
-              items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}`),
+              items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}${now?.visits.has(row.id) ? ` (${now.visits.get(row.id)})` : ''}`),
             })),
             open,
+            ...(now ? { now: { day: now.day, time: now.time, last: this.lastSeen(id, now), next: left.map((row) => `${row.time ? `${row.time} ` : ''}${row.title}`).join(', ') } } : {}),
             entry: view.entries.length ? `${view.entries.map((row) => `${view.entries.length > 1 ? `${row.countryName}: ` : ''}${row.headline}. ${row.summary}`).join(' ')} Checklist: ${view.checks.map((row) => row.title).join(', ')}` : '',
           },
           message,
           history,
           input.day === undefined ? 0 : int(input.day, 'Day', 0, 60),
         ));
-        return { source: 'ai', answer, changes: this.proposals(plan, codes, changes) };
+        return { source: 'ai', answer, changes: this.proposals(plan, codes, changes, now) };
       } catch (error) {
         this.ai.warn('Niya', error);
       }
     }
     // Still useful without the AI: the one thing we always know.
-    const left = open.length ? `Still to sort on this trip: ${open.join('; ')}.` : 'Everything on this trip is sorted.';
-    return { source: 'builtin', answer: `Niya is not available right now. ${left}`, changes: [] };
+    if (now) {
+      const next = left.length ? `Still on today's plan: ${left.slice(0, 4).map((row) => `${row.title}${row.time ? ` at ${row.time}` : ''}`).join('; ')}.` : "Nothing more is planned today.";
+      return { source: 'builtin', answer: `Niya is not available right now. ${next} For emergency numbers, tap Help on the Today page.`, changes: [] };
+    }
+    const todo = open.length ? `Still to sort on this trip: ${open.join('; ')}.` : 'Everything on this trip is sorted.';
+    return { source: 'builtin', answer: `Niya is not available right now. ${todo}`, changes: [] };
   }
 
   /**
@@ -143,8 +151,15 @@ export class TripAssistantService {
     return { stops: rows, free: null };
   }
 
+  /** Where they were last, by what they ticked today. */
+  private lastSeen(id: string, now: UnderWay) {
+    const seen = this.plans.itemsOf(id).filter((row) => row.day === now.day && now.visits.get(row.id) === 'visited');
+    const at = (itemId: string) => this.planner.find('visits', (row) => row.itemId === itemId)?.markedAt ?? '';
+    return seen.sort((a, b) => at(b.id).localeCompare(at(a.id)))[0]?.title ?? '';
+  }
+
   /** Drops what cannot be done and says the rest in words. */
-  private proposals(plan: TripPlan, codes: Map<string, PlanItem>, changes: AskChange[]) {
+  private proposals(plan: TripPlan, codes: Map<string, PlanItem>, changes: AskChange[], now: UnderWay | null = null) {
     const before = this.plans.stopsOf(plan.id);
     const blank = { itemId: '', stopId: '', day: 0, time: '', kind: 'Sight' as ItemKind, title: '', sub: '', place: '', country: '', nights: 0 };
     const nightsText = (n: number) => `${n} ${n > 1 ? 'nights' : 'night'}`;
@@ -162,6 +177,7 @@ export class TripAssistantService {
       if (change.type === 'overnight' && (at!.overnight ?? false) === row.nights > 0) continue;
       const next = this.rerouted(stops, change);
       if (!next || routeProblem(next.stops)) continue;
+      if (now && !keepsThePast(now, this.plans.daysOf(plan, before), this.plans.daysOf(plan, next.stops))) continue;
       stops = next.stops.map((st, position) => ({ ...st, position }));
       const again = change.type !== 'addPlace' && before.filter((st) => st.place === at!.place).length > 1 ? ` (${before.filter((st, i) => st.place === at!.place && i <= before.indexOf(at!)).length === 1 ? 'first' : 'later'} visit)` : '';
       const label = {
@@ -180,6 +196,7 @@ export class TripAssistantService {
       if (known) rows.push(known);
       if (routeTypes.includes(row.type)) continue;
       const item = codes.get(row.item);
+      if (now && !stillPossible(now, row, item)) continue;
       const dayOk = row.day >= 1 && row.day <= days.length;
       if (row.type === 'add' && row.title && dayOk) {
         rows.push({ ...blank, type: 'add', day: row.day, time: row.time, kind: row.kind, title: row.title, sub: row.sub, label: `Add ${row.title} · ${when(row.day, row.time)}` });
