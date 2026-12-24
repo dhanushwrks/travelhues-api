@@ -19,7 +19,8 @@ import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { airportRide, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
+import { dayEnds, stayOfNight } from './day-base.js';
+import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
 import { inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, placesToEat, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
@@ -929,7 +930,9 @@ export class PlannerService {
         // Theirs, like the notes: people who only look do not see it.
         line: share.role === 'viewer' ? '' : (logs.get(day.date)?.line ?? ''),
         items: items.filter((row) => row.day === day.n).map(shown),
-        hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination),
+        hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination, (row) => this.landsAt(row, plan, fullAnswers, days, stops)),
+        // A day starts at the stay and ends back there.
+        ...dayEnds(items, days, day.n),
       })),
       nudges: share.role === 'viewer' ? [] : this.nudges(items, days, stops),
       help: this.helpOf(user, plan, days),
@@ -955,12 +958,17 @@ export class PlannerService {
   }
 
   /** How to get from each place of a day to the next one, where the traveler has not said so themself. */
-  private hopsOf(items: PlanItem[], country: string) {
+  private hopsOf(items: PlanItem[], country: string, airportOf: (flight: PlanItem) => string = () => '') {
     const hops: { from: string; to: string; options: ReturnType<typeof hopBetween> }[] = [];
     let before: PlanItem | null = null;
+    let landed: PlanItem | null = null;
     for (const row of items) {
       // A note is not a stop. A ride, or a place we cannot put on the map, breaks the chain.
       if (row.kind === 'Note') continue;
+      // From the airport they land at. How long that takes is for Google Maps: we do not know where on the map it is.
+      const airport = before === null && landed ? airportOf(landed) : '';
+      if (airport && !transport.has(row.kind) && row.lat !== null && row.lng !== null) hops.push({ from: landed!.id, to: row.id, options: airportWays(airport, { name: row.title, lat: row.lat, lng: row.lng }) });
+      landed = row.kind === 'Flight' && landsAfter(row) === 0 ? row : null;
       const next = transport.has(row.kind) || row.lat === null || row.lng === null ? null : row;
       const options = before && next ? hopBetween({ name: before.title, lat: before.lat, lng: before.lng }, { name: next.title, lat: next.lat, lng: next.lng }, country) : [];
       if (before && next && options.length) hops.push({ from: before.id, to: next.id, options });
@@ -1225,9 +1233,8 @@ export class PlannerService {
     return [];
   }
 
-  /** How to get to the airport a flight leaves from. */
-  private rideTo(flight: PlanItem, plan: TripPlan, answers: Answers, items: PlanItem[], days: DayShape[], stops: PlanStop[]) {
-    const day = days.find((row) => row.n === flight.day);
+  /** The two airports of a flight, as far as the ticket or the trip says. */
+  private airportsOf(flight: PlanItem, plan: TripPlan, answers: Answers, days: DayShape[], stops: PlanStop[]) {
     const { to: there, back } = flightOptions(answers, '');
     const move = movesOn(days, flight.day).at(-1);
     const [a, b] = move ? [stops[move.from], stops[move.to]] : [];
@@ -1235,7 +1242,19 @@ export class PlannerService {
       homeAirport: plan.homeAirport, first: flight.day === 1, last: flight.day === days.length, there, back,
       ...(a && b ? { move: { from: airportOf(a.place, a.country ?? ''), to: airportOf(b.place, b.country ?? '') } } : {}),
     });
-    const slept = this.stayOn(items, flight.day - 1);
+    return { airports, a };
+  }
+
+  /** The airport a flight lands at, by name, or ''. Not for the flight home. */
+  private landsAt(flight: PlanItem, plan: TripPlan, answers: Answers, days: DayShape[], stops: PlanStop[]) {
+    return flight.day === days.length ? '' : airportName(this.airportsOf(flight, plan, answers, days, stops).airports.to);
+  }
+
+  /** How to get to the airport a flight leaves from. */
+  private rideTo(flight: PlanItem, plan: TripPlan, answers: Answers, items: PlanItem[], days: DayShape[], stops: PlanStop[]) {
+    const day = days.find((row) => row.n === flight.day);
+    const { airports, a } = this.airportsOf(flight, plan, answers, days, stops);
+    const slept = stayOfNight(items, days, flight.day - 1);
     const ride = airportRide(flight, items.filter((row) => row.day === flight.day), airports, {
       stay: slept?.title || a?.place || day?.place || '',
       country: a?.country || day?.country || plan.destination,

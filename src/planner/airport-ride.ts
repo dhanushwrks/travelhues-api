@@ -1,5 +1,5 @@
 import { partnerLink, type PartnerLink } from '../partners/partner-links.js';
-import { areas, directionsUrl } from './planner.areas.js';
+import { areas, directionsUrl, type CommuteOption } from './planner.areas.js';
 import type { Answers, PlanItem } from './planner.types.js';
 
 /** Getting to the airport a flight leaves from. */
@@ -125,3 +125,12 @@ export function airportRide(flight: PlanItem, day: PlanItem[], airports: { from:
 
 /** The airport a ride goes to, when it is one of ours. */
 export const rideAirport = (row: PlanItem) => (row.kind === 'Commute' && names[row.details?.to ?? ''] ? row.details.to! : '');
+
+/** "Bangkok Suvarnabhumi airport", or '' for one we do not know. */
+export const airportName = (airport: string) => (names[airport] ? `${names[airport]} airport` : '');
+
+/** From an airport to the first place of the day. */
+export function airportWays(airport: string, to: { name: string; lat: number; lng: number }): CommuteOption[] {
+  const way = (mode: string, travel: 'driving' | 'transit'): CommuteOption => ({ mode, kind: 'Commute', title: `${mode} to ${to.name}`.slice(0, 160), sub: `from ${airport}`, url: directionsUrl(airport, `${to.lat},${to.lng}`, travel) });
+  return [way('Taxi', 'driving'), way('Public transport', 'transit')];
+}

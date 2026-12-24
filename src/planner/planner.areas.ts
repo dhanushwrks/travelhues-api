@@ -290,7 +290,7 @@ export function movesBetween(from: string, to: string, country = '', next = coun
 }
 
 /** Kilometres by street between two places, or null when one is not on the map. */
-function streetKm(from: Point, to: Point) {
+export function streetKm(from: Point, to: Point) {
   if (from.lat === null || from.lng === null || to.lat === null || to.lng === null) return null;
   const rad = Math.PI / 180;
   const a =
@@ -299,6 +299,13 @@ function streetKm(from: Point, to: Point) {
   // Streets are longer than the straight line.
   return 2 * 6371 * Math.asin(Math.sqrt(a)) * 1.3;
 }
+
+/** The usual minutes between two places: on foot when it is close, else by road. */
+export function streetMinutes(from: Point, to: Point) {
+  const km = streetKm(from, to);
+  return km === null ? null : Math.max(2, Math.round((km / speedFor(km)) * 60));
+}
+const speedFor = (km: number) => (km <= 1.5 ? 4.5 : km < 15 ? 20 : 45);
 
 /** Ways between two pinned places on a day, estimated from the distance. The first is what most people would do. */
 export function hopBetween(from: Point, to: Point, country = 'Thailand'): CommuteOption[] {
