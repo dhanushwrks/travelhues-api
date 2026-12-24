@@ -214,6 +214,10 @@ The app sends photos and ticks later when there was no connection. `POST /plans/
 
 On a trip day a new stop with an hour that is gone is offered without the hour instead of being left out, which could leave a removed stop without its replacement. Niya is also told to give later hours only. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 
+## [2026-12-24] change | api.travelhues.in
+
+The live API answers at `https://api.travelhues.in`. DNS is a plain A record in Cloudflare to the server's fixed address; keep it "DNS only", since Caddy makes the certificate. `/etc/caddy/Caddyfile` on the server lists both names, and `caddy reload --config /etc/caddy/Caddyfile` applies a change (`systemctl reload` does not work). Keep the old `13.235.93.245.sslip.io`: phone apps already installed use it. `infra/ec2.yaml` still writes only the old name, because editing its start script would restart the server. The `booking-mail` worker takes the new address on its next deploy.
+
 ## [2026-12-24] feature | Home city and any home airport
 
 `profiles.home_city` (migration `20270107120000_home_city.sql`), private like the airport. `PATCH /people/me` takes `homeCity` (80 characters) and any three-letter `homeAirport`; only flight deals keep to five origins. An airport sent without a city clears the city. A trip that starts from the home city flies from the airport they chose (`startAirport`), which need not be the one in town. `airport-ride.ts` knows the airports of about 85 Indian towns. The app needs this version before it can save airports outside the first five.

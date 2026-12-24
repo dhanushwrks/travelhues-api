@@ -4,7 +4,7 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "preview_urls": false,
-  "vars": { "API_URL": "https://13.235.93.245.sslip.io" },
+  "vars": { "API_URL": "https://api.travelhues.in" },
   // The secret is set by hand: npx wrangler secret put BOOKING_MAIL_SECRET
   // Automatic event logs would hold full addresses.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
