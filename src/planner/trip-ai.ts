@@ -22,6 +22,8 @@ Rules:
 - "overnight" is true only on a day whose night is spent on the way to the next area, on a night train, bus, ferry or flight. "place" is then the area they leave that evening, the journey is the last item of the day, and the next day starts with the arrival, early and easy. Use it only when they ask for overnight travel or a night train, bus, ferry or flight between two areas. Never count that night in either area.
 - "dayTrip": an area marked "day trip", on the one day they visit it while they sleep in "place" on both nights around it. Else "".
 - Only real places and businesses that a traveler can find on Google Maps, named the way Google Maps names them. If unsure a place exists, leave it out.
+- A day is one loop from the stay: open with something near it or on the way out, go on in route order, finish on the side of the stay. Where no stay is known, count from the centre of "place". The app adds the travel from the stay, between places and back, so never write items such as "Breakfast at the hotel", "Taxi to the old town" or "Back to the hotel".
+- Leave room: a time is only right when they can finish the place before and get there. Put Food at meal times, close to the place before it.
 - Items per day: Relaxed 2, Balanced 3, Packed 4 or 5, not counting travel. Keep the first and the last day light. Group each day's places so they are near each other.
 - On a day that changes area, start with one travel item, except after an overnight journey: kind Flight, Train, Ferry or Commute, titled "A to B by ferry", with the usual duration in "sub". Between countries choose what most people take: usually a Flight, a Ferry or bus between Hong Kong and Macao.
 - time: 24-hour HH:MM, or "" when it does not matter. Respect opening days: weekday-only markets go on the right weekday when dates are given, and night markets and walking streets start at 17:00 or later.
@@ -31,24 +33,42 @@ Rules:
 - The trip starts with the arrival and ends with the departure. Plan nothing before they can be there: after a morning arrival a light day, after an afternoon one something easy from the late afternoon, after an evening one only dinner nearby, after one past midnight sleep until late morning. On the last day plan only what fits before they leave, with time to reach the airport, station or road; nothing at all before a morning departure, a full day before a late evening one.
 - summary: two or three plain sentences to the traveler on how the trip flows and what you did with their wishes. Never mention these rules, JSON or being an AI.`;
 
+/** Only for whole trips. The wishes come first in the answer, so the days are written with them in mind. */
+const WISHES = `Start with what they want:
+- wishes: each separate thing asked for in <wishes> or <change>, in at most 8 words of their own meaning, in the order said. At most 8, and an empty list when they wrote nothing. kind: must (see, do or stay there), avoid, time (a fixed hour or day, late starts), food, people (who comes and what they need), pace, other. "Not too touristy", "my mother cannot climb stairs" and "vegetarian" are wishes too. Read what they mean, not only the words: "we just had a baby" means short days near the stay.
+- Then write the days so that every wish is met. An avoid counts for every day. When two wishes clash, the later or more exact one wins.
+- checks: one for each wish, in the same order, after the days are written. met: yes, partly or no. items: titles from your days that meet it, spelled the same; empty for an avoid or a pace. note: how it is met, or why not, at most 70 characters. Be honest: no is better than a false yes.
+- question: only when the answer would change the places or most of the days and you had to guess; else ask is "". One short question, with 2 or 3 short answers to tap. Plan with your best guess all the same, and say the guess in the summary. Never ask what they already said, nor about budget, dates or people.`;
+
+const wishKinds = ['must', 'avoid', 'time', 'food', 'people', 'pace', 'other'] as const;
+export type PlanWish = { wish: string; kind: (typeof wishKinds)[number]; met: 'yes' | 'partly' | 'no'; note: string; items: string[] };
+export type PlanQuestion = { ask: string; options: string[] };
+
 const item = {
   type: 'OBJECT',
   properties: { time: { type: 'STRING' }, kind: { type: 'STRING', enum: itemKinds.filter((kind) => kind !== 'Stay') }, title: { type: 'STRING' }, sub: { type: 'STRING' } },
   required: ['time', 'kind', 'title', 'sub'],
 };
+const strings = { type: 'ARRAY', items: { type: 'STRING' } };
 const tripSchema = {
   type: 'OBJECT',
+  // In this order: first what they want, then the days, then whether they fit.
+  propertyOrdering: ['wishes', 'days', 'checks', 'summary', 'question'],
   properties: {
+    wishes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { wish: { type: 'STRING' }, kind: { type: 'STRING', enum: [...wishKinds] } }, required: ['wish', 'kind'] } },
+    checks: { type: 'ARRAY', items: { type: 'OBJECT', properties: { met: { type: 'STRING', enum: ['yes', 'partly', 'no'] }, items: strings, note: { type: 'STRING' } }, required: ['met', 'items', 'note'] } },
+    question: { type: 'OBJECT', properties: { ask: { type: 'STRING' }, options: strings }, required: ['ask', 'options'] },
     summary: { type: 'STRING' },
     days: { type: 'ARRAY', items: { type: 'OBJECT', properties: { place: { type: 'STRING' }, country: { type: 'STRING' }, overnight: { type: 'BOOLEAN' }, dayTrip: { type: 'STRING' }, items: { type: 'ARRAY', items: item } }, required: ['place', 'country', 'overnight', 'dayTrip', 'items'] } },
   },
-  required: ['summary', 'days'],
+  required: ['wishes', 'days', 'checks', 'summary', 'question'],
 };
 const way = { type: 'OBJECT', properties: { mode: { type: 'STRING', enum: [...travelModes] }, about: { type: 'STRING' } }, required: ['mode', 'about'] };
 const journeySchema = { type: 'OBJECT', properties: { best: { type: 'STRING', enum: [...travelModes] }, ways: { type: 'ARRAY', items: way } }, required: ['best', 'ways'] };
 /** The itinerary with how to get there and back, for apps that show it. */
 const travelSchema = {
   ...tripSchema,
+  propertyOrdering: [...tripSchema.propertyOrdering, 'inIndia', 'there', 'home'],
   properties: { ...tripSchema.properties, inIndia: { type: 'BOOLEAN' }, there: journeySchema, home: journeySchema },
   required: [...tripSchema.required, 'inIndia', 'there', 'home'],
 };
@@ -58,6 +78,8 @@ const TRAVEL = `Also fill in how they travel:
 - ways: outside India only Flight. Inside India always all five, each once: Flight, Train, Bus, Drive (their own car) and Taxi.
 - about: the usual time for the whole way in a few words, at most 90 characters and no full stop, such as "About 11 h overnight to Ernakulam station". When the area has no airport or station of its own, name the nearest one and the road from there, such as "About 1 h to Kochi, then 4 h by road". When a way makes little sense, say why, such as "Nearest station is Mysuru, 3 h away". For home, describe the way back from the last area. No fares, no train or flight numbers, no exact timetables. When their home is not known, leave out the time.
 - best: what they asked for; else what most people would take: usually Drive or Taxi up to about 6 hours, Train or Bus overnight, Flight when it saves most of a day.`;
+const wholeTrip = 'Return exactly the number of days asked for, in order.';
+const mendSchema = { type: 'OBJECT', properties: { days: { type: 'ARRAY', items: { type: 'OBJECT', properties: { n: { type: 'INTEGER' }, items: { type: 'ARRAY', items: item } }, required: ['n', 'items'] } } }, required: ['days'] };
 const ideasSchema = { type: 'OBJECT', properties: { ideas: { type: 'ARRAY', items: item } }, required: ['ideas'] };
 const guideSchema = {
   type: 'OBJECT',
@@ -101,11 +123,11 @@ const staySchema = {
   required: ['reference', 'name', 'address', 'checkIn', 'checkOut'],
 };
 
-/** Flat on purpose: every field is always present, empty when it does not apply. */
+/** Only `type` is required, so a change costs no more words than it needs. */
 const changeSchema = {
   type: 'OBJECT',
   properties: {
-    type: { type: 'STRING', enum: ['add', 'remove', 'move', 'nights', 'addPlace', 'removePlace', 'overnight'] },
+    type: { type: 'STRING', enum: ['add', 'swap', 'remove', 'move', 'nights', 'addPlace', 'removePlace', 'overnight'] },
     item: { type: 'STRING' },
     day: { type: 'INTEGER' },
     time: { type: 'STRING' },
@@ -116,7 +138,7 @@ const changeSchema = {
     country: { type: 'STRING' },
     nights: { type: 'INTEGER' },
   },
-  required: ['type', 'item', 'day', 'time', 'kind', 'title', 'sub', 'place', 'country', 'nights'],
+  required: ['type'],
 };
 const askSchema = { type: 'OBJECT', properties: { answer: { type: 'STRING' }, changes: { type: 'ARRAY', items: changeSchema } }, required: ['answer', 'changes'] };
 const bookingKinds = ['Flight', 'Stay', 'Train', 'Ferry', 'Commute', 'Activity', 'Food'] as const;
@@ -174,8 +196,109 @@ reference: the PNR, booking or reservation code. title: the hotel, tour or resta
 Never return passenger names, phone numbers, emails, prices or card details.
 If there is no booking, return an empty list.`;
 
+/**
+ * Niya's guide to building and changing a trip: every action with the few
+ * fields it needs. What the trip looks like now comes from askText.
+ */
+const NIYA = `You are Niya, the AI trip assistant in the Travelhues app, for travelers from India with a trip they already have.
+${GUARD}
+
+First work out everything the message asks: what, which day, and any limit ("near the hotel", "not early", "with my parents"). Do all of it, or say which part cannot be done. "It", "that" and "there" mean what the talk or the open day is about. If it could mean two things that change the trip differently, ask one short question and change nothing.
+
+How a trip is built:
+- The route is places [s1], [s2] with nights. A day has items [a1], [a2] in order. A day is one loop: from the stay, place to place, back to the stay. The app adds that travel and all distances itself: never add rides within a town, meals at the hotel or "back to the hotel".
+- A day line reads: day, place, "from" and "to" the stay, then the items. (booked) is fixed: never remove or move it; tell them to change the booking first. (visited) is over.
+
+What you can do, in "changes". Give only the fields named; leave out the rest:
+- add: day, kind, title, sub, and time only when the hour matters. Without a time the app puts it at the best spot on the way.
+- swap: item, title, kind, sub: something else in its spot. day only for another day.
+- remove: item. move: item, day, and time or none.
+- nights: item (s-code), nights. addPlace: place, country, nights (0 is a day trip), item (the s-code it comes after, none for the end). removePlace: item. overnight: item (the place they travel to by night), nights 1 to set it, 0 to undo it; it takes a night from the place before.
+When the route changes, the other changes use the new day numbers.
+
+What to do for common wishes:
+- Fill or plan a day: 2 items when Relaxed, 3 when Balanced, 4 when Packed, counting what is there. In route order from the stay, food at meal times.
+- Slow down, late start: remove or move the least important; nothing before the hour they name.
+- Swap an idea they dislike: swap, near the same spot, for something that fits their interests and wishes.
+- Add a place without a day: the day in the same area with the most room.
+- Something for all days: a change on each day it fits, at most 12.
+
+Rules:
+- title: a real place as Google Maps names it, that you are sure of, in the area of that day and not on the trip already. sub: why or how, at most 90 characters.
+- Respect opening days: weekend markets and walking streets only when they run.
+- Change only what they ask for. A question gets an answer and no changes. The traveler taps to accept, so write "I can..." or "Here is...", never that it is done.
+- answer: one to four short plain sentences. No markdown, no codes such as [a3]. Asked what is still to sort: name everything under "Still to sort", as flights, stays, travel between places.
+- Visa and entry: only when asked. Repeat only the entry facts given and point to the "Before you go" list.
+- Never invent prices, availability, opening hours or booking codes; codes and tickets are in the Bookings tab. If you do not know, say so. If asked who you are: Niya, an AI assistant, not a person.`;
+
+const onTheRoad = (time: string) => `
+They are on the trip right now. "Now" gives the day and the time there. Answer for the rest of today unless they ask about another day.
+- Days before today, earlier hours and items marked visited are over: never add, move or remove anything there. A time you give for today is later than ${time}, also when the stop it replaces was planned earlier.
+- Running late: keep what is booked; offer to shorten, move to a later day or drop what is not. Say which booking is at risk, if any. Only items marked booked can be at risk.
+- Rain or heat: offer indoor places near the ones left today instead of the outdoor ones.
+- Food or "what now": two or three real places in the area of the last or next stop, with how to choose. You do not know where they stand or what is open, so tell them to check the hours on the map.
+- Illness, an accident, danger, theft or a lost passport: be brief and calm, tell them to tap Help on the Today page for the checked emergency and embassy numbers, and propose no changes. Never write a phone number yourself.`;
+
+const aboutEntry = /\b(visas?|passports?|entry|enter|immigration|customs|arrival card|documents?|e-?visa|embassy|consulate|before (?:you|i|we) go|checklist)\b/i;
+const aboutOpen = /\b(sort|sorted|book|booked|bookings?|missing|left|pending|ready|todo|to do|need|stays?|hotels?|flights?|check)\b/i;
+
+/** The days a message is about, by number; empty when it could be any. */
+export function daysAsked(message: string, open: number, days: { n: number; label: string }[]) {
+  const said = new Set<number>();
+  for (const [, from, to] of message.matchAll(/\bdays?\s*(\d{1,2})(?:\s*(?:-|to|and|,|&)\s*(\d{1,2}))?/gi)) {
+    said.add(Number(from));
+    for (let n = Number(from); to && n <= Number(to); n++) said.add(n);
+  }
+  // "Sat", "saturday", "6 Mar": the label is "Sat 6 Mar".
+  const words = message.toLowerCase();
+  for (const day of days) {
+    const [dow, ...date] = day.label.toLowerCase().split(' ');
+    if ((dow.length === 3 && dow !== 'day' && new RegExp(`\\b${dow}(?:day|sday|nesday|rsday|urday)?\\b`).test(words)) || (date.length > 1 && words.includes(date.join(' ')))) said.add(day.n);
+  }
+  if (open && /\b(today|this day|here|it|that)\b/i.test(message)) said.add(open);
+  return [...said].filter((n) => days.some((day) => day.n === n)).sort((a, b) => a - b);
+}
+
+/**
+ * A trip in as few words as a question needs. Every item keeps its code, so
+ * anything can be changed; the details are only on the days it is about.
+ */
+export function askText(trip: AskTrip, message: string, history: { me: boolean; text: string }[], open: number) {
+  const about = daysAsked(message, open, trip.days);
+  const whole = !about.length || trip.days.length <= 4;
+  const line = (row: AskTrip['days'][number]) => {
+    const full = whole || about.includes(row.n);
+    const ends = full ? [row.from ? `from ${row.from}` : '', row.to ? `to ${row.to}` : '', row.road ?? ''].filter(Boolean).join(', ') : '';
+    return `${row.n} ${row.label === `Day ${row.n}` ? '' : `${row.label}, `}${row.place}${ends ? ` (${ends})` : ''}: ${row.items.join('; ') || 'free'}`;
+  };
+  const { answers } = trip;
+  const talk = history.slice(-6).map((row, i, all) => `${row.me ? 'Traveler' : 'You'}: ${i < all.length - 2 ? row.text.slice(0, 200) : row.text}`);
+  return [
+    `Who: ${answers.who}, ${peopleLine(answers)}. Budget: ${answers.budget}. Pace: ${answers.pace}. Interests: <interests>${answers.interests.join(', ') || 'a bit of everything'}</interests>`,
+    answers.brief ? `Their wishes for the trip:\n<wishes>\n${answers.brief}\n</wishes>` : '',
+    answers.dateMode === 'specific' ? '' : `When: ${answers.month}, dates not fixed.`,
+    `Route: ${trip.route}`,
+    `Days:\n${trip.days.map(line).join('\n')}`,
+    trip.open.length && aboutOpen.test(message) ? `Still to sort: ${trip.open.join('; ')}.` : trip.open.length ? 'Some bookings are still to sort.' : 'Nothing is left to sort.',
+    aboutEntry.test(message) ? `Entry facts: ${trip.entry || 'none available'}.` : '',
+    trip.now ? `Now: day ${trip.now.day}, ${trip.now.time} there. Last stop: ${trip.now.last || 'none yet'}. Next: ${trip.now.next || 'nothing more today'}.` : '',
+    open ? `Day ${open} is open on their screen.` : '',
+    talk.length ? `The talk so far:\n<talk>\n${talk.join('\n')}\n</talk>` : '',
+    `<message>\n${message}\n</message>`,
+  ].filter(Boolean).join('\n');
+}
+
 /** What the assistant is told about a trip. Booking codes, notes and files stay out of it. */
-export type AskTrip = { answers: Answers; /** "[s1] Seoul, Korea, 3 nights; [s2] Busan" */ route: string; days: { n: number; label: string; place: string; items: string[] }[]; open: string[]; entry: string; /** Only while they are on the trip. */ now?: { day: number; time: string; last: string; next: string } };
+export type AskTrip = {
+  answers: Answers;
+  /** "[s1] Seoul, Korea, 3 nights; [s2] Busan" */
+  route: string;
+  days: { n: number; label: string; place: string; items: string[]; /** Where they wake up and sleep, and how long they are on the road. */ from?: string; to?: string; road?: string }[]; 
+  open: string[];
+  entry: string;
+  /** Only while they are on the trip. */
+  now?: { day: number; time: string; last: string; next: string };
+};
 export type AskChange = { type: 'add' | 'remove' | 'move' | 'nights' | 'addPlace' | 'removePlace' | 'overnight'; item: string; day: number; time: string; kind: ItemKind; title: string; sub: string; place: string; country?: string; nights: number };
 export type FoundBooking = { kind: (typeof bookingKinds)[number] } & Record<(typeof foundKeys)[number], string>;
 /** Empty or 0 where the traveler did not say. */
@@ -200,7 +323,7 @@ export type Wish = {
   interests: string[];
 };
 
-export type AiTrip = { summary: string; route: RouteStop[]; days: DraftItem[][]; travel?: { india: boolean; there: { best: TravelMode | ''; ways: Way[] }; home: { best: TravelMode | ''; ways: Way[] } } };
+export type AiTrip = { wishes?: PlanWish[]; question?: PlanQuestion | null; summary: string; route: RouteStop[]; days: DraftItem[][]; travel?: { india: boolean; there: { best: TravelMode | ''; ways: Way[] }; home: { best: TravelMode | ''; ways: Way[] } } };
 export type FlightLeg = { from: string; to: string; date: string; depart: string; arrive: string; carrier: string; number: string };
 export type ReadFlight = { reference: string; out: FlightLeg | null; home: FlightLeg | null };
 export type ReadStay = { reference: string; name: string; address: string; checkIn: string; checkOut: string };
@@ -227,21 +350,44 @@ export class TripAi {
     const last = edit?.previous.length
       ? `\n\nNights now: ${nightsNow(edit.previous)}. Count nights from these numbers.\nCurrent itinerary:\n<current>\n${edit.previous.map((day, i) => `Day ${i + 1}, ${day.home ? 'at home, leaving in the evening' : day.place}${day.overnight && !day.home ? `, then overnight to ${day.overnight}` : ''}: ${day.items.join('; ') || 'free'}`).join('\n')}\n</current>\n\nChange only what this asks for and keep the rest. You may add or remove days only if it asks for that:\n<change>\n${edit.change}\n</change>`
       : '';
-    const { value } = await this.gemini.generate({ system: getting ? `${PLANNER}\n${TRAVEL}` : PLANNER, parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}` }], schema: getting ? travelSchema : tripSchema, temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
+    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, getting ? TRAVEL : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}` }], schema: getting ? travelSchema : tripSchema, temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
     return readTrip(value, answers, !!last, getting);
   }
 
-  async ideas(answers: Answers, day: { n: number; label: string; place: string; items: string[] }, elsewhere: string[], ask: string): Promise<DraftItem[]> {
+  /** One more try at the days our own checks found a problem with. Only those days go out and come back. */
+  async mend(answers: Answers, days: { n: number; place: string; items: DraftItem[] }[], problems: string[], elsewhere: string[], timeoutMs: number): Promise<Map<number, DraftItem[]>> {
+    const text = `${describe(answers)}
+
+These days of the itinerary have problems:
+${days.map((row) => `Day ${row.n}, ${row.place}: ${row.items.map((at) => `${at.time ? `${at.time} ` : ''}${at.kind} "${at.title}"`).join('; ')}`).join('\n')}
+
+The problems:
+${problems.map((row) => `- ${row}`).join('\n')}
+
+On other days, do not repeat: ${elsewhere.join('; ') || 'nothing'}.
+Return these days again, complete, with the problems solved. Keep everything that is not part of a problem, with its title and time, and keep all travel items.`;
+    const { value } = await this.gemini.generate({ system: PLANNER.replace(wholeTrip, 'Return only the days given, each with its number "n".'), parts: [{ text }], schema: mendSchema, temperature: 0.3, timeoutMs });
+    const wanted = new Set(days.map((row) => row.n));
+    return new Map(
+      list((value as { days?: unknown } | null)?.days).flatMap((raw) => {
+        const row = (raw ?? {}) as Record<string, unknown>;
+        const found = items(row.items).slice(0, 8);
+        return wanted.has(row.n as number) && found.length ? [[row.n as number, found] as const] : [];
+      }),
+    );
+  }
+
+  async ideas(answers: Answers, day: { n: number; label: string; place: string; items: string[]; stay?: string }, elsewhere: string[], ask: string): Promise<DraftItem[]> {
     const text = `${describe(answers)}
 
 Suggest exactly 5 things to choose from (the traveler picks one or two, so ignore the items-per-day limit) for day ${day.n} (${day.label}) in ${day.place} only.
-Already on this day: ${day.items.join('; ') || 'nothing'}.
+Already on this day: ${day.items.join('; ') || 'nothing'}.${day.stay ? `\nThey stay at ${day.stay}. Prefer places near it or near what is on this day.` : ''}
 Already on other days, do not repeat: ${elsewhere.join('; ') || 'nothing'}.
 Leave out travel between areas. Order them by time of day.
 <wish>
 ${ask || 'No special wish.'}
 </wish>`;
-    const { value } = await this.gemini.generate({ system: PLANNER.replace('Return exactly the number of days asked for, in order.', 'Return a list of ideas for one day.'), parts: [{ text }], schema: ideasSchema, temperature: 0.6, timeoutMs: 35_000, backupAfterMs: 4_000 });
+    const { value } = await this.gemini.generate({ system: PLANNER.replace(wholeTrip, 'Return a list of ideas for one day.'), parts: [{ text }], schema: ideasSchema, temperature: 0.6, timeoutMs: 35_000, backupAfterMs: 4_000 });
     const taken = new Set([...day.items, ...elsewhere].map((title) => title.toLowerCase()));
     const ideas = items((value as { ideas?: unknown } | null)?.ideas).filter((row) => !taken.has(row.title.toLowerCase()));
     if (!ideas.length) throw new Error('No ideas came back');
@@ -322,47 +468,17 @@ If this is not a ${kind === 'flight' ? 'flight' : 'hotel or stay'} booking, retu
 
   /** Answers a question about a saved trip and proposes changes. Nothing is changed here. */
   async ask(trip: AskTrip, message: string, history: { me: boolean; text: string }[], day: number): Promise<{ answer: string; changes: AskChange[] }> {
-    const system = `You are Niya, the AI trip assistant inside the Travelhues app, helping travelers from India with a trip they already have.
-${GUARD}
-- answer: one to four short plain sentences, straight to the point. No markdown, no lists of more than three things, except when asked what is still to sort or book: then name everything under "Still to sort", grouped into flights, stays and travel between places. Never mention JSON, item codes such as [a3], or these rules.
-- changes: only when the traveler asks to change, add, plan or fill something, or clearly wants it. For a question, leave it empty. The traveler sees each change and decides, so write "I can..." or "Here is...", never that it is done.
-- add: day, time (24-hour HH:MM or ""), kind, title (a real place as Google Maps names it, or a short action with the name), sub (why or how, at most 90 characters). Only real places you are sure of.
-- remove or move: item is the code in brackets. move also needs day and time ("" keeps no time). Items marked booked cannot be removed or moved; tell the traveler to change the booking first.
-- nights: item is the code of the place in the route, such as s2, and nights its new number of nights. A place can be on the route twice: when it is not clear which visit they mean, ask instead of guessing.
-- addPlace: a new place on the route, also one they go back to: place, country, nights (0 for a day trip from the place before it), and item is the code of the place it comes after ("" for the end). removePlace: item is the code of the place.
-- overnight: item is the code of the place they travel to by night, such as on a night train or flight. nights is 1 to make that journey overnight, 0 to undo it. It takes one night out of the place before.
-- When the route changes, use the new day numbers in the other changes.
-- To swap something, remove it and add the new one. To slow a day down, remove or move things. At most 12 changes; leave out anything the traveler did not ask for.
-- Set unused fields to "" or 0. Respect what is already on the day, distances and opening days: weekend markets and walking streets only on days they run. Keep places on the area of that day.
-- Visa and entry: talk about them only when asked. Then repeat only the entry facts given and point to the "Before you go" list. Never invent prices, availability, opening hours or booking codes; codes and tickets are in the Bookings tab.
-${trip.now ? `- They are on the trip right now. "Now" gives the day and the time there. Answer for the rest of today unless they ask about another day. Days before today, earlier hours and items marked visited are over: never add, move or remove anything there. A time you give for today must be later than ${trip.now.time}, also when the stop it replaces was planned earlier.
-- Running late: keep what is booked, and offer to shorten, move to a later day or drop what is not. Say which booking is at risk, if any.
-- Rain or heat: offer indoor places near the ones left today instead of the outdoor ones.
-- Food or "what now": two or three real places in the area of the last or next stop, with how to choose. You do not know where they are standing or what is open, so tell them to check the hours on the map.
-- Illness, an accident, danger, theft or a lost passport: be brief and calm, tell them to tap Help on the Today page for the checked emergency and embassy numbers, and propose no changes. Never write a phone number yourself.
-` : ''}- If you do not know, say so. If asked who you are: Niya, an AI assistant, not a person.`;
-    const text = `${describe(trip.answers)}
-
-The route: ${trip.route}
-
-The trip now:
-${trip.days.map((row) => `Day ${row.n} (${row.label}), ${row.place}: ${row.items.join('; ') || 'free'}`).join('\n')}
-
-Still to sort: ${trip.open.join('; ') || 'nothing'}.
-Entry facts: ${trip.entry || 'none available'}.
-${trip.now ? `Now: day ${trip.now.day}, ${trip.now.time} there. Last stop: ${trip.now.last || 'none yet'}. Next: ${trip.now.next || 'nothing more today'}.\n` : ''}${day ? `The traveler is looking at day ${day}.\n` : ''}${history.length ? `\nThe talk so far:\n<talk>\n${history.map((row) => `${row.me ? 'Traveler' : 'You'}: ${row.text}`).join('\n')}\n</talk>\n` : ''}
-<message>
-${message}
-</message>`;
+    const system = [NIYA, trip.now ? onTheRoad(trip.now.time) : ''].filter(Boolean).join('\n');
+    const text = askText(trip, message, history, day);
     const { value } = await this.gemini.generate({ system, parts: [{ text }], schema: askSchema, temperature: 0.4, timeoutMs: 45_000, backupAfterMs: 10_000 });
     const root = (value ?? {}) as Record<string, unknown>;
     const answer = str(root.answer, 900);
     if (!answer) throw new Error('No answer came back');
     return {
       answer: list(root.changes).length ? asSuggestion(answer) : answer,
-      changes: list(root.changes).slice(0, 12).map((raw) => {
+      changes: list(root.changes).slice(0, 12).flatMap((raw): AskChange[] => {
         const row = (raw ?? {}) as Record<string, unknown>;
-        return {
+        const change: AskChange = {
           type: row.type as AskChange['type'],
           item: str(row.item, 10).replace(/[[\]]/g, ''),
           day: Number(row.day) || 0,
@@ -374,7 +490,11 @@ ${message}
           country: str(row.country, 60),
           nights: Number(row.nights) || 0,
         };
-      }),
+        // One change for the AI, two for the apps: they only know the simple ones.
+        if ((row.type as string) !== 'swap') return [change];
+        const day = change.day || (trip.days.find((at) => at.items.some((line) => line.startsWith(`[${change.item}]`)))?.n ?? 0);
+        return [{ ...change, type: 'remove' }, { ...change, type: 'add', item: '', day }];
+      }).slice(0, 12),
     };
   }
 
@@ -454,11 +574,11 @@ export function schedule(answers: Answers, getting: Getting | null) {
   return `\n\nTheir route is fixed. Keep each day in this place:\n${days.map(line).join('\n')}`;
 }
 
+const peopleLine = (answers: Answers) =>
+  answers.children || answers.infants ? `${answers.adults} adults, ${answers.children} children aged 2 to 11, ${answers.infants} infants under 2` : peopleText(answers);
+
 function describe(answers: Answers) {
-  const people =
-    answers.children || answers.infants
-      ? `${answers.adults} adults, ${answers.children} children aged 2 to 11, ${answers.infants} infants under 2`
-      : peopleText(answers);
+  const people = peopleLine(answers);
   const when =
     answers.dateMode === 'specific'
       ? `${answers.days} days, ${dayLabel(answers.startDate).label} to ${dayLabel(addDays(answers.startDate, answers.days - 1)).label} ${answers.startDate.slice(0, 4)}`
@@ -568,12 +688,40 @@ export function readTrip(value: unknown, answers: Answers, edited = false, trave
     const row = readWays(value);
     return clash ? { ...row, ways: row.ways.map((way) => ({ ...way, about: way.about.replace(/,?\s*\bovernight\b/gi, '').trim() })) } : row;
   };
+  const planned = days.map((row, n) => row.items.filter((at) => fits(at, n)));
   return {
+    wishes: readWishes(root, planned.flat()),
+    question: edited ? null : readQuestion(root.question),
     summary: str(root.summary, 700),
     route,
-    days: days.map((row, n) => row.items.filter((at) => fits(at, n))),
+    days: planned,
     ...(travels ? { travel: { india: root.inIndia === true, there: awake(root.there, travels.overnight || travels.arrive === 'Afternoon' || travels.arrive === 'Evening'), home: awake(root.home, travels.leave === 'Morning') } } : {}),
   };
+}
+
+/** The wishes with how the plan meets them. A "yes" that names nothing on the plan is not taken at its word. */
+export function readWishes(root: Record<string, unknown>, planned: DraftItem[]): PlanWish[] {
+  const titles = new Map(planned.map((row) => [row.title.toLowerCase(), row.title]));
+  const checks = list(root.checks);
+  return list(root.wishes).slice(0, 8).flatMap((raw, i): PlanWish[] => {
+    const row = (raw ?? {}) as Record<string, unknown>;
+    const check = (checks[i] ?? {}) as Record<string, unknown>;
+    const wish = str(row.wish, 80);
+    if (!wish) return [];
+    const kind = wishKinds.find((name) => name === row.kind) ?? 'other';
+    const said = list(check.items);
+    const found = said.flatMap((title) => titles.get(str(title, 160).toLowerCase()) ?? []);
+    const met = check.met === 'yes' || check.met === 'partly' ? check.met : 'no';
+    const claimed = kind === 'must' && met === 'yes' && said.length > 0 && !found.length;
+    return [{ wish, kind, met: claimed ? 'partly' : met, note: str(check.note, 90), items: found }];
+  });
+}
+
+function readQuestion(value: unknown): PlanQuestion | null {
+  const row = (value ?? {}) as Record<string, unknown>;
+  const ask = str(row.ask, 140);
+  const options = list(row.options).map((name) => str(name, 40)).filter(Boolean).slice(0, 3);
+  return ask && options.length > 1 ? { ask, options } : null;
 }
 
 function items(value: unknown): DraftItem[] {

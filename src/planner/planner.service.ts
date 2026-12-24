@@ -19,7 +19,9 @@ import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { dayEnds, stayOfNight } from './day-base.js';
+import { bestSlot, dayEnds, stayOfNight } from './day-base.js';
+import type { DraftItem } from './planner.types.js';
+import { problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
 import { inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
@@ -52,6 +54,7 @@ const fileLinkSeconds = 600;
 /** Rupees a person a day for food, local transport and tickets. Our own starting point for the traveler to change, not a price. */
 /** Google lookups when a drafted plan is saved, so its places land on the map. */
 const maxPinned = 20;
+const lookKey = (title: string, place: string) => `${title}|${place}`.toLowerCase();
 /** Nothing to show for a place the AI does not know. */
 const shown = (guide: PlaceGuide | null) => (guide?.about ? guide : null);
 
@@ -317,9 +320,12 @@ export class PlannerService {
       // A new trip falls back to our own draft. A change cannot, so say why.
       if (input.change) await this.allowance.check(who);
       try {
+        const began = Date.now();
         const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting));
         if (trip.travel?.india) this.rememberIndia(input.answers.destination);
-        return { ...draftView(input.answers, trip.route, 'ai', trip.summary, trip.days), ...this.travels(input.answers, input.getting, trip.route, trip.travel) };
+        const days = await this.checked(input.answers, trip, Date.now() - began);
+        const wishes = trip.wishes?.map((row) => ({ ...row, items: row.items.filter((title) => days.some((day) => day.some((at) => at.title === title))) })) ?? [];
+        return { ...draftView(input.answers, trip.route, 'ai', trip.summary, days), wishes, question: trip.question ?? null, ...this.travels(input.answers, input.getting, trip.route, trip.travel) };
       } catch (error) {
         this.ai.warn('The itinerary', error);
       }
@@ -328,6 +334,53 @@ export class PlannerService {
     if (input.change) throw new ServiceUnavailableException('The trip assistant is not available right now. Your draft is unchanged');
     const draft = builtInDraft(input.answers, input.nights, input.getting?.overnight);
     return { ...draft, ...this.travels(input.answers, input.getting, draft.stops) };
+  }
+
+  /**
+   * The AI's days after our own checks: places found on the map, days with a
+   * problem written once more, and hours that leave time to get there. A plan
+   * that cannot be checked is still a plan, so nothing here makes a draft fail.
+   */
+  private async checked(answers: Answers, trip: AiTrip, tookMs: number): Promise<DraftItem[][]> {
+    const lands = answers.countries?.length ? answers.countries : [answers.destination];
+    const route = trip.route.map((row) => ({ ...row, country: countryOf(row.place, row.country, lands), stayName: '' }));
+    const shapes = daysFromStops(route, '');
+    const look = async (days: DraftItem[][]): Promise<CheckedDay[]> => {
+      const seeds: SeedItem[] = days.flatMap((rows, i) => rows.map((row) => ({ ...row, day: i + 1, pricePaise: 0, booking: 'none' as const, source: 'ai' as const })));
+      const found = await this.pinned(seeds, answers, route);
+      return days.map((rows, i) => {
+        const at = shapes[i];
+        const mine = found.filter((row) => row.day === i + 1);
+        return {
+          n: i + 1, place: at?.place ?? '', country: at?.country ?? '', last: at?.last ?? false,
+          away: !!at?.trips.length || !!at?.overnight || rows.some((row) => transport.has(row.kind)),
+          point: at ? this.pointOf(at.place, at.country || answers.destination) : null,
+          items: mine.map(({ time, kind, title, sub, lat, lng, placeId }): CheckedItem => ({ time, kind, title, sub, lat, lng, placeId, ...(at && !placeId && this.unknown(title, at.place) ? { unsure: true } : {}) })),
+        };
+      });
+    };
+    let days = await look(trip.days);
+    const problems = problemsIn(days);
+    // Nobody waits a minute and a half: after a slow answer the plan stays as it is.
+    if (problems.length && tookMs < 30_000) {
+      const wrong = new Set(problems.map((row) => Number(/^Day (\d+)/.exec(row)?.[1])));
+      try {
+        const better = await this.ai.mend(answers, days.filter((row) => wrong.has(row.n)), problems, days.filter((row) => !wrong.has(row.n)).flatMap((row) => row.items.map((item) => item.title)), 25_000);
+        const next = await look(days.map((row) => better.get(row.n) ?? row.items));
+        // Rides decide where they are; a day that lost one is not better.
+        const rides = (rows: DraftItem[]) => rows.filter((row) => transport.has(row.kind)).length;
+        const merged = days.map((row, i) => (rides(next[i].items) === rides(row.items) ? next[i] : row));
+        if (problemsIn(merged).length < problems.length) days = merged;
+      } catch (error) {
+        this.ai.warn('Mending the itinerary', error);
+      }
+    }
+    return days.map((day) => {
+      // The hours of the last day follow the way home.
+      const rows = day.last ? day.items : withRoom(day.items);
+      const ways = waysTo(rows, day.country);
+      return rows.map(({ time, kind, title, sub, unsure }, i) => ({ time, kind, title, sub, ...(ways[i] ? { way: ways[i] } : {}), ...(unsure ? { unsure } : {}) }));
+    });
   }
 
   /** How the draft starts and ends: the way there and the way home, with what else there is. */
@@ -684,17 +737,45 @@ export class PlannerService {
     }));
   }
 
+  /**
+   * What Google said about a place, for half an hour: a draft is checked, changed
+   * and saved within minutes, and each step needs the same places. Null: not known there.
+   */
+  private readonly looked = new Map<string, { until: number; found: Partial<SeedItem> | null }>();
+
+  private lookedUp(title: string, place: string) {
+    const row = this.looked.get(lookKey(title, place));
+    return row && row.until > Date.now() ? row : undefined;
+  }
+
+  /** Whether Google was asked for this place and does not know it. */
+  unknown(title: string, place: string) {
+    return this.lookedUp(title, place)?.found === null;
+  }
+
   /** Finds the AI's and creators' places on Google so they show on the map. Unsure matches stay unpinned. */
   async pinned<T extends SeedItem>(items: T[], answers: Answers, route?: RouteStop[]): Promise<T[]> {
-    const wanted = items.filter((row) => (row.source === 'ai' || row.source === 'template') && !row.placeId && (row.kind === 'Sight' || row.kind === 'Food' || row.kind === 'Activity')).slice(0, maxPinned);
-    if (!wanted.length || !process.env.GOOGLE_MAPS_SERVER_KEY) return items;
     const trip = answers.countries?.length ? answers.countries : [answers.destination];
     const days = daysFromStops((route ?? []).map((row) => ({ ...row, country: countryOf(row.place, row.country, trip), stayName: '' })), '');
+    const baseOf = (row: T) => {
+      const day = days.find((item) => item.n === row.day);
+      return { day, place: day?.place ?? answers.destination, country: day?.country || answers.destination };
+    };
     const found = new Map<T, Partial<SeedItem>>();
+    const open = items.filter((row) => (row.source === 'ai' || row.source === 'template') && !row.placeId && (row.kind === 'Sight' || row.kind === 'Food' || row.kind === 'Activity'));
+    const wanted = open
+      .filter((row) => {
+        const known = this.lookedUp(row.title, baseOf(row).place);
+        if (known?.found) found.set(row, known.found);
+        return !known;
+      })
+      .slice(0, maxPinned);
+    if (!process.env.GOOGLE_MAPS_SERVER_KEY || !open.length) return items;
+    if (this.looked.size > 2000) this.looked.clear();
     await Promise.all(
       wanted.map(async (row) => {
-        const day = days.find((item) => item.n === row.day);
-        const base = { place: day?.place ?? answers.destination, country: day?.country || answers.destination };
+        const { day, ...base } = baseOf(row);
+        const keep = (what: Partial<SeedItem> | null) => this.looked.set(lookKey(row.title, base.place), { until: Date.now() + 30 * 60_000, found: what });
         try {
           // On a day trip most things are there, not where they sleep.
           for (const at of [...(day?.trips ?? []), base]) {
@@ -703,9 +784,12 @@ export class PlannerService {
             const options = await this.google.search(`${officialName(row.title)}, ${at.place}`, code, null, 3);
             const match = options.find((option) => confidentMatch(officialName(row.title), option, code));
             if (!match) continue;
-            found.set(row, { placeId: match.googlePlaceId, lat: match.lat, lng: match.lng, address: match.address, mapsUrl: match.mapsUrl, photoName: match.photoName });
-            break;
+            const place = { placeId: match.googlePlaceId, lat: match.lat, lng: match.lng, address: match.address, mapsUrl: match.mapsUrl, photoName: match.photoName };
+            found.set(row, place);
+            keep(place);
+            return;
           }
+          keep(null);
         } catch {
           // The plan is still useful without this pin.
         }
@@ -1583,6 +1667,15 @@ export class PlannerService {
     return this.view(user, id);
   }
 
+  /** The same, but one without a time goes where the detour is smallest, counting from the stay and back. */
+  bySpot(all: PlanItem[], days: DayShape[], row: PlanItem): PlanItem[] {
+    const others = all.filter((item) => item.day === row.day && item.id !== row.id);
+    const day = days[row.day - 1];
+    const slot = row.time || !day || transport.has(row.kind) || row.kind === 'Stay' || row.kind === 'Note' ? -1 : bestSlot(others, row, day, stayOfNight(all, days, row.day - 1), stayOfNight(all, days, row.day));
+    if (slot < 0) return this.byTime(others, row);
+    return [...others.slice(0, slot), row, ...others.slice(slot)].map((item, position) => ({ ...item, position }));
+  }
+
   /** Puts an item with a time in order among the timed ones, one without a time last, and numbers the day again. */
   byTime(others: PlanItem[], row: PlanItem): PlanItem[] {
     const rest = others.filter((item) => item.id !== row.id);
@@ -1713,7 +1806,7 @@ export class PlannerService {
     if (this.ai.configured()) {
       this.limit.take(`ai-ideas:${user.id}`, 10, undefined, slowDown);
       try {
-        return { source: 'ai', place: at.place, ideas: await this.allowance.use(user.id, () => this.ai.ideas(this.answersOf(plan), { n: day.n, label: day.label, place: at.place, items: today }, elsewhere, ask)) };
+        return { source: 'ai', place: at.place, ideas: await this.allowance.use(user.id, () => this.ai.ideas(this.answersOf(plan), { n: day.n, label: day.label, place: at.place, items: today, stay: stayOfNight(this.itemsOf(id), this.daysOf(plan), day.n)?.title }, elsewhere, ask)) };
       } catch (error) {
         this.ai.warn('Day ideas', error);
       }
