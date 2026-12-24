@@ -158,11 +158,6 @@ export function parseEventBody(body: unknown): {
   return { type: type as FlightDealEventType, metadata };
 }
 
-export function parseHomeAirport(value: unknown) {
-  if (value == null || value === '') return '';
-  return assertOriginIata(asString(value, 'Home airport'));
-}
-
 function asStatus(value: unknown): FlightDealStatus {
   if (value === 'draft' || value === 'published' || value === 'archived') return value;
   throw new BadRequestException('Status must be draft, published, or archived');

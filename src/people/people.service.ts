@@ -258,7 +258,12 @@ export class PeopleService {
       if (patch.bio !== undefined) profile.bio = patch.bio;
       if (patch.dateOfBirth !== undefined) profile.dateOfBirth = patch.dateOfBirth;
       if (patch.country !== undefined) profile.country = patch.country;
-      if (patch.homeAirport !== undefined) profile.homeAirport = patch.homeAirport;
+      if (patch.homeAirport !== undefined) {
+        profile.homeAirport = patch.homeAirport;
+        // Apps from before the city only send an airport: the old city may not fit it.
+        if (patch.homeCity === undefined) profile.homeCity = '';
+      }
+      if (patch.homeCity !== undefined) profile.homeCity = patch.homeCity;
       if (patch.hobbies !== undefined) profile.hobbies = patch.hobbies;
       if (patch.countriesTraveled !== undefined) {
         profile.countriesTraveled = patch.countriesTraveled;
@@ -290,8 +295,8 @@ export class PeopleService {
       next = structuredClone(profile);
     });
     if (!next) throw new NotFoundException('Profile was not found');
-    if (patch.homeAirport !== undefined) {
-      await this.store.patchProfileHomeAirport(user.id, patch.homeAirport);
+    if (patch.homeAirport !== undefined || patch.homeCity !== undefined) {
+      await this.store.patchProfileHome(user.id, next.homeAirport, next.homeCity);
     }
     await this.auth.syncProfile(user.id, next.username, next.displayName);
     return this.present(next, true, user.id);
@@ -378,6 +383,7 @@ export class PeopleService {
         dateOfBirth: '',
         country: '',
         homeAirport: '',
+        homeCity: '',
         hobbies: [],
         countriesTraveled: [],
         socials: [],
@@ -428,6 +434,7 @@ export class PeopleService {
       // A traveller's passport and airport are nobody else's business.
       country: includePrivate || normalized.role === 'tcc' ? normalized.country : '',
       homeAirport: includePrivate ? (normalized.homeAirport ?? '') : '',
+      homeCity: includePrivate ? (normalized.homeCity ?? '') : '',
       countriesTraveled: includePrivate || normalized.role === 'tcc' ? normalized.countriesTraveled : [],
       hobbies: normalized.hobbies,
       socials: normalized.socials,
@@ -528,6 +535,7 @@ function blankProfile(user: AuthUser): Profile {
     dateOfBirth: '',
     country: '',
     homeAirport: '',
+    homeCity: '',
     hobbies: [],
     countriesTraveled: [],
     socials: [],
@@ -560,6 +568,7 @@ function profileFromDraft(
     dateOfBirth: draft.dateOfBirth,
     country: draft.country,
     homeAirport: '',
+    homeCity: '',
     hobbies: draft.hobbies,
     countriesTraveled: draft.countriesTraveled,
     socials: draft.socials,
@@ -590,6 +599,9 @@ function normalizeProfileInPlace(profile: Profile) {
   }
   if (typeof profile.homeAirport !== 'string') {
     profile.homeAirport = '';
+  }
+  if (typeof profile.homeCity !== 'string') {
+    profile.homeCity = '';
   }
   if (profile.usernameChangedAt === undefined) {
     if (profile.role === 'tcc') {

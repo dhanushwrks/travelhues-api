@@ -213,3 +213,7 @@ The app sends photos and ticks later when there was no connection. `POST /plans/
 ## [2026-12-24] fix | Niya does not offer an hour that has passed
 
 On a trip day a new stop with an hour that is gone is offered without the hour instead of being left out, which could leave a removed stop without its replacement. Niya is also told to give later hours only. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] feature | Home city and any home airport
+
+`profiles.home_city` (migration `20270107120000_home_city.sql`), private like the airport. `PATCH /people/me` takes `homeCity` (80 characters) and any three-letter `homeAirport`; only flight deals keep to five origins. An airport sent without a city clears the city. A trip that starts from the home city flies from the airport they chose (`startAirport`), which need not be the one in town. `airport-ride.ts` knows the airports of about 85 Indian towns. The app needs this version before it can save airports outside the first five.
