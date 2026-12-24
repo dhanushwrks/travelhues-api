@@ -119,7 +119,7 @@ export class DeskService {
     const reason = this.reason(body);
     // Written down first: nobody sees anything that is not in the history.
     await this.controls.change(`Saw the personal details of @${shownHandle(row)} (${id.slice(0, 8)}): ${reason}`, () => undefined);
-    return { id, name: row.displayName, username: row.username, email: row.email ?? '', dateOfBirth: row.dateOfBirth ?? '', country: row.country ?? '', homeAirport: row.homeAirport ?? '' };
+    return { id, name: row.displayName, username: row.username, email: row.email ?? '', dateOfBirth: row.dateOfBirth ?? '', country: row.country ?? '', homeAirport: row.homeAirport ?? '', homeCity: row.homeCity ?? '' };
   }
 
   /** The same for someone who asked to be a creator. */

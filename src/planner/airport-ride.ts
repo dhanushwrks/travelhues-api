@@ -23,6 +23,8 @@ export type AirportRide = {
 /** City names for the airports flights leave from, the way people say them. */
 const names: Record<string, string> = {
   BLR: 'Bengaluru', BOM: 'Mumbai', HYD: 'Hyderabad', DEL: 'Delhi', MAA: 'Chennai', COK: 'Kochi', CCU: 'Kolkata', AMD: 'Ahmedabad', PNQ: 'Pune', GOI: 'Goa', GOX: 'Goa Mopa', TRV: 'Thiruvananthapuram', CCJ: 'Kozhikode', IXZ: 'Port Blair',
+  // Anyone in India can start from the town they live in.
+  NMI: 'Navi Mumbai', HDO: 'Ghaziabad Hindon', AGR: 'Agra', AIP: 'Jalandhar Adampur', AJL: 'Aizawl', ATQ: 'Amritsar', AYJ: 'Ayodhya', BBI: 'Bhubaneswar', BDQ: 'Vadodara', BEK: 'Bareilly', BHJ: 'Bhuj', BHO: 'Bhopal', BHU: 'Bhavnagar', CDP: 'Kadapa', CJB: 'Coimbatore', CNN: 'Kannur', DBR: 'Darbhanga', DED: 'Dehradun', DGH: 'Deoghar', DHM: 'Dharamshala', DIB: 'Dibrugarh', DIU: 'Diu', DMU: 'Dimapur', GAU: 'Guwahati', GAY: 'Gaya', GBI: 'Kalaburagi', GOP: 'Gorakhpur', GWL: 'Gwalior', HBX: 'Hubballi', HGI: 'Itanagar', HJR: 'Khajuraho', IDR: 'Indore', IMF: 'Imphal', ISK: 'Nashik', IXA: 'Agartala', IXB: 'Siliguri Bagdogra', IXC: 'Chandigarh', IXD: 'Prayagraj', IXE: 'Mangaluru', IXG: 'Belagavi', IXJ: 'Jammu', IXL: 'Leh', IXM: 'Madurai', IXR: 'Ranchi', IXS: 'Silchar', IXU: 'Aurangabad', JAI: 'Jaipur', JDH: 'Jodhpur', JGA: 'Jamnagar', JLR: 'Jabalpur', JRH: 'Jorhat', JSA: 'Jaisalmer', KJB: 'Kurnool', KLH: 'Kolhapur', KNU: 'Kanpur', KUU: 'Kullu Manali', LKO: 'Lucknow', MYQ: 'Mysuru', NAG: 'Nagpur', NDC: 'Nanded', PAT: 'Patna', PNY: 'Puducherry', RAJ: 'Rajkot', RDP: 'Durgapur', RJA: 'Rajahmundry', RPR: 'Raipur', SAG: 'Shirdi', SHL: 'Shillong', STV: 'Surat', SXR: 'Srinagar', TCR: 'Thoothukudi', TIR: 'Tirupati', TRZ: 'Tiruchirappalli', UDR: 'Udaipur', VGA: 'Vijayawada', VNS: 'Varanasi', VTZ: 'Visakhapatnam',
   BKK: 'Bangkok Suvarnabhumi', DMK: 'Bangkok Don Mueang', CNX: 'Chiang Mai', KBV: 'Krabi', HKT: 'Phuket', USM: 'Koh Samui',
   HAN: 'Hanoi', DAD: 'Da Nang', HUI: 'Hue', SGN: 'Ho Chi Minh City', PQC: 'Phu Quoc',
   NRT: 'Tokyo Narita', HND: 'Tokyo Haneda', KIX: 'Osaka Kansai', HIJ: 'Hiroshima', CTS: 'Sapporo New Chitose',
@@ -32,7 +34,8 @@ const names: Record<string, string> = {
 };
 
 const home = 'India';
-const indian = new Set(['BLR', 'BOM', 'HYD', 'DEL', 'MAA', 'COK', 'CCU', 'AMD', 'PNQ', 'GOI', 'GOX', 'TRV', 'CCJ', 'IXZ']);
+/** The first lines of [names], up to the first airport abroad. */
+const indian = new Set(Object.keys(names).slice(0, Object.keys(names).indexOf('BKK')));
 const abroad = new Map(Object.entries(areas).flatMap(([country, rows]) => rows.map((row) => [row.airport, country === 'Bali' ? 'Indonesia' : country] as const)));
 const extra: Record<string, string> = { DMK: 'Thailand', HND: 'Japan', GMP: 'Korea' };
 const countryOf = (code: string) => (indian.has(code) ? home : (extra[code] ?? abroad.get(code) ?? ''));
@@ -76,6 +79,15 @@ export function transferLinks(airport: string, people: Pick<Answers, 'adults' | 
 
 /** The airport of a town in India they start from, or ''. */
 export const homeAirportOf = (town: string) => inCity(town).find((id) => indian.has(id)) ?? '';
+/**
+ * Where the flights of a trip start. From their own town it is the airport they
+ * chose, which need not be the one in town: many fly from the big one nearby.
+ */
+export const startAirport = (town: string, me?: { homeAirport?: string; homeCity?: string }) => {
+  const own = me?.homeAirport ?? '';
+  const home = !!own && !!me?.homeCity && me.homeCity.toLowerCase() === town.trim().toLowerCase();
+  return (home ? own : homeAirportOf(town)) || own || 'BLR';
+};
 /** What people call the town of an airport. */
 export const townOf = (airport: string) => (indian.has(airport) ? names[airport] : '');
 

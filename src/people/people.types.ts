@@ -26,6 +26,8 @@ export type Profile = {
   dateOfBirth: string;
   country: string;
   homeAirport: string;
+  /** The town they live in. Private, like the airport. */
+  homeCity: string;
   hobbies: string[];
   countriesTraveled: string[];
   socials: SocialLink[];

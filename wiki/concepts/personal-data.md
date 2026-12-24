@@ -21,7 +21,7 @@ updated: 2026-12-23
 | Who asks | Traveller | Creator |
 |----------|-----------|---------|
 | Themselves | everything | everything |
-| The public page (`/people/:username`) | name, username, bio, pictures. Never email, date of birth, passport country, home airport or countries visited | also country and countries visited, which are on their page |
+| The public page (`/people/:username`) | name, username, bio, pictures. Never email, date of birth, passport country, home city, home airport or countries visited | also country and countries visited, which are on their page |
 | An admin | name, username and email partly hidden | name and username as on their page, email partly hidden |
 
 `src/controls/masking.ts` hides them: `A*** K***`, `as***`, `as***@example.com`, `***` for a date of birth. It covers accounts, the waitlist (name and date of birth), referrals, trip reviews, who asked the AI most, and the lines of the history. An admin finds an account by part of a name, or by the **whole** email: part of one finds nothing, or it could be guessed letter by letter.

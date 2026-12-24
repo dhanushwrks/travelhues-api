@@ -512,26 +512,34 @@ export class StoreService implements OnModuleInit {
     await run;
   }
 
-  async patchProfileHomeAirport(profileId: string, homeAirport: string): Promise<void> {
+  async patchProfileHome(profileId: string, homeAirport: string, homeCity: string): Promise<void> {
     await this.ready;
-    const normalized = homeAirport.trim().toUpperCase();
     const run = this.queue.then(async () => {
       const profile = this.data.profiles.find((item) => item.id === profileId);
-      if (profile) profile.homeAirport = normalized;
-      if (!this.supabase) return;
-      const result = await this.supabase
-        .from('profiles')
-        .update({ home_airport: normalized || null })
-        .eq('id', profileId);
-      if (result.error && !isMissingSchema(result.error.message)) {
-        throw new Error(result.error.message);
-      }
+      if (!profile) return;
+      profile.homeAirport = homeAirport.trim().toUpperCase();
+      profile.homeCity = homeCity.trim();
+      await this.persistHome(profile);
     });
     this.queue = run.then(
       () => undefined,
       () => undefined,
     );
     await run;
+  }
+
+  /** save_content does not know these two columns, so they are written here. */
+  private async persistHome(profile: Profile) {
+    if (!this.supabase) return;
+    const home_airport = profile.homeAirport?.trim().toUpperCase() || null;
+    const write = (row: { home_airport: string | null; home_city?: string }) =>
+      this.supabase!.from('profiles').update(row).eq('id', profile.id);
+    let result = await write({ home_airport, home_city: profile.homeCity?.trim() ?? '' });
+    // Before the migration there is no city; the airport is still kept.
+    if (result.error && isMissingSchema(result.error.message)) result = await write({ home_airport });
+    if (result.error && !isMissingSchema(result.error.message)) {
+      throw new Error(result.error.message);
+    }
   }
 
   private async ensureDefaultGlimpses() {
@@ -942,7 +950,7 @@ export class StoreService implements OnModuleInit {
     await this.persistItineraryReservations();
     await this.persistItineraryBlockCommutes();
     await this.persistPurchaseFields();
-    await this.persistHomeAirports();
+    await this.persistHomes();
   }
 
   private async runPool(tasks: Array<() => Promise<void>>, limit = 20) {
@@ -980,21 +988,9 @@ export class StoreService implements OnModuleInit {
     this.data.glimpses = (loaded.data ?? []).map((row) => mapGlimpse(row as GlimpseRow));
   }
 
-  private async persistHomeAirports() {
+  private async persistHomes() {
     if (!this.supabase) return;
-    const supabase = this.supabase;
-    await this.runPool(
-      this.data.profiles.map((profile) => async () => {
-        const code = profile.homeAirport?.trim().toUpperCase() ?? '';
-        const result = await supabase
-          .from('profiles')
-          .update({ home_airport: code || null })
-          .eq('id', profile.id);
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
-      }),
-    );
+    await this.runPool(this.data.profiles.map((profile) => () => this.persistHome(profile)));
   }
 
   private async persistPurchaseFields() {
@@ -1509,6 +1505,7 @@ type ProfileRow = {
   date_of_birth: string | null;
   country: string | null;
   home_airport?: string | null;
+  home_city?: string | null;
   hobbies: string[] | null;
   countries_traveled: string[] | null;
   socials: Profile['socials'] | null;
@@ -1739,6 +1736,7 @@ function mapProfile(row: ProfileRow): Profile {
     dateOfBirth: row.date_of_birth ?? '',
     country: row.country ?? '',
     homeAirport: row.home_airport ?? '',
+    homeCity: row.home_city ?? '',
     hobbies: row.hobbies ?? [],
     countriesTraveled: row.countries_traveled ?? [],
     socials: row.socials ?? [],
