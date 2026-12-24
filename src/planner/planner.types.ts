@@ -535,7 +535,16 @@ export type Answers = {
 };
 
 /** One planned thing in a draft, before it is saved. */
-export type DraftItem = { time: string; kind: ItemKind; title: string; sub: string };
+export type DraftItem = {
+  time: string;
+  kind: ItemKind;
+  title: string;
+  sub: string;
+  /** From the place before it: "Walk, 0.8 km, about 11 min". Only in the draft on screen. */
+  way?: string;
+  /** Google does not know this place, so the traveler should check it. */
+  unsure?: boolean;
+};
 
 export function rupeesOf(paise: number) {
   return Math.round(paise) / 100;

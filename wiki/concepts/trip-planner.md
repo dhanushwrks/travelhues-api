@@ -80,9 +80,13 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 `POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen.
 
+**Acting with few words.** `NIYA` in `trip-ai.ts` is one guide: how a trip is built, each action with the few fields it needs, and what to do for common wishes. Rules for the road are added only on a started trip. `askText` writes the trip: every item with its code, but the stay and the time on the road only for the days the message is about (`daysAsked`), entry facts and what is still to sort only when asked about. `swap` is one change for Niya and becomes `remove` and `add` for the app. A new place needs no hour: `bySpot` puts it where the detour is smallest, counting from the stay and back. `placed` looks each new place up, takes away an hour within 60 minutes of a booking, and adds `way` and `unsure` to the change.
+
 ### Trip agent
 
 `TripAi` (`src/planner/trip-ai.ts`) uses `GeminiClient.generate` with forced JSON: whole trips, changes to a draft, ideas for one day, areas of a country, and reading a flight or stay confirmation (text, PDF or picture). User text is fenced and treated as data. Confirmations never return names, contact or payment details, and the email is not stored. When the main model is slow or overloaded, a backup model (`GEMINI_BACKUP_MODEL`, default `gemini-flash-lite-latest`) is asked too and the first answer wins. Saving an agent plan looks up at most 20 places in Google.
+
+**Understand, plan, check, mend.** One request does the first two: the answer starts with `wishes`, then the days, then `checks`, one for each wish. A must that names nothing on the plan is `partly` at best. `question` is one thing the AI had to guess, never on a change. Then our own code looks (`plan-check.ts`): places Google does not know, the same place on two days, more than 120 km from where they sleep, over four hours on the road, going back and forth. Days with a problem go out once more (`mend`), only when the first answer took under 30 seconds, and count only when they have fewer problems. Hours move later when nobody could be there in time (45 minutes at a place, 90 at an activity, plus the way). Google's answers are held in memory for 30 minutes, so checking and saving a draft ask once. `scripts/niya-samples.mjs` scores 30 requests against a running API.
 
 ### Finding flights and stays
 
@@ -155,7 +159,7 @@ Home gets ten at most: promoted first, then creators take turns, newest first. A
 
 ### Between two stops
 
-Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones.
+Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones. After a flight that lands the same day, the hop to the first place starts at its airport, without a time. `start` and `end` (`day-base.ts`): `{title, itemId, booked, placeId, options}`, the stay they leave and the one they go back to; null without a stay, on a free day, after or before a night on the way, and `end` on the last day.
 
 ### Packing list
 

@@ -47,7 +47,7 @@ describe('places on Google', () => {
     try {
       const { search } = google((body) => (body.textQuery.startsWith('Dong Xuan') ? ['Chợ đêm Đồng Xuân - ngành hàng ẩm thực', 'Dong xuan market'] : ['Somewhere else']));
       const pin = (title: string) => ({ day: 1, kind: 'Sight', title, source: 'ai', placeId: '' });
-      const items = (await PlannerService.prototype.pinned.call({ google: search } as any, [pin('Dong Xuan Night Market'), pin('Hoan Kiem Lake')] as any, { destination: 'Vietnam' } as any)) as any[];
+      const items = (await PlannerService.prototype.pinned.call(Object.assign(Object.create(PlannerService.prototype), { google: search, looked: new Map() }), [pin('Dong Xuan Night Market'), pin('Hoan Kiem Lake')] as any, { destination: 'Vietnam' } as any)) as any[];
       expect(items.map((row) => row.placeId)).toEqual(['Dong xuan market', '']);
     } finally {
       if (before === undefined) delete process.env.GOOGLE_MAPS_SERVER_KEY;

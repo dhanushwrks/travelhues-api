@@ -4,6 +4,8 @@ import { int, obj, oneOf, text } from '../commerce/commerce.parse.js';
 import { decodeUpload } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { AiAllowance } from './ai-allowance.js';
+import { stayOfNight, type DayEnd } from './day-base.js';
+import { hopBetween } from './planner.areas.js';
 import { addDays, dayLabel, daysBetween, peopleText } from './plan-builder.js';
 import { destinations } from './planner.catalog.js';
 import { landsAfter } from './getting-there.js';
@@ -105,6 +107,7 @@ export class TripAssistantService {
               n: day.n,
               label: day.label,
               place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : [])].join(', '),
+              ...this.ends(day),
               items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}${now?.visits.has(row.id) ? ` (${now.visits.get(row.id)})` : ''}`),
             })),
             open,
@@ -115,7 +118,7 @@ export class TripAssistantService {
           history,
           input.day === undefined ? 0 : int(input.day, 'Day', 0, 60),
         ));
-        return { source: 'ai', answer, changes: this.proposals(plan, codes, changes, now) };
+        return { source: 'ai', answer, changes: await this.placed(plan, this.proposals(plan, codes, changes, now)) };
       } catch (error) {
         this.ai.warn('Niya', error);
       }
@@ -156,6 +159,48 @@ export class TripAssistantService {
     const seen = this.plans.itemsOf(id).filter((row) => row.day === now.day && now.visits.get(row.id) === 'visited');
     const at = (itemId: string) => this.planner.find('visits', (row) => row.itemId === itemId)?.markedAt ?? '';
     return seen.sort((a, b) => at(b.id).localeCompare(at(a.id)))[0]?.title ?? '';
+  }
+
+  /** Where a day starts and ends, and how long it is on the road, in a few words for Niya. */
+  private ends(day: ReturnType<PlannerService['view']>['days'][number]) {
+    const name = (end: DayEnd) => `${end.title}${end.booked ? ' (booked)' : ' (not booked)'}`;
+    const ways = [day.start?.options[0], ...day.hops.map((row) => row.options[0]), day.end?.options[0]].flatMap((row) => (row ? minutesIn(row.sub) : []));
+    const total = ways.reduce((a, b) => a + b, 0);
+    return { from: day.start ? name(day.start) : '', to: day.end && day.end.itemId !== day.start?.itemId ? name(day.end) : '', road: total ? `${total} min on the road` : '' };
+  }
+
+  /**
+   * Our own look at the places Niya wants to add: on the map, not on top of a
+   * booking, and how far from what is next to them.
+   */
+  private async placed(plan: TripPlan, rows: (Change & { label: string })[]) {
+    const adds = rows.filter((row) => row.type === 'add');
+    // When the route changes too, the days are not these any more.
+    if (!adds.length || rows.some((row) => routeTypes.includes(row.type))) return rows;
+    const days = this.plans.daysOf(plan);
+    const gone = new Set(rows.filter((row) => row.type === 'remove' || row.type === 'move').map((row) => row.itemId));
+    const items = this.plans.itemsOf(plan.id).filter((row) => !gone.has(row.id));
+    const seeds = adds.map((row) => ({ day: row.day, time: row.time, kind: row.kind, title: row.title, sub: row.sub, pricePaise: 0, booking: 'none' as const, source: 'ai' as const }));
+    const found = await this.plans.pinned(seeds, this.plans.answersOf(plan), this.plans.stopsOf(plan.id));
+    return rows.map((row) => {
+      const i = adds.indexOf(row);
+      if (i < 0) return row;
+      const clash = !!row.time && items.some((item) => item.day === row.day && this.held(item) && item.kind !== 'Stay' && !!item.time && Math.abs(minuteOf(item.time) - minuteOf(row.time)) < 60);
+      const time = clash ? '' : row.time;
+      const { lat = null, lng = null } = found[i] as { lat?: number | null; lng?: number | null };
+      const item = { ...this.newItem({ id: '' } as Actor, plan.id, { day: row.day, kind: row.kind, title: row.title }), time, lat, lng };
+      const day = this.plans.bySpot(items, days, item);
+      const at = day.findIndex((other) => other.id === item.id);
+      const before = day.slice(0, at).findLast((other) => other.kind !== 'Note') ?? stayOfNight(items, days, row.day - 1);
+      const [way] = before && !['Flight', 'Train', 'Ferry', 'Commute'].includes(before.kind) ? hopBetween({ name: before.title, lat: before.lat, lng: before.lng }, { name: row.title, lat, lng }, days[row.day - 1]?.country || undefined) : [];
+      return {
+        ...row,
+        time,
+        label: `Add ${row.title} · ${days[row.day - 1].label}${time ? `, ${time}` : ''}`,
+        way: way && before ? `${way.mode}, ${way.sub.replace(' without traffic', '')} from ${before.title}` : '',
+        unsure: this.plans.unknown(row.title, days[row.day - 1]?.place ?? ''),
+      };
+    });
   }
 
   /** Drops what cannot be done and says the rest in words. */
@@ -403,11 +448,19 @@ export class TripAssistantService {
     };
   }
 
-  /** Saves an item in time order on its day. */
+  /** Saves an item in time order on its day, or without a time where it is on the way. */
   private put(planId: string, item: PlanItem) {
-    return this.planner.put('items', this.plans.byTime(this.plans.itemsOf(planId).filter((row) => row.day === item.day), item));
+    const plan = this.planner.find('plans', (row) => row.id === planId);
+    return this.planner.put('items', this.plans.bySpot(this.plans.itemsOf(planId), plan ? this.plans.daysOf(plan) : [], item));
   }
 }
+
+const minuteOf = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+/** "3.2 km, about 1 h 10 min" as minutes. */
+const minutesIn = (text: string) => {
+  const row = /about (?:(\d+) h)?\s?(?:(\d+) min)?/.exec(text);
+  return row ? Number(row[1] ?? 0) * 60 + Number(row[2] ?? 0) : [];
+};
 
 function parseChange(value: unknown): Change {
   const row = obj(value, 'Change');
