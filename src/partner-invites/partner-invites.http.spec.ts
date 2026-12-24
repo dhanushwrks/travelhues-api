@@ -69,6 +69,31 @@ describe('partner invites over HTTP', () => {
     expect(JSON.stringify(list.body)).not.toMatch(/asha@/i);
   });
 
+  it('tells the admin what is missing by name, never a value, and sends a test', async () => {
+    process.env.INSTAGRAM_APP_SECRET = 'made-up-secret';
+    process.env.INSTAGRAM_REDIRECT_URL = 'https://elsewhere.example/join/instagram';
+    try {
+      const setup = await call('GET', '/admin/creator-setup');
+      expect(setup.body.email).toEqual({ missing: [], from: 'Travelhues <partner-invites@travelhues.in>' });
+      expect(setup.body.instagram).toMatchObject({ missing: ['INSTAGRAM_APP_ID'], wrongReturnUrl: true, returnUrl: `${setup.body.siteUrl}/join/instagram` });
+      expect(JSON.stringify(setup.body)).not.toMatch(/made-up/);
+      expect((await call('GET', '/admin/creator-setup', undefined, {})).status).toBe(401);
+    } finally {
+      delete process.env.INSTAGRAM_APP_SECRET;
+      delete process.env.INSTAGRAM_REDIRECT_URL;
+    }
+    const test = (email: string) => call('POST', '/admin/creator-setup/test-email', { email });
+    expect((await test('me@example.com')).body).toEqual({ sent: true });
+    expect(sent[0].body).toMatchObject({ to: ['me@example.com'], subject: 'Travelhues test email' });
+    expect((await test('not an address')).status).toBe(400);
+    answer = () => Response.json({ name: 'validation_error' }, { status: 403 });
+    expect((await test('me@example.com')).body.message).toMatch(/refused our key/);
+    delete process.env.RESEND_API_KEY;
+    expect((await test('me@example.com')).body.message).toMatch(/not switched on/);
+    expect((await call('GET', '/admin/creator-setup')).body.email.missing).toEqual(['RESEND_API_KEY']);
+    expect((await call('GET', '/admin/desk')).body.emailOn).toBe(false);
+  });
+
   it('does not let a name write into the page', async () => {
     await invite({ email: 'b@example.com', name: '<img/src=x>' });
     expect(sent[0].body.html).not.toContain('<img/src=x>');

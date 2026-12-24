@@ -11,7 +11,11 @@ export class Mailer {
   private readonly logger = new Logger(Mailer.name);
 
   configured() {
-    return !!process.env.RESEND_API_KEY;
+    return !!process.env.RESEND_API_KEY?.trim();
+  }
+
+  from() {
+    return process.env.INVITE_MAIL_FROM || 'Travelhues <partner-invites@travelhues.in>';
   }
 
   async send({ to, subject, html, text, key }: Mail) {
@@ -20,8 +24,8 @@ export class Mailer {
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
-        headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json', 'idempotency-key': key },
-        body: JSON.stringify({ from: process.env.INVITE_MAIL_FROM || 'Travelhues <partner-invites@travelhues.in>', to: [to], subject, html, text }),
+        headers: { authorization: `Bearer ${process.env.RESEND_API_KEY?.trim()}`, 'content-type': 'application/json', 'idempotency-key': key },
+        body: JSON.stringify({ from: this.from(), to: [to], subject, html, text }),
         signal: AbortSignal.timeout(15_000),
       });
       status = response.status;

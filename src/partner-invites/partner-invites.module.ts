@@ -10,12 +10,13 @@ import { CallbacksService } from './callbacks.service.js';
 import { InviteMailService } from './invite-mail.service.js';
 import { Mailer } from './mailer.js';
 import { CallbacksController, PartnerInvitesAdminController } from './partner-invites.controller.js';
+import { CreatorSetupController } from './setup.controller.js';
 import { PartnerInvitesStore } from './partner-invites.store.js';
 
 /** Inviting creators by email, and calling back those who would rather talk. */
 @Module({
   imports: [StoreModule, AdminModule, ControlsModule],
-  controllers: [CallbacksController, PartnerInvitesAdminController],
+  controllers: [CallbacksController, PartnerInvitesAdminController, CreatorSetupController],
   providers: [PartnerInvitesStore, InviteMailService, CallbacksService, InviteDetailsService, Channels, EmailCodes, Mailer, RateLimit],
   exports: [PartnerInvitesStore, InviteMailService, CallbacksService, InviteDetailsService, Channels, EmailCodes, Mailer],
 })

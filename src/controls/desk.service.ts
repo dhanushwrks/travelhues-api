@@ -55,6 +55,7 @@ export class DeskService {
       suspended: Object.keys(this.controls.all.suspended).length,
       plans: { total: plans.length, week: made(7).length, month: made(30).length, shared: new Set(this.planner.all('members').map((row) => row.planId)).size, daily },
       waiting: this.store.getWaitlist().filter((row) => row.status === 'pending').length,
+      emailOn: this.mailer.configured(),
       calls: await this.callbacks.waiting(),
       applications: this.applications().filter((row) => row.status === 'pending').length,
       topPlaces: [...places].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, count]) => ({ name, count })),
