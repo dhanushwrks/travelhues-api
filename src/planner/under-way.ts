@@ -34,6 +34,13 @@ export function underWay(store: PlannerStore, planId: string, days: { n: number;
   };
 }
 
+/**
+ * A new stop for an hour of today that is gone keeps its place on the day,
+ * without the hour. Left out, the stop it replaces could be removed for nothing.
+ */
+export const inTime = (now: UnderWay, row: AskChange): AskChange =>
+  row.type === 'add' && row.day === now.day && row.time && row.time < now.time ? { ...row, time: '' } : row;
+
 /** What happened stays as it is: no plans for hours that are gone, nothing they visited taken away. */
 export function stillPossible(now: UnderWay, row: AskChange, item?: PlanItem) {
   const ahead = row.day > now.day || (row.day === now.day && !now.closed && (!row.time || row.time >= now.time));

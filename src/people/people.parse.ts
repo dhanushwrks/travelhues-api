@@ -1,7 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { usernamePattern } from '../auth/auth.user.js';
 import { isCountryCode } from './countries.js';
-import { parseHomeAirport } from '../flight-deals/flight-deals.parse.js';
+import { assertAirportIata } from '../flight-deals/flight-deals.parse.js';
 import {
   socialPlatforms,
   type ProfileDraft,
@@ -38,6 +38,7 @@ export function parseProfilePatch(body: unknown) {
   const patch: Partial<ProfileDraft> & {
     hidden?: boolean;
     homeAirport?: string;
+    homeCity?: string;
     avatarDataUrl?: string;
     coverDataUrl?: string;
     introVideoUrl?: string;
@@ -51,8 +52,14 @@ export function parseProfilePatch(body: unknown) {
   if ('dateOfBirth' in record) patch.dateOfBirth = asDateOfBirth(record.dateOfBirth);
   if ('country' in record) patch.country = asCountry(record.country);
   if ('homeAirport' in record) {
+    // Any airport: only the flight deals keep to a few.
     patch.homeAirport =
-      record.homeAirport === '' ? '' : parseHomeAirport(record.homeAirport);
+      record.homeAirport === '' || record.homeAirport == null
+        ? ''
+        : assertAirportIata(asText(record.homeAirport, 'Home airport', 3), 'Home airport');
+  }
+  if ('homeCity' in record) {
+    patch.homeCity = record.homeCity === '' ? '' : asText(record.homeCity, 'Home city', 80);
   }
   if ('hobbies' in record) patch.hobbies = asHobbies(record.hobbies);
   if ('countriesTraveled' in record) {

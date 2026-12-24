@@ -6,7 +6,7 @@ updated: 2026-12-24
 
 # Partner invites, joining and callback requests
 
-An admin invites a creator, the server emails them, and a creator who would rather talk asks for a call. Code: `src/partner-invites/`. Tables: `invite_mails`, `invite_details`, `callback_requests` (migration `20270107120000_partner_invites.sql`); without a database, `partner-invites.json`.
+An admin invites a creator, the server emails them, and a creator who would rather talk asks for a call. Code: `src/partner-invites/`. Tables: `invite_mails`, `invite_details`, `callback_requests` (migration `20270108120000_partner_invites.sql`); without a database, `partner-invites.json`.
 
 ## The email
 
