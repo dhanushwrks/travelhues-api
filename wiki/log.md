@@ -229,3 +229,7 @@ The live API answers at `https://api.travelhues.in`. DNS is a plain A record in 
 ## [2026-12-24] feature | Home city and any home airport
 
 `profiles.home_city` (migration `20270107120000_home_city.sql`), private like the airport. `PATCH /people/me` takes `homeCity` (80 characters) and any three-letter `homeAirport`; only flight deals keep to five origins. An airport sent without a city clears the city. A trip that starts from the home city flies from the airport they chose (`startAirport`), which need not be the one in town. `airport-ride.ts` knows the airports of about 85 Indian towns. The app needs this version before it can save airports outside the first five.
+
+## [2026-12-24] feature | Creator setup for admins
+
+`GET /admin/creator-setup` and a test email; `GET /admin/desk` has `emailOn`. Details: [concepts/partner-invites.md](concepts/partner-invites.md).

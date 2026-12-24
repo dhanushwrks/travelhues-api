@@ -54,6 +54,8 @@ Deleted 30 days after someone dealt with it, or after 90 days.
 | `POST /admin/invites` | `{expiresInDays, waitlistId?, email?, name?, country?, instagram?, youtube?}`; the answer and each row of `GET /admin/invites` have `mail: {to, state, problem, sends, sentAt}` or null |
 | `POST /admin/invites/:token/send` | `{email?, name?}` |
 | `GET /admin/invite-mail/preview?name=` | `{subject, html, text}` |
+| `GET /admin/creator-setup` | Which settings are missing for email, Instagram and YouTube, by name only, and the Instagram return address |
+| `POST /admin/creator-setup/test-email` | `{email}`; 400 with the reason when it does not go out |
 | `GET /admin/callback-requests` | Personal details hidden |
 | `POST /admin/callback-requests/:id/status` | `{status}`: `new`, `called`, `closed` |
 | `POST /admin/callback-requests/:id/unmask` | `{reason}`, kept in the history |
