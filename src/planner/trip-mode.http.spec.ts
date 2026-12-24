@@ -10,6 +10,7 @@ import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays } from './plan-builder.js';
 import { PlannerStore } from './planner.store.js';
+import { TripAi, type AskChange, type AskTrip } from './trip-ai.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-mode-')), 'store.json');
 process.env.TRIP_FILES_DIR = mkdtempSync(join(tmpdir(), 'th-mode-files-'));
@@ -172,5 +173,90 @@ describe('during a trip', () => {
     expect(store.filter('visits', (row) => row.planId === id)).toEqual([]);
     await call('dev', 'DELETE', `/plans/${id}`);
     expect([...store.filter('dayLogs', (row) => row.planId === id), ...store.filter('progress', (row) => row.planId === id)]).toEqual([]);
+  });
+
+  describe('Niya on the way', () => {
+    const change = (row: Partial<AskChange>): AskChange => ({ type: 'add', item: '', day: 0, time: '', kind: 'Sight', title: '', sub: '', place: '', nights: 0, ...row });
+    const answers = (changes: AskChange[]) => {
+      const ai = app.get(TripAi);
+      vi.spyOn(ai, 'configured').mockReturnValue(true);
+      return vi.spyOn(ai, 'ask').mockResolvedValue({ answer: 'Here is an idea.', changes });
+    };
+    afterEach(() => vi.restoreAllMocks());
+
+    it('knows the hour and what is done, and leaves alone what has happened', async () => {
+      const id = await trip(1);
+      const plan = (await call('dev', 'PUT', `/plans/${id}/start`)).body;
+      await call('dev', 'POST', `/plans/${id}/items`, { day: 2, time: '15:00', kind: 'Activity', title: 'Cooking class' });
+      await call('dev', 'PUT', `/plans/${id}/items/${idOf(plan, 'Grand Palace')}/visit`, { state: 'visited' });
+      const items = store.filter('items', (row) => row.planId === id);
+      let codes: string[] = [];
+      const ask = answers([]);
+      const now = { date: today, time: '14:20' };
+      await call('dev', 'POST', `/plans/${id}/ask`, { message: 'What now?', now });
+      const told = ask.mock.calls[0][0] as AskTrip;
+      expect(told.now).toEqual({ day: 2, time: '14:20', last: 'Grand Palace', next: '15:00 Cooking class' });
+      expect(told.days[1].items.find((row) => row.includes('Grand Palace'))).toContain('(visited)');
+      codes = told.days.flatMap((day) => day.items);
+      const code = (title: string) => /\[(a\d+)\]/.exec(codes.find((row) => row.includes(title))!)![1];
+      expect(items.length).toBe(5);
+
+      answers([
+        change({ title: 'Too early', day: 2, time: '11:00' }),
+        change({ title: 'Yesterday', day: 1, time: '20:00' }),
+        change({ title: 'Jim Thompson House', day: 2, time: '16:30' }),
+        change({ type: 'remove', item: code('Grand Palace') }),
+        change({ type: 'remove', item: code('Chinatown') }),
+        change({ type: 'move', item: code('Chinatown'), day: 3, time: '12:00' }),
+        change({ type: 'move', item: code('Cooking class'), day: 2, time: '13:00' }),
+        change({ type: 'move', item: code('Cooking class'), day: 3, time: '10:00' }),
+        change({ type: 'nights', item: 's1', nights: 5 }),
+      ]);
+      const { body } = await call('dev', 'POST', `/plans/${id}/ask`, { message: 'I am late', now });
+      expect(body.changes.map((row: any) => `${row.type} ${row.title || row.place} ${row.day}`)).toEqual(['add Jim Thompson House 2', 'move Chinatown 3', 'move Cooking class 3', 'nights Bangkok 0']);
+    });
+
+    it('answers as before a trip when there is no clock, or one that cannot be right', async () => {
+      const id = await trip(1);
+      const ask = answers([change({ title: 'Earlier', day: 1, time: '08:00' })]);
+      const said = async (now?: unknown) => (await call('dev', 'POST', `/plans/${id}/ask`, { message: 'Hi', now })).body.changes.length;
+      expect(await said({ date: today, time: '14:20' })).toBe(1); // Not started.
+      await call('dev', 'PUT', `/plans/${id}/start`);
+      expect(await said()).toBe(1);
+      expect(await said({ date: '2020-01-01', time: '14:20' })).toBe(1);
+      expect(await said({ date: today, time: 'noon' })).toBe(1);
+      expect(ask.mock.calls.every(([told]) => (told as AskTrip).now === undefined)).toBe(true);
+      expect(await said({ date: today, time: '14:20' })).toBe(0);
+    });
+
+    it('still says what is left today without the AI', async () => {
+      const id = await trip(0);
+      await call('dev', 'PUT', `/plans/${id}/start`);
+      const { body } = await call('dev', 'POST', `/plans/${id}/ask`, { message: 'What now?', now: { date: today, time: '10:00' } });
+      expect(body).toMatchObject({ source: 'builtin', changes: [] });
+      expect(body.answer).toContain('Chinatown at 13:00');
+      expect(body.answer).toContain('tap Help');
+    });
+
+    it('gives twice as many questions while on a trip', async () => {
+      const left = async () => (await call('zoya', 'GET', '/planner/ai-allowance')).body.limit;
+      const usual = await left();
+      const id = await trip(0);
+      await store.put('members', { id: `m-${id}`, planId: id, userId: people.zoya.id, role: 'editor', joinedAt: new Date().toISOString() } as never);
+      expect(await left()).toBe(usual);
+      await call('dev', 'PUT', `/plans/${id}/start`);
+      expect(await left()).toBe(usual * 2);
+      await store.put('plans', { ...store.find('plans', (row) => row.id === id)!, startDate: addDays(today, -20) });
+      expect(await left()).toBe(usual);
+    });
+  });
+
+  it('carries the checked numbers of the country with the trip', async () => {
+    const id = await trip(0);
+    const { help } = (await call('dev', 'GET', `/plans/${id}`)).body;
+    expect(help).toHaveLength(1);
+    expect(help[0]).toMatchObject({ country: 'TH', countryName: 'Thailand', names: ['Thailand'] });
+    expect(help[0].numbers.map((row: any) => row.number)).toEqual(['1669', '191', '199', '1155']);
+    expect(help[0].missions[0].name).toBe('Embassy of India, Bangkok');
   });
 });

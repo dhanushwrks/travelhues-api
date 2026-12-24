@@ -692,6 +692,7 @@ export function entryGuide(destination: string, passport: string, landing = ''):
 }
 
 /** The code of a country by any name people give it, or ''. */
+export const countryNameOf = (code: string) => countryNames[code] ?? '';
 export const codeOf = (name: string) => destinationCountry[name] ?? destinationCountry[ourName(name)] ?? '';
 
 /** The code its visa goes by: one for all of the Schengen area. */

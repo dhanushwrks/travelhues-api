@@ -8,8 +8,9 @@ import { cleanFileName, decodeUpload, fileSignatureOk, filesDir, signFile } from
 import { RateLimit } from '../maps/rate-limit.js';
 import { PlacesSearch } from '../reels/places-search.js';
 import { maxTravelers, parseCheck, parseSavedLink, passportLines, passportSummary, visaLines, visaSummary } from './before-you-go.js';
-import { codeOf, entryGuide, passportNeededUntil, storeApps } from './entry-rules.js';
-import { ourName } from './country-names.js';
+import { codeOf, countryNameOf, entryGuide, passportNeededUntil, storeApps } from './entry-rules.js';
+import { ourName, schengen } from './country-names.js';
+import { helpFor } from './emergency.js';
 import { countriesIn, countryOf, earlyChoices, isDayTrip, joinStops, leavesFrom, nightsIn, routeProblem, splitCountries, tripTitle, turnNight, type RouteStop } from './trip-route.js';
 import { daysIn, passportDay, tripChecks, tripEntries, tripRules, type TripRule, type TripVisit } from './trip-entry.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
@@ -931,8 +932,26 @@ export class PlannerService {
         hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination),
       })),
       nudges: share.role === 'viewer' ? [] : this.nudges(items, days, stops),
+      help: this.helpOf(user, plan, days),
       ...this.beforeYouGo(user, plan, share.role, stops, days, items, todo),
     };
+  }
+
+  /** Who to call in each country of the trip. With the plan, so the phone has it without a connection. */
+  private helpOf(user: Actor, plan: TripPlan, days: DayShape[]) {
+    const { passport } = this.passportOf(user.id);
+    const names = new Map<string, Set<string>>();
+    const add = (name: string) => {
+      const code = codeOf(name) || name;
+      names.set(code, (names.get(code) ?? new Set()).add(name));
+    };
+    for (const day of days) {
+      if (day.home) continue;
+      add(day.country || plan.destination);
+      for (const trip of day.trips) add(trip.country || plan.destination);
+    }
+    // `names`: what the days call this country, so the app can show the right one first.
+    return [...names].map(([code, said]) => ({ ...helpFor(code, countryNameOf(code) || [...said][0], passport, schengen.has(code)), names: [...said] }));
   }
 
   /** How to get from each place of a day to the next one, where the traveler has not said so themself. */

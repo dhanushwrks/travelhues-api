@@ -196,12 +196,16 @@ A page for each of the 28 states and 8 union territories: places to visit, food,
 
 ## [2026-12-23] feature | During the trip
 
-Start a trip, tick or skip places, close each day with a line, move what was missed. New routes under `/plans/:id/start`, `/items/:itemId/visit` and `/days/:day/close`. Migration `20270105130000_trip_mode.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+Start a trip, tick or skip places, close each day with a line, move what was missed. New routes under `/plans/:id/start`, `/items/:itemId/visit` and `/days/:day/close`. Migration `20270105130000_trip_mode.sql`. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 
 ## [2026-12-23] feature | Trip journal
 
-Photos by day, a journal, and a link the owner can share. New routes `/plans/:id/journal`, `/plans/:id/photos`, `/trip-photos/:id` and `/journal/:code`. Photos are cleaned of location data and kept encrypted on disk. Migration `20270106120000_trip_journal.sql`, to apply before deploying. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+Photos by day, a journal, and a link the owner can share. New routes `/plans/:id/journal`, `/plans/:id/photos`, `/trip-photos/:id` and `/journal/:code`. Photos are cleaned of location data and kept encrypted on disk. Migration `20270106120000_trip_journal.sql`. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
 
 ## [2026-12-24] change | Photos sent twice are kept once
 
-The app sends photos and ticks later when there was no connection. `POST /plans/:id/photos` takes an optional `id` made on the phone. Closing a day, ticks and starting were already safe to send again. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+The app sends photos and ticks later when there was no connection. `POST /plans/:id/photos` takes an optional `id` made on the phone. Closing a day, ticks and starting were already safe to send again. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] feature | Niya during a trip, and a help page
+
+`POST /plans/:id/ask` takes `now`, the clock of the phone: on a started trip Niya plans from that hour and cannot touch what has happened. Twice the daily questions while travelling. Every plan carries `help`: checked emergency numbers for 41 countries and Schengen, and the Indian missions of 15. No migration, no new setting. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).

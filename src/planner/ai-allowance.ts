@@ -35,6 +35,8 @@ export class AiAllowance {
   private counts: Counts = {};
   private loaded: Promise<void> | null = null;
   private saving: Promise<void> = Promise.resolve();
+  /** Set by the trips: someone on the road asks more, so they get twice as many questions. */
+  travelling: (who: string) => boolean = () => false;
 
   constructor(private readonly controls: ControlsService) {}
 
@@ -72,7 +74,8 @@ export class AiAllowance {
   limitFor(who: string, use: AiUse = 'ask') {
     const limits = this.limits();
     if (use === 'guide') return isMember(who) ? limits.memberGuides : limits.guestGuides;
-    return isMember(who) ? limits.memberAsks : limits.guestAsks;
+    if (!isMember(who)) return limits.guestAsks;
+    return this.travelling(who) ? limits.memberAsks * 2 : limits.memberAsks;
   }
 
   async view(who: string) {

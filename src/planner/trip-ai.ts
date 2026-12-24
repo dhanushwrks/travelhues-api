@@ -175,7 +175,7 @@ Never return passenger names, phone numbers, emails, prices or card details.
 If there is no booking, return an empty list.`;
 
 /** What the assistant is told about a trip. Booking codes, notes and files stay out of it. */
-export type AskTrip = { answers: Answers; /** "[s1] Seoul, Korea, 3 nights; [s2] Busan" */ route: string; days: { n: number; label: string; place: string; items: string[] }[]; open: string[]; entry: string };
+export type AskTrip = { answers: Answers; /** "[s1] Seoul, Korea, 3 nights; [s2] Busan" */ route: string; days: { n: number; label: string; place: string; items: string[] }[]; open: string[]; entry: string; /** Only while they are on the trip. */ now?: { day: number; time: string; last: string; next: string } };
 export type AskChange = { type: 'add' | 'remove' | 'move' | 'nights' | 'addPlace' | 'removePlace' | 'overnight'; item: string; day: number; time: string; kind: ItemKind; title: string; sub: string; place: string; country?: string; nights: number };
 export type FoundBooking = { kind: (typeof bookingKinds)[number] } & Record<(typeof foundKeys)[number], string>;
 /** Empty or 0 where the traveler did not say. */
@@ -335,7 +335,12 @@ ${GUARD}
 - To swap something, remove it and add the new one. To slow a day down, remove or move things. At most 12 changes; leave out anything the traveler did not ask for.
 - Set unused fields to "" or 0. Respect what is already on the day, distances and opening days: weekend markets and walking streets only on days they run. Keep places on the area of that day.
 - Visa and entry: talk about them only when asked. Then repeat only the entry facts given and point to the "Before you go" list. Never invent prices, availability, opening hours or booking codes; codes and tickets are in the Bookings tab.
-- If you do not know, say so. If asked who you are: Niya, an AI assistant, not a person.`;
+${trip.now ? `- They are on the trip right now. "Now" gives the day and the time there. Answer for the rest of today unless they ask about another day. Days before today, earlier hours and items marked visited are over: never add, move or remove anything there.
+- Running late: keep what is booked, and offer to shorten, move to a later day or drop what is not. Say which booking is at risk, if any.
+- Rain or heat: offer indoor places near the ones left today instead of the outdoor ones.
+- Food or "what now": two or three real places in the area of the last or next stop, with how to choose. You do not know where they are standing or what is open, so tell them to check the hours on the map.
+- Illness, an accident, danger, theft or a lost passport: be brief and calm, tell them to tap Help on the Today page for the checked emergency and embassy numbers, and propose no changes. Never write a phone number yourself.
+` : ''}- If you do not know, say so. If asked who you are: Niya, an AI assistant, not a person.`;
     const text = `${describe(trip.answers)}
 
 The route: ${trip.route}
@@ -345,7 +350,7 @@ ${trip.days.map((row) => `Day ${row.n} (${row.label}), ${row.place}: ${row.items
 
 Still to sort: ${trip.open.join('; ') || 'nothing'}.
 Entry facts: ${trip.entry || 'none available'}.
-${day ? `The traveler is looking at day ${day}.\n` : ''}${history.length ? `\nThe talk so far:\n<talk>\n${history.map((row) => `${row.me ? 'Traveler' : 'You'}: ${row.text}`).join('\n')}\n</talk>\n` : ''}
+${trip.now ? `Now: day ${trip.now.day}, ${trip.now.time} there. Last stop: ${trip.now.last || 'none yet'}. Next: ${trip.now.next || 'nothing more today'}.\n` : ''}${day ? `The traveler is looking at day ${day}.\n` : ''}${history.length ? `\nThe talk so far:\n<talk>\n${history.map((row) => `${row.me ? 'Traveler' : 'You'}: ${row.text}`).join('\n')}\n</talk>\n` : ''}
 <message>
 ${message}
 </message>`;
