@@ -240,4 +240,4 @@ Plan days have `start` and `end`. Drafts have `wishes`, `question`, and `way` an
 
 ## [2026-12-24] feature | Pro passes, and plans that learn from creators
 
-`pro_passes` and `ProService` say who has Pro; the admin desk gives and ends it. For Pro travellers Niya sees up to three creators' days like the new trip (`creator_days`, pgvector, the `embed` function), and the draft says whose trips it used (`inspiredBy`). Migration `20270109120000_pro_and_creator_days.sql` and the function are not applied or deployed yet. Details: [concepts/pro-and-creator-days.md](concepts/pro-and-creator-days.md).
+`pro_passes` and `ProService` say who has Pro; the admin desk gives and ends it. For Pro travellers Niya sees up to three creators' days like the new trip (`creator_days`, pgvector, the `embed` function), and the draft says whose trips it used (`inspiredBy`). Migration `20270109120000_pro_and_creator_days.sql` and the function went live 2026-12-24. Details: [concepts/pro-and-creator-days.md](concepts/pro-and-creator-days.md).
