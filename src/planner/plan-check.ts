@@ -50,6 +50,9 @@ function shortest(row: CheckedItem[]): number {
   return best;
 }
 
+/** Google often knows a real restaurant by a longer name, so this alone is no reason to ask the AI again. */
+export const onlyUnsure = (problems: string[]) => problems.every((row) => row.includes('was not found on Google Maps'));
+
 /** What is wrong with a plan, each in one sentence the AI can act on. */
 export function problemsIn(days: CheckedDay[]): string[] {
   const problems: string[] = [];
