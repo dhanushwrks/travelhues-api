@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { isHeld } from '../controls/held.js';
 import { randomUUID } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.user.js';
 import { StoreService } from '../store/store.service.js';
@@ -23,7 +24,7 @@ export class PurchasesService {
     }
     const { storySlug, kind, itemId, sourceDealId } = this.parse(body);
     const story = this.store.getStories().find((item) => item.slug === storySlug);
-    if (!story || story.archived || story.deletedAt) {
+    if (!story || story.archived || story.deletedAt || isHeld(story.ownerId)) {
       throw new NotFoundException('That story was not found');
     }
 

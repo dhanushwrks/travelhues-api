@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { isHeld } from '../controls/held.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { isSampleLink } from '../partners/partner-links.js';
 import { StoreService } from '../store/store.service.js';
@@ -191,7 +192,7 @@ export class FlightDealsService {
     const countryCode = country.trim().toUpperCase();
     return this.store
       .getStories()
-      .filter((story) => !story.archived && !story.deletedAt)
+      .filter((story) => !story.archived && !story.deletedAt && !isHeld(story.ownerId))
       .filter((story) => {
         if (countryCode && story.destination.country.toUpperCase() !== countryCode) return false;
         if (!city) return true;

@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { isHeld } from '../controls/held.js';
 import { randomUUID } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.user.js';
 import { StoreService } from '../store/store.service.js';
@@ -171,7 +172,7 @@ export class KitsService {
 
   async publicKit(id: string, viewerId?: string) {
     const kit = this.commerce.find('kits', (row) => row.id === id);
-    if (!kit || (kit.status !== 'published' && kit.creatorId !== viewerId)) throw new NotFoundException('That kit was not found');
+    if (!kit || ((kit.status !== 'published' || isHeld(kit.creatorId)) && kit.creatorId !== viewerId)) throw new NotFoundException('That kit was not found');
     if (kit.status === 'published' && kit.creatorId !== viewerId) await this.log(kit.id, null, viewerId ?? null, 'view');
     const creator = this.store.getProfiles().find((profile) => profile.id === kit.creatorId);
     const items = this.items(kit.id);

@@ -17,12 +17,17 @@ export function parseWaitlist(body: unknown): Omit<ProfileDraft, 'headline'> & {
   return { ...draft, name: draft.displayName };
 }
 
+export const creatorOffers = ['trips', 'services', 'groups', 'videos', 'links'] as const;
+
 export function parseInviteAccount(body: unknown) {
   const record = asRecord(body);
   return {
     ...parseProfileFields(record, { headlineOptional: true, bioOptional: true }),
-    email: asEmail(record.email),
+    email: asEmail(record.email).toLowerCase(),
     password: asPassword(record.password),
+    emailCode: typeof record.emailCode === 'string' ? record.emailCode.slice(0, 20) : '',
+    /** What they want to do here. Older apps do not ask. */
+    offers: Array.isArray(record.offers) ? creatorOffers.filter((item) => (record.offers as unknown[]).includes(item)) : [],
     avatarDataUrl: optionalDataUrl(record.avatarDataUrl),
     coverDataUrl: optionalDataUrl(record.coverDataUrl),
   };

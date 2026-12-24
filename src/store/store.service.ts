@@ -1,6 +1,6 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Block, CommuteLeg, Itinerary, Spot, Story } from '../content/content.types.js';
 import type { Glimpse, GlimpseComment, GlimpseLike } from '../glimpses/glimpses.types.js';
@@ -856,8 +856,9 @@ export class StoreService implements OnModuleInit {
     await this.persistFile();
   }
 
+  /** Next to `STORE_PATH` when that is set, so tests running together do not share it. */
   private peoplePath() {
-    return 'data/people.json';
+    return join(dirname(process.env.STORE_PATH ?? 'data/store.json'), 'people.json');
   }
 
   private async loadPeopleFile() {

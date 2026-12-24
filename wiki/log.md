@@ -209,3 +209,11 @@ The app sends photos and ticks later when there was no connection. `POST /plans/
 ## [2026-12-24] feature | Niya during a trip, and a help page
 
 `POST /plans/:id/ask` takes `now`, the clock of the phone: on a started trip Niya plans from that hour and cannot touch what has happened. Twice the daily questions while travelling. Every plan carries `help`: checked emergency numbers for 41 countries and Schengen, and the Indian missions of 15. No migration, no new setting. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] feature | Invite emails and callback requests
+
+`POST /admin/invites` can email the creator from partner-invites@travelhues.in, and `POST /callback-requests` takes requests for a call. Needs migration `20270107120000_partner_invites.sql` first and `RESEND_API_KEY` to send. See [[concepts/partner-invites]]. `people.json` now sits next to `STORE_PATH`, so test files no longer share it.
+
+## [2026-12-24] feature | Creators join on the website and wait for approval
+
+Invites carry a name, country, Instagram and YouTube. Joining checks the email, can connect Instagram and reads YouTube numbers. New accounts are pending until an admin approves; until then nothing of theirs is public. The invite routes moved to `join.controller.ts`; the app's calls are unchanged. Details: [concepts/partner-invites.md](concepts/partner-invites.md).

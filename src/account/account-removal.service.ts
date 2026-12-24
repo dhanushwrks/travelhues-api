@@ -6,6 +6,7 @@ import type { AuthUser } from '../auth/auth.user.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
 import type { OrderStatus } from '../commerce/commerce.types.js';
 import type { Story } from '../content/content.types.js';
+import { ControlsService } from '../controls/controls.service.js';
 import { filesDir, mediaDir } from '../http/uploads.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import type { Profile } from '../people/people.types.js';
@@ -13,6 +14,7 @@ import { PlannerStore } from '../planner/planner.store.js';
 import { removePhotos } from '../planner/trip-photos.js';
 import { TripVideoFiles } from '../planner/trip-video-files.js';
 import { ReelsStore } from '../reels/reels.store.js';
+import { PartnerInvitesStore } from '../partner-invites/partner-invites.store.js';
 import { ReferralsStore } from '../referrals/referrals.store.js';
 import { StoreService } from '../store/store.service.js';
 import { TripsStore } from '../trips/trips.store.js';
@@ -39,7 +41,9 @@ export class AccountRemovalService {
     private readonly trips: TripsStore,
     private readonly partners: PartnersStore,
     private readonly referrals: ReferralsStore,
+    private readonly partnerInvites: PartnerInvitesStore,
     private readonly videoFiles: TripVideoFiles,
+    private readonly controls: ControlsService,
   ) {}
 
   async remove(user: AuthUser) {
@@ -56,6 +60,8 @@ export class AccountRemovalService {
     const stories = await this.removeTrips(profile, files);
     await this.partners.forgetUser(user.id);
     await this.referrals.forgetUser(user.id);
+    await this.partnerInvites.forgetEmail(user.email || profile.email || '');
+    if (this.controls.all.applications[user.id]) await this.controls.change(null, (draft) => delete draft.applications[user.id]);
     await this.videoFiles.forget((row) => row.creatorId === user.id);
     // Last of the data: their name is in what others were told, too.
     await this.planner.remove('notifications', (row) => row.userId === user.id || row.actorId === user.id);

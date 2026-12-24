@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{subject}}</title>
+<!-- The website's fonts, where the mail app loads fonts. In a style of its own: an app that drops it keeps the rest. -->
+<style>@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400&family=Geist:wght@400;500&display=swap');</style>
+<!--[if mso]><style>* { font-family: Arial, sans-serif !important; }</style><![endif]-->
+<style>
+  :root { color-scheme: light; }
+  @media (max-width: 620px) {
+    .pad { padding-left: 24px !important; padding-right: 24px !important; }
+    .edge { padding-left: 8px !important; padding-right: 8px !important; }
+    .half { display: block !important; width: 100% !important; box-sizing: border-box; padding-left: 0 !important; padding-right: 0 !important; }
+    .half + .half { padding-top: 26px !important; }
+    .phone { text-align: center !important; }
+    .title { font-size: 42px !important; line-height: 44px !important; letter-spacing: -1.6px !important; }
+    .head { font-size: 29px !important; line-height: 33px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f0eeea;color:#121212;font-family:Geist,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;-webkit-text-size-adjust:100%;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f0eeea;">
+<tr><td align="center" style="padding:20px 10px 40px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+
+  <tr><td class="edge" style="padding:6px 14px 34px;">
+    <a href="{{siteUrl}}" style="text-decoration:none;"><img src="{{siteUrl}}/explore/logo.png" width="145" height="36" alt="Travelhues" style="display:block;border:0;width:145px;height:36px;"></a>
+  </td></tr>
+
+  <tr><td class="pad" bgcolor="#ffffff" style="background:#ffffff;border-radius:32px;padding:42px 34px 44px;">
+    <p style="margin:0 0 14px;font-family:'Geist Mono',Menlo,Consolas,monospace;font-size:13px;line-height:20px;color:#c8321f;">{{label}}</p>
+    <h1 class="title" style="margin:0 0 16px;font-family:'Bricolage Grotesque','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:48px;line-height:50px;letter-spacing:-2px;font-weight:normal;">{{heading}}</h1>
+    <p style="margin:0;font-size:18px;line-height:28px;color:#4d4c47;">{{text}}</p>
+<!-- button -->    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;"><tr><td bgcolor="#121212" style="border-radius:40px;"><a href="{{buttonUrl}}" style="display:inline-block;padding:16px 30px;color:#ffffff;font-size:17px;line-height:22px;font-weight:500;text-decoration:none;">{{buttonLabel}}</a></td></tr></table>
+<!-- /button -->  </td></tr>
+
+  <tr><td class="edge" style="padding:28px 14px 0;font-size:14px;line-height:22px;color:#66645e;">
+    <p style="margin:0;">Look around at <a href="{{siteUrl}}" style="color:#121212;">{{siteName}}</a>, or reply to this email with any question. <a href="{{siteUrl}}/privacy" style="color:#66645e;">Privacy</a></p>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
