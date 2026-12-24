@@ -10,7 +10,7 @@ import { landsAfter } from './getting-there.js';
 import { countriesIn, countryOf, homeOfArea, routeProblem, turnNight } from './trip-route.js';
 import { parseNewItem, parseStartDate } from './planner.parse.js';
 import { shiftProgress } from './trip-mode.js';
-import { keepsThePast, leftToday, parseClock, stillPossible, underWay, type UnderWay } from './under-way.js';
+import { inTime, keepsThePast, leftToday, parseClock, stillPossible, underWay, type UnderWay } from './under-way.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import { itemKinds, type ItemKind, type PlanItem, type PlanStop, type TripPlan } from './planner.types.js';
@@ -191,8 +191,9 @@ export class TripAssistantService {
     const days = this.plans.daysOf(plan, stops);
     const when = (n: number, time: string) => `${days[n - 1].label}${time ? `, ${time}` : ''}`;
     const rows: (Change & { label: string })[] = [];
-    for (const row of changes) {
-      const known = route.get(row);
+    for (const asked of changes) {
+      const known = route.get(asked);
+      const row = now ? inTime(now, asked) : asked;
       if (known) rows.push(known);
       if (routeTypes.includes(row.type)) continue;
       const item = codes.get(row.item);

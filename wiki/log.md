@@ -208,4 +208,8 @@ The app sends photos and ticks later when there was no connection. `POST /plans/
 
 ## [2026-12-24] feature | Niya during a trip, and a help page
 
-`POST /plans/:id/ask` takes `now`, the clock of the phone: on a started trip Niya plans from that hour and cannot touch what has happened. Twice the daily questions while travelling. Every plan carries `help`: checked emergency numbers for 41 countries and Schengen, and the Indian missions of 15. No migration, no new setting. Not deployed. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+`POST /plans/:id/ask` takes `now`, the clock of the phone: on a started trip Niya plans from that hour and cannot touch what has happened. Twice the daily questions while travelling. Every plan carries `help`: checked emergency numbers for 41 countries and Schengen, and the Indian missions of 15. No migration, no new setting. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] fix | Niya does not offer an hour that has passed
+
+On a trip day a new stop with an hour that is gone is offered without the hour instead of being left out, which could leave a removed stop without its replacement. Niya is also told to give later hours only. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
