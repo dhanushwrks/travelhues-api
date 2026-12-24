@@ -1,3 +1,4 @@
+import { ProService } from './pro.service.js';
 import { Body, Controller, Delete, Get, Header, HttpCode, Param, Patch, Post, Put, Query, Req, Res, StreamableFile, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
@@ -34,6 +35,7 @@ export class PlannerController {
     private readonly reviews: TripReviews,
     private readonly mode: TripModeService,
     private readonly journal: TripJournalService,
+    private readonly pro: ProService,
   ) {}
 
   /** Reasons to go now, for Home. */
@@ -55,6 +57,14 @@ export class PlannerController {
   @UseGuards(OptionalUserGuard)
   async videoSeen(@Req() request: MaybeAuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     await this.videos.seen(caller(request), id, body);
+  }
+
+  /** Whether this traveller has Pro, and what it opens. */
+  @Get('me/pro')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  myPro(@Req() request: AuthedRequest) {
+    return this.pro.view(request.user.id);
   }
 
   /** How many AI requests are left today. */

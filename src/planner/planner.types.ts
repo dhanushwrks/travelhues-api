@@ -1,3 +1,4 @@
+import type { ProPass } from './pro.service.js';
 import type { MonthGuide } from '../month-guides/month-guides.types.js';
 import type { Notification } from '../notifications/notifications.types.js';
 /**
@@ -501,6 +502,7 @@ export type PlannerData = {
   products: CreatorProduct[];
   offers: BrandOffer[];
   layouts: StorefrontLayout[];
+  passes: ProPass[];
 };
 
 export type PlannerKind = keyof PlannerData;

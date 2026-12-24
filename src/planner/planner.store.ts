@@ -35,6 +35,7 @@ const tables: Record<PlannerKind, { table: string; key: string; later?: boolean 
   products: { table: 'creator_products', key: 'id' },
   offers: { table: 'brand_offers', key: 'id' },
   layouts: { table: 'storefront_layouts', key: 'creatorId' },
+  passes: { table: 'pro_passes', key: 'userId', later: true },
 };
 
 function blank(): PlannerData {
@@ -66,6 +67,7 @@ function blank(): PlannerData {
     products: [],
     offers: [],
     layouts: [],
+    passes: [],
   };
 }
 

@@ -1,8 +1,10 @@
+import { CreatorDays, type LikeDay } from './creator-days.js';
+import { ProService } from './pro.service.js';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException, type OnApplicationBootstrap, type OnApplicationShutdown } from '@nestjs/common';
 import { isHeld } from '../controls/held.js';
 import { openFile, saveFile } from '../http/sealed-files.js';
 import { cleanFileName, decodeUpload, fileSignatureOk, filesDir, signFile } from '../http/uploads.js';
@@ -69,7 +71,7 @@ const slowDown = 'That is a lot of requests. Try again in a minute.';
 
 /** Traveler side: catalog, trip templates, plans, days, bookings and checks. */
 @Injectable()
-export class PlannerService {
+export class PlannerService implements OnApplicationBootstrap, OnApplicationShutdown {
   constructor(
     private readonly planner: PlannerStore,
     private readonly store: StoreService,
@@ -83,7 +85,22 @@ export class PlannerService {
     private readonly photos: PlacePhotos,
     private readonly weather: TripWeather,
     private readonly notifications: NotificationsService,
+    private readonly creatorDays: CreatorDays,
+    private readonly pro: ProService,
   ) {}
+
+  private syncTimer?: NodeJS.Timeout;
+
+  /** Soon after the start and then every ten minutes; most rounds find nothing to do. */
+  onApplicationBootstrap() {
+    const sync = () => void this.creatorDays.sync(() => this.liveTemplates());
+    sync();
+    this.syncTimer = setInterval(sync, 600_000).unref();
+  }
+
+  onApplicationShutdown() {
+    clearInterval(this.syncTimer);
+  }
 
   private readonly logger = new Logger(PlannerService.name);
 
@@ -322,11 +339,12 @@ export class PlannerService {
       if (input.change) await this.allowance.check(who);
       try {
         const began = Date.now();
-        const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting));
+        const like = this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates()) : [];
+        const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting, like));
         if (trip.travel?.india) this.rememberIndia(input.answers.destination);
         const days = await this.checked(input.answers, trip, Date.now() - began);
         const wishes = trip.wishes?.map((row) => ({ ...row, items: row.items.filter((title) => days.some((day) => day.some((at) => at.title === title))) })) ?? [];
-        return { ...draftView(input.answers, trip.route, 'ai', trip.summary, days), wishes, question: trip.question ?? null, ...this.travels(input.answers, input.getting, trip.route, trip.travel) };
+        return { ...draftView(input.answers, trip.route, 'ai', trip.summary, days), wishes, question: trip.question ?? null, inspiredBy: this.credits(like, trip.used ?? [], days), ...this.travels(input.answers, input.getting, trip.route, trip.travel) };
       } catch (error) {
         this.ai.warn('The itinerary', error);
       }
@@ -335,6 +353,17 @@ export class PlannerService {
     if (input.change) throw new ServiceUnavailableException('The trip assistant is not available right now. Your draft is unchanged');
     const draft = builtInDraft(input.answers, input.nights, input.getting?.overnight);
     return { ...draft, ...this.travels(input.answers, input.getting, draft.stops) };
+  }
+
+  /** Creators to thank: the days Niya says she used, and those with a place that is in the plan. */
+  private credits(like: LikeDay[], used: LikeDay[], days: DraftItem[][]) {
+    const titles = new Set(days.flat().map((at) => at.title.toLowerCase()));
+    const thanked = like.filter((row) => used.includes(row) || row.names.some((name) => titles.has(name.toLowerCase())));
+    const profiles = this.profiles();
+    return [...new Map(thanked.map(({ template }) => [template.id, template])).values()].flatMap(({ id, slug, title, creatorId }) => {
+      const creator = this.creatorCard(profiles.get(creatorId ?? ''));
+      return creator ? [{ id, slug, title, creator }] : [];
+    });
   }
 
   /**
