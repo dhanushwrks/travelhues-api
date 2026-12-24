@@ -298,7 +298,7 @@ A place we cannot put on the map, and a trip without dates, has no weather. We d
 
 ### Niya on the way
 
-`under-way.ts`. The app sends `now: {date, time}` (the phone's clock) with `POST /plans/:id/ask`. On a day of a started trip Niya is told the hour, the last place ticked and what is left today. Offers for hours that are gone, for visited places, or that change the route up to today are dropped by code, not by the prompt. Without `now`, with an impossible clock, or before the start, she answers as always. Without the AI the answer is what is left today.
+`under-way.ts`. The app sends `now: {date, time}` (the phone's clock) with `POST /plans/:id/ask`. On a day of a started trip Niya is told the hour, the last place ticked and what is left today. A new stop for an hour of today that is gone is offered without the hour, so the one it replaces is not removed for nothing. Moves to such an hour, anything for visited places, or that change the route up to today are dropped by code, not by the prompt. Without `now`, with an impossible clock, or before the start, she answers as always. Without the AI the answer is what is left today.
 
 - Someone on a started trip gets twice the daily questions (`AiAllowance.travelling`), for the owner and editors, until the trip ends.
 - The place of the phone is never sent: the app promises that. Food and "what now" go by the stops.

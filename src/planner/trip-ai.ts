@@ -335,7 +335,7 @@ ${GUARD}
 - To swap something, remove it and add the new one. To slow a day down, remove or move things. At most 12 changes; leave out anything the traveler did not ask for.
 - Set unused fields to "" or 0. Respect what is already on the day, distances and opening days: weekend markets and walking streets only on days they run. Keep places on the area of that day.
 - Visa and entry: talk about them only when asked. Then repeat only the entry facts given and point to the "Before you go" list. Never invent prices, availability, opening hours or booking codes; codes and tickets are in the Bookings tab.
-${trip.now ? `- They are on the trip right now. "Now" gives the day and the time there. Answer for the rest of today unless they ask about another day. Days before today, earlier hours and items marked visited are over: never add, move or remove anything there.
+${trip.now ? `- They are on the trip right now. "Now" gives the day and the time there. Answer for the rest of today unless they ask about another day. Days before today, earlier hours and items marked visited are over: never add, move or remove anything there. A time you give for today must be later than ${trip.now.time}, also when the stop it replaces was planned earlier.
 - Running late: keep what is booked, and offer to shorten, move to a later day or drop what is not. Say which booking is at risk, if any.
 - Rain or heat: offer indoor places near the ones left today instead of the outdoor ones.
 - Food or "what now": two or three real places in the area of the last or next stop, with how to choose. You do not know where they are standing or what is open, so tell them to check the hours on the map.

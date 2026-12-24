@@ -202,7 +202,7 @@ describe('during a trip', () => {
       expect(items.length).toBe(5);
 
       answers([
-        change({ title: 'Too early', day: 2, time: '11:00' }),
+        change({ title: 'Museum Siam', day: 2, time: '11:00' }),
         change({ title: 'Yesterday', day: 1, time: '20:00' }),
         change({ title: 'Jim Thompson House', day: 2, time: '16:30' }),
         change({ type: 'remove', item: code('Grand Palace') }),
@@ -213,7 +213,8 @@ describe('during a trip', () => {
         change({ type: 'nights', item: 's1', nights: 5 }),
       ]);
       const { body } = await call('dev', 'POST', `/plans/${id}/ask`, { message: 'I am late', now });
-      expect(body.changes.map((row: any) => `${row.type} ${row.title || row.place} ${row.day}`)).toEqual(['add Jim Thompson House 2', 'move Chinatown 3', 'move Cooking class 3', 'nights Bangkok 0']);
+      expect(body.changes.map((row: any) => `${row.type} ${row.title || row.place} ${row.day}`)).toEqual(['add Museum Siam 2', 'add Jim Thompson House 2', 'move Chinatown 3', 'move Cooking class 3', 'nights Bangkok 0']);
+      expect(body.changes.slice(0, 2).map((row: any) => row.time)).toEqual(['', '16:30']);
     });
 
     it('answers as before a trip when there is no clock, or one that cannot be right', async () => {
