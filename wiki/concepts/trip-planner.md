@@ -106,7 +106,7 @@ The guide is saved in `plan_items.details.guide` when a Sight, Activity or Food 
 
 ### AI requests in a day
 
-`src/planner/ai-allowance.ts`. `AI_DAILY_LIMIT` (40) for members, `AI_GUEST_DAILY_LIMIT` (15) by address; place guides are counted apart (`AI_DAILY_GUIDES` 60, `AI_GUEST_DAILY_GUIDES` 20). A day ends at midnight in India. Only answers count, not failures. Used up: 429 with words for the traveler; a new trip still gets our own draft. `GET /planner/ai-allowance` → `{ limit, used, left, resetsAt }`. Kept in `ai-usage.json` next to `STORE_PATH`, guests hashed: right for one API process, not for several. The limits per minute still apply, and reels keep their own.
+`src/planner/ai-allowance.ts`. `AI_DAILY_LIMIT` (40) for members, `AI_GUEST_DAILY_LIMIT` (15) by address; place guides are counted apart (`AI_DAILY_GUIDES` 60, `AI_GUEST_DAILY_GUIDES` 20). A day ends at midnight in India. Only answers count, not failures. Used up: 429 with words for the traveler. A new trip and ideas for a day still get our own list, with `stopped: { message, signIn }` saying why (`signIn` when an account gives more); `stopped` is null when the AI only failed. `GET /planner/ai-allowance` → `{ limit, used, left, resetsAt }`. Kept in `ai-usage.json` next to `STORE_PATH`, guests hashed: right for one API process, not for several. The limits per minute still apply, and reels keep their own.
 
 ### Where to book an activity
 
