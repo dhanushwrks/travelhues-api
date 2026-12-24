@@ -213,3 +213,7 @@ The app sends photos and ticks later when there was no connection. `POST /plans/
 ## [2026-12-24] fix | Niya does not offer an hour that has passed
 
 On a trip day a new stop with an hour that is gone is offered without the hour instead of being left out, which could leave a removed stop without its replacement. Niya is also told to give later hours only. Deployed 2026-12-24. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] change | api.travelhues.in
+
+The live API answers at `https://api.travelhues.in`. DNS is a plain A record in Cloudflare to the server's fixed address; keep it "DNS only", since Caddy makes the certificate. `/etc/caddy/Caddyfile` on the server lists both names, and `caddy reload --config /etc/caddy/Caddyfile` applies a change (`systemctl reload` does not work). Keep the old `13.235.93.245.sslip.io`: phone apps already installed use it. `infra/ec2.yaml` still writes only the old name, because editing its start script would restart the server. The `booking-mail` worker takes the new address on its next deploy.
