@@ -4,10 +4,11 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { setTripCosts } from '../planner/trip-budget.js';
 import type { ContentKind, Controls } from './controls.types.js';
+import { setHeld } from './held.js';
 
 const historyLength = 300;
 
-const blank = (): Controls => ({ suspended: {}, takenDown: { trips: {}, groups: {}, products: {} }, featured: [], website: [], costs: {}, ai: null, history: [] });
+const blank = (): Controls => ({ applications: {}, suspended: {}, takenDown: { trips: {}, groups: {}, products: {} }, featured: [], website: [], costs: {}, ai: null, history: [] });
 
 /**
  * What the admin desk has set, held in memory so any request can ask. Kept in
@@ -40,6 +41,7 @@ export class ControlsService implements OnModuleInit {
       }
     }
     setTripCosts(this.data.costs);
+    setHeld(this.data.applications);
   }
 
   /** Read only: change it through `change`. */
@@ -55,16 +57,17 @@ export class ControlsService implements OnModuleInit {
     return this.data.takenDown[kind][id];
   }
 
-  /** Saves first, so memory never holds something the next restart forgets. `line` goes in the history. */
-  async change(line: string, edit: (draft: Controls) => void) {
+  /** Saves first, so memory never holds something the next restart forgets. `line` goes in the history; null for what is not an admin's doing. */
+  async change(line: string | null, edit: (draft: Controls) => void) {
     const run = this.queue.then(async () => {
       if (this.missing) throw new ServiceUnavailableException('Apply the admin_controls database update first');
       const next = structuredClone(this.data);
       edit(next);
-      next.history = [{ at: new Date().toISOString(), text: line }, ...next.history].slice(0, historyLength);
+      if (line) next.history = [{ at: new Date().toISOString(), text: line }, ...next.history].slice(0, historyLength);
       await this.save(next);
       this.data = next;
       setTripCosts(next.costs);
+      setHeld(next.applications);
     });
     this.queue = run.catch(() => undefined);
     await run;

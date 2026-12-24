@@ -8,7 +8,25 @@ export type AiLimits = { memberAsks: number; guestAsks: number; memberGuides: nu
 
 export type HistoryLine = { at: string; text: string };
 
+/** What we know of a creator's account elsewhere. `connected`: they signed in there, so it is theirs. `likes`: on a usual post. */
+export type Channel = { platform: 'instagram' | 'youtube'; handle: string; name: string; followers: number | null; posts: number | null; likes: number | null; connected: boolean; at: string };
+
+/** A creator who made an account from an invite. Nothing of theirs is public until it is approved. */
+export type Application = {
+  status: 'pending' | 'approved' | 'declined';
+  at: string;
+  decidedAt: string | null;
+  /** Why not. The creator reads it. */
+  reason: string;
+  /** False when the address was typed and never proven. */
+  emailChecked: boolean;
+  offers: string[];
+  channels: Channel[];
+};
+
 export type Controls = {
+  /** By account id. Creators from before this have none, and count as approved. */
+  applications: Record<string, Application>;
   /** By account id. `wasDisabled`: they had switched the account off themselves. */
   suspended: Record<string, Mark & { wasDisabled: boolean }>;
   /** By kind, then id. */

@@ -10,7 +10,8 @@ export type NotificationKind =
   | 'order_message'
   | 'order_reminder'
   | 'sale'
-  | 'review';
+  | 'review'
+  | 'account';
 
 /** One line in someone's inbox. */
 export type Notification = {

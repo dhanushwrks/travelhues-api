@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { isHeld } from '../controls/held.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
 import { CreatorsService } from '../commerce/creators.service.js';
 import { storeName } from '../commerce/kits.service.js';
@@ -337,14 +338,14 @@ export class StudioService {
   }
 
   publicGroup(slug: string) {
-    const row = this.planner.find('groups', (item) => item.slug === slug && item.status !== 'cancelled' && !this.controls.takenDown('groups', item.id));
+    const row = this.planner.find('groups', (item) => item.slug === slug && item.status !== 'cancelled' && !isHeld(item.creatorId) && !this.controls.takenDown('groups', item.id));
     if (!row) throw new NotFoundException('That group trip was not found');
     return this.groupView(row, false);
   }
 
   /** Mock deposit: holds seats on a group trip. */
   async join(user: Actor, slug: string, body: unknown) {
-    const row = this.planner.find('groups', (item) => item.slug === slug && item.status === 'open' && !this.controls.takenDown('groups', item.id));
+    const row = this.planner.find('groups', (item) => item.slug === slug && item.status === 'open' && !isHeld(item.creatorId) && !this.controls.takenDown('groups', item.id));
     if (!row) throw new NotFoundException('That group trip is not taking sign-ups');
     if (row.creatorId === user.id) throw new BadRequestException('You are hosting this trip');
     const record = (body ?? {}) as { seats?: unknown; payInFull?: unknown };
@@ -507,7 +508,7 @@ export class StudioService {
 
   /** The creator page as travelers see it, in the creator's order. */
   publicStorefront(username: string) {
-    const owner = this.store.getProfiles().find((p) => p.username === username && !p.deletedAt && !p.disabled && !p.hidden);
+    const owner = this.store.getProfiles().find((p) => p.username === username && !p.deletedAt && !p.disabled && !p.hidden && !isHeld(p.id));
     if (!owner || owner.role !== 'tcc') throw new NotFoundException('That creator was not found');
     const layout = this.layoutOf(owner.id);
     const trips = this.planner.filter('templates', (row) => row.creatorId === owner.id && row.status === 'live' && !this.controls.takenDown('trips', row.id)).map((row) => this.traveler.cardView(row));
@@ -556,6 +557,8 @@ export class StudioService {
     ];
     return {
       status: settings.status,
+      /** `pending` or `declined`: their page is not public, whatever `status` says. */
+      approval: this.controls.all.applications[user.id]?.status ?? 'approved',
       seen: settings.onboardingStep,
       steps,
       done: steps.filter((step) => step.done).length,

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { isHeld } from '../controls/held.js';
 import { openFile, saveFile } from '../http/sealed-files.js';
 import { cleanFileName, decodeUpload, fileSignatureOk, filesDir, signFile } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
@@ -124,7 +125,7 @@ export class PlannerService {
   liveTemplates(): TripTemplate[] {
     const profiles = this.profiles();
     const creatorRows = this.planner.filter('templates', (row) => {
-      if (row.status !== 'live' || !row.creatorId || this.controls.takenDown('trips', row.id)) return false;
+      if (row.status !== 'live' || !row.creatorId || isHeld(row.creatorId) || this.controls.takenDown('trips', row.id)) return false;
       const owner = profiles.get(row.creatorId);
       return !!owner && !owner.disabled && !owner.deletedAt;
     });
@@ -152,7 +153,7 @@ export class PlannerService {
 
   /** Drafts are private: only the creator, or a traveler it was made for, can open one. */
   private requireVisible(template: TripTemplate, userId?: string) {
-    const open = template.status === 'live' && !this.controls.takenDown('trips', template.id);
+    const open = template.status === 'live' && !isHeld(template.creatorId) && !this.controls.takenDown('trips', template.id);
     if (open || (userId && template.creatorId === userId)) return;
     const given = userId && this.planner.find('unlocks', (row) => row.templateId === template.id && row.userId === userId);
     if (!given) throw new NotFoundException('That trip was not found');
@@ -250,7 +251,7 @@ export class PlannerService {
   /** Mock payment: unlocks a paid creator trip. Real payments go through orders. */
   async unlock(user: Actor, id: string) {
     const template = this.template(id);
-    if (template.status !== 'live' || this.controls.takenDown('trips', template.id)) throw new NotFoundException('That trip was not found');
+    if (template.status !== 'live' || isHeld(template.creatorId) || this.controls.takenDown('trips', template.id)) throw new NotFoundException('That trip was not found');
     if (this.unlocked(template, user.id)) return this.templateDetail(id, user.id);
     if (template.pricePaise > 0) requireMockPayments();
     await this.planner.put('unlocks', {

@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { isHeld } from '../controls/held.js';
 import { randomUUID } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.user.js';
 import type { Profile } from '../people/people.types.js';
@@ -489,7 +490,7 @@ export class CreatorsService {
   /** The public storefront, or the creator's own view when `viewerId` is the creator. */
   storefrontFor(username: string, viewerId?: string) {
     const profile = this.store.getProfiles().find((item) => item.username === username && !item.deletedAt);
-    if (!profile || profile.role !== 'tcc' || (profile.hidden && profile.id !== viewerId)) {
+    if (!profile || profile.role !== 'tcc' || ((profile.hidden || isHeld(profile.id)) && profile.id !== viewerId)) {
       throw new NotFoundException('That creator was not found');
     }
     const settings = this.creatorSettings(profile.id);
@@ -596,7 +597,7 @@ export class CreatorsService {
   creatorByUsername(username: string): Profile {
     const profile = this.store.getProfiles().find((item) => item.username === username && !item.deletedAt);
     if (!profile || profile.role !== 'tcc' || profile.disabled) throw new NotFoundException('That creator was not found');
-    if (profile.hidden || this.creatorSettings(profile.id).status !== 'live') {
+    if (profile.hidden || isHeld(profile.id) || this.creatorSettings(profile.id).status !== 'live') {
       throw new ForbiddenException('This creator is not taking bookings right now');
     }
     return profile;

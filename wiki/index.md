@@ -21,6 +21,7 @@
 | [concepts/personal-data.md](concepts/personal-data.md) | How uploads are encrypted, the file key, what is hidden from admins and the public, and unmasking with a reason |
 | [concepts/booking-emails.md](concepts/booking-emails.md) | Confirmations forwarded by email: who may send, reading, matching to a trip, confirming, what is deleted when |
 | [concepts/month-guides.md](concepts/month-guides.md) | Best places of the coming month: the weekly run, choosing, writing only from sources, licences, routes |
+| [concepts/partner-invites.md](concepts/partner-invites.md) | Invite emails, joining, approval by an admin, follower counts, callback requests, how long all are kept |
 | [concepts/place-pages.md](concepts/place-pages.md) | Pages about places, countries and the states of India: researched files, their rules, best months, Ask Niya, routes |
 | [concepts/notifications.md](concepts/notifications.md) | The bell: which events tell whom, one line per person and trip, reminders by date, what stays out of the text, routes, push later |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |

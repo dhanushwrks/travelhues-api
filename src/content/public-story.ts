@@ -1,3 +1,4 @@
+import { isHeld } from '../controls/held.js';
 import type { Itinerary, Spot, Story, StoryBlog } from './content.types.js';
 
 export type PurchaseEntitlement = {
@@ -12,7 +13,7 @@ export function quietAccounts(
   const ids = new Set<string>();
   const names = new Set<string>();
   for (const profile of profiles) {
-    if (!profile.disabled && !profile.deletedAt) continue;
+    if (!profile.disabled && !profile.deletedAt && !isHeld(profile.id)) continue;
     ids.add(profile.id);
     if (profile.username) names.add(profile.username);
   }

@@ -9,6 +9,7 @@ import { UserGuard } from '../auth/user.guard.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { PartnerInvitesStore } from '../partner-invites/partner-invites.store.js';
 import { ReferralsStore } from '../referrals/referrals.store.js';
 import { ReelsStore } from '../reels/reels.store.js';
 import { StoreService } from '../store/store.service.js';
@@ -149,6 +150,12 @@ describe('deleting an account', () => {
     const referrals = app.get(ReferralsStore);
     for (const [key, who] of [['a', asha.id], ['b', ben.id]]) await referrals.add({ id: key, userId: who, linkKey: key, createdAt: at } as never);
 
+    const invites = app.get(PartnerInvitesStore);
+    for (const who of [asha, ben]) {
+      await invites.put('mails', { token: who.username, email: who.email, createdAt: at } as never);
+      await invites.put('callbacks', { id: who.username, email: who.email, createdAt: at } as never);
+    }
+
     expect((await remove('asha')).status).toBe(204);
 
     const kinds = ['templates', 'unlocks', 'plans', 'members', 'stops', 'items', 'checks', 'files', 'links', 'travelers', 'packing', 'videos', 'reviews', 'bookingEmails', 'bookingSenders', 'monthGuides', 'notifications', 'groups', 'signups', 'products', 'offers', 'layouts', 'progress', 'dayLogs', 'visits', 'photos', 'journalLinks'] as const;
@@ -160,6 +167,7 @@ describe('deleting an account', () => {
     expect([planner.all('progress'), planner.all('dayLogs'), planner.all('visits')]).toMatchObject([[{ planId: 'theirs', startedBy: null }], [{ id: 'd2', closedBy: null }], [{ itemId: 'v2', markedBy: null }]]);
     expect([existsSync(mail('e1')), existsSync(mail('e2'))]).toEqual([false, true]);
     expect((await referrals.list()).map((row) => row.id)).toEqual(['b']);
+    expect([(await invites.list('mails')).map((row) => row.token), (await invites.list('callbacks')).map((row) => row.id)]).toEqual([['ben'], ['ben']]);
   });
 
   it('waits for paid orders, for the buyer and the creator', async () => {

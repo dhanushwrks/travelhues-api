@@ -1,0 +1,34 @@
+{{heading}}
+
+Travelhues is an app where people plan their trips. We are letting a small group of travel creators in before we launch, and we would like you to be one of them.
+
+Set up your page: {{inviteUrl}}
+This link is only for you and works until {{expires}}.
+
+See a short demo: {{partnersUrl}}
+
+WHAT GOES ON YOUR PAGE
+- You: your photo, your story and links to your channels.
+- Your trips: day by day plans, free or at a price you choose.
+- Your services: priority DMs, video calls, custom plans and plan reviews.
+- Your affiliate links: the things you use and recommend, through your own links.
+
+GOOD FOR YOU
+One link for everything you offer. You set prices and hours, and see what you keep before you go live. Your affiliate links stay yours.
+
+GOOD FOR TRAVELLERS
+A plan from someone who has been there. They change the dates and days to suit them, and can ask you when they get stuck.
+
+WHAT EARLY ACCESS MEANS
+You can build your page now, with our help, so it is ready on launch day. Payments are not open yet. We will tell you before they are.
+
+GET THE APP (in testing, Android first and iPhone after)
+Android: {{siteUrl}}/get/android
+iPhone: {{siteUrl}}/get/ios
+
+RATHER TALK FIRST?
+Leave your number and a time that suits you: {{callUrl}}
+
+Look around at {{siteUrl}}, or reply to this email with any question.
+Someone at Travelhues sent you this invite. If it is not for you, ignore it and the link will stop working.
+Privacy: {{siteUrl}}/privacy
