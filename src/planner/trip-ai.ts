@@ -283,7 +283,7 @@ export function askText(trip: AskTrip, message: string, history: { me: boolean; 
   return [
     `Who: ${answers.who}, ${peopleLine(answers)}. Budget: ${answers.budget}. Pace: ${answers.pace}. Interests: <interests>${answers.interests.join(', ') || 'a bit of everything'}</interests>`,
     answers.brief ? `Their wishes for the trip:\n<wishes>\n${answers.brief}\n</wishes>` : '',
-    answers.dateMode === 'specific' ? '' : `When: ${answers.month}, dates not fixed.`,
+    answers.dateMode === 'specific' ? '' : `When: ${answers.month || 'any month'}, dates not fixed.`,
     `Route: ${trip.route}`,
     `Days:\n${trip.days.map(line).join('\n')}`,
     trip.open.length && aboutOpen.test(message) ? `Still to sort: ${trip.open.join('; ')}.` : trip.open.length ? 'Some bookings are still to sort.' : 'Nothing is left to sort.',
@@ -590,7 +590,7 @@ function describe(answers: Answers) {
   const when =
     answers.dateMode === 'specific'
       ? `${answers.days} days, ${dayLabel(answers.startDate).label} to ${dayLabel(addDays(answers.startDate, answers.days - 1)).label} ${answers.startDate.slice(0, 4)}`
-      : `${answers.days} days in ${answers.month}, exact dates not fixed`;
+      : `${answers.days} days in ${answers.month || 'any month'}, exact dates not fixed`;
   const lands = answers.countries ?? [];
   return `${lands.length > 1 ? 'Countries, in order' : 'Destination'}: <destination>${lands.length > 1 ? lands.join(', ') : answers.destination}</destination>
 Areas, in the traveler's order: <areas>${areaList(answers) || answers.areas.join(', ') || 'not sure yet, please choose'}</areas>

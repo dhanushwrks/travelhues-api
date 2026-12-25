@@ -412,9 +412,9 @@ export class TripAssistantService {
     if (back.some((row) => then.has(row.id) && !now.has(row.id))) throw new ConflictException('The trip has changed since. Undo is not possible any more');
     this.undoable.delete(token as string);
     if (JSON.stringify(before.stops) !== JSON.stringify(after.stops)) await this.plans.putStops(id, before.stops);
-    if (before.plan.startDate !== after.plan.startDate || before.plan.dateMode !== after.plan.dateMode || before.plan.lengthLabel !== after.plan.lengthLabel || before.plan.title !== after.plan.title) {
-      const { startDate, dateMode, month, lengthLabel, title } = before.plan;
-      await this.planner.put('plans', { ...this.planner.find('plans', (row) => row.id === id)!, startDate, dateMode, month, lengthLabel, ...(before.plan.title === after.plan.title ? {} : { title }) });
+    if (before.plan.startDate !== after.plan.startDate || before.plan.dateMode !== after.plan.dateMode || before.plan.lengthLabel !== after.plan.lengthLabel || before.plan.title !== after.plan.title || JSON.stringify(before.plan.dayTitles ?? {}) !== JSON.stringify(after.plan.dayTitles ?? {})) {
+      const { startDate, dateMode, month, lengthLabel, title, dayTitles } = before.plan;
+      await this.planner.put('plans', { ...this.planner.find('plans', (row) => row.id === id)!, startDate, dateMode, month, lengthLabel, dayTitles: dayTitles ?? {}, ...(before.plan.title === after.plan.title ? {} : { title }) });
       if (after.plan.dateMode !== 'flexible') await shiftProgress(this.planner, id, after.plan.startDate, startDate);
     }
     await this.plans.dropItems(new Set(after.items.filter((row) => !old.has(row.id)).map((row) => row.id)));

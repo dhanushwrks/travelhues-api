@@ -73,7 +73,8 @@ describe('creators build a trip in the planner', () => {
 
     const seen = await call('dev', 'GET', `/planner/templates/${trip}`);
     expect(seen.body.days).toHaveLength(4);
-    expect(JSON.stringify(seen.body)).not.toMatch(/SECRET1|seat 4|stay\.test|Pune/);
+    expect(JSON.stringify(seen.body)).not.toMatch(/SECRET1|seat 4|Pune/);
+    expect(seen.body.stops.map((row: any) => row.link?.store ?? '')).toEqual(['stay.test', '']);
 
     // Changes wait until the creator publishes again.
     await add(id, { day: 4, kind: 'Food', title: 'Boat noodles' });

@@ -23,7 +23,9 @@ import {
   zonedToUtc,
 } from './commerce.parse.js';
 import {
+  acceptHours,
   inr,
+  isWaiting,
   serviceKinds,
   weekdays,
   type CommerceSettings,
@@ -393,7 +395,7 @@ export class CreatorsService {
     await this.commerce.remove('blocks', (row) => row.id === id);
   }
 
-  /** Live (held and unexpired, or booked) call bookings for a creator. */
+  /** Call times that are taken: being paid for, waiting for the creator's yes, or booked. */
   liveBookings(creatorId: string) {
     const now = Date.now();
     return this.commerce.filter('bookings', (row) => {
@@ -401,7 +403,8 @@ export class CreatorsService {
       if (row.status === 'booked') return true;
       if (row.status !== 'held') return false;
       const order = this.commerce.find('orders', (item) => item.id === row.orderId);
-      return Boolean(order && order.status === 'pending_payment' && order.expiresAt && Date.parse(order.expiresAt) > now);
+      if (!order) return false;
+      return isWaiting(order) || Boolean(order.status === 'pending_payment' && order.expiresAt && Date.parse(order.expiresAt) > now);
     });
   }
 
@@ -562,6 +565,7 @@ export class CreatorsService {
         priceInr: inr(item.pricePaise),
         durationMin: item.durationMin,
         slaHours: item.slaHours,
+        acceptHours: item.kind === 'dm' ? 0 : acceptHours,
         description: item.description,
       }));
   }

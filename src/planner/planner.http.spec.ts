@@ -523,6 +523,8 @@ describe('trip planner over HTTP', () => {
     const trip = await call('nila', 'POST', '/me/studio/trips', { title: 'Lanta for Dev', country: 'Thailand', price: 0, freeDays: 1, status: 'draft', stops: [{ place: 'Koh Lanta', nights: 2, stayName: 'Beach hut', stayPick: 'a', nightly: 2000 }] });
     expect(trip.status).toBe(201);
     const plan = await buy({ kind: 'custom_plan', creator: 'nila', details: { brief: { destination: 'Koh Lanta', days: 3 } } });
+    expect((await call('nila', 'POST', `/me/creator/orders/${plan}/deliver`, { tripId: trip.body.id })).body.message).toBe('Accept it first');
+    expect((await call('nila', 'POST', `/me/creator/orders/${plan}/accept`)).status).toBe(200);
     expect((await call('nila', 'POST', `/me/creator/orders/${plan}/deliver`, {})).status).toBe(400);
     expect((await call('dev', 'GET', `/planner/templates/${trip.body.id}`)).status).toBe(404);
     expect((await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: trip.body.id })).status).toBe(404);

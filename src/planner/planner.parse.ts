@@ -10,6 +10,7 @@ import {
   dateModes,
   itemKinds,
   moods,
+  noteKinds,
   paces,
   planModes,
   productCategories,
@@ -335,6 +336,28 @@ function parsePlace(value: unknown) {
   };
 }
 
+/** What only creators put on a place of their trip. */
+export function parseCreatorExtras(value: unknown) {
+  const body = obj(value, 'Item');
+  return {
+    ...(body.photos === undefined ? {} : { photos: list(body.photos, 'Photos', 5, 200) }),
+    ...(body.bookUrl === undefined ? {} : { bookUrl: httpUrl(body.bookUrl, 'Booking link') }),
+  };
+}
+
+export function parseTripNote(value: unknown) {
+  const body = obj(value, 'Note');
+  return {
+    id: text(body.id, 'Note', 64),
+    kind: oneOf(body.kind, noteKinds, 'Kind'),
+    title: text(body.title, 'Title', 120, { required: true }),
+    text: text(body.text, 'Text', 10_000, { required: true }),
+    photos: list(body.photos, 'Photos', 5, 200),
+  };
+}
+
+export const parseDayTitle = (value: unknown) => text(obj(value, 'Day').title, 'Day title', 80);
+
 export function parseItemPatch(value: unknown) {
   const body = obj(value, 'Changes');
   return {
@@ -421,6 +444,8 @@ export function parsePublish(value: unknown) {
     status: oneOf(body.status ?? 'live', ['draft', 'live'] as const, 'Status'),
     who: body.who === undefined ? undefined : text(body.who, 'Who it is for', 40),
     mood: body.mood === undefined ? undefined : oneOf(body.mood, moods, 'Mood'),
+    /** One of the pictures they put on the trip. */
+    cover: body.cover === undefined ? undefined : text(body.cover, 'Cover', 200),
     /** Their own link per place; an empty one takes it off. */
     links: stays === undefined ? undefined : new Map((stays as unknown[]).map((raw): [string, string] => [text(obj(raw, 'Stay').place, 'Place', 80, { required: true }), httpUrl(obj(raw, 'Stay').url, 'Stay link')])),
   };

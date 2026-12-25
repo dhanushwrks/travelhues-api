@@ -151,6 +151,7 @@ The Korean autumn dates are our own estimate, without a source yet.
 
 - **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `src/http/mp4-start.ts` then moves the file's index to the front, so a phone plays it from the first bytes. When the creator adds it to a trip, `trip-video-files.ts` moves the video and its picture to the public `trip-videos` storage bucket (`<creator id>/<name>`, cached for a year) and saves the bucket's address. If storage refuses, the file stays under `GET /media/:name`. Both answer byte ranges, which iPhones need. A file is only deleted when no video, profile or story still shows it.
 - **youtube**: kept only when YouTube's oEmbed says it is public and may be embedded.
+- An upload may also name the same reel on Instagram (`instagram` in `POST` and `PATCH /me/studio/videos`, column `instagram_url`); `GET /planner/videos` returns it and the app shows "See it on Instagram".
 - **instagram**: link only. Instagram does not let other apps autoplay reels, so the app shows a picture that opens Instagram.
 
 Home gets ten at most: promoted first, then creators take turns, newest first. A video shows while its trip is live and it is not hidden. Plays and opens count once a day for each person, never the creator's own, and only the creator and TravelHues see them. Thirty videos per creator. Rows and files go with the video, the trip or the account.
@@ -246,7 +247,9 @@ Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between t
 | `GET /me/studio/builder/presets[/:name]`, `GET /me/studio/builder/catalog?place` | Build-a-trip presets (stay options A / B / own affiliate link) and day catalog |
 | `POST /me/studio/trips/build` | Same body as `POST /plans`, with a number of days instead of dates. Makes a draft trip and the plan it is built in; answers with the plan, `buildsTripId` set |
 | `POST /me/studio/trips/:id/plan` | `{planId}`: where the days are changed. Trips from the first builder get their plan now |
-| `POST /me/studio/trips/:id/publish` | `{title, price, freeDays, who, mood, status, stays: [{place, url}]}`: copies the days from the plan into the trip. At least one day needs something on it |
+| `POST /me/studio/trips/:id/publish` | `{title, price, freeDays, who, mood, status, cover}` (`stays: [{place, url}]` from older apps still works; `cover` must be one of the trip's own pictures): copies the days from the plan into the trip. At least one day needs something on it |
+| `POST /me/studio/photo` | `{dataUrl}` gives `{url}`: a picture for a place or a note. Not used within a day: deleted (`PromoPhotos.tidy`) |
+| `PUT /me/studio/trips/:id/notes`, `DELETE .../notes/:noteId` | `{id?, kind, title, text, photos}`: something to read with the trip. Answers with the trip |
 | `GET/POST /me/studio/trips`, `GET/PATCH /me/studio/trips/:id` | Templates: create, price, free days, publish / draft / archive |
 | `GET/POST /me/studio/groups`, `GET/PATCH /me/studio/groups/:id` | Group trips (`group_trips`, `group_trip_signups`): seats, price, deposit %, inclusions, cancellation policy |
 | `GET/POST /me/studio/products`, `PATCH/DELETE /me/studio/products/:id` | Promo items: the creator's own affiliate links (`creator_products`), listed / hidden, 7-day boost (mock). `POST {url}` reads the name from the shop page and refuses private hosts; `PATCH` also takes `title`, `category` |
@@ -262,6 +265,16 @@ Creators build in the travellers' planner (`src/planner/creator-builds.ts`). The
 - `outline()` decides what is copied: places, food, activities, tips, reels, things to buy, transport, times and the name of the stay. Never copied: prices, booking codes, notes, the way from the creator's home, rides back to the stay.
 - A reel is a note with source `reel`, a thing to buy a note with source `partner`.
 - Deleting the plan of a draft archives the draft. A published trip stays.
+
+### What creators add to a trip
+
+Migration `20270113120000_creator_trip_extras.sql`: `trip_templates.notes`, `trip_templates.link_clicks`, `trip_plans.day_titles`, `trip_videos.instagram_url`.
+
+- **Photos and a booking link** on a sight, activity, meal or stay: `photos` (up to 5) and `bookUrl` in `POST` and `PATCH /plans/:id/items`, only while building. They live in the item's `details`, are copied to the trip when it is published, and from there to each traveller's plan with `by`, the creator's name. A copied item with a link starts as `to_book`.
+- **The link never leaves as it is.** Travellers get `creatorLink: {store, by, open}` on plan items (until booked) and `link` on open days and stays of `GET /planner/templates/:id`. `open` is `GET /r/creator-links/:tripId?to=&sig=` (`creator-links.ts`): signed, so it is no open redirect; it adds one to `link_clicks` and answers 302. It is the creator's own affiliate link, not ours, and the app says so.
+- **Day names**: `PUT /plans/:id/days/:day/title {title}`; empty takes it off. They move with their day when the route changes and go with their place. In the trip a chosen name has `named: true`; travellers keep it.
+- **Notes** (`noteKinds`: things to know, scam alert, getting around, money, story): up to 30 for each trip, saved at once and open to everybody, also before an unlock. A plan made from the trip has `from: {tripId, by, notes}` while the trip can be seen.
+- When a creator's account goes, so do their photos, and their photos, links and name are taken off the plans travellers made.
 
 Public page: `GET /creators/:username/page` returns the storefront in the creator's section order with `services` (live creators only), `nextCall`, `stats`, `paymentsOpen`, trips, group trips and `gear`. Gear carries `openPath` (`GET /r/products/:id`, a 302 that counts a click), never the raw link. Hidden creators return 404. The app uses these studio products and layout as the storefront; the commerce kits and shelves are not used by the mobile app.
 

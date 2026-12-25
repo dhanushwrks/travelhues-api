@@ -33,7 +33,10 @@ import { dailySpending, tripBudget } from './trip-budget.js';
 import { visaFreeCard } from './visa-free.js';
 import { activitiesIn, activityFor, destinations, ideasFor, partOf, spotsFor, systemTemplates } from './planner.catalog.js';
 import { isBuild } from './creator-builds.js';
-import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
+import { creatorLink } from './creator-links.js';
+import { PromoPhotos } from './promo-photos.js';
+import { publicHttpUrl } from '../trips/link-preview.js';
+import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseCreatorExtras, parseDayTitle, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { airportOf, flightLinks, flightOptions, hopLinks, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi, type AiTrip } from './trip-ai.js';
@@ -88,6 +91,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     private readonly notifications: NotificationsService,
     private readonly creatorDays: CreatorDays,
     private readonly pro: ProService,
+    private readonly creatorPhotos: PromoPhotos,
   ) {}
 
   private syncTimer?: NodeJS.Timeout;
@@ -237,6 +241,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     this.requireVisible(template, viewerId);
     const open = this.unlocked(template, viewerId);
     const free = Math.max(1, template.freeDays);
+    const by = this.profiles().get(template.creatorId ?? '')?.displayName ?? '';
+    const link = (url: string | undefined) => creatorLink(template.id, url, by);
     const outline =
       template.dayPlan.length > 0
         ? template.dayPlan
@@ -251,12 +257,14 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       ...this.cardView(template),
       freeDays: template.freeDays,
       unlocked: open,
-      stops: template.stops.map((st) => ({ place: st.place, nights: st.nights, stayName: st.stayName })),
+      stops: template.stops.map((st) => ({ place: st.place, nights: st.nights, stayName: st.stayName, photos: open ? (st.photos ?? []) : [], link: open ? link(st.affiliateUrl) : null })),
+      /** For everyone, also before they pay: a scam alert helps nobody behind a lock. */
+      notes: template.notes ?? [],
       days: outline.map((day, i) => {
         const locked = !open && i >= free;
         return locked
           ? { n: i + 1, title: 'Unlocks with the plan', sub: 'Stays, timings and tips', locked: true, items: [] }
-          : { n: i + 1, title: day.title || day.place, sub: day.sub || (day.stay ? `Stay: ${day.stay}` : ''), locked: false, items: day.items };
+          : { n: i + 1, title: day.title || day.place, sub: day.sub || (day.stay ? `Stay: ${day.stay}` : ''), locked: false, items: day.items.map(({ bookUrl, ...item }) => ({ ...item, ...(bookUrl ? { link: link(bookUrl) } : {}) })) };
       }),
       perks: template.creatorId
         ? ['Day-by-day plan you can change with Niya, our AI', 'Partner links for every stay, flight and activity', 'Priority DMs and calls with the creator, when they take bookings', 'Updates when the creator revisits']
@@ -731,6 +739,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       answers: input.answers,
       mode: input.mode,
       template,
+      by: builds ? '' : (this.profiles().get(template?.creatorId ?? '')?.displayName ?? ''),
       route: input.route,
       overnight: input.getting?.overnight,
       items: input.items && input.mode !== 'creator' ? await this.pinned(input.items, input.answers, input.route) : undefined,
@@ -1025,6 +1034,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       visit: visits.get(row.id) ?? '',
       ...(row.kind === 'Flight' && share.role !== 'viewer' ? this.rideTo(row, plan, fullAnswers, items, days, stops) : {}),
       ...this.bookAt(row, plan, fullAnswers, days, stops),
+      ...(plan.templateId && (row.booking === 'none' || row.booking === 'to_book') && row.details?.bookUrl ? { creatorLink: creatorLink(plan.templateId, row.details.bookUrl, row.details.by ?? '') } : {}),
       ...(openLeg(row) ? { mapUrl: legMap(row, days[row.day - 1]?.place ?? '', days[row.day - 1]?.country || plan.destination) } : {}),
       ...(landsAfter(row) ? { landsAfter: landsAfter(row) } : {}),
       ...(row.details?.back ? backTo(row, items, days) : {}),
@@ -1039,6 +1049,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       answers,
       homeAirport: plan.homeAirport,
       templateId: plan.templateId,
+      from: this.notesFor(plan),
       stops: stops.map((st) => {
         const stay = items.find((row) => row.ref === `stay-${st.position}`);
         const point = this.pointOf(st.place, st.country || plan.destination);
@@ -1047,6 +1058,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       todo,
       days: days.map((day) => ({
         n: day.n,
+        title: plan.dayTitles?.[day.n] ?? '',
         date: day.date,
         dow: day.dow,
         num: day.num,
@@ -1073,6 +1085,19 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       help: this.helpOf(user, plan, days),
       ...this.beforeYouGo(user, plan, share.role, stops, days, items, todo),
     };
+  }
+
+  /** What the creator of this trip wrote about it, while they still show it. */
+  private notesFor(plan: TripPlan) {
+    const template = plan.templateId ? this.planner.find('templates', (row) => row.id === plan.templateId) : undefined;
+    const creator = template?.creatorId ? this.creatorCard(this.profiles().get(template.creatorId)) : null;
+    if (!template || !creator || template.status === 'archived') return null;
+    try {
+      this.requireVisible(template, plan.ownerId);
+    } catch {
+      return null;
+    }
+    return { tripId: template.id, by: creator.displayName, username: creator.username, notes: (template.notes ?? []).map(({ id, kind, title }) => ({ id, kind, title })) };
   }
 
   /** Who to call in each country of the trip. With the plan, so the phone has it without a connection. */
@@ -1598,6 +1623,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       }
       return landsAfter(row) > 0 && days[row.day - 1]?.overnight ? row.day : dayAfter(row.day);
     };
+    const dayTitles: Record<string, string> = {};
+    for (const [n, name] of Object.entries(plan.dayTitles ?? {})) {
+      const old = oldDays[Number(n) - 1];
+      // The name of a day in a place that is gone goes with it.
+      if (old && nowAt(old.stopIndex) >= 0) dayTitles[dayAfter(old.n)] ??= name;
+    }
     const doomed = new Set<string>();
     const items = this.savedItems(plan.id).flatMap((row): PlanItem[] => {
       // The way there stays first and the way home last. While nothing is booked they go to whatever place is there now.
@@ -1640,7 +1671,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     await this.planner.put('items', items);
     // A title we made up follows the countries; one they typed stays.
     const title = plan.title === tripTitle(trip) || plan.title === `${plan.destination} trip` ? tripTitle(countriesIn(stops)) : plan.title;
-    await this.planner.put('plans', { ...plan, title, lengthLabel: `${days.length} days`, updatedAt: new Date().toISOString() });
+    await this.planner.put('plans', { ...plan, title, dayTitles, lengthLabel: `${days.length} days`, updatedAt: new Date().toISOString() });
     return this.open(user, plan.id);
   }
 
@@ -1691,6 +1722,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   async addItem(user: Actor, id: string, body: unknown) {
     const plan = this.plan(user, id, 'edit');
     const { booking, ...input } = parseNewItem(body);
+    Object.assign(input.details, this.extrasOf(plan, input.kind, body));
     const days = this.daysOf(plan);
     if (input.day > days.length) throw new BadRequestException(`This trip has ${days.length} days`);
     const existing = this.itemsOf(id).filter((row) => row.day === input.day);
@@ -1782,6 +1814,28 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return this.view(user, id);
   }
 
+  /** Pictures and a booking link, on a trip a creator is building. */
+  private extrasOf(plan: TripPlan, kind: PlanItem['kind'], body: unknown, shown: string[] = []): { photos?: string[]; bookUrl?: string } {
+    const extras = parseCreatorExtras(body);
+    if (!extras.photos && extras.bookUrl === undefined) return {};
+    if (!isBuild(plan)) throw new BadRequestException('Only a creator building a trip can add that');
+    if (!['Stay', 'Sight', 'Activity', 'Food'].includes(kind)) throw new BadRequestException('Add that to a place, an activity or a stay');
+    if (extras.photos) this.creatorPhotos.check(plan.ownerId, extras.photos, shown);
+    if (extras.bookUrl) publicHttpUrl(extras.bookUrl);
+    return extras;
+  }
+
+  /** Gives a day a name of their own. An empty one takes it off again. */
+  async nameDay(user: Actor, id: string, n: number, body: unknown) {
+    const plan = this.plan(user, id, 'edit');
+    const title = parseDayTitle(body);
+    if (!this.daysOf(plan).some((day) => day.n === n)) throw new NotFoundException('That day was not found');
+    const { [n]: _old, ...rest } = plan.dayTitles ?? {};
+    await this.planner.put('plans', { ...plan, dayTitles: title ? { ...rest, [n]: title } : rest, updatedAt: new Date().toISOString() });
+    await this.changed(user, id, title ? `Day ${n} is now “${title}”` : `Changed the name of Day ${n}`);
+    return this.view(user, id);
+  }
+
   private item(planId: string, itemId: string) {
     const row = this.planner.find('items', (item) => item.planId === planId && item.id === itemId);
     if (!row) throw new NotFoundException('That item was not found');
@@ -1792,6 +1846,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const plan = this.plan(user, id, 'edit');
     const row = this.item(id, itemId);
     const patch = parseItemPatch(body);
+    const extras = this.extrasOf(plan, row.kind, body, row.details?.photos);
     // Anything can carry the traveler's own booking; partner bookings need a price.
     if (patch.booking && patch.booking !== 'attached' && row.booking === 'none' && !isLeg(row)) throw new BadRequestException('There is nothing to book for this item');
     if (patch.day !== undefined) {
@@ -1807,7 +1862,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       confirmation: patch.confirmation ?? row.confirmation,
       note: patch.note ?? row.note ?? '',
       title: patch.title ?? row.title,
-      details: { ...row.details, ...patch.details, ...(patch.title && patch.title !== row.title ? { guide: undefined } : {}) },
+      details: { ...row.details, ...patch.details, ...extras, ...(patch.title && patch.title !== row.title ? { guide: undefined } : {}) },
     };
     const moved = next.day !== row.day || next.time !== row.time;
     await this.planner.put('items', moved ? this.byTime(this.itemsOf(id).filter((item) => item.day === next.day), next) : next);

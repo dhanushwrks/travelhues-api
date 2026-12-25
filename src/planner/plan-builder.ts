@@ -216,6 +216,8 @@ export type BuildInput = {
   answers: Answers;
   mode: PlanMode;
   template?: TripTemplate | null;
+  /** Whose template it is, to name them next to their pictures and links. */
+  by?: string;
   /** Places and nights, when a draft or the traveler already set them. */
   route?: RouteStop[];
   /** The first night is spent getting there. */
@@ -250,7 +252,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
   const fromTemplate = template && template.stops.length > 0 ? template.stops : null;
   const trip = template ? [name] : answers.countries?.length ? answers.countries : [name];
   const base: RouteStop[] = fromTemplate?.map(({ place, nights, country, overnight }) => ({ place, nights, ...(country ? { country } : {}), ...(overnight ? { overnight } : {}) })) ?? input.route ?? (template ? systemRoute(template) : routeFor(answers, mode, input.overnight));
-  const placed = base.map((row, i) => ({ ...row, country: countryOf(row.place, row.country, trip), stayName: fromTemplate?.[i].stayName ?? '', nightlyPaise: fromTemplate?.[i].nightlyPaise ?? 0 }));
+  const placed = base.map((row, i) => ({ ...row, country: countryOf(row.place, row.country, trip), stayName: fromTemplate?.[i].stayName ?? '', photos: fromTemplate?.[i].photos, bookUrl: fromTemplate?.[i].affiliateUrl, nightlyPaise: fromTemplate?.[i].nightlyPaise ?? 0 }));
   const route = joinStops(placed).stops;
 
   const plan: TripPlan = {
@@ -276,6 +278,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     // Our own trips live in the code, not in the table this points to. Only creators get credit for theirs.
     templateId: template?.creatorId && !input.builds ? template.id : null,
     buildsTemplateId: input.builds ?? null,
+    dayTitles: Object.fromEntries((template?.dayPlan ?? []).flatMap((day, i) => (day.named ? [[String(i + 1), day.title]] : []))),
     homeAirport: input.homeAirport || 'BLR',
     storySlug: null,
     inviteCode: '',
@@ -310,6 +313,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
   };
 
   if (template) {
+    const extras = (photos?: string[], bookUrl?: string) => (photos?.length || bookUrl ? { details: { ...(photos?.length ? { photos } : {}), ...(bookUrl ? { bookUrl } : {}), ...(input.by ? { by: input.by } : {}) } } : {});
     for (const day of days) {
       const st = stops[day.stopIndex];
       const first = day.n === 1 || days[day.n - 2].stopIndex !== day.stopIndex;
@@ -323,6 +327,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
           pricePaise: st.nightlyPaise * st.nights,
           booking: 'to_book',
           ref: `stay-${st.position}`,
+          ...extras(route[day.stopIndex].photos, route[day.stopIndex].bookUrl),
         });
       }
       const outline = template.dayPlan[day.n - 1];
@@ -336,12 +341,13 @@ export function buildPlan(input: BuildInput): BuiltPlan {
           sub: item.sub,
           pricePaise: 0,
           // A ticket is still to buy, so it shows under Bookings.
-          booking: item.kind === 'Flight' || item.kind === 'Train' || item.kind === 'Ferry' ? 'to_book' : 'none',
+          booking: item.kind === 'Flight' || item.kind === 'Train' || item.kind === 'Ferry' || (item.bookUrl && !input.builds) ? 'to_book' : 'none',
+          ...extras(item.photos, item.bookUrl),
           // Back in the creator's hands a reel is a reel again.
           source: input.builds && item.kind === 'Reel' ? 'reel' : input.builds && item.kind === 'Buy' ? 'partner' : 'template',
         });
       }
-      if (outline.items.length === 0 && outline.title && !(input.builds && outline.title === outline.place)) {
+      if (outline.items.length === 0 && outline.title && !outline.named && !(input.builds && outline.title === outline.place)) {
         add({ day: day.n, time: '', kind: 'Note', title: outline.title, sub: outline.sub, pricePaise: 0, booking: 'none', source: 'template' });
       }
     }

@@ -30,10 +30,10 @@ Push notifications come later and use the same lines (see [Later](#later)).
 | Owner and editors | 3 days before a step must be done | `trip_reminder` | before you go |
 | Everyone on a trip | It starts tomorrow | `trip_reminder` | the trip |
 | Owner | A trip made from a creator's ended, and there is no review yet | `trip_review` | the creator's trip |
-| Traveler | A creator accepted, answered, delivered or declined; the call link is there; the money goes back | `order`, `order_message` | the order |
+| Traveler | A creator accepted, answered, delivered or declined, or did not accept in time; the call link is there; the money goes back | `order`, `order_message` | the order |
 | Both | A call starts within an hour | `order_reminder` | the order |
-| Creator | A paid DM, call or plan request; a message | `order`, `order_message` | the order |
-| Creator | 6 hours left to answer; a call tomorrow without a link; a missed deadline | `order_reminder`, `order` | the order |
+| Creator | A paid DM; a call or plan request to accept; a message | `order`, `order_message` | the order |
+| Creator | 6 hours left to accept or answer; a call tomorrow without a link; a missed deadline | `order_reminder`, `order` | the order |
 | Creator | Someone unlocked or used a trip, or bought a guide | `sale` | the trip, or Earn |
 | Creator | A first review of a trip | `review` | the trip |
 

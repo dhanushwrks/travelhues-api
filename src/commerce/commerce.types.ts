@@ -14,6 +14,11 @@ export type OrderStatus =
   | 'cancelled'
   | 'expired';
 
+/** A creator has this long to accept a request. A Priority DM needs no yes. */
+export const acceptHours = 24;
+/** Paid for, and the creator has not said yes: nothing is agreed yet. */
+export const isWaiting = (order: Pick<Order, 'kind' | 'status'>) => order.status === 'paid' && order.kind !== 'dm' && order.kind !== 'content';
+
 export type CommerceSettings = {
   id: string;
   platformFeeBps: number;
@@ -109,6 +114,7 @@ export type Order = {
   status: OrderStatus;
   refundReason: string;
   expiresAt: string | null;
+  /** While it waits for a yes: accept by. After that: answer or deliver by, or when the call starts. */
   dueAt: string | null;
   paidAt: string | null;
   deliveredAt: string | null;

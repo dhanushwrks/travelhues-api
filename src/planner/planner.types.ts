@@ -45,12 +45,22 @@ export type TemplateStop = {
   /** Both missing on trips from the first builder. */
   country?: string;
   overnight?: boolean;
+  /** The creator's own pictures of the stay. */
+  photos?: string[];
 };
 
-export type TemplateItem = { name: string; sub: string; kind: TemplateItemKind; time?: string };
+/** `photos` and `bookUrl`: the creator's own pictures and booking link. */
+export type TemplateItem = { name: string; sub: string; kind: TemplateItemKind; time?: string; photos?: string[]; bookUrl?: string };
+
+export const noteKinds = ['Things to know', 'Scam alert', 'Getting around', 'Money', 'Story'] as const;
+
+/** Something to read with a trip, written by its creator. */
+export type TripNote = { id: string; kind: (typeof noteKinds)[number]; title: string; text: string; photos: string[]; createdAt: string; updatedAt: string };
 
 export type TemplateDay = {
   title: string;
+  /** The creator chose the title. Otherwise it is the first thing of the day. */
+  named?: boolean;
   sub: string;
   place: string;
   stay: string;
@@ -79,6 +89,9 @@ export type TripTemplate = {
   status: 'draft' | 'live' | 'archived';
   views: number;
   buyers: number;
+  notes?: TripNote[];
+  /** Taps on the creator's own booking links. */
+  linkClicks?: number;
   /** Not used: the cards show the reviews' own average. */
   rating: number | null;
   saves: number;
@@ -124,6 +137,8 @@ export type TripPlan = {
   templateId: string | null;
   /** Set: a creator's working copy of this trip of theirs, see creator-builds.ts. */
   buildsTemplateId?: string | null;
+  /** Names somebody gave to days, by day number. */
+  dayTitles?: Record<string, string>;
   homeAirport: string;
   storySlug: string | null;
   /** Empty: the trip is not shared. */
@@ -216,6 +231,10 @@ export type ItemDetails = {
   /** The town they start from. */
   home?: string;
   part?: DayPart;
+  /** On a creator's trip and on trips made from it: their pictures, their own booking link, and who they are. */
+  photos?: string[];
+  bookUrl?: string;
+  by?: string;
   /** What to expect there, written by our AI. Empty `about`: it does not know the place. */
   guide?: PlaceGuide;
 };
@@ -353,6 +372,8 @@ export type TripVideo = {
   /** `/media/...` for an upload, otherwise the public page. */
   url: string;
   poster: string;
+  /** The same video on Instagram, for an upload. */
+  instagramUrl?: string;
   caption: string;
   /** Made by us to show how it looks. */
   sample: boolean;

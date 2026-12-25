@@ -178,7 +178,7 @@ export class AccountRemovalService {
     if (seats.length) await planner.put('signups', seats.map((row) => ({ ...row, name: '' })));
 
     await planner.remove('layouts', (row) => row.creatorId === id);
-    await this.promoPhotos.forget(id, planner.filter('products', (row) => row.creatorId === id).flatMap((row) => row.photos ?? []));
+    await this.promoPhotos.tidy(id, true);
     await planner.remove('products', (row) => row.creatorId === id);
     await planner.remove('offers', (row) => row.creatorId === id);
     // Group trips someone paid for stay as records; the rest go.
@@ -195,7 +195,11 @@ export class AccountRemovalService {
     // Trips travelers made from a template are copies and stay with them.
     const templates = new Set(planner.filter('templates', (row) => row.creatorId === id).map((row) => row.id));
     const copies = planner.filter('plans', (row) => row.templateId !== null && templates.has(row.templateId));
-    if (copies.length) await planner.put('plans', copies.map((row) => ({ ...row, templateId: null })));
+    if (copies.length) await planner.put('plans', copies.map((row) => ({ ...row, templateId: null, ...(row.cover?.startsWith('/media/') ? { cover: 'dunes' } : {}) })));
+    // Their pictures, their links and their name do not stay on other people's trips.
+    const copied = new Set(copies.map((row) => row.id));
+    const signed = planner.filter('items', (row) => copied.has(row.planId) && !!(row.details?.photos || row.details?.bookUrl));
+    if (signed.length) await planner.put('items', signed.map(({ details: { photos: _photos, bookUrl: _url, by: _by, ...details }, ...row }) => ({ ...row, details })));
     await planner.remove('unlocks', (row) => templates.has(row.templateId));
     await planner.remove('reviews', (row) => templates.has(row.templateId));
     await planner.remove('templates', (row) => templates.has(row.id));

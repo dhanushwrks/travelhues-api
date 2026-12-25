@@ -87,6 +87,7 @@ export class TripVideosService {
         source: row.source,
         url: row.url,
         poster: row.poster,
+        instagram: row.instagramUrl ?? '',
         caption: row.caption,
         sample: row.sample,
         trip: this.trips.cardView(live.get(row.templateId)!),
@@ -159,11 +160,13 @@ export class TripVideosService {
       const [url, poster] = await Promise.all([this.files.share(user.id, made.url), this.files.share(user.id, made.poster)]);
       made = { ...made, url, poster };
     }
+    const instagramUrl = made.source === 'upload' ? readInstagram(input.instagram) : '';
     const row: TripVideo = {
       id: randomUUID(),
       creatorId: user.id,
       templateId: trip.id,
       ...made,
+      instagramUrl,
       sample: false,
       hidden: false,
       promoted: false,
@@ -177,10 +180,11 @@ export class TripVideosService {
 
   async edit(user: Actor, id: string, body: unknown) {
     const input = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
-    this.own(user, id);
+    const row = this.own(user, id);
     const next: Partial<TripVideo> = {};
     if (input.tripId !== undefined) next.templateId = this.ownTrip(user, input.tripId).id;
     if (input.caption !== undefined) next.caption = readCaption(input.caption);
+    if (input.instagram !== undefined && row.source === 'upload') next.instagramUrl = readInstagram(input.instagram);
     return this.view(await this.change(id, () => next));
   }
 
@@ -265,6 +269,15 @@ function readCaption(value: unknown) {
   const text = value.trim().replace(/\s+/g, ' ');
   if (text.length > 100) throw new BadRequestException('Keep the caption under 100 characters');
   return text;
+}
+
+/** Where the same video is on Instagram. Travellers can like and follow there. */
+function readInstagram(value: unknown) {
+  const raw = typeof value === 'string' ? value.trim() : '';
+  if (!raw) return '';
+  const link = normalizeReelUrl(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+  if (link.platform !== 'instagram') throw new BadRequestException('That is not a link to an Instagram reel');
+  return link.url;
 }
 
 /** By the file's own first bytes, not by what the phone calls it. */

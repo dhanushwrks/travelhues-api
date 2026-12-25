@@ -181,14 +181,24 @@ describe('creator commerce over HTTP', () => {
     const failed = await call('tara', 'POST', `/payments/mock/${booking.body.order.id}/confirm`, { outcome: 'failure' });
     expect(failed.body).toMatchObject({ status: 'pending_payment', paymentFailed: true });
     const paid = await call('tara', 'POST', `/payments/mock/${booking.body.order.id}/confirm`, { outcome: 'success' });
-    expect(paid.body).toMatchObject({ status: 'paid', call: { status: 'booked' } });
+    // Nothing is agreed before the creator says yes, but nobody else gets the time.
+    expect(paid.body).toMatchObject({ status: 'paid', call: { status: 'held' } });
+    expect(Date.parse(paid.body.dueAt)).toBeLessThanOrEqual(Date.parse(slot.startsAt) - 60 * 60 * 1000);
+    expect((await call('', 'GET', '/creators/aarav/slots')).body[0].startsAt).not.toBe(slot.startsAt);
+    expect((await call('aarav', 'PUT', `/me/creator/orders/${paid.body.id}/meeting-link`, { meetingUrl: 'https://meet.google.com/abc-defg-hij' })).status).toBe(400);
+    expect((await call('aarav', 'GET', '/me/creator/earnings')).body.pendingInr).toBe(0);
+    expect((await call('aarav', 'GET', '/me/studio')).body.todos).toContainEqual(expect.objectContaining({ mark: 'CALL', title: '1 call to accept' }));
+    expect((await call('tara', 'POST', `/me/creator/orders/${paid.body.id}/accept`)).status).toBe(403);
+    expect((await call('aarav', 'POST', `/me/creator/orders/${paid.body.id}/accept`)).body).toMatchObject({ status: 'in_progress', dueAt: slot.startsAt, call: { status: 'booked' } });
+    expect((await call('aarav', 'POST', `/me/creator/orders/${paid.body.id}/accept`)).status).toBe(400);
+    expect((await told('tara'))[0]).toBe('Aarav accepted your call');
     expect((await call('aarav', 'PUT', `/me/creator/orders/${paid.body.id}/meeting-link`, { meetingUrl: 'https://meet.google.com/abc-defg-hij' })).status).toBe(200);
     expect((await call('tara', 'GET', `/orders/${paid.body.id}`)).body.call.meetingUrl).toContain('meet.google.com');
-    expect(await told('aarav')).toEqual(['Tara booked a call']);
-    expect(await told('tara')).toEqual(['The link for your call with Aarav is ready']);
+    expect(await told('aarav')).toEqual(['Tara wants a call with you']);
+    expect(await told('tara')).toEqual(['The link for your call with Aarav is ready', 'Aarav accepted your call']);
     // Both hear about it an hour before, once.
     for (let i = 0; i < 2; i++) await app.get(OrdersService).sweep(new Date(Date.parse(slot.startsAt) - 30 * 60 * 1000));
-    expect(await told('aarav')).toEqual(['Your call with Tara starts soon', 'Tara booked a call']);
+    expect(await told('aarav')).toEqual(['Your call with Tara starts soon', 'Tara wants a call with you']);
     expect((await told('tara'))[0]).toBe('Your call with Aarav starts soon');
     // Creator cancels → 100% refund, slot frees up
     const cancelled = await call('aarav', 'POST', `/me/creator/orders/${paid.body.id}/decline`, { reason: 'Travelling' });
@@ -203,7 +213,10 @@ describe('creator commerce over HTTP', () => {
     expect((await call('tara', 'POST', `/orders/${dmOrder.body.order.id}/messages`, { body: 'hi' })).status).toBe(400);
     await call('tara', 'POST', `/payments/mock/${dmOrder.body.order.id}/confirm`, {});
     const inbox = await call('aarav', 'GET', '/me/creator/orders?kind=dm');
-    expect(inbox.body[0]).toMatchObject({ status: 'paid', youGetInr: 424.15, role: 'creator' });
+    expect(inbox.body[0]).toMatchObject({ status: 'in_progress', youGetInr: 424.15, role: 'creator' });
+    // It needs no yes, only an answer in time.
+    expect((await call('aarav', 'POST', `/me/creator/orders/${dmOrder.body.order.id}/accept`)).status).toBe(400);
+    expect(Date.parse(inbox.body[0].dueAt) - Date.parse(inbox.body[0].paidAt)).toBe(24 * 60 * 60 * 1000);
     expect((await told('aarav'))[0]).toBe('Tara sent you a Priority DM');
     await app.get(OrdersService).sweep(new Date(Date.parse(inbox.body[0].dueAt) - 60 * 60 * 1000));
     expect((await told('aarav'))[0]).toBe('Tara is waiting for your answer');
@@ -224,12 +237,36 @@ describe('creator commerce over HTTP', () => {
       details: { tripSlug: 'tara-trip', brief: { destination: 'Krabi', days: 5, travellers: 2, vibe: ['islands'] } },
     });
     await call('tara', 'POST', `/payments/mock/${plan.body.order.id}/confirm`, {});
-    expect((await call('aarav', 'POST', `/me/creator/orders/${plan.body.order.id}/accept`)).body.status).toBe('in_progress');
+    expect((await call('aarav', 'POST', `/me/creator/orders/${plan.body.order.id}/deliver`, {})).body.message).toBe('Accept it first');
+    const agreed = (await call('aarav', 'POST', `/me/creator/orders/${plan.body.order.id}/accept`)).body;
+    expect(agreed.status).toBe('in_progress');
+    // The delivery time counts from the yes, not from the payment.
+    expect(Date.parse(agreed.dueAt) - Date.now()).toBeGreaterThan(119 * 60 * 60 * 1000);
     expect((await call('aarav', 'POST', `/me/creator/orders/${plan.body.order.id}/deliver`, {})).status).toBe(400);
     await app.get(OrdersService).sweep(new Date(Date.now() + 121 * 60 * 60 * 1000));
     expect((await call('tara', 'GET', `/orders/${plan.body.order.id}`)).body).toMatchObject({ status: 'refunded', refundReason: 'missed_deadline' });
     expect((await told('tara'))[0]).toBe('Aarav did not answer in time');
     expect((await told('aarav'))[0]).toBe('You missed the deadline for Tara');
+
+    // Nobody accepts in time → full refund, and a call's time is free again
+    const later = (await call('', 'GET', '/creators/aarav/slots')).body.at(-1);
+    const asked = [
+      await call('tara', 'POST', '/orders', { kind: 'call', creator: 'aarav', details: { startsAt: later.startsAt } }),
+      await call('tara', 'POST', '/orders', { kind: 'custom_plan', creator: 'aarav', details: { brief: { destination: 'Krabi' } } }),
+    ].map((row) => row.body.order.id);
+    for (const id of asked) await call('tara', 'POST', `/payments/mock/${id}/confirm`, {});
+    const before = await told('aarav');
+    await app.get(OrdersService).sweep(new Date(Date.now() + 17 * 60 * 60 * 1000));
+    expect(await told('aarav')).toEqual(before);
+    await app.get(OrdersService).sweep(new Date(Date.now() + 19 * 60 * 60 * 1000));
+    expect((await call('aarav', 'GET', '/me/notifications')).body.items[0]).toMatchObject({ title: 'Tara is waiting for your answer', body: expect.stringContaining('Accept by') });
+    await app.get(OrdersService).sweep(new Date(Date.now() + 25 * 60 * 60 * 1000));
+    for (const id of asked) {
+      expect((await call('tara', 'GET', `/orders/${id}`)).body).toMatchObject({ status: 'refunded', refundReason: 'not_accepted' });
+      expect((await call('aarav', 'POST', `/me/creator/orders/${id}/accept`)).status).toBe(400);
+    }
+    expect((await told('tara'))[0]).toBe('Aarav did not accept in time');
+    expect((await call('', 'GET', '/creators/aarav/slots')).body.at(-1).startsAt).toBe(later.startsAt);
 
     // Unpaid holds expire
     const abandoned = await call('vik', 'POST', '/orders', { kind: 'dm', creator: 'aarav', details: { question: 'Visa?' } });
@@ -246,7 +283,7 @@ describe('creator commerce over HTTP', () => {
     // Earnings and payouts
     const earnings = await call('aarav', 'GET', '/me/creator/earnings');
     expect(earnings.body.availableInr).toBeCloseTo(424.15 + 254.15, 2);
-    expect(earnings.body.refundedCount).toBe(2);
+    expect(earnings.body.refundedCount).toBe(4);
     const payouts = await call('admin', 'POST', '/admin/payouts/run');
     expect(payouts.body).toHaveLength(1);
     expect((await call('aarav', 'GET', '/me/creator/earnings')).body.availableInr).toBe(0);

@@ -147,6 +147,12 @@ export class PlannerController {
     return this.planner.setOrder(request.user, id, Number(day), body);
   }
 
+  @Put('plans/:id/days/:day/title')
+  @UseGuards(UserGuard)
+  nameDay(@Req() request: AuthedRequest, @Param('id') id: string, @Param('day') day: string, @Body() body: unknown) {
+    return this.planner.nameDay(request.user, id, Number(day), body);
+  }
+
   // During the trip.
   @Put('plans/:id/start')
   @UseGuards(UserGuard)
@@ -654,6 +660,15 @@ export class PlannerController {
     response.redirect(302, target);
   }
 
+  /** A creator's own booking link, from a trip of theirs or one made from it. */
+  @Get('r/creator-links/:id')
+  async creatorLink(@Param('id') id: string, @Query('to') to: unknown, @Query('sig') sig: unknown, @Res() response: Response) {
+    const target = await this.studio.linkClick(id, to, sig);
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    response.redirect(302, target);
+  }
+
   @Get('group-trips/:slug')
   @Header('Cache-Control', 'no-store')
   group(@Param('slug') slug: string) {
@@ -797,6 +812,22 @@ export class StudioController {
   @HttpCode(200)
   publishTrip(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.studio.publish(request.user, id, body);
+  }
+
+  @Post('photo')
+  photo(@Req() request: AuthedRequest, @Body() body: { dataUrl?: unknown } | undefined) {
+    return this.studio.addProductPhoto(request.user, body?.dataUrl);
+  }
+
+  /** `{id?, kind, title, text, photos}`: something to read with the trip. Answers with the trip. */
+  @Put('trips/:id/notes')
+  saveNote(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.studio.saveNote(request.user, id, body);
+  }
+
+  @Delete('trips/:id/notes/:noteId')
+  removeNote(@Req() request: AuthedRequest, @Param('id') id: string, @Param('noteId') noteId: string) {
+    return this.studio.removeNote(request.user, id, noteId);
   }
 
   @Get('trips/:id')

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { isHeld } from '../controls/held.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { isWaiting, type Order } from '../commerce/commerce.types.js';
 import { CreatorsService } from '../commerce/creators.service.js';
 import { storeName } from '../commerce/kits.service.js';
 import { paymentsOpen, requireMockPayments } from '../commerce/payments.js';
@@ -10,12 +11,14 @@ import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { isDeepStrictEqual } from 'node:util';
 import { describe, outline } from './creator-builds.js';
+import { creatorLinkOk } from './creator-links.js';
 import { addDays, daysFromStops } from './plan-builder.js';
 import { activityFor, destinationFor, destinations } from './planner.catalog.js';
-import { parseCreatePlan, parseGroupTrip, parseLayout, parseProduct, parseProductGroup, parseProductPatch, parsePublish, parseTemplate, parseTemplatePatch } from './planner.parse.js';
+import { parseCreatePlan, parseGroupTrip, parseLayout, parseProduct, parseProductGroup, parseProductPatch, parsePublish, parseTemplate, parseTemplatePatch, parseTripNote } from './planner.parse.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import { PromoPhotos } from './promo-photos.js';
+import { coverFor } from './trip-art.js';
 import {
   rupeesOf,
   storefrontSections,
@@ -24,6 +27,7 @@ import {
   type GroupTrip,
   type StorefrontLayout,
   type TemplateDay,
+  type TripNote,
   type TripTemplate,
 } from './planner.types.js';
 
@@ -33,6 +37,9 @@ type Actor = { id: string; username: string; displayName: string };
 const stayShare = { a: 5, b: 6 } as const;
 const boostDays = 7;
 const groupFeeBps = 800;
+const maxNotes = 30;
+
+const picturesIn = (row: Pick<TripTemplate, 'dayPlan' | 'stops'>) => [...new Set([...row.dayPlan.flatMap((day) => day.items.flatMap((item) => item.photos ?? [])), ...row.stops.flatMap((stop) => stop.photos ?? [])])];
 
 function slugify(value: string) {
   return (
@@ -89,7 +96,7 @@ export class StudioService {
         places: [...new Set(cards.flatMap((card) => card.places))].slice(0, 6),
         ...this.traveler.scoreOf(cards.map((card) => card.id)),
         replyHours: this.creators.storefrontStats(id).replyHours,
-        services: this.creators.serviceCards(id).map(({ kind, priceInr, durationMin, slaHours }) => ({ kind, priceInr, durationMin, slaHours })),
+        services: this.creators.serviceCards(id).map(({ kind, priceInr, durationMin, slaHours, acceptHours }) => ({ kind, priceInr, durationMin, slaHours, acceptHours })),
       }))
       .filter((row) => row.creator && row.services.length > 0)
       .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.trips - a.trips)
@@ -180,7 +187,7 @@ export class StudioService {
     const plan = this.planOf(row);
     if (!plan) return row;
     const stops = this.traveler.stopsOf(plan.id);
-    return { ...row, country: plan.destination, ...outline(stops, this.traveler.itemsOf(plan.id), this.traveler.daysOf(plan, stops), links) };
+    return { ...row, country: plan.destination, ...outline(stops, this.traveler.itemsOf(plan.id), this.traveler.daysOf(plan, stops), links, plan.dayTitles) };
   }
 
   /** Starts a trip in the planner: the same questions, days and tools travellers have. */
@@ -233,12 +240,52 @@ export class StudioService {
       status: input.status,
       updatedAt: new Date().toISOString(),
     };
+    if (input.cover && input.cover !== row.cover) {
+      if (!picturesIn(next).includes(input.cover)) throw new BadRequestException('Pick one of the pictures on this trip');
+      next.cover = input.cover;
+    } else if (row.cover.startsWith('/media/') && !picturesIn(next).includes(row.cover)) next.cover = coverFor(next.stops, destinationFor(next.country).cover);
     if (input.status === 'live' && !next.dayPlan.some((day) => day.items.length)) throw new BadRequestException('Add something to the days before you publish');
     await this.planner.put('templates', next);
+    void this.photos.tidy(user.id);
     // The planner shows the name of the trip too.
     const plan = this.planOf(row);
     if (plan && plan.title !== next.title) await this.planner.put('plans', { ...plan, title: next.title });
     return this.templateView(next);
+  }
+
+  /** Shows at once where the trip is live. Notes are not part of the days, so they do not wait for them. */
+  async saveNote(user: Actor, id: string, body: unknown) {
+    const row = this.own(user, id);
+    const input = parseTripNote(body);
+    const notes = row.notes ?? [];
+    const old = input.id ? notes.find((note) => note.id === input.id) : undefined;
+    if (input.id && !old) throw new NotFoundException('That note was not found');
+    if (!old && notes.length >= maxNotes) throw new BadRequestException(`A trip can have ${maxNotes} notes`);
+    this.photos.check(user.id, input.photos, old?.photos);
+    const now = new Date().toISOString();
+    const note: TripNote = { ...input, id: old?.id ?? randomUUID(), createdAt: old?.createdAt ?? now, updatedAt: now };
+    return this.putNotes(row, old ? notes.map((item) => (item === old ? note : item)) : [...notes, note]);
+  }
+
+  async removeNote(user: Actor, id: string, noteId: string) {
+    const row = this.own(user, id);
+    const notes = (row.notes ?? []).filter((note) => note.id !== noteId);
+    if (notes.length === (row.notes ?? []).length) throw new NotFoundException('That note was not found');
+    return this.putNotes(row, notes);
+  }
+
+  private async putNotes(row: TripTemplate, notes: TripNote[]) {
+    await this.planner.put('templates', { ...row, notes });
+    void this.photos.tidy(row.creatorId!);
+    return this.templateView({ ...row, notes });
+  }
+
+  /** A traveller taps the creator's own booking link. */
+  async linkClick(templateId: string, to: unknown, sig: unknown) {
+    const row = creatorLinkOk(templateId, to, sig) ? this.planner.find('templates', (item) => item.id === templateId) : undefined;
+    if (!row || isHeld(row.creatorId) || this.controls.takenDown('trips', row.id)) throw new NotFoundException('That link was not found');
+    await this.planner.put('templates', { ...row, linkClicks: (row.linkClicks ?? 0) + 1 });
+    return to as string;
   }
 
   private mayGoLive(id: string, status?: string) {
@@ -265,10 +312,15 @@ export class StudioService {
       stops: row.stops,
       days: row.dayPlan,
       reels: row.reels,
+      notes: row.notes ?? [],
+      /** What they can pick a cover from. */
+      pictures: picturesIn(now),
+      linkClicks: saved.linkClicks ?? 0,
       reelsOpening: Object.values(reels).filter((id) => id === row.id).length,
       tally: {
         staysLinked: row.stops.length,
         ownLinks: row.stops.filter((st) => st.stayPick === 'own').length,
+        bookLinks: [...items.map((it) => it.bookUrl), ...row.stops.map((st) => st.affiliateUrl)].filter(Boolean).length,
         bookable: items.filter((it) => it.kind === 'Activity' || (it.kind === 'Food' && it.sub.includes('partner'))).length,
         toBuy: items.filter((it) => it.kind === 'Buy').length,
       },
@@ -574,7 +626,7 @@ export class StudioService {
     const shown = new Set(mine.flatMap((row) => row.photos ?? []));
     const links = input.items.map((item) => {
       if (item.id && !known.has(item.id)) throw new NotFoundException('That product was not found');
-      for (const path of item.photos) if (!shown.has(path) && !this.photos.mine(user.id, path)) throw new BadRequestException('Add that photo again');
+      this.photos.check(user.id, item.photos, [...shown]);
       return publicHttpUrl(item.url);
     });
     // The name comes from the shop page when the creator leaves it out.
@@ -753,14 +805,21 @@ export class StudioService {
 
   summary(user: Actor) {
     const orders = this.commerce.filter('orders', (row) => row.creatorId === user.id);
-    const open = (kind: string) => orders.filter((row) => row.kind === kind && (row.status === 'paid' || row.status === 'in_progress')).length;
+    const open = (kind: string) => orders.filter((row) => row.kind === kind && !isWaiting(row) && (row.status === 'paid' || row.status === 'in_progress')).length;
+    const waiting = orders.filter(isWaiting);
     const templates = this.planner.filter('templates', (row) => row.creatorId === user.id && row.status !== 'archived');
     const groups = this.myGroups(user).filter((g) => g.status === 'open' || g.status === 'full');
     const todos: { mark: string; title: string; sub: string; go: string; ref?: string }[] = [];
+    // What waits for a yes comes first: it has the shortest time.
+    const asks = (rows: Order[], mark: string, one: string, many: string, go: string) => {
+      if (rows.length) todos.push({ mark, title: rows.length === 1 ? `1 ${one} to accept` : `${rows.length} ${many} to accept`, sub: 'Accept in time or the buyer is refunded', go });
+    };
+    asks(waiting.filter((row) => row.kind === 'call'), 'CALL', 'call', 'calls', 'inbox:Calls');
+    asks(waiting.filter((row) => row.kind !== 'call'), 'PLAN', 'plan request', 'plan requests', 'inbox:Requests');
     if (open('dm')) todos.push({ mark: 'DM', title: open('dm') === 1 ? '1 Priority DM' : `${open('dm')} Priority DMs`, sub: 'Reply before the deadline or the buyer is refunded', go: 'inbox:DMs' });
     if (open('call')) todos.push({ mark: 'CALL', title: open('call') === 1 ? '1 call booked' : `${open('call')} calls booked`, sub: 'Add a meeting link before it starts', go: 'inbox:Calls' });
     const plans = open('custom_plan') + open('plan_review');
-    if (plans) todos.push({ mark: 'PLAN', title: plans === 1 ? '1 plan request' : `${plans} plan requests`, sub: 'Deliver before the deadline or the buyer is refunded', go: 'inbox:Requests' });
+    if (plans) todos.push({ mark: 'PLAN', title: plans === 1 ? '1 plan to deliver' : `${plans} plans to deliver`, sub: 'Deliver before the deadline or the buyer is refunded', go: 'inbox:Requests' });
     for (const g of groups) {
       const left = g.seats - g.filled;
       todos.push({ mark: 'GROUP', title: `${g.title}: ${left > 0 ? `${left} seats left` : 'full'}`, sub: g.balancesDue ? `${g.balancesDue} balances due ${g.balanceDueOn}` : g.link, go: 'group', ref: g.id });
@@ -782,7 +841,7 @@ export class StudioService {
   earnings(user: Actor) {
     const templates = new Set(this.planner.filter('templates', (row) => row.creatorId === user.id).map((row) => row.id));
     const unlocks = this.planner.filter('unlocks', (u) => templates.has(u.templateId));
-    const orders = this.commerce.filter('orders', (row) => row.creatorId === user.id && ['paid', 'in_progress', 'delivered', 'completed'].includes(row.status));
+    const orders = this.commerce.filter('orders', (row) => row.creatorId === user.id && !isWaiting(row) && ['paid', 'in_progress', 'delivered', 'completed'].includes(row.status));
     const net = (kind: string) => orders.filter((row) => row.kind === kind).reduce((a, row) => a + row.amountPaise - row.feePaise, 0);
     const count = (kind: string) => orders.filter((row) => row.kind === kind).length;
     const groups = new Set(this.planner.filter('groups', (row) => row.creatorId === user.id).map((row) => row.id));
