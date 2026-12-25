@@ -32,6 +32,7 @@ import { anyStay, ideaCard, notBooked, parseNearby, pick, placesToEat, reach, sa
 import { dailySpending, tripBudget } from './trip-budget.js';
 import { visaFreeCard } from './visa-free.js';
 import { activitiesIn, activityFor, destinations, ideasFor, partOf, spotsFor, systemTemplates } from './planner.catalog.js';
+import { isBuild } from './creator-builds.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { airportOf, flightLinks, flightOptions, hopLinks, stayLinks, stayOptions } from './travel-options.js';
@@ -713,13 +714,15 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return this.plan(user, id, 'edit');
   }
 
-  async create(user: Actor, body: unknown) {
+  /** `builds`: the creator's own trip this becomes the working copy of. */
+  async create(user: Actor, body: unknown, builds?: string) {
     const input = parseCreatePlan(body);
     let template: TripTemplate | null = null;
     if (input.mode === 'creator') {
       if (!input.templateId) throw new BadRequestException('Pick a trip to start from');
       template = this.template(input.templateId);
       this.requireVisible(template, user.id);
+      if (builds && template.id !== builds) throw new BadRequestException('That is another trip');
       if (!this.unlocked(template, user.id)) throw new ForbiddenException('Unlock this trip first');
     }
     const profile = this.store.getProfiles().find((row) => row.id === user.id) as Profile | undefined;
@@ -732,8 +735,10 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       overnight: input.getting?.overnight,
       items: input.items && input.mode !== 'creator' ? await this.pinned(input.items, input.answers, input.route) : undefined,
       homeAirport: startAirport(input.getting?.from ?? '', profile),
+      builds,
     });
-    built.items.push(...this.legsFor(user.id, built, input.getting, input.mode === 'creator' ? {} : input.journey, input.mode));
+    // Everybody who uses a creator's trip starts from their own home.
+    if (!builds) built.items.push(...this.legsFor(user.id, built, input.getting, input.mode === 'creator' ? {} : input.journey, input.mode));
     const total = nightsIn(built.stops) + 1;
     if (built.items.some((row) => row.day > total)) throw new BadRequestException(`This trip has ${total} days`);
     // Drafted items were looked up before the plan was built; a template's or built-in plan's are looked up here.
@@ -843,7 +848,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   list(user: Actor) {
     return this.planner
-      .filter('plans', (row) => this.roleOf(user, row) !== null)
+      .filter('plans', (row) => !isBuild(row) && this.roleOf(user, row) !== null)
       .sort((a, b) => a.startDate.localeCompare(b.startDate))
       .map((plan) => ({ ...this.summary(plan), share: this.shareView(user, plan) }));
   }
@@ -949,7 +954,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       travellers: plan.travellers,
       who: plan.who,
       places: stops.map((row) => row.place).filter((place, i, all) => place !== all[i - 1]),
-      dateRange: flexible ? `${plan.month || 'Dates open'} · ${nights + 1} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
+      buildsTripId: plan.buildsTemplateId ?? '',
+      dateRange: isBuild(plan) ? `${nights + 1} days` : flexible ? `${plan.month || 'Dates open'} · ${nights + 1} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
       daysToGo,
       bookings: this.bookingStats(items, open),
       progress: progressView(this.planner, plan.id),
@@ -1466,6 +1472,9 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     await this.planner.remove('packing', (row) => row.planId === id);
     await this.planner.remove('members', (row) => row.planId === id);
     await this.planner.remove('plans', (row) => row.id === id);
+    // A published trip stays; a draft was nothing more than this.
+    const draft = plan.buildsTemplateId && this.planner.find('templates', (row) => row.id === plan.buildsTemplateId && row.status === 'draft');
+    if (draft) await this.planner.put('templates', { ...draft, status: 'archived', updatedAt: new Date().toISOString() });
     await this.notifications.drop((row) => row.topic === `trip:${id}`);
     if (others.length) await this.notifications.tell(others, { kind: 'trip_people', topic: 'trips', actorId: user.id, title: `${this.notifications.nameOf(user.id)} deleted ${plan.title}`, go: '/trips' });
     return { ok: true };

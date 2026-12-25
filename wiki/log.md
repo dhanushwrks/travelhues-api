@@ -261,3 +261,15 @@ Each day of a plan says which stay they check out of (`checkOut`), and a day can
 ## [2026-12-26] fix | Profile edits, invites and waitlist requests survive a restart
 
 `profiles` had no `has_password` and `username_changed_at` on the live database, so every profile write failed and the error was passed over. Invites and waitlist requests were only written with the next full content save. Both lived in memory until a restart. Changes are now written at once, and fail loudly. Needs migration `20270110120000_profile_sign_in_fields.sql` first. Details: [concepts/personal-data.md](concepts/personal-data.md).
+
+## [2026-12-26] feature | Search by meaning
+
+Added `GET /planner/guide/search` (`src/places/guide-search.ts`) and `GeminiClient.embed`. Vectors live in memory and in `data/guide-vectors.json`, no migration. Model and limits were measured on our own pages, see `concepts/smart-search.md`. The app's Discover search uses it.
+
+## [2026-12-26] feature | Promo item groups
+
+Creators add a group of products with one name; each product has a name, description, link and photos (`PUT /me/studio/products/group`, `POST /me/studio/products/photo`). Migration `20270111120000_promo_groups.sql`. See `concepts/trip-planner.md`.
+
+## [2026-12-26] feature | Creators build trips in the planner
+
+`POST /me/studio/trips/build`, `/:id/plan` and `/:id/publish`. A plan with `builds_template_id` is the working copy of a creator's trip and is kept out of trip lists, reminders and booking emails. Migration `20270112120000_creator_builds.sql`. The older `builder/*` routes stay for older apps.

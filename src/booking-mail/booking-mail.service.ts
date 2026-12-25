@@ -8,6 +8,7 @@ import { ControlsService } from '../controls/controls.service.js';
 import { openFile, saveFile } from '../http/sealed-files.js';
 import { cleanFileName, filesDir, maxUploadBytes, uploadTypes } from '../http/uploads.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
+import { isBuild } from '../planner/creator-builds.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
 import { codeOf } from '../planner/entry-rules.js';
 import { otherCountries } from '../planner/country-names.js';
@@ -335,7 +336,7 @@ export class BookingMailService implements OnModuleInit, OnModuleDestroy {
   private plansOf(user: Actor) {
     return this.planner.filter('plans', (plan) => {
       try {
-        return !!this.plans.editable(user, plan.id);
+        return !isBuild(plan) && !!this.plans.editable(user, plan.id);
       } catch {
         return false;
       }

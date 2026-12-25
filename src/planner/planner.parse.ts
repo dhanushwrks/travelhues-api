@@ -411,6 +411,21 @@ export function parseTemplate(value: unknown) {
   };
 }
 
+/** What the publish page asks. The days come from the plan. */
+export function parsePublish(value: unknown) {
+  const body = obj(value, 'Trip');
+  const stays = body.stays === undefined ? undefined : body.stays;
+  if (stays !== undefined && (!Array.isArray(stays) || stays.length > 31)) throw new BadRequestException('Stays must be a list');
+  return {
+    ...parseTemplatePatch({ title: body.title, price: body.price, freeDays: body.freeDays }),
+    status: oneOf(body.status ?? 'live', ['draft', 'live'] as const, 'Status'),
+    who: body.who === undefined ? undefined : text(body.who, 'Who it is for', 40),
+    mood: body.mood === undefined ? undefined : oneOf(body.mood, moods, 'Mood'),
+    /** Their own link per place; an empty one takes it off. */
+    links: stays === undefined ? undefined : new Map((stays as unknown[]).map((raw): [string, string] => [text(obj(raw, 'Stay').place, 'Place', 80, { required: true }), httpUrl(obj(raw, 'Stay').url, 'Stay link')])),
+  };
+}
+
 export function parseTemplatePatch(value: unknown) {
   const body = obj(value, 'Changes');
   return {
@@ -453,6 +468,28 @@ export function parseProduct(value: unknown) {
     partner: text(body.partner, 'Partner', 80),
     commissionBps: body.commissionPct === undefined ? 0 : Math.round(int(body.commissionPct, 'Commission', 0, 50) * 100),
     templateIds: list(body.templateIds, 'Trips', 20, 64),
+  };
+}
+
+/** A whole group as the form shows it. No items: the group goes. */
+export function parseProductGroup(value: unknown) {
+  const body = obj(value, 'Group');
+  const items = body.items;
+  if (!Array.isArray(items)) throw new BadRequestException('Products must be a list');
+  if (items.length > 20) throw new BadRequestException('A group can have at most 20 products');
+  return {
+    was: text(body.was, 'Group', 60),
+    name: text(body.name, 'Group name', 60, { required: true }),
+    items: items.map((item) => {
+      const row = obj(item, 'Product');
+      return {
+        id: text(row.id, 'Product', 64),
+        title: text(row.title, 'Product name', 120),
+        description: text(row.description, 'Description', 300),
+        url: httpUrl(row.url, 'Link', { required: true }),
+        photos: [...new Set(list(row.photos, 'Photos', 5, 200))],
+      };
+    }),
   };
 }
 

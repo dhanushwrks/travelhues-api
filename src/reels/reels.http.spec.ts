@@ -115,6 +115,8 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
     calls.transcript += 1;
     return json(202, { jobId: 'job-1' });
   }
+  // The pages' own vectors, made at the start.
+  if (url.endsWith(':batchEmbedContents')) return json(503, {});
   if (url.startsWith('https://generativelanguage.googleapis.com/')) {
     calls.gemini += 1;
     if (spent(url)) return json(429, { error: { status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: 'PerDay', quotaValue: '20' }] }] } });

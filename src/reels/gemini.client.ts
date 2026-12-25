@@ -140,20 +140,36 @@ export class GeminiClient {
     }
   }
 
-  private async ask(model: string, input: GeminiRequest): Promise<GeminiAnswer> {
+  /** Chosen by a test on our own pages, see wiki/concepts/smart-search.md. */
+  embedModel() {
+    return 'gemini-embedding-001';
+  }
+
+  /** Texts as vectors of length 1, so that alike means a high dot product. */
+  async embed(rows: { title?: string; text: string }[], as: 'query' | 'page', timeoutMs: number): Promise<Float32Array[]> {
+    const model = this.embedModel();
+    const taskType = as === 'query' ? 'RETRIEVAL_QUERY' : 'RETRIEVAL_DOCUMENT';
+    const requests = rows.map((row) => ({ model: `models/${model}`, content: { parts: [{ text: row.title ? `${row.title}. ${row.text}` : row.text }] }, taskType, outputDimensionality: 768 }));
+    const body = await this.post(model, 'batchEmbedContents', { requests }, timeoutMs);
+    const vectors = list(body.embeddings).map((row) => Float32Array.from(list(rec(row).values), Number));
+    if (vectors.length !== rows.length || vectors.some((row) => row.length !== 768 || row.some((x) => !Number.isFinite(x)))) throw new GeminiError('Gemini returned something unreadable', true);
+    // This model only does it itself for its full size.
+    return vectors.map((row) => {
+      const size = Math.hypot(...row);
+      return row.map((x) => x / size);
+    });
+  }
+
+  private async post(model: string, method: string, input: object, timeoutMs: number): Promise<Record<string, any>> {
     const key = process.env.GEMINI_API_KEY?.trim();
     if (!key) throw new GeminiError('AI is not set up yet', false);
     let response: Response;
     try {
-      response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${method}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: input.system }] },
-          contents: [{ role: 'user', parts: input.parts }],
-          generationConfig: { responseMimeType: 'application/json', responseSchema: input.schema, temperature: input.temperature ?? 0.2 },
-        }),
-        signal: AbortSignal.timeout(input.timeoutMs ?? 90_000),
+        body: JSON.stringify(input),
+        signal: AbortSignal.timeout(timeoutMs),
       });
     } catch {
       throw new GeminiError('Gemini did not answer', true);
@@ -166,6 +182,20 @@ export class GeminiClient {
       if (response.status === 402) throw new GeminiError('Place finding is paused (Gemini credits used up)', false);
       throw new GeminiError('Gemini is not available right now', response.status === 429 || response.status >= 500);
     }
+    return body;
+  }
+
+  private async ask(model: string, input: GeminiRequest): Promise<GeminiAnswer> {
+    const body = await this.post(
+      model,
+      'generateContent',
+      {
+        systemInstruction: { parts: [{ text: input.system }] },
+        contents: [{ role: 'user', parts: input.parts }],
+        generationConfig: { responseMimeType: 'application/json', responseSchema: input.schema, temperature: input.temperature ?? 0.2 },
+      },
+      input.timeoutMs ?? 90_000,
+    );
     const text = body?.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text ?? '').join('') ?? '';
     let parsed: unknown;
     try {

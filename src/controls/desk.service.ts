@@ -6,6 +6,7 @@ import { noticeEmail } from '../partner-invites/invite-template.js';
 import { Mailer } from '../partner-invites/mailer.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import type { Profile } from '../people/people.types.js';
+import { isBuild } from '../planner/creator-builds.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
 import { entryGuide } from '../planner/entry-rules.js';
 import { destinations } from '../planner/planner.catalog.js';
@@ -39,7 +40,7 @@ export class DeskService {
 
   async overview() {
     const profiles = this.store.getProfiles().filter((row) => !row.deletedAt);
-    const plans = this.planner.all('plans');
+    const plans = this.planner.filter('plans', (row) => !isBuild(row));
     const since = (days: number) => new Date(Date.now() - days * dayMs).getTime();
     const made = (days: number) => plans.filter((row) => Date.parse(row.createdAt) >= since(days));
     const places = new Map<string, number>();
@@ -275,7 +276,7 @@ export class DeskService {
           id: row.id,
           title: row.title,
           by: by(row.creatorId),
-          note: `${row.category}, ${row.partner}, ${row.clicks} clicks`,
+          note: [row.groupName && `In "${row.groupName}"`, row.partner, `${row.clicks} clicks`, row.description].filter(Boolean).join(', '),
           url: row.url,
           status: row.listed ? 'live' : 'draft',
           featured: false,

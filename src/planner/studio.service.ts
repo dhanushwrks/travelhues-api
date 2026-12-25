@@ -8,15 +8,19 @@ import { paymentsOpen, requireMockPayments } from '../commerce/payments.js';
 import { publicHttpUrl, readOpenGraph } from '../trips/link-preview.js';
 import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
+import { isDeepStrictEqual } from 'node:util';
+import { describe, outline } from './creator-builds.js';
 import { addDays, daysFromStops } from './plan-builder.js';
 import { activityFor, destinationFor, destinations } from './planner.catalog.js';
-import { parseGroupTrip, parseLayout, parseProduct, parseProductPatch, parseTemplate, parseTemplatePatch } from './planner.parse.js';
+import { parseCreatePlan, parseGroupTrip, parseLayout, parseProduct, parseProductGroup, parseProductPatch, parsePublish, parseTemplate, parseTemplatePatch } from './planner.parse.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
+import { PromoPhotos } from './promo-photos.js';
 import {
   rupeesOf,
   storefrontSections,
   type BrandOffer,
+  type CreatorProduct,
   type GroupTrip,
   type StorefrontLayout,
   type TemplateDay,
@@ -41,6 +45,20 @@ function slugify(value: string) {
   );
 }
 
+/**
+ * Groups stay together, first added first. Boosted ones and the newest group
+ * come before the others; an item on its own counts as a group of one.
+ */
+function shelf(rows: CreatorProduct[]) {
+  const groups = new Map<string, CreatorProduct[]>();
+  for (const row of [...rows].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+    const key = row.groupName ? `group ${row.groupName.toLowerCase()}` : row.id;
+    groups.set(key, [...(groups.get(key) ?? []), row]);
+  }
+  const boost = (group: CreatorProduct[]) => group.map((row) => row.boostedUntil ?? '').sort().at(-1)!;
+  return [...groups.values()].sort((a, b) => boost(b).localeCompare(boost(a)) || b[0].createdAt.localeCompare(a[0].createdAt)).flat();
+}
+
 /** Creator side: build trips, group trips, marketplace, storefront, earnings. */
 @Injectable()
 export class StudioService {
@@ -51,6 +69,7 @@ export class StudioService {
     private readonly traveler: PlannerService,
     private readonly creators: CreatorsService,
     private readonly controls: ControlsService,
+    private readonly photos: PromoPhotos,
   ) {}
 
   // ── Creators to ask, while someone plans ──────────────────────────────────
@@ -152,13 +171,93 @@ export class StudioService {
     return slug;
   }
 
-  templateView(row: TripTemplate) {
+  private planOf(row: TripTemplate) {
+    return this.planner.find('plans', (item) => item.buildsTemplateId === row.id);
+  }
+
+  /** The trip with the days as they are in the planner now. */
+  private worked(row: TripTemplate, links = new Map(row.stops.filter((st) => st.affiliateUrl).map((st) => [st.place, st.affiliateUrl]))): TripTemplate {
+    const plan = this.planOf(row);
+    if (!plan) return row;
+    const stops = this.traveler.stopsOf(plan.id);
+    return { ...row, country: plan.destination, ...outline(stops, this.traveler.itemsOf(plan.id), this.traveler.daysOf(plan, stops), links) };
+  }
+
+  /** Starts a trip in the planner: the same questions, days and tools travellers have. */
+  async build(user: Actor, body: unknown) {
+    const { answers, mode } = parseCreatePlan(body);
+    if (answers.dateMode !== 'flexible') throw new BadRequestException('A trip to publish has a number of days, not dates');
+    if (mode === 'creator') throw new BadRequestException('Start with Niya or with empty days');
+    const now = new Date().toISOString();
+    const title = `${answers.days} days in ${answers.destination}`.slice(0, 120);
+    const row: TripTemplate = {
+      id: randomUUID(), creatorId: user.id, slug: this.uniqueSlug(title, 'templates'), title, country: answers.destination, places: [], cover: 'dunes',
+      ...describe(answers),
+      pricePaise: 0, freeDays: 2, stops: [], dayPlan: [], reels: [], addOns: [], status: 'draft', views: 0, buyers: 0, rating: null, saves: 0, createdAt: now, updatedAt: now,
+    };
+    // The plan points to the trip, so the trip is there first.
+    await this.planner.put('templates', row);
+    try {
+      const plan = await this.traveler.create(user, body, row.id);
+      await this.planner.put('templates', { ...this.worked(row), cover: plan.cover });
+      await this.planner.put('plans', { ...this.planOf(row)!, title });
+      return { ...plan, title };
+    } catch (error) {
+      await this.planner.remove('plans', (item) => item.buildsTemplateId === row.id);
+      await this.planner.remove('templates', (item) => item.id === row.id);
+      throw error;
+    }
+  }
+
+  async workOn(user: Actor, id: string) {
+    const row = this.own(user, id);
+    const plan = this.planOf(row);
+    if (plan) return { planId: plan.id };
+    const days = Math.max(2, row.stops.reduce((sum, st) => sum + st.nights, 0) + 1);
+    const answers = { destination: row.country, dateMode: 'flexible', month: '', days, who: ({ Couples: 'Couple', Families: 'Family' } as Record<string, string>)[row.who] ?? (row.who === 'Solo' || row.who === 'Friends' ? row.who : 'Couple') };
+    return { planId: (await this.traveler.create(user, { answers, mode: 'creator', templateId: row.id }, row.id)).id };
+  }
+
+  /** Travellers see the days as they are in the planner now. Later changes stay there until this is called again. */
+  async publish(user: Actor, id: string, body: unknown) {
+    const row = this.own(user, id);
+    const input = parsePublish(body);
+    this.mayGoLive(id, input.status);
+    const next: TripTemplate = {
+      ...this.worked(row, input.links),
+      title: input.title ?? row.title,
+      pricePaise: input.pricePaise ?? row.pricePaise,
+      freeDays: input.freeDays ?? row.freeDays,
+      who: input.who ?? row.who,
+      mood: input.mood ?? row.mood,
+      status: input.status,
+      updatedAt: new Date().toISOString(),
+    };
+    if (input.status === 'live' && !next.dayPlan.some((day) => day.items.length)) throw new BadRequestException('Add something to the days before you publish');
+    await this.planner.put('templates', next);
+    // The planner shows the name of the trip too.
+    const plan = this.planOf(row);
+    if (plan && plan.title !== next.title) await this.planner.put('plans', { ...plan, title: next.title });
+    return this.templateView(next);
+  }
+
+  private mayGoLive(id: string, status?: string) {
+    const held = this.controls.takenDown('trips', id);
+    if (held && status === 'live') throw new ForbiddenException(`Travelhues took this trip down: ${held.reason}`);
+  }
+
+  templateView(saved: TripTemplate) {
+    const now = this.worked(saved);
+    const row = saved.status === 'draft' ? now : saved;
     const unlocks = this.planner.filter('unlocks', (item) => item.templateId === row.id);
     const items = row.dayPlan.flatMap((day) => day.items);
     const reels = this.layoutOf(row.creatorId ?? '').reelLinks;
     return {
       ...this.traveler.cardView(row),
       freeDays: row.freeDays,
+      who: row.who,
+      /** Live, and changed in the planner since. */
+      unpublished: row !== now && !(isDeepStrictEqual(row.dayPlan, now.dayPlan) && isDeepStrictEqual(row.stops, now.stops)),
       views: row.views,
       unlocks: unlocks.length,
       planSales: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)),
@@ -231,10 +330,9 @@ export class StudioService {
   async patchTemplate(user: Actor, id: string, body: unknown) {
     const row = this.own(user, id);
     const patch = parseTemplatePatch(body);
-    const held = this.controls.takenDown('trips', id);
-    if (held && patch.status === 'live') throw new ForbiddenException(`Travelhues took this trip down: ${held.reason}`);
+    this.mayGoLive(id, patch.status);
     const next: TripTemplate = {
-      ...row,
+      ...(row.status === 'draft' ? this.worked(row) : row),
       title: patch.title ?? row.title,
       pricePaise: patch.pricePaise ?? row.pricePaise,
       freeDays: patch.freeDays ?? row.freeDays,
@@ -405,12 +503,13 @@ export class StudioService {
 
   myProducts(user: Actor) {
     const now = Date.now();
-    return this.planner
-      .filter('products', (row) => row.creatorId === user.id)
-      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    return shelf(this.planner.filter('products', (row) => row.creatorId === user.id))
       .map((row) => ({
         id: row.id,
         title: row.title,
+        group: row.groupName ?? '',
+        description: row.description ?? '',
+        photos: row.photos ?? [],
         category: row.category,
         partner: row.partner,
         url: row.url,
@@ -444,9 +543,68 @@ export class StudioService {
       clicks: 0,
       sales: 0,
       templateIds: input.templateIds,
+      groupName: '',
+      description: '',
+      photos: [],
       createdAt: new Date().toISOString(),
     });
     return this.myProducts(user);
+  }
+
+  addProductPhoto(user: Actor, dataUrl: unknown) {
+    return this.photos.save(user.id, dataUrl);
+  }
+
+  /**
+   * Makes a group what the form says: products come, change and go in one
+   * request. Those that stay keep their clicks and whether they are hidden.
+   */
+  async saveProductGroup(user: Actor, body: unknown) {
+    const input = parseProductGroup(body);
+    const mine = this.planner.filter('products', (row) => row.creatorId === user.id);
+    const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+    const inside = input.was ? mine.filter((row) => same(row.groupName ?? '', input.was)) : [];
+    if (input.was && !inside.length) throw new NotFoundException('That group was not found');
+    if (!input.was && !input.items.length) throw new BadRequestException('Add at least one product');
+    if (!same(input.name, input.was) && mine.some((row) => same(row.groupName ?? '', input.name))) throw new BadRequestException(`You already have a group called ${input.name}`);
+    const ids = input.items.map((item) => item.id).filter(Boolean);
+    if (new Set(ids).size !== ids.length) throw new BadRequestException('A product is in the group twice');
+
+    const known = new Map(mine.map((row) => [row.id, row]));
+    const shown = new Set(mine.flatMap((row) => row.photos ?? []));
+    const links = input.items.map((item) => {
+      if (item.id && !known.has(item.id)) throw new NotFoundException('That product was not found');
+      for (const path of item.photos) if (!shown.has(path) && !this.photos.mine(user.id, path)) throw new BadRequestException('Add that photo again');
+      return publicHttpUrl(item.url);
+    });
+    // The name comes from the shop page when the creator leaves it out.
+    const titles = await Promise.all(input.items.map(async (item, i) => item.title || (await readOpenGraph(links[i].toString())).title.slice(0, 120).trim()));
+    const now = Date.now();
+    const rows = input.items.map((item, i): CreatorProduct => {
+      const old = known.get(item.id);
+      const store = storeName(links[i]);
+      return {
+        ...(old ?? { id: randomUUID(), creatorId: user.id, category: 'Gear', commissionBps: 0, listed: true, boostedUntil: null, clicks: 0, sales: 0, templateIds: [], createdAt: new Date(now + i).toISOString() }),
+        title: titles[i] || `From ${store}`,
+        partner: old && old.url === item.url ? old.partner : store,
+        url: item.url,
+        groupName: input.name,
+        description: item.description,
+        photos: item.photos,
+      };
+    });
+    if (rows.length) await this.planner.put('products', rows);
+    const kept = new Set(rows.map((row) => row.id));
+    const gone = new Set(inside.filter((row) => !kept.has(row.id)).map((row) => row.id));
+    if (gone.size) await this.planner.remove('products', (row) => gone.has(row.id));
+    await this.dropPhotos(user, [...shown]);
+    return this.myProducts(user);
+  }
+
+  /** Deletes those that no product of theirs shows any more. */
+  private dropPhotos(user: Actor, paths: string[]) {
+    const used = new Set(this.planner.filter('products', (row) => row.creatorId === user.id).flatMap((row) => row.photos ?? []));
+    return this.photos.forget(user.id, paths.filter((path) => !used.has(path)));
   }
 
   async patchProduct(user: Actor, id: string, body: unknown) {
@@ -477,6 +635,7 @@ export class StudioService {
     const row = this.planner.find('products', (item) => item.id === id);
     if (!row || row.creatorId !== user.id) throw new NotFoundException('That product was not found');
     await this.planner.remove('products', (item) => item.id === id);
+    await this.dropPhotos(user, row.photos ?? []);
     return this.myProducts(user);
   }
 
@@ -540,10 +699,8 @@ export class StudioService {
     const groups = this.planner
       .filter('groups', (row) => row.creatorId === owner.id && row.status === 'open' && !this.controls.takenDown('groups', row.id) && row.startsOn >= new Date().toISOString().slice(0, 10))
       .map((row) => this.groupView(row, false));
-    const gear = this.planner
-      .filter('products', (row) => row.creatorId === owner.id && row.listed && !this.controls.takenDown('products', row.id))
-      .sort((a, b) => (b.boostedUntil ?? '').localeCompare(a.boostedUntil ?? '') || b.createdAt.localeCompare(a.createdAt))
-      .map((row) => ({ id: row.id, title: row.title, category: row.category, partner: row.partner, openPath: `/r/products/${row.id}` }));
+    const gear = shelf(this.planner.filter('products', (row) => row.creatorId === owner.id && row.listed && !this.controls.takenDown('products', row.id)))
+      .map((row) => ({ id: row.id, title: row.title, group: row.groupName ?? '', description: row.description ?? '', photos: row.photos ?? [], category: row.category, partner: row.partner, openPath: `/r/products/${row.id}` }));
     const bookable = this.creators.creatorSettings(owner.id).status === 'live';
     return {
       creator: { username: owner.username, displayName: owner.displayName, avatarUrl: owner.avatarUrl ?? '' },

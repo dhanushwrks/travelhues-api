@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Header, HttpCode, Param, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, Param, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
-import { clientAddress } from '../maps/rate-limit.js';
+import { clientAddress, RateLimit } from '../maps/rate-limit.js';
+import { GuideSearch } from './guide-search.js';
 import { PlacesService } from './places.service.js';
 import { StatesService } from './states.js';
 
@@ -12,7 +13,17 @@ export class PlacesController {
   constructor(
     private readonly places: PlacesService,
     private readonly india: StatesService,
+    private readonly search: GuideSearch,
+    private readonly limit: RateLimit,
   ) {}
+
+  /** Pages and trips by what they are about: "quiet beaches". */
+  @Get('search')
+  @Header('Cache-Control', 'public, max-age=600')
+  find(@Query('q') q: unknown, @Req() request: MaybeAuthedRequest) {
+    this.limit.take(`guide-search:${clientAddress(request)}`, 30, Date.now(), 'Too many searches. Try again in a minute.');
+    return this.search.find(typeof q === 'string' ? q : '');
+  }
 
   @Get('places')
   @Header('Cache-Control', 'public, max-age=600')
