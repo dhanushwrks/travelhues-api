@@ -2,7 +2,7 @@
 title: Saved places (from reels, and any place in the app)
 tags: [api, reels, supadata, gemini, google-places, saved]
 sources: [../../../travelhues-wallet-and-reels-plan.md]
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Saved from reels
@@ -16,13 +16,13 @@ Migration: `supabase/migrations/20261214120000_reel_places.sql`. Without it the 
 | Status | Step | Service |
 |---|---|---|
 | `reading` | Caption, author, thumbnail, duration; then the transcript with `mode=auto` (own captions, else AI). A 202 job id is polled (up to 3 min). A 206 means no transcript, so the caption alone is used. | Supadata `GET /v1/metadata`, `GET /v1/transcript`, `GET /v1/transcript/{jobId}` |
-| `finding` | Country (ISO-2), destination, and days → places (name, category, area, quote, second in the reel, tip). JSON-schema output. The caption and transcript are passed as data, not instructions. | Gemini `generateContent` (`GEMINI_MODEL`, default `gemini-flash-latest`; 2.5 Flash is closed to new keys) |
+| `finding` | Country (ISO-2), destination, and days → places (name, category, area, quote, second in the reel, tip). JSON-schema output. The caption and transcript are passed as data, not instructions. | Gemini `generateContent` (`GEMINI_MODEL`, default `gemini-flash-latest`; 2.5 Flash is closed to new keys). `GEMINI_BACKUP_MODEL` is asked when that fails or is silent for 45 seconds |
 | `pinning` | Geocode the destination once. Text-search each place with `regionCode` and a 50 km bias, top 3. Auto-pick the top result when its name shares at least 60% of the words and it is in the same country; otherwise the user chooses. | Google Places (New) `places:searchText` with `GOOGLE_MAPS_SERVER_KEY` |
 | `ready` / `failed` | Waiting saved reels move to `review` or `failed`. | |
 
 - The analysis is cached per normalized URL (`reel_sources.url_key`, e.g. `instagram:C9abc`) for 30 days. A second user saving the same reel costs nothing.
 - Runs in the API process, 3 at a time. Unfinished jobs resume on restart.
-- Retryable errors (Supadata 429/5xx, Gemini 429/5xx) retry up to 3 times with growing waits. Private, missing or empty reels fail at once with a clear message.
+- Retryable errors (Supadata 429/5xx, Gemini 429/5xx) retry up to 3 times with growing waits. A new try keeps the caption and transcript it already has, so Supadata is paid once. After that a person can try again by hand: up to 10 tries in all, then once a day. A 429 from Gemini is logged with the name of the limit. Private, missing or empty reels fail at once with a clear message.
 - `reel_sources.cost` records Supadata credits (estimated), Gemini tokens and Places calls.
 
 ## Routes (signed in)
