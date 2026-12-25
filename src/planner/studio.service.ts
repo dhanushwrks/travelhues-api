@@ -53,6 +53,30 @@ export class StudioService {
     private readonly controls: ControlsService,
   ) {}
 
+  // ── Creators to ask, while someone plans ──────────────────────────────────
+
+  /** Best reviewed first. Only creators who offer something, so a card never leads nowhere. */
+  experts(country: string) {
+    if (!country.trim()) return [];
+    const trips = new Map<string, ReturnType<PlannerService['cardView']>[]>();
+    for (const row of this.traveler.liveTemplates()) {
+      if (!row.creatorId || !this.traveler.goesTo(row, country)) continue;
+      trips.set(row.creatorId, [...(trips.get(row.creatorId) ?? []), this.traveler.cardView(row)]);
+    }
+    return [...trips]
+      .map(([id, cards]) => ({
+        creator: cards[0].creator,
+        trips: cards.length,
+        places: [...new Set(cards.flatMap((card) => card.places))].slice(0, 6),
+        ...this.traveler.scoreOf(cards.map((card) => card.id)),
+        replyHours: this.creators.storefrontStats(id).replyHours,
+        services: this.creators.serviceCards(id).map(({ kind, priceInr, durationMin, slaHours }) => ({ kind, priceInr, durationMin, slaHours })),
+      }))
+      .filter((row) => row.creator && row.services.length > 0)
+      .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.trips - a.trips)
+      .slice(0, 10);
+  }
+
   // ── Builder presets ───────────────────────────────────────────────────────
 
   /** Stops with two partner stays each, for "Build it yourself". */

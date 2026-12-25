@@ -118,6 +118,7 @@ describe('Niya plans, checks and acts', () => {
     expect(plan.message).toBeUndefined();
     expect(plan.days[1].start).toMatchObject({ title: 'Riverside Hotel', booked: true });
     expect(plan.days[1].end.title).toBe('Riverside Hotel');
+    expect(plan.days.map((day: any) => day.checkOut?.title ?? '')).toEqual(['', '', 'Riverside Hotel']);
 
     replies = [{ answer: 'Here is a market on the way.', changes: [{ type: 'add', day: 2, time: '10:30', kind: 'Food', title: 'Night Market' }, { type: 'swap', item: 'a3', kind: 'Sight', title: 'Temple One' }] }];
     const { changes } = (await call('POST', `/plans/${plan.id}/ask`, { message: 'Add food on day 2 and swap the far temple', day: 2 })).body;

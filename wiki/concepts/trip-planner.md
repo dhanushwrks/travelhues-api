@@ -161,6 +161,10 @@ Home gets ten at most: promoted first, then creators take turns, newest first. A
 
 Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones. After a flight that lands the same day, the hop to the first place starts at its airport, without a time. `start` and `end` (`day-base.ts`): `{title, itemId, booked, placeId, options}`, the stay they leave and the one they go back to; null without a stay, on a free day, after or before a night on the way, and `end` on the last day.
 
+`checkOut` is the stay they leave for good that morning: `{itemId, title, time, booked}`, or null. It is worked out from the nights, so it moves with them. The time is `details.checkOut` of the stay (`HH:MM`; an empty one takes it away), and the check-in is the item's own `time`.
+
+**Back to the stay** is a `Commute` with `details.back: true`, added by the traveler (`end` then is null). Its title, way and `mapUrl` are written again for every view from where they are last and where they sleep that night, so another hotel needs no change. A new item without a place in the day goes before it. A second one, or one on a night without a stay, is a 400.
+
 ### Packing list
 
 `packing.ts` (ideas worked out from country, days, month and children), `packing.service.ts`, table `trip_packing_items` (migration `20261228120000_packing_lists.sql`). Each person on a trip has a list of their own; nobody else sees it, viewers included can keep one. Up to 150 things, no two alike. Removed with the trip, with the account, and when someone leaves the trip.
@@ -171,7 +175,8 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 |-------|------|---------|
 | `GET /planner/destinations` | guest | Destination presets with stops and airports, `budget` (what a trip costs) and `visaFree` (for Indian passports, or null) |
 | `GET /planner/seasons` | anyone | Season cards for Home |
-| `GET /planner/videos` | anyone | Trip videos for Home |
+| `GET /planner/videos?country=` | anyone | Trip videos for Home; with a country, up to 24 of trips there |
+| `GET /planner/experts?country=` | anyone | Creators with a live trip there who offer a service: `{creator, trips, places, rating, reviews, replyHours, services}`, best reviewed first |
 | `POST /planner/videos/:id/seen` | anyone | `{what: 'play' or 'open'}` |
 | `GET`, `POST /me/studio/videos` | creator | Own videos with counts; `{tripId, url, caption?, poster?}` adds an upload or a public link |
 | `POST /me/studio/videos/file` | creator | The video's bytes as the body; answers `{url}` |

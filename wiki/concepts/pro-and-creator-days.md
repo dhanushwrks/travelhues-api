@@ -10,11 +10,16 @@ To put something behind Pro: add a line to `proFeatures`, then ask `pro.allows(w
 
 | Route | Purpose |
 |---|---|
-| `GET /me/pro` | `{active, endsAt, features: [{key, title, allowed}]}` |
+| `GET /me/pro` | `{active, endsAt, priceInr, onSale, waiting, features: [{key, title, allowed}]}` |
+| `POST /me/pro/wait` | They want to hear when Pro opens. Same answer as `GET /me/pro` |
 | `PUT /admin/desk/people/:id/pro` | `{days?}`: a gift, for so many days or until taken back |
 | `DELETE /admin/desk/people/:id/pro` | Take it back |
 
-Selling Pro is not built: no price, no payment, no store subscription. A payment sets the same row with its own `source`.
+What Pro opens today: `creatorDays` (below), `moreNiya` (twice the daily questions, `AiAllowance.pro`) and `noAds` (the app leaves the ads out between videos). Only list what works.
+
+Someone who waits has a row with `source` `waiting` that ends as it starts, so it never opens anything; a gift or a sale replaces it. When the day's questions are used up, the 429 answer and `stopped` have `pro: true` if Pro would give more: the app then shows its Pro page.
+
+Selling Pro is not built: `priceInr` is 299 a month and `onSale` is false, no payment, no store subscription. A payment sets the same row with its own `source`.
 
 ## Creators' days
 

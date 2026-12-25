@@ -4,10 +4,15 @@ import { PlannerStore } from './planner.store.js';
 /** What only Pro travellers get. Add a line here, then ask `allows` or `need` where the feature runs. */
 export const proFeatures = {
   creatorDays: "Plans that learn from creators' trips",
+  moreNiya: 'Twice as many questions to Niya every day',
+  noAds: 'No ads between videos',
 } as const;
 export type ProFeature = keyof typeof proFeatures;
 
-/** `source`: `gift` from the admin desk; a store adds its own when Pro is sold. `endsAt` null: until it is taken back. */
+/** Rupees a month. Shown before it is sold: `onSale` turns true with the first store that takes payment. */
+export const proPrice = 299;
+
+/** `source`: `waiting` is not Pro: they asked to hear when it opens. `gift` from the admin desk; a store adds its own when Pro is sold. `endsAt` null: until it is taken back. */
 export type ProPass = { userId: string; source: string; startsAt: string; endsAt: string | null; createdAt: string; updatedAt: string };
 
 /** The one place that knows who has Pro. Guests never do. */
@@ -31,7 +36,17 @@ export class ProService {
 
   view(who: string) {
     const pass = this.pass(who);
-    return { active: !!pass, endsAt: pass?.endsAt ?? null, features: Object.entries(proFeatures).map(([key, title]) => ({ key, title, allowed: this.allows(who, key as ProFeature) })) };
+    const waiting = !pass && !!this.planner.find('passes', (row) => row.userId === who && row.source === 'waiting');
+    return { active: !!pass, endsAt: pass?.endsAt ?? null, priceInr: proPrice, onSale: false, waiting, features: Object.entries(proFeatures).map(([key, title]) => ({ key, title, allowed: this.allows(who, key as ProFeature) })) };
+  }
+
+  /** Tell them when Pro opens. The row ends as it starts, so it never opens anything. */
+  async wait(userId: string) {
+    if (!this.pass(userId)) {
+      const now = new Date().toISOString();
+      await this.planner.put('passes', { userId, source: 'waiting', startsAt: now, endsAt: now, createdAt: now, updatedAt: now });
+    }
+    return this.view(userId);
   }
 
   /** `days` null: until it is taken back. */

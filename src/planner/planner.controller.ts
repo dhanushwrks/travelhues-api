@@ -48,8 +48,15 @@ export class PlannerController {
   /** Creators' short videos for Home. Each opens a trip. */
   @Get('planner/videos')
   @Header('Cache-Control', 'public, max-age=60')
-  homeVideos() {
-    return this.videos.home();
+  homeVideos(@Query('country') country = '') {
+    return this.videos.home(String(country).slice(0, 60));
+  }
+
+  /** Creators who planned a trip there and take questions, calls or trip requests. */
+  @Get('planner/experts')
+  @Header('Cache-Control', 'public, max-age=60')
+  experts(@Query('country') country = '') {
+    return this.studio.experts(String(country).slice(0, 60));
   }
 
   @Post('planner/videos/:id/seen')
@@ -65,6 +72,14 @@ export class PlannerController {
   @Header('Cache-Control', 'private, no-store')
   myPro(@Req() request: AuthedRequest) {
     return this.pro.view(request.user.id);
+  }
+
+  /** They want to hear when Pro can be bought. */
+  @Post('me/pro/wait')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  waitForPro(@Req() request: AuthedRequest) {
+    return this.pro.wait(request.user.id);
   }
 
   /** How many AI requests are left today. */

@@ -210,6 +210,36 @@ describe('trip planner over HTTP', () => {
     await call('dev', 'DELETE', `/plans/${plan.id}`);
   });
 
+  it('goes back to the stay at the end of a day, and says when to check out', async () => {
+    const pin = (n: number) => ({ placeId: `g-${n}`, lat: 13.7 + n / 100, lng: 100.5 });
+    const trip = { destination: 'Thailand', areas: ['Bangkok'], dateMode: 'flexible', days: 3, month: 'Mar 2027', who: 'Solo' };
+    const made = (await call('dev', 'POST', '/plans', { answers: trip, mode: 'self', items: [
+      { key: 'stay-0', day: 1, kind: 'Stay', title: 'Riverside', booking: 'attached', details: { nights: 2 }, place: pin(1) },
+      { day: 2, kind: 'Sight', title: 'Temple', place: pin(3) },
+    ] })).body;
+    const path = `/plans/${made.id}`;
+    const back = { day: 2, kind: 'Commute', title: 'Back to Riverside', details: { back: true } };
+    const added = (await call('dev', 'POST', `${path}/items`, back)).body;
+    expect(added.days[1].end).toBeNull();
+    expect(added.days[1].items.at(-1)).toMatchObject({ title: 'Back to Riverside', sub: expect.stringContaining('min'), details: { back: true } });
+    // Once is enough, and there is none on the way home.
+    expect((await call('dev', 'POST', `${path}/items`, back)).status).toBe(400);
+    expect((await call('dev', 'POST', `${path}/items`, { ...back, day: 3 })).status).toBe(400);
+    expect((await call('dev', 'POST', `${path}/items`, { ...back, day: 1, kind: 'Sight' })).status).toBe(400);
+    // What comes later still goes before the way back.
+    for (const [title, more] of [['Market', { place: pin(5) }], ['Dinner', { time: '20:00' }], ['Bring cash', { kind: 'Note' }]] as const) {
+      const { days } = (await call('dev', 'POST', `${path}/items`, { day: 2, kind: 'Food', title, ...more })).body;
+      expect(days[1].items.at(-1).details.back, title).toBe(true);
+    }
+    const stay = made.days[0].items.find((row: any) => row.kind === 'Stay');
+    const checkOut = async (time: string) => (await call('dev', 'PATCH', `${path}/items/${stay.id}`, { details: { checkOut: time } })).body.days[2].checkOut;
+    expect(await checkOut('11:00')).toEqual({ itemId: stay.id, title: 'Riverside', time: '11:00', booked: true });
+    // The nights stay as they are, and the time can go again.
+    expect((await call('dev', 'GET', path)).body.days[0].items.find((row: any) => row.kind === 'Stay').details.nights).toBe(2);
+    expect((await checkOut('')).time).toBe('');
+    expect((await call('dev', 'PATCH', `${path}/items/${stay.id}`, { details: { checkOut: '25:00' } })).status).toBe(400);
+  });
+
   it('answers guests before they sign in, and reads bookings only after', async () => {
     const areas = await call('', 'GET', '/planner/areas?destination=thailand');
     expect(areas.body.areas.map((a: any) => a.name)).toEqual(expect.arrayContaining(['Bangkok', 'Chiang Mai', 'Koh Samui']));

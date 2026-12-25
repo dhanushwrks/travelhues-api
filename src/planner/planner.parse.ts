@@ -291,8 +291,12 @@ function parseDetails(value: unknown): ItemDetails {
   if (value === undefined || value === null) return {};
   const body = obj(value, 'Details');
   const url = httpUrl(body.url, 'Link');
+  const checkOut = text(body.checkOut, 'Check-out time', 5);
+  if (checkOut && !/^([01]\d|2[0-3]):[0-5]\d$/.test(checkOut)) throw new BadRequestException('Check-out time is not valid');
   const details: ItemDetails = {
     ...(body.nights === undefined || body.nights === null ? {} : { nights: int(body.nights, 'Nights', 1, 30) }),
+    ...(body.back === true ? { back: true } : {}),
+    checkOut,
     from: text(body.from, 'From', 40),
     to: text(body.to, 'To', 40),
     carrier: text(body.carrier, 'Airline', 60),
@@ -301,7 +305,9 @@ function parseDetails(value: unknown): ItemDetails {
     ...(body.arriveDay === undefined || body.arriveDay === null ? {} : { arriveDay: int(body.arriveDay, 'Arrival day', 0, 3) }),
     url,
   };
-  return Object.fromEntries(Object.entries(details).filter(([, item]) => item !== '')) as ItemDetails;
+  const kept = Object.fromEntries(Object.entries(details).filter(([, item]) => item !== '')) as ItemDetails;
+  // An empty time takes the old one away; other empty fields change nothing.
+  return body.checkOut === '' ? { ...kept, checkOut: undefined } : kept;
 }
 
 /** A Google place picked in the app; only the owner sees it, but keep links and ids well formed. */

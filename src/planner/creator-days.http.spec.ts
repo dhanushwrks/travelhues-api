@@ -115,12 +115,29 @@ describe("creators' days and Pro", () => {
   });
 
   it('leaves everybody without Pro, and guests, with the plan they had', async () => {
-    expect((await call('GET', '/me/pro')).body).toEqual({ active: false, endsAt: null, features: [expect.objectContaining({ key: 'creatorDays', allowed: false })] });
+    expect((await call('GET', '/me/pro')).body).toEqual({
+      active: false, endsAt: null, priceInr: 299, onSale: false, waiting: false,
+      features: ['creatorDays', 'moreNiya', 'noAds'].map((key) => expect.objectContaining({ key, allowed: false })),
+    });
     vectors.asked = [];
     for (const who of ['dev', 'guest']) expect(await draft(who)).toMatchObject({ source: 'ai', inspiredBy: [] });
     expect(vectors.asked).toEqual([]);
     expect(sent[0].text).not.toContain('creator_days');
     expect(sent[0].schema.required).not.toContain('used');
+  });
+
+  it('remembers who waits for Pro, which opens nothing, and gives Pro twice the questions', async () => {
+    const left = async () => (await call('GET', '/planner/ai-allowance')).body.limit;
+    const before = await left();
+    const view = (await call('POST', '/me/pro/wait')).body;
+    expect(view).toMatchObject({ active: false, waiting: true });
+    expect(view.features.some((row: any) => row.allowed)).toBe(false);
+    expect(await left()).toBe(before);
+    expect((await call('PUT', `/admin/desk/people/${dev.id}/pro`, { days: 1 }, 'admin')).body).toMatchObject({ active: true, waiting: false });
+    expect(await left()).toBe(before * 2);
+    // Asking again never takes Pro away.
+    expect((await call('POST', '/me/pro/wait')).body.active).toBe(true);
+    await call('DELETE', `/admin/desk/people/${dev.id}/pro`, undefined, 'admin');
   });
 
   it('gives Pro on the admin desk, plans with creators\' days and thanks the ones used', async () => {

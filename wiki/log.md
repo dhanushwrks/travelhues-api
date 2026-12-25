@@ -249,3 +249,11 @@ Plan days have `start` and `end`. Drafts have `wishes`, `question`, and `way` an
 ## [2026-12-24] fix | Reels keep working when the main Gemini model is at its limit
 
 Reading a reel now asks the backup model too, like trip planning. A reel that failed three times can be tried again by hand, and a new try does not pay Supadata again. No migration. Details: [concepts/reel-places.md](concepts/reel-places.md).
+
+## [2026-12-25] feature | Back to the stay, check-in and check-out
+
+Each day of a plan says which stay they check out of (`checkOut`), and a day can end with a ride back to the stay (`details.back`) whose words follow the hotel. Older apps show it as a plain ride. No migration. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-25] feature | Videos and creators of one country, and what Pro opens
+
+`GET /planner/videos` takes a country, `GET /planner/experts` lists creators to ask while planning. Pro also gives twice the questions to Niya and no ads between videos; `POST /me/pro/wait` keeps who wants to hear when it opens. Pro is not sold yet. No migration. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/pro-and-creator-days.md](concepts/pro-and-creator-days.md).
