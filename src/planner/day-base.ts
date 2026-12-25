@@ -19,6 +19,13 @@ const rides = new Set(['Flight', 'Train', 'Ferry', 'Commute']);
 const pinned = (row: PlanItem) => row.lat !== null && row.lng !== null;
 const point = (row: PlanItem, name = row.title) => ({ name, lat: row.lat, lng: row.lng });
 const nameOf = (stay: PlanItem) => stay.title.replace(/, \d+ nights?$/, '');
+const isBooked = (stay: PlanItem) => stay.booking === 'booked' || stay.booking === 'attached';
+
+/** A ride back to the stay: ours, or one they typed themself. */
+const goesBack = (row: PlanItem, stay: PlanItem) => !!row.details?.back || (rides.has(row.kind) && row.title.toLowerCase().includes(nameOf(stay).toLowerCase()));
+
+/** The day ends with the ride back we added. What is new goes before it. */
+export const endsBack = (rows: PlanItem[]) => !!rows.at(-1)?.details?.back;
 
 /** The stay of the night after day `n`: the traveler's own, or the one a creator's trip came with. */
 export function stayOfNight(items: PlanItem[], days: DayShape[], n: number): PlanItem | undefined {
@@ -41,7 +48,7 @@ export function dayEnds(items: PlanItem[], days: DayShape[], n: number): { start
     return {
       title: nameOf(stay),
       itemId: stay.id,
-      booked: stay.booking === 'booked' || stay.booking === 'attached',
+      booked: isBooked(stay),
       placeId: rides.has(place.kind) ? '' : place.id,
       options: known ? hopBetween(from, to, day.country || undefined) : [],
     };
@@ -52,8 +59,27 @@ export function dayEnds(items: PlanItem[], days: DayShape[], n: number): { start
   return {
     start: woke && first.id !== woke.id ? end(woke, first, false) : null,
     // They are there already, or put their own ride back on the day.
-    end: sleeps && last.id !== sleeps.id && !(rides.has(last.kind) && last.title.toLowerCase().includes(nameOf(sleeps).toLowerCase())) ? end(sleeps, last, true) : null,
+    end: sleeps && last.id !== sleeps.id && !goesBack(last, sleeps) ? end(sleeps, last, true) : null,
   };
+}
+
+/** The stay they leave for good that morning. Null while they sleep there again, or had none. */
+export function checkOutOf(items: PlanItem[], days: DayShape[], n: number): { itemId: string; title: string; time: string; booked: boolean } | null {
+  const woke = stayOfNight(items, days, n - 1);
+  const sleeps = stayOfNight(items, days, n);
+  // Two bookings in a row at one hotel: nobody packs in between.
+  if (!woke || (sleeps && nameOf(sleeps) === nameOf(woke))) return null;
+  return { itemId: woke.id, title: nameOf(woke), time: woke.details?.checkOut ?? '', booked: isBooked(woke) };
+}
+
+/** The words of a ride back, from where they are then to where they sleep now. */
+export function backTo(row: PlanItem, items: PlanItem[], days: DayShape[]): { title: string; sub: string; mapUrl: string } {
+  const stay = stayOfNight(items, days, row.day);
+  if (!stay) return { title: 'Back to your stay', sub: '', mapUrl: '' };
+  const today = items.filter((other) => other.day === row.day && other.kind !== 'Note');
+  const before = today.slice(0, Math.max(0, today.findIndex((other) => other.id === row.id))).at(-1);
+  const [way] = before && !rides.has(before.kind) && pinned(before) && pinned(stay) && before.id !== stay.id ? hopBetween(point(before), point(stay, nameOf(stay)), days[row.day - 1]?.country || undefined) : [];
+  return { title: `Back to ${nameOf(stay)}`.slice(0, 160), sub: way ? `${way.mode}, ${way.sub}` : '', mapUrl: way?.url ?? '' };
 }
 
 /**
@@ -70,7 +96,7 @@ export function bestSlot(others: PlanItem[], row: Pick<PlanItem, 'title' | 'lat'
   const lastRide = others.findLastIndex((item) => rides.has(item.kind) && item.kind !== 'Commute');
   const away = others.findIndex((item) => (day.last ? rides.has(item.kind) : landsAfter(item) > 0));
   const from = leaving ? 0 : lastRide + 1;
-  const to = leaving && away >= 0 ? away : others.length;
+  const to = leaving && away >= 0 ? away : others.length - Number(endsBack(others));
   let best = { slot: -1, extra: Infinity };
   for (let slot = from; slot <= to; slot++) {
     const before = at(others.slice(0, slot).findLast((item) => item.kind !== 'Note')) ?? (slot === from ? at(woke) : null);

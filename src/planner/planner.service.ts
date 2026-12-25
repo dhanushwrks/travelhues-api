@@ -22,7 +22,7 @@ import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
-import { bestSlot, dayEnds, stayOfNight } from './day-base.js';
+import { backTo, bestSlot, checkOutOf, dayEnds, endsBack, stayOfNight } from './day-base.js';
 import type { DraftItem } from './planner.types.js';
 import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
@@ -93,6 +93,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   /** Soon after the start and then every ten minutes; most rounds find nothing to do. */
   onApplicationBootstrap() {
+    this.allowance.pro = (who) => this.pro.allows(who, 'moreNiya');
     const sync = () => void this.creatorDays.sync(() => this.liveTemplates());
     sync();
     this.syncTimer = setInterval(sync, 600_000).unref();
@@ -139,6 +140,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return new Map(this.store.getProfiles().map((profile) => [profile.id, profile]));
   }
 
+  /** A trip to [country], or to a part of it that is planned on its own (Kerala for India). */
+  goesTo(row: Pick<TripTemplate, 'country'>, country: string) {
+    const wanted = country.trim().toLowerCase();
+    return !wanted || row.country.toLowerCase() === wanted || partOf(row.country).toLowerCase() === wanted;
+  }
+
   liveTemplates(): TripTemplate[] {
     const profiles = this.profiles();
     const creatorRows = this.planner.filter('templates', (row) => {
@@ -183,6 +190,10 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return !!this.planner.find('unlocks', (row) => row.templateId === template.id && row.userId === userId);
   }
 
+  scoreOf(templateIds: string[]) {
+    return this.reviews.score(templateIds);
+  }
+
   cardView(template: TripTemplate, profiles = this.profiles()) {
     const creator = template.creatorId ? this.creatorCard(profiles.get(template.creatorId)) : null;
     const days = template.dayPlan.length || template.stops.reduce((a, b) => a + b.nights, 0) + 1;
@@ -207,10 +218,9 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   catalog(query: { country?: string; source?: string; mood?: string; q?: string }) {
     const profiles = this.profiles();
-    const country = (query.country ?? '').trim().toLowerCase();
     const q = (query.q ?? '').trim().toLowerCase();
     return this.liveTemplates()
-      .filter((row) => !country || row.country.toLowerCase() === country || partOf(row.country).toLowerCase() === country)
+      .filter((row) => this.goesTo(row, query.country ?? ''))
       .filter((row) => !query.source || query.source === 'All' || (query.source === 'Creators' ? !!row.creatorId : !row.creatorId))
       .filter((row) => !query.mood || query.mood === 'All' || row.mood === query.mood)
       .filter((row) => {
@@ -1011,6 +1021,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       ...this.bookAt(row, plan, fullAnswers, days, stops),
       ...(openLeg(row) ? { mapUrl: legMap(row, days[row.day - 1]?.place ?? '', days[row.day - 1]?.country || plan.destination) } : {}),
       ...(landsAfter(row) ? { landsAfter: landsAfter(row) } : {}),
+      ...(row.details?.back ? backTo(row, items, days) : {}),
       ...(share.role === 'viewer' ? { confirmation: '', note: '', files: [], savedLinks: [] } : {}),
       addedBy: share.people.length > 1 && row.addedBy ? (names.get(row.addedBy) ?? '') : '',
     });
@@ -1050,6 +1061,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination, (row) => this.landsAt(row, plan, fullAnswers, days, stops)),
         // A day starts at the stay and ends back there.
         ...dayEnds(items, days, day.n),
+        checkOut: checkOutOf(items, days, day.n),
       })),
       nudges: share.role === 'viewer' ? [] : this.nudges(items, days, stops),
       help: this.helpOf(user, plan, days),
@@ -1676,6 +1688,11 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const { at, replaces } = parseSpot(body);
     // The same note or taxi can be there twice.
     if (input.kind !== 'Note' && input.kind !== 'Commute' && existing.some((row) => row.title === input.title && row.id !== replaces)) throw new BadRequestException('That is already on this day');
+    if (input.details.back) {
+      if (input.kind !== 'Commute') throw new BadRequestException('Only a ride can go back to a stay');
+      if (!stayOfNight(this.itemsOf(id), days, input.day)) throw new BadRequestException('There is no stay to go back to that night');
+      if (endsBack(existing)) throw new BadRequestException('That day already ends at your stay');
+    }
     const old = replaces ? this.item(id, replaces) : null;
     if (old && (old.kind !== 'Stay' || input.kind !== 'Stay' || old.booking === 'booked' || old.booking === 'attached')) throw new BadRequestException('Only a stay that is not booked can be replaced');
     const row: PlanItem = {
@@ -1688,7 +1705,9 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       addedBy: user.id,
       createdAt: new Date().toISOString(),
     };
-    await this.planner.put('items', input.time ? this.byTime(existing, row) : at !== undefined && at < existing.length ? [...existing.slice(0, at), row, ...existing.slice(at)].map((item, position) => ({ ...item, position })) : row);
+    // After what is there, but before the ride back to the stay.
+    const slot = at ?? existing.length - Number(endsBack(existing));
+    await this.planner.put('items', input.time ? this.byTime(existing, row) : slot < existing.length ? [...existing.slice(0, slot), row, ...existing.slice(slot)].map((item, position) => ({ ...item, position })) : row);
     if (old) await this.takeOut(id, old);
     await this.changed(user, id, old ? `${row.title} instead of ${old.title}` : `Added ${called(row)} to Day ${row.day}`);
     // What to expect there is saved too. Nobody waits for the AI: it fills in behind.
@@ -1714,7 +1733,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const rest = others.filter((item) => item.id !== row.id);
     const later = rest.findIndex((item) => item.time > row.time);
     const lastTimed = rest.findLastIndex((item) => !!item.time);
-    const at = !row.time ? -1 : later >= 0 ? later : lastTimed >= 0 ? lastTimed + 1 : -1;
+    const last = endsBack(rest) && !row.details?.back ? rest.length - 1 : -1;
+    const at = !row.time ? last : later >= 0 ? later : lastTimed >= 0 ? Math.min(lastTimed + 1, last < 0 ? rest.length : last) : last;
     const list = at < 0 ? [...rest, row] : [...rest.slice(0, at), row, ...rest.slice(at)];
     return list.map((item, position) => ({ ...item, position }));
   }

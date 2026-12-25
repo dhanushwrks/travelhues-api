@@ -23,6 +23,8 @@ export const maxVideoBytes = 40_000_000;
 const tooBig = 'That video is too big. Pick a shorter one.';
 const maxVideos = 30;
 const onHome = 10;
+/** Of one country, to swipe through while planning. */
+const ofCountry = 24;
 
 /** Asks YouTube whether anyone can watch a video, and whether it may play outside YouTube. */
 @Injectable()
@@ -64,10 +66,10 @@ export class TripVideosService {
 
   // ── Home ──────────────────────────────────────────────────────────────────
 
-  /** Promoted first, then each creator's newest, then their next. */
-  home() {
+  /** Promoted first, then each creator's newest, then their next. Of one country when it is given. */
+  home(country = '') {
     const profiles = new Map(this.store.getProfiles().map((row) => [row.id, row]));
-    const live = new Map(this.trips.liveTemplates().map((row) => [row.id, row]));
+    const live = new Map(this.trips.liveTemplates().filter((row) => this.trips.goesTo(row, country)).map((row) => [row.id, row]));
     const shown = this.planner
       .filter('videos', (row) => !row.hidden && live.has(row.templateId) && !profiles.get(row.creatorId)?.hidden)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -79,7 +81,7 @@ export class TripVideosService {
         return { row, turn: row.promoted ? -1 : n };
       })
       .sort((a, b) => a.turn - b.turn)
-      .slice(0, onHome)
+      .slice(0, country ? ofCountry : onHome)
       .map(({ row }) => ({
         id: row.id,
         source: row.source,

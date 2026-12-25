@@ -100,6 +100,18 @@ describe('creator videos over HTTP', () => {
     expect(first).toMatchObject({ source: 'upload', url: up.body.url, trip: { id: trips.aarav, creator: { username: 'aarav' } } });
     expect(first).not.toHaveProperty('plays');
 
+    // Of one country, while someone plans a trip there.
+    const to = async (country: string) => (await call('', 'GET', `/planner/videos?country=${country}`)).body.map((row: any) => row.id);
+    expect(await to(first.trip.country.toLowerCase())).toEqual([first.id]);
+    expect(await to('Iceland')).toEqual([]);
+
+    // A creator to ask shows once they offer something.
+    const experts = async () => (await call('', 'GET', `/planner/experts?country=${first.trip.country}`)).body;
+    expect(await experts()).toEqual([]);
+    expect((await call('aarav', 'PUT', '/me/services/dm', { enabled: true, priceInr: 499, slaHours: 24 })).status).toBe(200);
+    expect(await experts()).toEqual([expect.objectContaining({ creator: expect.objectContaining({ username: 'aarav' }), trips: 1, services: [{ kind: 'dm', priceInr: 499, durationMin: null, slaHours: 24 }] })]);
+    expect((await call('', 'GET', '/planner/experts')).body).toEqual([]);
+
     // A play counts once a day for each person, and never the creator's own.
     for (const who of ['dev', 'dev', 'aarav']) expect((await call(who, 'POST', `/planner/videos/${first.id}/seen`, { what: 'play' })).status).toBe(204);
     await call('dev', 'POST', `/planner/videos/${first.id}/seen`, { what: 'open' });

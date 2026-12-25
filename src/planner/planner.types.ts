@@ -188,6 +188,10 @@ export type PlanItem = {
 export type ItemDetails = {
   /** Stays: nights from the item's day. */
   nights?: number;
+  /** Stays: when they check out, `HH:MM`. The item's own time is the check-in. */
+  checkOut?: string;
+  /** A ride back to the stay of that night. Its words follow the stay, see `backTo`. */
+  back?: boolean;
   /** Flights: airport or city codes, carrier and landing time. */
   from?: string;
   to?: string;

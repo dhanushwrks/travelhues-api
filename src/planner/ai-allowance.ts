@@ -22,12 +22,12 @@ const fromEnv = (name: string, fallback: number) => {
 const indiaMs = 5.5 * 3_600_000;
 export const today = () => new Date(Date.now() + indiaMs).toISOString().slice(0, 10);
 /** Why the AI was not asked, for the traveler. `signIn` when an account gives them more. */
-export type AiStop = { message: string; signIn: boolean };
+export type AiStop = { message: string; signIn: boolean; /** Pro would give them more. */ pro?: boolean };
 
 /** Thrown when nobody may ask the AI now: the day is used up, or AI help is switched off for a while. */
 class AiStopped extends HttpException {
   constructor(readonly stop: AiStop) {
-    super(stop.message, HttpStatus.TOO_MANY_REQUESTS);
+    super({ statusCode: HttpStatus.TOO_MANY_REQUESTS, code: 'ai_stopped', ...stop }, HttpStatus.TOO_MANY_REQUESTS);
   }
 }
 
@@ -50,6 +50,8 @@ export class AiAllowance {
   private saving: Promise<void> = Promise.resolve();
   /** Set by the trips: someone on the road asks more, so they get twice as many questions. */
   travelling: (who: string) => boolean = () => false;
+  /** Set by the planner: Pro has twice as many questions, also on the road. */
+  pro: (who: string) => boolean = () => false;
 
   constructor(private readonly controls: ControlsService) {}
 
@@ -88,7 +90,7 @@ export class AiAllowance {
     const limits = this.limits();
     if (use === 'guide') return isMember(who) ? limits.memberGuides : limits.guestGuides;
     if (!isMember(who)) return limits.guestAsks;
-    return this.travelling(who) ? limits.memberAsks * 2 : limits.memberAsks;
+    return limits.memberAsks * (this.travelling(who) ? 2 : 1) * (this.pro(who) ? 2 : 1);
   }
 
   async view(who: string) {
@@ -114,7 +116,7 @@ export class AiAllowance {
     const message = member
       ? `You have used today's ${limit} AI requests. You get ${limit} more after midnight, India time.`
       : `Today's ${limit} free AI requests are used up. Sign in for more.`;
-    throw new AiStopped({ message, signIn: !member });
+    throw new AiStopped({ message, signIn: !member, ...(member && use === 'ask' && !this.pro(who) ? { pro: true } : {}) });
   }
 
   /** Runs one AI request. It only counts when it gave an answer. */
