@@ -80,6 +80,8 @@ const geminiOutput = {
 
 const calls: Record<string, number> = { metadata: 0, transcript: 0, poll: 0, gemini: 0, places: 0 };
 let metadataStatus = 200;
+/** Which Gemini models have used up their limit. */
+let spent = (_model: string) => false;
 
 const realFetch = globalThis.fetch;
 const json = (status: number, body: unknown) =>
@@ -115,6 +117,7 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
   }
   if (url.startsWith('https://generativelanguage.googleapis.com/')) {
     calls.gemini += 1;
+    if (spent(url)) return json(429, { error: { status: 'RESOURCE_EXHAUSTED', details: [{ violations: [{ quotaId: 'PerDay', quotaValue: '20' }] }] } });
     const body = JSON.parse(String(init?.body));
     expect(body.contents[0].parts[0].text).toContain('Railay Beach');
     expect(body.generationConfig.responseMimeType).toBe('application/json');
@@ -299,6 +302,34 @@ describe('saved from reels', () => {
     expect(failed.body).toMatchObject({ status: 'failed', error: 'This reel is private or restricted' });
     metadataStatus = 200;
   });
+
+  it('asks the lighter model when the main one has used up its limit', async () => {
+    spent = (url) => !url.includes('lite');
+    const added = await call('tara', 'POST', '/me/reels', { url: 'https://www.instagram.com/reel/LIMIT1/' });
+    await reels.drain();
+    spent = () => false;
+    expect((await call('tara', 'GET', `/me/reels/${added.body.id}`)).body).toMatchObject({ status: 'review', found: 5 });
+  });
+
+  it('can be tried again after every model was busy, without paying to read the reel twice', async () => {
+    spent = () => true;
+    const url = 'https://www.instagram.com/reel/LIMIT2/';
+    const before = calls.metadata;
+    const { id } = (await call('tara', 'POST', '/me/reels', { url })).body;
+    const source = () => (reels as any).store.find('sources', (row: any) => row.urlKey.endsWith('LIMIT2'));
+    for (let i = 0; i < 3; i++) {
+      if (i) (reels as any).enqueue(source().id);
+      await reels.drain();
+    }
+    expect(source().attempts).toBe(3);
+    expect((await call('tara', 'GET', `/me/reels/${id}`)).body).toMatchObject({ status: 'failed', canRetry: true, error: expect.stringContaining('Niya is busy right now') });
+
+    spent = () => false;
+    expect((await call('tara', 'POST', '/me/reels', { url })).body.status).toBe('processing');
+    await reels.drain();
+    expect((await call('tara', 'GET', `/me/reels/${id}`)).body).toMatchObject({ status: 'review', found: 5 });
+    expect(calls.metadata - before).toBe(1);
+  }, 20_000);
 
   it('keeps every shared reel, even when its places cannot be looked for', async () => {
     const add = (who: string, id: string) => call(who, 'POST', '/me/reels', { url: `https://www.instagram.com/reel/${id}/` });

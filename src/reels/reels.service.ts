@@ -21,6 +21,8 @@ import { SupadataClient, SupadataError } from './supadata.client.js';
 
 const CONCURRENCY = 3;
 const MAX_ATTEMPTS = 3;
+/** A person can try a reel again by hand up to this many tries, then once a day. */
+const HAND_ATTEMPTS = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CACHE_MS = 30 * DAY_MS;
 
@@ -380,21 +382,13 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
     };
     try {
       await step({ status: 'reading', attempts: source.attempts + 1, error: '' });
-      const meta = await this.supadata.metadata(source.url);
-      const transcript = await this.supadata.transcript(source.url);
-      const credits = 1 + (transcript ? (transcript.generated ? Math.max(1, Math.ceil((meta.durationS ?? 60) / 60)) * 2 : 1) : 0);
-      await step({
-        authorHandle: meta.authorHandle,
-        caption: meta.caption,
-        thumbnailUrl: meta.thumbnailUrl,
-        durationS: meta.durationS,
-        transcript: transcript ? { lang: transcript.lang, lines: transcript.lines } : null,
-        cost: { ...source.cost, supadataCredits: (source.cost.supadataCredits ?? 0) + credits },
-        status: 'finding',
-      });
-      if (!meta.caption && !transcript) throw new SupadataError('This reel has no caption or speech to read', 'not_found');
+      // A try that got the words but no places does not pay to read the reel again.
+      const again = source.attempts > 1 && Boolean(source.caption || source.transcript);
+      if (!again) await this.read(source, step);
+      await step({ status: 'finding' });
+      if (!source.caption && !source.transcript) throw new SupadataError('This reel has no caption or speech to read', 'not_found');
 
-      const found = await this.gemini.extractPlaces({ caption: meta.caption, transcript: transcript?.lines ?? [], authorHandle: meta.authorHandle });
+      const found = await this.gemini.extractPlaces({ caption: source.caption, transcript: source.transcript?.lines ?? [], authorHandle: source.authorHandle });
       await step({ status: 'pinning', cost: { ...source.cost, geminiTokens: (source.cost.geminiTokens ?? 0) + found.tokens } });
 
       const callsBefore = this.places.calls;
@@ -425,7 +419,8 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       await this.settleReels(source, 'review');
     } catch (error) {
       const retry = (error instanceof SupadataError && error.retryable) || (error instanceof GeminiError && error.retryable);
-      const message = error instanceof Error ? error.message : 'Something went wrong';
+      const reason = error instanceof Error ? error.message : 'Something went wrong';
+      const message = error instanceof GeminiError && error.retryable ? 'Niya is busy right now. Try again in a few minutes' : reason;
       if (retry && source.attempts < MAX_ATTEMPTS && !this.stopped) {
         await step({ status: 'queued', error: message });
         if (this.autoRun) {
@@ -438,10 +433,25 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
         }
         return;
       }
-      this.logger.warn(`Reel ${source.urlKey} failed: ${message}`);
+      this.logger.warn(`Reel ${source.urlKey} failed: ${reason}`);
       await step({ status: 'failed', error: message });
       await this.settleReels(source, 'failed');
     }
+  }
+
+  /** The words of the reel, from Supadata. Each call costs credits. */
+  private async read(source: ReelSource, step: (patch: Partial<ReelSource>) => Promise<void>) {
+    const meta = await this.supadata.metadata(source.url);
+    const transcript = await this.supadata.transcript(source.url);
+    const credits = 1 + (transcript ? (transcript.generated ? Math.max(1, Math.ceil((meta.durationS ?? 60) / 60)) * 2 : 1) : 0);
+    await step({
+      authorHandle: meta.authorHandle,
+      caption: meta.caption,
+      thumbnailUrl: meta.thumbnailUrl,
+      durationS: meta.durationS,
+      transcript: transcript ? { lang: transcript.lang, lines: transcript.lines } : null,
+      cost: { ...source.cost, supadataCredits: (source.cost.supadataCredits ?? 0) + credits },
+    });
   }
 
   private async settleReels(source: ReelSource, status: 'review' | 'failed') {
@@ -462,7 +472,8 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
   }
 
   private retryable(source: ReelSource) {
-    return source.attempts < MAX_ATTEMPTS && !/private|restricted|not found|no caption/i.test(source.error);
+    if (/private|restricted|not found|no caption/i.test(source.error)) return false;
+    return source.attempts < HAND_ATTEMPTS || Date.parse(source.updatedAt) < Date.now() - DAY_MS;
   }
 
   private async requeue(source: ReelSource, fresh = false) {

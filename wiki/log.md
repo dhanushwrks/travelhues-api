@@ -245,3 +245,7 @@ Plan days have `start` and `end`. Drafts have `wishes`, `question`, and `way` an
 ## [2026-12-24] fix | Say when the day's AI requests are used up
 
 `POST /planner/drafts` and day ideas fell back to our own list without a reason, so the app said Niya was not available. They now return `stopped`. Older apps ignore it. No migration. Details: [concepts/trip-planner.md](concepts/trip-planner.md).
+
+## [2026-12-24] fix | Reels keep working when the main Gemini model is at its limit
+
+Reading a reel now asks the backup model too, like trip planning. A reel that failed three times can be tried again by hand, and a new try does not pay Supadata again. No migration. Details: [concepts/reel-places.md](concepts/reel-places.md).

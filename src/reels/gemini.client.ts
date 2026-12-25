@@ -103,7 +103,7 @@ export class GeminiClient {
       .join('\n')
       .slice(0, 30_000);
     const prompt = `Creator: @${input.authorHandle || 'unknown'}\n\n<caption>\n${input.caption || '(none)'}\n</caption>\n\n<transcript>\n${transcript || '(no speech)'}\n</transcript>`;
-    const { value, tokens, model } = await this.generate({ system: SYSTEM, parts: [{ text: prompt }], schema });
+    const { value, tokens, model } = await this.generate({ system: SYSTEM, parts: [{ text: prompt }], schema, backupAfterMs: 45_000 });
     return { ...normalize(value), tokens, model };
   }
 
@@ -160,7 +160,9 @@ export class GeminiClient {
     }
     const body = (await response.json().catch(() => ({}))) as Record<string, any>;
     if (!response.ok) {
-      this.logger.warn(`Gemini answered ${response.status} ${body?.error?.status ?? ''}`);
+      // A 429 names the limit that was reached, such as requests per day for one model.
+      const limits = list(body?.error?.details).flatMap((row) => list(rec(row).violations)).map((row) => `${str(rec(row).quotaId)} ${str(rec(row).quotaValue)}`.trim());
+      this.logger.warn([`Gemini answered ${response.status} ${body?.error?.status ?? ''} for ${model}`, ...new Set(limits)].join(', '));
       if (response.status === 402) throw new GeminiError('Place finding is paused (Gemini credits used up)', false);
       throw new GeminiError('Gemini is not available right now', response.status === 429 || response.status >= 500);
     }
