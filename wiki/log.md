@@ -257,3 +257,7 @@ Each day of a plan says which stay they check out of (`checkOut`), and a day can
 ## [2026-12-25] feature | Videos and creators of one country, and what Pro opens
 
 `GET /planner/videos` takes a country, `GET /planner/experts` lists creators to ask while planning. Pro also gives twice the questions to Niya and no ads between videos; `POST /me/pro/wait` keeps who wants to hear when it opens. Pro is not sold yet. No migration. Details: [concepts/trip-planner.md](concepts/trip-planner.md), [concepts/pro-and-creator-days.md](concepts/pro-and-creator-days.md).
+
+## [2026-12-26] fix | Profile edits, invites and waitlist requests survive a restart
+
+`profiles` had no `has_password` and `username_changed_at` on the live database, so every profile write failed and the error was passed over. Invites and waitlist requests were only written with the next full content save. Both lived in memory until a restart. Changes are now written at once, and fail loudly. Needs migration `20270110120000_profile_sign_in_fields.sql` first. Details: [concepts/personal-data.md](concepts/personal-data.md).
