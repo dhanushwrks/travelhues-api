@@ -1,4 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { isBuild } from '../planner/creator-builds.js';
 import { addDays, dayLabel } from '../planner/plan-builder.js';
 import { PlannerService } from '../planner/planner.service.js';
 import { PlannerStore } from '../planner/planner.store.js';
@@ -38,7 +39,7 @@ export class TripReminders implements OnModuleInit, OnModuleDestroy {
     const india = new Date(now.getTime() + indiaMs);
     if (india.getUTCHours() < from || india.getUTCHours() >= until) return;
     const today = india.toISOString().slice(0, 10);
-    for (const plan of this.planner.filter('plans', (row) => row.dateMode !== 'flexible' && row.startDate >= addDays(today, -40) && row.startDate <= addDays(today, 95))) {
+    for (const plan of this.planner.filter('plans', (row) => !isBuild(row) && row.dateMode !== 'flexible' && row.startDate >= addDays(today, -40) && row.startDate <= addDays(today, 95))) {
       try {
         await this.about(plan, today, now);
       } catch (error) {

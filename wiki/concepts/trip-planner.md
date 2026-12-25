@@ -244,11 +244,24 @@ Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between t
 | `GET /me/studio/setup` | Guided setup progress: `{status, seen, steps [{key, done}], done, total, platformFeePercent, paymentsOpen}`. Keys: `page`, `services`, `hours` (only when calls are on), `promo`, `trip`, `live` |
 | `GET /me/studio/earnings` | Rows by source: unlocks (80% to creator), calls, DMs, custom plans, group trips (less 8% fee); booking and product commissions read 0 until partner reports exist |
 | `GET /me/studio/builder/presets[/:name]`, `GET /me/studio/builder/catalog?place` | Build-a-trip presets (stay options A / B / own affiliate link) and day catalog |
+| `POST /me/studio/trips/build` | Same body as `POST /plans`, with a number of days instead of dates. Makes a draft trip and the plan it is built in; answers with the plan, `buildsTripId` set |
+| `POST /me/studio/trips/:id/plan` | `{planId}`: where the days are changed. Trips from the first builder get their plan now |
+| `POST /me/studio/trips/:id/publish` | `{title, price, freeDays, who, mood, status, stays: [{place, url}]}`: copies the days from the plan into the trip. At least one day needs something on it |
 | `GET/POST /me/studio/trips`, `GET/PATCH /me/studio/trips/:id` | Templates: create, price, free days, publish / draft / archive |
 | `GET/POST /me/studio/groups`, `GET/PATCH /me/studio/groups/:id` | Group trips (`group_trips`, `group_trip_signups`): seats, price, deposit %, inclusions, cancellation policy |
 | `GET/POST /me/studio/products`, `PATCH/DELETE /me/studio/products/:id` | Promo items: the creator's own affiliate links (`creator_products`), listed / hidden, 7-day boost (mock). `POST {url}` reads the name from the shop page and refuses private hosts; `PATCH` also takes `title`, `category` |
+| `PUT /me/studio/products/group`, `POST /me/studio/products/photo` | A group of promo items under one name: `{was, name, items: [{id?, title, description, url, photos}]}`, up to 20 items with 5 photos each. Items left out are deleted; no items deletes the group. The photo route takes `{dataUrl}` and gives `{url}`; hidden photo data such as the place is removed. Columns `group_name`, `description`, `photos` |
 | `GET /me/studio/offers`, `POST /me/studio/offers/:id/accept\|decline` | Brand offers (`brand_offers`); two sample offers are seeded on first visit |
 | `GET/PUT /me/studio/storefront` | Section order, hidden sections, featured trip, reel → trip links (`storefront_layouts`) |
+
+### Building a trip
+
+Creators build in the travellers' planner (`src/planner/creator-builds.ts`). The working copy is a normal row in `trip_plans` with `builds_template_id` set. It is not a trip anybody takes: it is left out of `GET /me/plans`, reminders, booking emails and the counts for admins. Every new list of plans must leave it out too, with `isBuild`.
+
+- Travellers read the saved days of the trip, never the plan. Changes wait until the creator publishes again; until then the trip says `unpublished`. A draft always shows its plan.
+- `outline()` decides what is copied: places, food, activities, tips, reels, things to buy, transport, times and the name of the stay. Never copied: prices, booking codes, notes, the way from the creator's home, rides back to the stay.
+- A reel is a note with source `reel`, a thing to buy a note with source `partner`.
+- Deleting the plan of a draft archives the draft. A published trip stays.
 
 Public page: `GET /creators/:username/page` returns the storefront in the creator's section order with `services` (live creators only), `nextCall`, `stats`, `paymentsOpen`, trips, group trips and `gear`. Gear carries `openPath` (`GET /r/products/:id`, a 302 that counts a click), never the raw link. Hidden creators return 404. The app uses these studio products and layout as the storefront; the commerce kits and shelves are not used by the mobile app.
 

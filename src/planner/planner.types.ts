@@ -32,7 +32,7 @@ export const storefrontSections = ['help', 'feat', 'trips', 'group', 'gear', 're
 export type StorefrontSection = (typeof storefrontSections)[number];
 
 /** Builder add-sheet kinds on the creator side. */
-export const templateItemKinds = ['Place', 'Food', 'Activity', 'Buy', 'Reel', 'Tip'] as const;
+export const templateItemKinds = ['Place', 'Food', 'Activity', 'Buy', 'Reel', 'Tip', 'Flight', 'Train', 'Ferry', 'Commute'] as const;
 export type TemplateItemKind = (typeof templateItemKinds)[number];
 
 export type TemplateStop = {
@@ -42,9 +42,12 @@ export type TemplateStop = {
   stayPick: 'a' | 'b' | 'own';
   affiliateUrl: string;
   nightlyPaise: number;
+  /** Both missing on trips from the first builder. */
+  country?: string;
+  overnight?: boolean;
 };
 
-export type TemplateItem = { name: string; sub: string; kind: TemplateItemKind };
+export type TemplateItem = { name: string; sub: string; kind: TemplateItemKind; time?: string };
 
 export type TemplateDay = {
   title: string;
@@ -119,6 +122,8 @@ export type TripPlan = {
   brief: string;
   mode: PlanMode;
   templateId: string | null;
+  /** Set: a creator's working copy of this trip of theirs, see creator-builds.ts. */
+  buildsTemplateId?: string | null;
   homeAirport: string;
   storySlug: string | null;
   /** Empty: the trip is not shared. */
@@ -455,6 +460,10 @@ export type CreatorProduct = {
   clicks: number;
   sales: number;
   templateIds: string[];
+  /** The items with the same name are one group; empty: on its own. Rows from before have none of these three. */
+  groupName?: string;
+  description?: string;
+  photos?: string[];
   createdAt: string;
 };
 

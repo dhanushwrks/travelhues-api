@@ -223,6 +223,8 @@ export type BuildInput = {
   /** Flights, stays and drafted days. Leave out in `ai` mode to use the built-in draft. */
   items?: SeedItem[];
   homeAirport?: string;
+  /** The creator's trip this plan is the working copy of. */
+  builds?: string;
   now?: string;
 };
 
@@ -247,7 +249,7 @@ export function buildPlan(input: BuildInput): BuiltPlan {
   const name = template?.country || answers.countries?.[0] || destination.name;
   const fromTemplate = template && template.stops.length > 0 ? template.stops : null;
   const trip = template ? [name] : answers.countries?.length ? answers.countries : [name];
-  const base: RouteStop[] = fromTemplate?.map(({ place, nights }) => ({ place, nights })) ?? input.route ?? (template ? systemRoute(template) : routeFor(answers, mode, input.overnight));
+  const base: RouteStop[] = fromTemplate?.map(({ place, nights, country, overnight }) => ({ place, nights, ...(country ? { country } : {}), ...(overnight ? { overnight } : {}) })) ?? input.route ?? (template ? systemRoute(template) : routeFor(answers, mode, input.overnight));
   const placed = base.map((row, i) => ({ ...row, country: countryOf(row.place, row.country, trip), stayName: fromTemplate?.[i].stayName ?? '', nightlyPaise: fromTemplate?.[i].nightlyPaise ?? 0 }));
   const route = joinStops(placed).stops;
 
@@ -272,7 +274,8 @@ export function buildPlan(input: BuildInput): BuiltPlan {
     brief: answers.brief,
     mode,
     // Our own trips live in the code, not in the table this points to. Only creators get credit for theirs.
-    templateId: template?.creatorId ? template.id : null,
+    templateId: template?.creatorId && !input.builds ? template.id : null,
+    buildsTemplateId: input.builds ?? null,
     homeAirport: input.homeAirport || 'BLR',
     storySlug: null,
     inviteCode: '',
@@ -327,16 +330,18 @@ export function buildPlan(input: BuildInput): BuiltPlan {
       for (const item of outline.items) {
         add({
           day: day.n,
-          time: '',
-          kind: item.kind === 'Place' ? 'Sight' : item.kind === 'Food' || item.kind === 'Activity' ? item.kind : 'Note',
+          time: item.time ?? '',
+          kind: item.kind === 'Place' ? 'Sight' : item.kind === 'Buy' || item.kind === 'Reel' || item.kind === 'Tip' ? 'Note' : item.kind,
           title: item.name,
           sub: item.sub,
           pricePaise: 0,
-          booking: 'none',
-          source: 'template',
+          // A ticket is still to buy, so it shows under Bookings.
+          booking: item.kind === 'Flight' || item.kind === 'Train' || item.kind === 'Ferry' ? 'to_book' : 'none',
+          // Back in the creator's hands a reel is a reel again.
+          source: input.builds && item.kind === 'Reel' ? 'reel' : input.builds && item.kind === 'Buy' ? 'partner' : 'template',
         });
       }
-      if (outline.items.length === 0 && outline.title) {
+      if (outline.items.length === 0 && outline.title && !(input.builds && outline.title === outline.place)) {
         add({ day: day.n, time: '', kind: 'Note', title: outline.title, sub: outline.sub, pricePaise: 0, booking: 'none', source: 'template' });
       }
     }

@@ -780,6 +780,25 @@ export class StudioController {
     return this.studio.createTemplate(request.user, body);
   }
 
+  /** The same body as `POST /plans`: opens the planner on a new draft of the creator's. */
+  @Post('trips/build')
+  buildTrip(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.build(request.user, body);
+  }
+
+  /** `{planId}`: where the days of this trip are changed. Trips from before get theirs now. */
+  @Post('trips/:id/plan')
+  @HttpCode(200)
+  tripPlan(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.studio.workOn(request.user, id);
+  }
+
+  @Post('trips/:id/publish')
+  @HttpCode(200)
+  publishTrip(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.studio.publish(request.user, id, body);
+  }
+
   @Get('trips/:id')
   trip(@Req() request: AuthedRequest, @Param('id') id: string) {
     return this.studio.myTemplate(request.user, id);
@@ -818,6 +837,18 @@ export class StudioController {
   @Post('products')
   addProduct(@Req() request: AuthedRequest, @Body() body: unknown) {
     return this.studio.addProduct(request.user, body);
+  }
+
+  /** One photo at a time, before the group is saved. */
+  @Post('products/photo')
+  productPhoto(@Req() request: AuthedRequest, @Body() body: { dataUrl?: unknown } | undefined) {
+    return this.studio.addProductPhoto(request.user, body?.dataUrl);
+  }
+
+  /** `{was, name, items: [{id?, title, description, url, photos}]}`: the group as it should be. */
+  @Put('products/group')
+  saveProductGroup(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.saveProductGroup(request.user, body);
   }
 
   @Patch('products/:id')

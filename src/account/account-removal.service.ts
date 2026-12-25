@@ -12,6 +12,7 @@ import { PartnersStore } from '../partners/partners.store.js';
 import type { Profile } from '../people/people.types.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { removePhotos } from '../planner/trip-photos.js';
+import { PromoPhotos } from '../planner/promo-photos.js';
 import { TripVideoFiles } from '../planner/trip-video-files.js';
 import { ReelsStore } from '../reels/reels.store.js';
 import { PartnerInvitesStore } from '../partner-invites/partner-invites.store.js';
@@ -43,6 +44,7 @@ export class AccountRemovalService {
     private readonly referrals: ReferralsStore,
     private readonly partnerInvites: PartnerInvitesStore,
     private readonly videoFiles: TripVideoFiles,
+    private readonly promoPhotos: PromoPhotos,
     private readonly controls: ControlsService,
   ) {}
 
@@ -176,6 +178,7 @@ export class AccountRemovalService {
     if (seats.length) await planner.put('signups', seats.map((row) => ({ ...row, name: '' })));
 
     await planner.remove('layouts', (row) => row.creatorId === id);
+    await this.promoPhotos.forget(id, planner.filter('products', (row) => row.creatorId === id).flatMap((row) => row.photos ?? []));
     await planner.remove('products', (row) => row.creatorId === id);
     await planner.remove('offers', (row) => row.creatorId === id);
     // Group trips someone paid for stay as records; the rest go.
