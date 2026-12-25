@@ -489,19 +489,23 @@ export class StoreService implements OnModuleInit {
     return [...removed].filter((name) => !used.has(name));
   }
 
-  /// Profile, waitlist, and invite edits. Does not rewrite stories, finds, or plans.
+  /**
+   * Profile, waitlist, and invite edits. Writes only the rows that changed, not
+   * stories, finds, or plans. Fails when they could not be kept, and then
+   * nothing changed here either, so nobody sees what a restart would lose.
+   */
   async updateCommunity(mutator: (draft: StoreFile) => void): Promise<void> {
     await this.ready;
-    const before = new Map(this.data.profiles.map((profile) => [profile.id, JSON.stringify(profile)]));
     const run = this.queue.then(async () => {
-      mutator(this.data);
-      if (this.usesDatabase()) {
-        for (const profile of this.data.profiles) {
-          if (before.get(profile.id) === JSON.stringify(profile)) continue;
-          await this.upsertProfile(profile);
-        }
-      } else {
-        await this.persistFile();
+      const { profiles, waitlist, invites } = this.data;
+      const before = structuredClone({ profiles, waitlist, invites });
+      try {
+        mutator(this.data);
+        if (this.usesDatabase()) await this.persistCommunity(before);
+        else await this.persistFile();
+      } catch (error) {
+        Object.assign(this.data, before);
+        throw error;
       }
       await this.persistPeopleFile();
     });
@@ -510,6 +514,21 @@ export class StoreService implements OnModuleInit {
       () => undefined,
     );
     await run;
+  }
+
+  /** Requests go before the invites that name them, and are removed after them. */
+  private async persistCommunity(before: Pick<StoreFile, 'profiles' | 'waitlist' | 'invites'>) {
+    if (!this.supabase) return;
+    const { profiles, waitlist, invites } = this.data;
+    for (const profile of changed(before.profiles, profiles, (row) => row.id)) await this.upsertProfile(profile);
+    const requests = changed(before.waitlist, waitlist, (row) => row.id);
+    if (requests.length) kept(await this.supabase.from('waitlist').upsert(requests.map(waitlistRow)));
+    const links = changed(before.invites, invites, (row) => row.token);
+    if (links.length) kept(await this.supabase.from('creator_invites').upsert(links.map(inviteRow)));
+    const goneLinks = gone(before.invites, invites, (row) => row.token);
+    if (goneLinks.length) kept(await this.supabase.from('creator_invites').delete().in('token', goneLinks));
+    const goneRequests = gone(before.waitlist, waitlist, (row) => row.id);
+    if (goneRequests.length) kept(await this.supabase.from('waitlist').delete().in('id', goneRequests));
   }
 
   async patchProfileHome(profileId: string, homeAirport: string, homeCity: string): Promise<void> {
@@ -912,9 +931,8 @@ export class StoreService implements OnModuleInit {
       has_password: profile.hasPassword,
       username_changed_at: profile.usernameChangedAt,
     });
-    if (result.error && !isMissingSchema(result.error.message)) {
-      throw new Error(result.error.message);
-    }
+    // A missing column too: passing over it lost every profile edit at the next restart.
+    kept(result);
   }
 
   private async persistPeopleFile() {
@@ -1487,6 +1505,21 @@ function mediaNames(value: unknown) {
   return new Set([...JSON.stringify(value).matchAll(/\/media\/([a-f0-9]{16}\.[a-z0-9]{3,4})/g)].map((match) => match[1]));
 }
 
+function kept({ error }: { error: { message: string } | null }) {
+  if (error) throw new Error(`Not saved: ${error.message}`);
+}
+
+/** Rows that are new or differ from what they were. */
+function changed<T>(before: T[], now: T[], key: (row: T) => string): T[] {
+  const old = new Map(before.map((row) => [key(row), JSON.stringify(row)]));
+  return now.filter((row) => old.get(key(row)) !== JSON.stringify(row));
+}
+
+function gone<T>(before: T[], now: T[], key: (row: T) => string): string[] {
+  const left = new Set(now.map(key));
+  return before.map(key).filter((id) => !left.has(id));
+}
+
 function isMissingSchema(message: string) {
   return (
     message.includes('app_settings') ||
@@ -1770,6 +1803,32 @@ function mapWaitlist(row: WaitlistRow): WaitlistRequest {
     bio: row.bio ?? '',
     hobbies: row.hobbies ?? [],
     countriesTraveled: row.countries_traveled ?? [],
+  };
+}
+
+function waitlistRow(request: WaitlistRequest): WaitlistRow {
+  return {
+    id: request.id,
+    status: request.status,
+    created_at: request.createdAt,
+    name: request.name,
+    country: request.country,
+    date_of_birth: request.dateOfBirth,
+    socials: request.socials,
+    handle: request.handle,
+    bio: request.bio,
+    hobbies: request.hobbies,
+    countries_traveled: request.countriesTraveled,
+  };
+}
+
+function inviteRow(invite: CreatorInvite): InviteRow {
+  return {
+    token: invite.token,
+    created_at: invite.createdAt,
+    expires_at: invite.expiresAt,
+    used_at: invite.usedAt,
+    waitlist_id: invite.waitlistId,
   };
 }
 

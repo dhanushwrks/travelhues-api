@@ -1,8 +1,8 @@
 ---
 title: Files and personal data
 tags: [api, security, privacy, admin]
-sources: [src/http/sealed-files.ts, src/controls/masking.ts]
-updated: 2026-12-23
+sources: [src/http/sealed-files.ts, src/controls/masking.ts, src/store/store.service.ts]
+updated: 2026-12-26
 ---
 
 # Files and personal data
@@ -31,3 +31,7 @@ updated: 2026-12-23
 A new admin route that returns a person uses `shownName`, `shownHandle` and `maskEmail`. Trips, tickets, and passport and visa dates are never on an admin route.
 
 Invite emails and callback requests also hold names, addresses and phone numbers. They are hidden the same way and deleted on their own dates: [[concepts/partner-invites]].
+
+## Where accounts are kept
+
+Profiles, waitlist requests and creator invites are held in memory and changed through `StoreService.updateCommunity`, which writes the rows that changed to `profiles`, `waitlist` and `creator_invites` in the same call. A refused write fails the request and undoes the change, a missing column included. The server reads only the database at start; `data/people.json` beside it is a copy.
