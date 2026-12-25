@@ -4,6 +4,7 @@ import { RateLimit } from '../maps/rate-limit.js';
 import { PlannerCoreModule } from '../planner/planner-core.module.js';
 import { PlannerModule } from '../planner/planner.module.js';
 import { GeminiClient } from '../reels/gemini.client.js';
+import { GuideSearch } from '../places/guide-search.js';
 import { PlaceContent } from '../places/place-content.js';
 import { StatesService } from '../places/states.js';
 import { PlacesController } from '../places/places.controller.js';
@@ -16,6 +17,6 @@ import { GuideSources } from './sources.js';
 @Module({
   imports: [StoreModule, AuthModule, PlannerCoreModule, PlannerModule],
   controllers: [PlacesController, MonthGuidesController, MonthGuidesAdminController],
-  providers: [PlaceContent, StatesService, PlacesService, MonthGuidesService, GuideSources, GeminiClient, RateLimit],
+  providers: [PlaceContent, StatesService, PlacesService, GuideSearch, MonthGuidesService, GuideSources, GeminiClient, RateLimit],
 })
 export class MonthGuidesModule {}

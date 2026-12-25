@@ -26,6 +26,7 @@
 | [concepts/notifications.md](concepts/notifications.md) | The bell: which events tell whom, one line per person and trip, reminders by date, what stays out of the text, routes, push later |
 | [concepts/partner-links.md](concepts/partner-links.md) | Every way out to a booking partner: links, click counting, commissions, settings |
 | [concepts/pro-and-creator-days.md](concepts/pro-and-creator-days.md) | Pro passes and how to put a feature behind them; finding creators' days like a new trip with pgvector |
+| [concepts/smart-search.md](concepts/smart-search.md) | Finding pages and trips by meaning ("quiet beaches"): route, model and why, limits, what goes to Google |
 | [concepts/trip-planner.md](concepts/trip-planner.md) | Trip plans from a few questions or one sentence, several countries, repeated places and nights on the way, sharing with partners, packing lists, what a trip costs, season cards, creators' trip videos, trip assistant with undo, starting a trip and closing its days, Niya during a trip, emergency numbers and embassies, booking reader, where to book flights and stays, place details and guides, daily AI allowance, creator studio: templates, group trips, products, brand offers, storefront layout |
 
 ## Reference
