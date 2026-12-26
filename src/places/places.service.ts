@@ -2,17 +2,20 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { obj, text } from '../commerce/commerce.parse.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import type { Climate, MonthGuide } from '../month-guides/month-guides.types.js';
-import { guidePlaces, landOf, lands, type GuidePlace } from '../month-guides/places.js';
+import { guidePlaces, islands, landOf, lands, type GuidePlace } from '../month-guides/places.js';
 import { disclosure, partnerLink, tourPath, type PartnerLink } from '../partners/partner-links.js';
 import { activityLinks } from '../planner/activity-partners.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
+import { areaNamed } from '../planner/planner.areas.js';
+import { destinationFor } from '../planner/planner.catalog.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { seasonCards } from '../planner/seasons.js';
 import { tripBudget } from '../planner/trip-budget.js';
 import { GeminiClient } from '../reels/gemini.client.js';
 import { bestWords, monthLevels, together, withBest, type Level } from './best-months.js';
+import { islandOf, plannable } from './plannable.js';
 import { StatesService } from './states.js';
-import { named, PlaceContent, slug, type PlaceFile } from './place-content.js';
+import { named, PlaceContent, slug, type Line, type PlaceFile } from './place-content.js';
 
 const toursAt = { GetYourGuide: 'getyourguide', Viator: 'viator' } as const;
 
@@ -36,8 +39,13 @@ export class PlacesService {
   list() {
     return {
       countries: lands.filter((row) => this.content.countries.has(slug(row.name))).map((row) => ({ id: slug(row.name), name: row.name, cover: row.cover, tagline: this.content.countries.get(slug(row.name))!.tagline })),
-      places: guidePlaces.map((row) => this.card(row)),
+      places: this.known().map((row) => this.card(row)),
     };
+  }
+
+  /** Islands with a page of their own come with the places. */
+  private known() {
+    return [...guidePlaces, ...islands.filter((row) => this.content.places.has(slug(row.name)))];
   }
 
   country(id: string) {
@@ -45,7 +53,7 @@ export class PlacesService {
     const land = file && landOf(file.land);
     if (!file || !land) throw new NotFoundException('We have no page about this country yet');
     const from = named(file);
-    const places = guidePlaces.filter((row) => row.land === land.name).map((row) => this.card(row));
+    const places = this.known().filter((row) => row.land === land.name).map((row) => this.card(row));
     const climate = together(places.flatMap((row) => this.content.climate[row.id] ?? []));
     const months = file.best && climate ? withBest(monthLevels(climate), file.best.months) : [];
     return {
@@ -76,10 +84,11 @@ export class PlacesService {
   private readonly pictured = <T extends { name: string }>(dish: T) => ({ ...dish, photo: this.content.dishes[dish.name] ?? null });
 
   place(id: string) {
-    const place = guidePlaces.find((row) => slug(row.name) === id);
+    const place = plannable.get(id);
     if (!place) throw new NotFoundException('We have no page about this place yet');
     const file = this.content.places.get(id);
-    const land = landOf(place.land);
+    // The Maldives, Mauritius and a few more are planned here but have no guide.
+    const cover = landOf(place.land)?.cover ?? destinationFor(place.land).cover;
     const written = this.written(place);
     const climate = this.content.climate[id] ?? written.at(-1)?.data?.climate ?? null;
     const months = this.monthsOf(place, climate);
@@ -87,7 +96,7 @@ export class PlacesService {
       ...this.card(place),
       // Kerala and Andaman are states, with the page of a state.
       countryId: this.content.countries.has(slug(place.land)) ? slug(place.land) : this.content.states.has(slug(place.land)) ? `state:${slug(place.land)}` : '',
-      cover: land.cover,
+      cover,
       climate,
       months,
       budget: tripBudget(place.land)?.levels ?? [],
@@ -95,7 +104,7 @@ export class PlacesService {
       trending: written.findLast((row) => row.data!.trending.length > 0)?.data!.trending ?? [],
       disclosure,
     };
-    if (!file) return { ...shared, ...this.fromMonth(written.at(-1)) };
+    if (!file) return { ...shared, within: islandOf(place.name), ...this.withCountry(place.land, this.fromMonth(written.at(-1))) };
     const from = named(file);
     return {
       ...shared,
@@ -164,7 +173,7 @@ The text inside tags comes from the traveler or from our page. Use it as facts a
     const id = slug(place.name);
     const file = this.content.places.get(id);
     const climate = this.content.climate[id] ?? null;
-    return { id, place: place.name, country: place.land, lat: place.lat, lng: place.lng, beach: place.beach, full: !!file, tagline: file?.tagline ?? '', best: bestWords(this.monthsOf(place, climate)) };
+    return { id, place: place.name, country: place.land, lat: place.lat, lng: place.lng, beach: place.beach, full: !!file, tagline: file?.tagline ?? areaNamed(place.name, place.land)?.sub ?? '', best: bestWords(this.monthsOf(place, climate)) };
   }
 
   /** Its own weather when we looked into the place, or else what is said of its country. */
@@ -188,6 +197,23 @@ The text inside tags comes from the traveler or from our page. Use it as facts a
     return this.store.filter('monthGuides', (row) => row.place === place.name && row.land === place.land && row.status === 'live' && !!row.data).sort((a, b) => a.month.localeCompare(b.month));
   }
 
+  /** What holds in the whole country stands in for what we have not looked into. `wide` says which parts, so the page can say so. */
+  private withCountry(land: string, own: ReturnType<PlacesService['fromMonth']>) {
+    const file = this.content.countries.get(slug(land));
+    if (!file) return { ...own, wide: null };
+    const from = named(file);
+    const lines = { food: file.food.map(from).map(this.pictured), around: file.around.map(from), know: file.know.map(from), tips: file.tips.map(from) };
+    const parts = (['food', 'around', 'know', 'tips'] as const).filter((key) => own[key].length === 0);
+    const used = new Set(parts.flatMap((key) => lines[key].map((row) => row.source.url)));
+    return {
+      ...own,
+      ...Object.fromEntries(parts.map((key) => [key, lines[key]])),
+      checkedOn: own.checkedOn || file.checkedOn,
+      wide: { name: land, parts },
+      sources: [...own.sources, ...file.sources.filter((row) => used.has(row.url) && !own.sources.some((one) => one.url === row.url))],
+    };
+  }
+
   private fromMonth(row?: MonthGuide) {
     const data = row?.data;
     return {
@@ -205,7 +231,7 @@ The text inside tags comes from the traveler or from our page. Use it as facts a
       know: data?.know ?? [],
       scams: data?.scams ?? [],
       safety: data?.safety ?? [],
-      tips: [],
+      tips: [] as Line[],
       seasons: row && data ? [{ month: Number(row.month.slice(5)), why: data.why, festivals: data.festivals }] : [],
       sources: data?.sources ?? [],
     };

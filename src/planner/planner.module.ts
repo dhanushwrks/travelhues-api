@@ -24,12 +24,12 @@ import { TripWeather } from './trip-weather.js';
 import { TripJournalService } from './trip-journal.service.js';
 import { TripModeService } from './trip-mode.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
-import { TripVideosService, YoutubeCheck } from './trip-videos.service.js';
+import { InstagramCheck, TripVideosService, YoutubeCheck } from './trip-videos.service.js';
 
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, DealsModule, ControlsModule],
   controllers: [PlannerController, StudioController, TravelersController, PackingController, StudioVideosController, TripVideosAdminController, TripReviewsAdminController],
-  providers: [PlannerService, CreatorDays, DayVectors, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, TripModeService, TripJournalService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck, TripWeather],
+  providers: [PlannerService, CreatorDays, DayVectors, TravelersService, PackingService, StudioService, CreatorGuard, GoogleMapsClient, PlacesSearch, RateLimit, GeminiClient, TripAi, TripAssistantService, TripModeService, TripJournalService, AiAllowance, PlacePhotos, TripVideosService, YoutubeCheck, InstagramCheck, TripWeather],
   exports: [AiAllowance, PlannerService, TripAssistantService, TripAi],
 })
 export class PlannerModule {}

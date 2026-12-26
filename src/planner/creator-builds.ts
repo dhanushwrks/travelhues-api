@@ -34,31 +34,34 @@ function kindOf(item: PlanItem): TemplateItem['kind'] | null {
   }
 }
 
+const picturesOf = (row: PlanItem | undefined) => (row?.details?.photos?.length ? { photos: row.details.photos } : {});
+
 /**
  * The plan as travellers will read it. Left out: prices, booking codes and
  * notes, the way from the creator's own home, and rides back to the stay, which
  * every traveller gets for the stay they pick.
  */
-export function outline(stops: PlanStop[], items: PlanItem[], days: DayShape[], links: ReadonlyMap<string, string>): Pick<TripTemplate, 'places' | 'stops' | 'dayPlan' | 'reels'> {
-  const stayAt = (position: number) => {
-    const first = days.find((day) => day.stopIndex === position)?.n;
-    const stay = items.find((row) => row.kind === 'Stay' && row.day === first);
-    return (stay?.title ?? stops[position].stayName).replace(/, \d+ nights?$/, '').slice(0, 120);
-  };
-  const names = stops.map((_, i) => stayAt(i));
+export function outline(stops: PlanStop[], items: PlanItem[], days: DayShape[], links: ReadonlyMap<string, string>, titles: Record<string, string> = {}): Pick<TripTemplate, 'places' | 'stops' | 'dayPlan' | 'reels'> {
+  const stays = stops.map((_, i) => {
+    const first = days.find((day) => day.stopIndex === i)?.n;
+    return items.find((row) => row.kind === 'Stay' && row.day === first);
+  });
+  const names = stops.map((row, i) => (stays[i]?.title ?? row.stayName).replace(/, \d+ nights?$/, '').slice(0, 120));
   const dayPlan = days.map((day): TemplateDay => {
     const shown = items.filter((row) => row.day === day.n && !row.details?.leg && !row.details?.back).flatMap((row): TemplateItem[] => {
       const kind = kindOf(row);
-      return kind ? [{ name: row.title, sub: row.sub, kind, ...(row.time ? { time: row.time } : {}) }] : [];
+      return kind ? [{ name: row.title, sub: row.sub, kind, ...(row.time ? { time: row.time } : {}), ...picturesOf(row), ...(row.details?.bookUrl ? { bookUrl: row.details.bookUrl } : {}) }] : [];
     });
     const stay = day.last ? '' : (names[day.stopIndex] ?? '');
-    return { title: shown.find((row) => row.kind === 'Place' || row.kind === 'Activity' || row.kind === 'Food')?.name ?? '', sub: stay ? `Stay: ${stay}` : '', place: day.place, stay, items: shown };
+    const named = titles[day.n];
+    return { ...(named ? { named: true } : {}), title: named || shown.find((row) => row.kind === 'Place' || row.kind === 'Activity' || row.kind === 'Food')?.name || '', sub: stay ? `Stay: ${stay}` : '', place: day.place, stay, items: shown };
   });
   return {
     places: [...new Set(stops.map((row) => row.place))],
     stops: stops.map((row, i): TemplateStop => {
-      const link = links.get(row.place) ?? '';
-      return { place: row.place, nights: row.nights, stayName: names[i], stayPick: link ? 'own' : 'a', affiliateUrl: link, nightlyPaise: row.nightlyPaise, ...(row.country ? { country: row.country } : {}), ...(row.overnight ? { overnight: true } : {}) };
+      // The link on the stay itself; before 2027 creators typed one for the place.
+      const link = stays[i]?.details?.bookUrl ?? links.get(row.place) ?? '';
+      return { place: row.place, nights: row.nights, stayName: names[i], stayPick: link ? 'own' : 'a', affiliateUrl: link, nightlyPaise: row.nightlyPaise, ...(row.country ? { country: row.country } : {}), ...(row.overnight ? { overnight: true } : {}), ...picturesOf(stays[i]) };
     }),
     dayPlan,
     reels: [...new Set(dayPlan.flatMap((day) => day.items.filter((row) => row.kind === 'Reel').map((row) => row.name)))].slice(0, 20),

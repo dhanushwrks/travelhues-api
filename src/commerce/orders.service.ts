@@ -13,7 +13,9 @@ import { StoreService } from '../store/store.service.js';
 import { CommerceStore } from './commerce.store.js';
 import { iso, obj, oneOf, text } from './commerce.parse.js';
 import {
+  acceptHours,
   inr,
+  isWaiting,
   serviceKinds,
   type CallBooking,
   type Order,
@@ -32,8 +34,10 @@ const HOUR_MS = 60 * 60 * 1000;
 
 /** In a sentence: "sent you a ...". */
 const called: Record<OrderKind, string> = { content: 'guide', dm: 'Priority DM', call: 'call', custom_plan: 'custom plan', plan_review: 'plan review' };
-/** A creator is reminded this long before the buyer is refunded. */
+/** A creator is reminded this long before the buyer is refunded, or later when the whole time is short. */
 const DUE_SOON_MS = 6 * HOUR_MS;
+/** A call is agreed at least this long before it starts. */
+const CALL_NOTICE_MS = HOUR_MS;
 
 /** Orders a creator still has to act on. */
 const needsCreator: OrderStatus[] = ['paid', 'in_progress'];
@@ -46,8 +50,12 @@ const needsCreator: OrderStatus[] = ['paid', 'in_progress'];
  * a real gateway only replaces `confirmMock` with a verified webhook that
  * calls `markPaid` / `markFailed`.
  *
- * Refund policy (decided 13 Dec 2026): 100% back when the creator misses the
- * deadline, declines, or cancels a call.
+ * A call, a custom plan and a plan review are requests: `paid` means they wait
+ * for the creator's yes (`accept`, decided 26 Dec 2026), and nothing is agreed
+ * before it. A Priority DM is accepted by itself; the creator answers in time.
+ *
+ * Refund policy (decided 13 Dec 2026): 100% back when the creator does not
+ * accept in time, misses the deadline, declines, or cancels a call.
  */
 @Injectable()
 export class OrdersService implements OnModuleInit, OnModuleDestroy {
@@ -196,21 +204,28 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       next.status = 'completed';
       next.completedAt = now.toISOString();
       await this.unlockContent(next);
-    } else if (order.kind === 'call') {
-      const booking = this.booking(order.id);
-      if (booking) await this.commerce.put('bookings', { ...booking, status: 'booked' });
-      next.dueAt = booking?.startsAt ?? null;
+    } else if (order.kind === 'dm') {
+      next.status = 'in_progress';
+      next.dueAt = this.answerBy(order, now);
     } else {
-      const service = this.commerce.find('services', (row) => row.id === order.serviceId);
-      const hours = service?.slaHours ?? (order.kind === 'dm' ? 24 : 120);
-      next.dueAt = new Date(now.getTime() + hours * HOUR_MS).toISOString();
+      // The call time stays held for them until the creator says yes or no.
+      const starts = this.booking(order.id)?.startsAt;
+      const by = now.getTime() + acceptHours * HOUR_MS;
+      next.dueAt = new Date(starts ? Math.min(by, Date.parse(starts) - CALL_NOTICE_MS) : by).toISOString();
     }
     await this.commerce.put('orders', next);
     const buyer = this.notifications.nameOf(order.buyerId);
-    const title = { content: `${buyer} bought your guide`, dm: `${buyer} sent you a Priority DM`, call: `${buyer} booked a call`, custom_plan: `${buyer} wants a plan from you`, plan_review: `${buyer} wants their plan checked` }[order.kind];
-    const body = { content: '', dm: 'Reply before the deadline', call: 'Add a meeting link before it starts', custom_plan: 'Deliver it before the deadline', plan_review: 'Look at it before the deadline' }[order.kind];
+    const title = { content: `${buyer} bought your guide`, dm: `${buyer} sent you a Priority DM`, call: `${buyer} wants a call with you`, custom_plan: `${buyer} wants a plan from you`, plan_review: `${buyer} wants their plan checked` }[order.kind];
+    const body = order.kind === 'content' ? '' : `${order.kind === 'dm' ? 'Answer' : 'Accept'} by ${when(next.dueAt!)}, or they are refunded`;
     await this.tell(next, order.creatorId, order.kind === 'content' ? { kind: 'sale', title, body, go: '/creator/earn' } : { title, body });
     return this.view(next, order.buyerId);
+  }
+
+  /** The promised answer or delivery, counted from the moment it was agreed. */
+  private answerBy(order: Order, from: Date) {
+    const service = this.commerce.find('services', (row) => row.id === order.serviceId);
+    const hours = service?.slaHours ?? (order.kind === 'dm' ? 24 : 120);
+    return new Date(from.getTime() + hours * HOUR_MS).toISOString();
   }
 
   private async markFailed(order: Order) {
@@ -255,10 +270,16 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
 
   async accept(user: AuthUser, orderId: string) {
     const order = this.creatorOrder(user, orderId);
-    if (order.status !== 'paid') throw new BadRequestException('Only new paid requests can be accepted');
-    const next = { ...order, status: 'in_progress' as const, updatedAt: new Date().toISOString() };
+    if (order.kind === 'dm') throw new BadRequestException('A Priority DM needs no accepting. Just answer it.');
+    if (!isWaiting(order)) throw new BadRequestException('Only new paid requests can be accepted');
+    const now = new Date();
+    if (order.dueAt && Date.parse(order.dueAt) <= now.getTime()) throw new ConflictException('The time to accept this has passed. They get their money back.');
+    const booking = this.booking(order.id);
+    if (booking) await this.commerce.put('bookings', { ...booking, status: 'booked' });
+    const next: Order = { ...order, status: 'in_progress', dueAt: booking?.startsAt ?? this.answerBy(order, now), updatedAt: now.toISOString() };
     await this.commerce.put('orders', next);
-    await this.tell(next, order.buyerId, { title: `${this.notifications.nameOf(user.id)} accepted your ${called[order.kind]}` });
+    await this.notifications.settle(user.id, `order:${order.id}`);
+    await this.tell(next, order.buyerId, { title: `${this.notifications.nameOf(user.id)} accepted your ${called[order.kind]}`, body: booking ? when(booking.startsAt) : `You get it by ${when(next.dueAt!)}` });
     return this.view(next, user.id);
   }
 
@@ -266,12 +287,13 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const order = this.creatorOrder(user, orderId);
     if (!needsCreator.includes(order.status)) throw new BadRequestException('This order can no longer be declined');
     const reason = text(obj(body ?? {}).reason, 'Reason', 300) || 'declined';
-    return this.view(await this.refund(order, order.kind === 'call' ? 'creator_cancelled' : 'declined', reason), user.id);
+    return this.view(await this.refund(order, order.kind === 'call' && !isWaiting(order) ? 'creator_cancelled' : 'declined', reason), user.id);
   }
 
   async deliver(user: AuthUser, orderId: string, body: unknown) {
     const order = this.creatorOrder(user, orderId);
     if (!needsCreator.includes(order.status)) throw new BadRequestException('This order is not open');
+    if (isWaiting(order)) throw new BadRequestException('Accept it first');
     const record = obj(body ?? {});
     const details = { ...order.details };
     if (order.kind === 'custom_plan' || order.kind === 'plan_review') {
@@ -327,6 +349,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
   async setMeetingLink(user: AuthUser, orderId: string, body: unknown) {
     const order = this.creatorOrder(user, orderId);
     const booking = this.booking(order.id);
+    if (isWaiting(order)) throw new BadRequestException('Accept the call first');
     if (!booking || booking.status !== 'booked') throw new BadRequestException('This order has no booked call');
     const raw = text(obj(body).meetingUrl, 'Meeting link', 500);
     if (raw && !raw.startsWith('https://')) throw new BadRequestException('Meeting link must start with https://');
@@ -424,12 +447,13 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     return {
       platformFeePercent: this.creators.settings().platformFeeBps / 100,
       availableInr: sum(settled.filter((row) => !row.payoutId)),
-      pendingInr: sum(all.filter((row) => ['paid', 'in_progress', 'delivered'].includes(row.status))),
+      // A request nobody accepted is not theirs yet.
+      pendingInr: sum(all.filter((row) => !isWaiting(row) && ['paid', 'in_progress', 'delivered'].includes(row.status))),
       paidOutInr: sum(settled.filter((row) => row.payoutId)),
       refundedCount: all.filter((row) => row.status === 'refunded').length,
       last7Days: {
         orders: all.filter((row) => row.paidAt && Date.parse(row.paidAt) > weekAgo).length,
-        earnedInr: sum(all.filter((row) => row.paidAt && Date.parse(row.paidAt) > weekAgo && row.status !== 'refunded')),
+        earnedInr: sum(all.filter((row) => row.paidAt && Date.parse(row.paidAt) > weekAgo && row.status !== 'refunded' && !isWaiting(row))),
       },
       byKind: serviceKinds.concat([]).map((kind) => ({
         kind,
@@ -478,13 +502,15 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
 
   // ---- background rules ---------------------------------------------------------------
 
-  /** Expire unpaid holds, refund missed deadlines, auto-complete. Runs every minute. */
+  /** Expire unpaid holds, refund what was not accepted or answered in time, auto-complete. Runs every minute. */
   async sweep(now = new Date()) {
     const time = now.getTime();
     for (const order of this.commerce.all('orders').slice()) {
       await this.remind(order, time);
       if (order.status === 'pending_payment' && order.expiresAt && Date.parse(order.expiresAt) <= time) {
         await this.expire(order);
+      } else if (isWaiting(order) && order.dueAt && Date.parse(order.dueAt) <= time) {
+        await this.refund(order, 'not_accepted', 'The creator did not accept in time');
       } else if (
         (order.kind === 'dm' || order.kind === 'custom_plan' || order.kind === 'plan_review') &&
         needsCreator.includes(order.status) &&
@@ -492,7 +518,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
         Date.parse(order.dueAt) <= time
       ) {
         await this.refund(order, 'missed_deadline', 'The creator did not deliver in time');
-      } else if (order.kind === 'call' && order.status === 'paid') {
+      } else if (order.kind === 'call' && order.status === 'in_progress') {
         const booking = this.booking(order.id);
         if (booking && Date.parse(booking.endsAt) + 24 * HOUR_MS <= time) {
           await this.commerce.put('bookings', { ...booking, status: 'done' });
@@ -509,8 +535,11 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     if (!needsCreator.includes(order.status)) return;
     const left = (at: string | null) => (at ? Date.parse(at) - time : -1);
     const soon = (at: string | null, ms: number) => left(at) > 0 && left(at) <= ms;
-    if (order.kind !== 'call') {
-      if (soon(order.dueAt, DUE_SOON_MS)) await this.tell(order, order.creatorId, { kind: 'order_reminder', title: `${this.notifications.nameOf(order.buyerId)} is waiting for your answer`, body: `Answer by ${when(order.dueAt!)}, or they are refunded`, once: `due:${order.id}` });
+    if (isWaiting(order) || order.kind !== 'call') {
+      const whole = order.dueAt && order.paidAt ? Date.parse(order.dueAt) - Date.parse(order.paidAt) : 0;
+      if (!soon(order.dueAt, Math.min(DUE_SOON_MS, whole / 4))) return;
+      const [yes, once] = isWaiting(order) ? ['Accept', 'accept'] : ['Answer', 'due'];
+      await this.tell(order, order.creatorId, { kind: 'order_reminder', title: `${this.notifications.nameOf(order.buyerId)} is waiting for your answer`, body: `${yes} by ${when(order.dueAt!)}, or they are refunded`, once: `${once}:${order.id}` });
       return;
     }
     const booking = this.booking(order.id);
@@ -554,8 +583,8 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     await this.commerce.put('orders', next);
     const creator = this.notifications.nameOf(order.creatorId);
     await this.notifications.settle(order.creatorId, `order:${order.id}`);
-    await this.tell(next, order.buyerId, { title: reason === 'missed_deadline' ? `${creator} did not answer in time` : `${creator} cannot do your ${called[order.kind]}`, body: 'You get all of it back' });
-    if (reason === 'missed_deadline') await this.tell(next, order.creatorId, { title: `You missed the deadline for ${this.notifications.nameOf(order.buyerId)}`, body: 'They were refunded' });
+    await this.tell(next, order.buyerId, { title: reason === 'missed_deadline' ? `${creator} did not answer in time` : reason === 'not_accepted' ? `${creator} did not accept in time` : `${creator} cannot do your ${called[order.kind]}`, body: 'You get all of it back' });
+    if (reason === 'missed_deadline' || reason === 'not_accepted') await this.tell(next, order.creatorId, { title: `You missed the deadline for ${this.notifications.nameOf(order.buyerId)}`, body: 'They were refunded' });
     return next;
   }
 

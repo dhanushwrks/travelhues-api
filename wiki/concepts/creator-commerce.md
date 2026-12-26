@@ -2,7 +2,7 @@
 title: Creator commerce (v2.0)
 tags: [api, commerce, creators, payments, kits, extraction]
 sources: [../../../travelhues-v2-db-api-plan.md]
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 # Creator commerce (v2.0)
@@ -19,7 +19,8 @@ Money is integer **paise** in the database and **rupees** (`…Inr`) in JSON.
 | Platform fee | One setting, `commerce_settings.platform_fee_bps` (default 1500 = 15%). Fixed on each order when it is created. Final number not decided yet. |
 | Price suggestions | Admin-set `price_bands` per service and follower band; `default` band is the fallback. Creators may charge anything. |
 | Kits | Creators paste **their own** affiliate links. TravelHues logs views/clicks; no commission split yet. |
-| Refunds | **100%** when the creator misses the deadline, declines, or cancels a call. Traveler cancellation after payment is not offered yet. |
+| Accepting | A call, a personalised itinerary and a plan review are **requests**: nothing is agreed until the creator accepts (26 Dec 2026). They have `acceptHours` (24), and for a call at the latest until an hour before it starts. A **Priority DM is accepted by itself**; the creator has to answer within the time they set. |
+| Refunds | **100%** when the creator does not accept in time, misses the deadline, declines, or cancels a call. Traveler cancellation after payment is not offered yet. |
 | Calls | Creator pastes a meeting link (Google Meet / Teams integration later). |
 
 ## Services
@@ -32,17 +33,19 @@ Services are public and bookable only while the creator's `status` is `live` and
 
 ```
 pending_payment ──pay──▶ paid ──accept──▶ in_progress ──deliver──▶ delivered ──(traveler or 3 days)──▶ completed
+      │     └─────────── dm ───────────────▶   │
       │                   │                    │
-      │ 30 min            └──decline / missed deadline / creator cancels call──▶ refunded (100%)
+      │ 30 min            └──not accepted in time / decline / missed deadline / creator cancels call──▶ refunded (100%)
       ▼
    expired (or cancelled by buyer before paying)
 ```
 
 - **content**: paid → `completed` at once and written to `content_purchases`, so existing unlock logic keeps working.
-- **dm**: the creator's first message marks it `delivered`. Deadline = service `sla_hours` (default 24).
+- `paid` on a call, custom plan or review means **it waits for the creator's yes** (`isWaiting`). `dueAt` is then the time to accept by; `accept` sets it to the delivery deadline (counted from the yes) or the start of the call. Before the yes: no meeting link, no delivery, and the money does not count as the creator's. Both sides can write. Refund reason when the time runs out: `not_accepted`.
+- **dm**: `in_progress` as soon as it is paid; `accept` is refused. The creator's first message marks it `delivered`. Deadline = service `sla_hours` (default 24).
 - **custom_plan / plan_review**: `deliver` attaches `{storySlug, itinerarySlug}` or a studio trip `{tripId}` (one is required for custom plans). A trip is given to the buyer as a ₹0 unlock; drafts stay private to the creator and the buyers they were given to.
-- **call**: a `held` booking is made at checkout (30 min), `booked` on payment. Overlaps are refused (DB exclusion constraint + in-memory check). Completed automatically 24 h after the call ends.
-- `OrdersService.sweep()` runs every minute: expires holds, refunds missed deadlines, auto-completes.
+- **call**: a `held` booking is made at checkout (30 min), still `held` while it waits for the creator (nobody else gets the time), `booked` when they accept. Overlaps are refused (DB exclusion constraint + in-memory check). Completed automatically 24 h after the call ends.
+- `OrdersService.sweep()` runs every minute: expires holds, refunds what was not accepted or answered in time, auto-completes. The creator is reminded 6 hours before (or in the last quarter of a shorter time).
 
 ## Slots
 
@@ -104,6 +107,16 @@ Admin token:
 
 - Social platforms now include `tiktok` and `x`.
 - `GET /invites/:token` adds `creator: {displayName, handle, social}` from the admin prefill.
+
+## Real payments: what we found (26 Dec 2026)
+
+Nothing is built or signed up for. Prices change; read the pages again before deciding.
+
+- Razorpay: 2% for each domestic payment plus 18% GST on that fee, up to 3% for international cards. A normal refund is free, takes 5 to 7 working days and works up to 6 months after the payment, but the first fee is not given back (about 2.36% of the order). Money reaches us after 2 working days.
+- A payment can be held (authorised) first and captured when the creator accepts, for at most a few days; one that is never captured goes back by itself. Ask Razorpay whether that covers UPI.
+- Route (splitting to creators) needs more than ₹40 lakh of domestic turnover. Until then: collect into our own account and pay creators ourselves.
+- Google Play and Apple want their own billing for digital content (ready-made itineraries, Pro). Live 1:1 calls and group trips may use another gateway. Written answers, custom plans and reviews are not clear in either policy: ask before launch.
+- GST TCS and TDS on creators' sales: ask an accountant.
 
 ## Not done yet
 

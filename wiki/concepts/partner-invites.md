@@ -11,6 +11,7 @@ An admin invites a creator, the server emails them, and a creator who would rath
 ## The email
 
 - Sent through Resend (`RESEND_API_KEY`) from `INVITE_MAIL_FROM`, `Travelhues <partner-invites@travelhues.in>` when unset. Without the key nothing is sent: the invite is still made and its `mail.state` is `off`.
+- "We grow as you grow" is our promise to partners: free to join, a share only of what they sell, and their own affiliate links earn for them. The same words are on the website's `/partners` and on travelhues.in; change them together, and before any fee for joining or a monthly fee is added.
 - `templates/creator-invite.html` and `.txt`. Keep both the same in what they say. `nest-cli.json` copies them to `dist`.
 - Links and pictures use the public address in the admin settings, so that must be the live website. The pictures are in travelhues-app, `public/partners/`. The QR codes point to `/get/android` and `/get/ios` there.
 - `mail.state` is `sent` when Resend took it. It does not say that it arrived.

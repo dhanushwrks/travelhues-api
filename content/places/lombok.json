@@ -1,0 +1,603 @@
+{
+  "id": "lombok",
+  "place": "Lombok",
+  "land": "Indonesia",
+  "checkedOn": "2026-12-26",
+  "tagline": "Empty southern bays, a great volcano and three small islands without cars",
+  "intro": "Bali's quieter neighbour. The south has wide bays for swimming and surfing, the north has Mount Rinjani and its waterfalls, and the Gili Islands lie a short boat ride off the west coast. It is mostly Muslim, so villages are modest and calm.",
+  "days": {
+    "from": 4,
+    "to": 7,
+    "text": "Four days for the island itself, or up to a week together with the Gilis.",
+    "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+  },
+  "sights": [
+    {
+      "name": "Tanjung Aan",
+      "text": "A wide pale bay near Kuta, with coarse sand like peppercorns.",
+      "area": "South coast",
+      "wiki": "Tanjung Aan",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Kuta_(Lombok)",
+      "lat": -8.9104,
+      "lng": 116.3286,
+      "pin": true
+    },
+    {
+      "name": "Bukit Merese",
+      "text": "A grassy hill above Tanjung Aan. Come half an hour or more before sunset.",
+      "area": "South coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide",
+      "lat": -8.91327,
+      "lng": 116.31869,
+      "pin": true
+    },
+    {
+      "name": "Mawun Beach",
+      "text": "A calm half moon bay, good for swimming. A few drinks stalls and one big tree.",
+      "area": "South coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Kuta_(Lombok)",
+      "lat": -8.9,
+      "lng": 116.22951,
+      "pin": true
+    },
+    {
+      "name": "Selong Belanak",
+      "text": "A long sandy bay without reef. The easiest place on the island to learn to surf.",
+      "area": "South coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide",
+      "lat": -8.864,
+      "lng": 116.154
+    },
+    {
+      "name": "Seger Hill",
+      "text": "A short climb to a view over the bays. The Bau Nyale festival is held below.",
+      "area": "South coast",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Kuta_(Lombok)",
+      "lat": -8.9078,
+      "lng": 116.29955,
+      "pin": true
+    },
+    {
+      "name": "Gili Trawangan",
+      "text": "The largest of the three Gilis, with the most dive shops and nightlife.",
+      "area": "Gili Islands",
+      "wiki": "Gili Trawangan",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands",
+      "lat": -8.351,
+      "lng": 116.038,
+      "pin": true
+    },
+    {
+      "name": "Gili Air",
+      "text": "Close to the mainland, with village life and quieter evenings.",
+      "area": "Gili Islands",
+      "wiki": "Gili Air",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands",
+      "lat": -8.3572,
+      "lng": 116.0816,
+      "pin": true
+    },
+    {
+      "name": "Gili Meno",
+      "text": "The smallest and calmest Gili, with a turtle sanctuary.",
+      "area": "Gili Islands",
+      "wiki": "Gili Meno",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands",
+      "lat": -8.3506,
+      "lng": 116.0573,
+      "pin": true
+    },
+    {
+      "name": "Tiu Kelep",
+      "text": "A waterfall near Senaru with a pool you can swim in.",
+      "area": "Senaru",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/",
+      "lat": -8.3113,
+      "lng": 116.40373
+    },
+    {
+      "name": "Mount Rinjani",
+      "text": "A volcano of 3,726 m with a crater lake. Treks need a guide.",
+      "area": "North",
+      "wiki": "Mount Rinjani",
+      "ahead": true,
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/",
+      "lat": -8.41441,
+      "lng": 116.45977
+    },
+    {
+      "name": "Pura Batu Bolong",
+      "text": "A small Hindu temple on a rock with a hole, looking over Senggigi beach.",
+      "area": "Senggigi",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Senggigi",
+      "lat": -8.51037,
+      "lng": 116.05649
+    },
+    {
+      "name": "Narmada Park",
+      "text": "Gardens where the king used to rest, with a Hindu temple and a pool.",
+      "area": "East of Mataram",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "name": "Tetebatu",
+      "text": "A cool village among rice terraces on the south side of Rinjani.",
+      "area": "Central Lombok",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/",
+      "lat": -8.55308,
+      "lng": 116.41941
+    }
+  ],
+  "areas": [
+    {
+      "name": "Kuta Lombok",
+      "text": "A small, relaxed town. You come for the bays and surf around it, not for the centre.",
+      "goodFor": "Surfers, beach days",
+      "source": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide"
+    },
+    {
+      "name": "Senggigi",
+      "text": "The old resort strip on the west coast, with better hotels and restaurants.",
+      "goodFor": "Couples, sunsets",
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "name": "Gili Trawangan",
+      "text": "The busiest of the three small islands, with bars, diving and no cars.",
+      "goodFor": "Diving, nightlife",
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    },
+    {
+      "name": "Gili Air and Gili Meno",
+      "text": "Slower than Trawangan. Meno has the nicest beaches of the three.",
+      "goodFor": "Couples, quiet",
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    },
+    {
+      "name": "Senaru",
+      "text": "A village at the foot of Rinjani, close to the waterfalls and trails.",
+      "goodFor": "Hikers",
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "name": "Tetebatu",
+      "text": "A rural base for walks through rice fields and village life.",
+      "goodFor": "Slow travel",
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    }
+  ],
+  "food": [
+    {
+      "name": "Ayam taliwang",
+      "text": "Chicken grilled with chilli, shallot and shrimp paste. The dish the island is known for.",
+      "veg": false,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Plecing kangkung",
+      "text": "Water spinach with bean sprouts and coconut under a tomato chilli sauce. The sauce has shrimp paste, so ask for it without.",
+      "veg": false,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Beberuk terung",
+      "text": "Raw aubergine, long beans and tomato in a chilli sauce, next to grilled dishes. Ask if the sauce has shrimp paste.",
+      "veg": false,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Sate bulayak",
+      "text": "Beef skewers in peanut and coconut sauce, eaten with rice cakes wrapped in palm leaf.",
+      "veg": false,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Nasi balap puyung",
+      "text": "Rice with spicy shredded chicken and fried soybeans.",
+      "veg": false,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Poteng jaje tujak",
+      "text": "Sweet fermented sticky rice with pounded rice cake.",
+      "veg": true,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Bebalung",
+      "text": "A soup of beef ribs with turmeric, ginger and young tamarind.",
+      "veg": false,
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Nasi Balap Puyung Inaq Esun",
+      "text": "For nasi balap puyung, in Jonggat, near the airport.",
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu",
+      "lat": -8.68624,
+      "lng": 116.24252
+    },
+    {
+      "name": "Ayam Taliwang Bersaudara",
+      "text": "Taliwang chicken in Mataram.",
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Kebon Roek market",
+      "text": "Snacks and sweets such as poteng jaje tujak, in Ampenan.",
+      "source": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "name": "Asmara",
+      "text": "European and Indonesian plates and fresh fish in Senggigi.",
+      "source": "https://en.wikivoyage.org/wiki/Senggigi",
+      "pin": true
+    },
+    {
+      "name": "El Bazaar Cafe",
+      "text": "Middle Eastern food in Kuta.",
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    }
+  ],
+  "activities": [
+    {
+      "name": "Snorkelling around the Gilis",
+      "text": "By boat to reefs and turtles around the small islands. Currents are strong, so wear fins.",
+      "takes": "A full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/lombok-l2412/lombok-5-gili-islands-snorkeling-tour-with-go-pro-lunch-t1163237/"
+        }
+      ],
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    },
+    {
+      "name": "Waterfalls of Senaru",
+      "text": "Walk through the forest to Sendang Gile and on to Tiu Kelep.",
+      "takes": "A full day from the south",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Lombok/Best-Waterfall-Lombok-Sendang-Gile-and-Tiu-Kelep-Private-Tour/d22869-191019P5"
+        }
+      ],
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "name": "Tetebatu and Benang Kelambu",
+      "text": "Rice terraces on the slopes of Rinjani, with a stop at the Benang Kelambu waterfall.",
+      "takes": "A full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/tetebatu-l147036/lombok-tetebatu-rice-terrace-benang-kelambu-waterfalls-t1421994/"
+        }
+      ],
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "name": "Surf lesson at Selong Belanak",
+      "text": "No reef below, so it is the best place to start. Teachers wait on the beach.",
+      "takes": "",
+      "ahead": false,
+      "links": [],
+      "source": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide"
+    },
+    {
+      "name": "Rinjani trek",
+      "text": "With a guide and porters, two days to the crater rim and longer to the top. Closed from January to March.",
+      "takes": "2 to 4 days",
+      "ahead": true,
+      "links": [],
+      "source": "https://en.wikivoyage.org/wiki/Mount_Rinjani"
+    },
+    {
+      "name": "Weaving in Sukarare",
+      "text": "See how the cloth is made in the village, and buy it from the makers.",
+      "takes": "1 to 2 hours",
+      "ahead": false,
+      "links": [],
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Ride app",
+      "title": "Grab and Gojek",
+      "text": "Cars and motorbikes in Mataram, Senggigi, Kuta and at the airport. For a full day a driver is easier.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Bluebird and Express",
+      "text": "Both use a meter. Look for the name and yellow number plates.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooters",
+      "text": "Roads in the south are wide and quiet. Take photos of the bike first and wear a helmet.",
+      "when": "",
+      "source": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide"
+    },
+    {
+      "mode": "Bicycle",
+      "title": "On the Gilis",
+      "text": "There are no motor vehicles. You walk, cycle or take a horse cart.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Flight",
+      "title": "From Bali",
+      "text": "About 25 minutes in the air, to the airport near Praya.",
+      "when": "Several a day",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "mode": "Boat",
+      "title": "Fast boat from Bali",
+      "text": "Padang Bai to Bangsal in about 2 hours. Do not board if the boat is overloaded or the sea is rough.",
+      "when": "",
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "mode": "Ferry",
+      "title": "Slow ferry",
+      "text": "Padang Bai to Lembar, cheap and steady, about 5 to 6 hours.",
+      "when": "About every hour, day and night",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Airport to Kuta",
+      "text": "About 30 minutes by car.",
+      "when": "",
+      "source": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Ride apps work in the main towns, but beaches, waterfalls and villages need a scooter or a driver.",
+    "source": "https://en.wikivoyage.org/wiki/Lombok"
+  },
+  "know": [
+    {
+      "title": "Dress modestly",
+      "text": "Swimwear is for the beach. In villages cover shoulders and knees, and keep a sarong with you.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "title": "Ramadan",
+      "text": "In 2027 it runs from about 8 February to 8 March. Many places to eat close by day. Do not eat or drink in the street.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "title": "Use your right hand",
+      "text": "Giving something with the left hand is rude.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "title": "Horse carts",
+      "text": "They are called cidomo. Agree the price before you get in.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "title": "Rinjani is closed",
+      "text": "No hiking from 1 January to 31 March 2027, on any route.",
+      "source": "https://mediaindonesia.com/nusantara/971191/pendakian-gunung-rinjani-ditutup-1-januari-31-maret-2027-ini-penyebabnya"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Taxis without a licence",
+      "text": "Licensed ones carry the name Airport Taxi, Bluebird or Express. Say no to a tour offered by the driver.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "title": "Boat sellers at Bangsal",
+      "text": "Touts at the harbour can be pushy. Buy the public boat ticket at the counter only.",
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    },
+    {
+      "title": "Rinjani guides on the street",
+      "text": "Everyone in Senggigi seems to be one. The trek centres in Senaru and Sembalun are a safer choice.",
+      "source": "https://en.wikivoyage.org/wiki/Mount_Rinjani"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Never swim between the Gilis",
+      "text": "It looks close, but the currents are fierce and people have died.",
+      "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    },
+    {
+      "title": "Alcohol with methanol",
+      "text": "Spiked and home made spirits have killed people, and you cannot taste it. Avoid arak and cheap cocktails.",
+      "source": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+    },
+    {
+      "title": "Mosquitoes",
+      "text": "There is dengue. Use repellent, most of all in the wet season.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "title": "Roads after dark",
+      "text": "Animals and holes are hard to see. Take a driver.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Plan a loop",
+      "text": "A good week goes from Senggigi to Tetebatu, then the north, and ends on the beaches of Kuta.",
+      "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "title": "Find a quieter bay",
+      "text": "Torok Bare and Tampah see fewer people than Tanjung Aan.",
+      "source": "https://www.timeout.com/asia/news/i-was-born-and-raised-in-lombok-heres-how-to-experience-it-like-a-local-030626"
+    },
+    {
+      "title": "Eat in Mataram at night",
+      "text": "Jalan Majapahit and Jalan Udayana fill with street food in the evening.",
+      "source": "https://www.timeout.com/asia/news/i-was-born-and-raised-in-lombok-heres-how-to-experience-it-like-a-local-030626"
+    },
+    {
+      "title": "Drier than Bali",
+      "text": "Rain rarely lasts more than an hour or two, even in the wet months.",
+      "source": "https://en.wikivoyage.org/wiki/Lombok"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Green and quiet",
+          "text": "It is the wet season, but showers are short and it rains less than in Bali.",
+          "source": "https://en.wikivoyage.org/wiki/Lombok"
+        },
+        {
+          "title": "No Rinjani trek",
+          "text": "The mountain is closed to hikers all month.",
+          "source": "https://mediaindonesia.com/nusantara/971191/pendakian-gunung-rinjani-ditutup-1-januari-31-maret-2027-ini-penyebabnya"
+        },
+        {
+          "title": "Rougher sea",
+          "text": "The wet season brings rougher water. Leave a spare day for boats.",
+          "source": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+        }
+      ],
+      "festivals": []
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Bau Nyale season",
+          "text": "The big night of the south coast falls in February or March.",
+          "source": "https://en.wikipedia.org/wiki/Bau_Nyale"
+        },
+        {
+          "title": "Few visitors",
+          "text": "High season runs from May to August, so beaches are quiet now.",
+          "source": "https://en.wikivoyage.org/wiki/Lombok"
+        },
+        {
+          "title": "Ramadan starts",
+          "text": "From about 8 February the days are slower. On the Gilis little changes.",
+          "source": "https://en.wikivoyage.org/wiki/Gili_Islands"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Bau Nyale",
+          "text": "People gather on Seger Beach at night to catch sea worms, in memory of Princess Mandalika.",
+          "source": "https://en.wikipedia.org/wiki/Bau_Nyale",
+          "when": "February or March 2027, by the Sasak calendar"
+        }
+      ]
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Short showers",
+          "text": "It is still the wet season, but rain rarely lasts more than an hour or two.",
+          "source": "https://en.wikivoyage.org/wiki/Lombok"
+        },
+        {
+          "title": "Eid holidays",
+          "text": "Ramadan ends around 8 March. Public holidays for Eid follow on 10 and 11 March.",
+          "source": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+        }
+      ],
+      "festivals": []
+    }
+  },
+  "sources": [
+    {
+      "label": "Wikivoyage: Lombok",
+      "url": "https://en.wikivoyage.org/wiki/Lombok"
+    },
+    {
+      "label": "Wikivoyage: Gili Islands",
+      "url": "https://en.wikivoyage.org/wiki/Gili_Islands"
+    },
+    {
+      "label": "Wikivoyage: Kuta (Lombok)",
+      "url": "https://en.wikivoyage.org/wiki/Kuta_(Lombok)"
+    },
+    {
+      "label": "Wikivoyage: Senggigi",
+      "url": "https://en.wikivoyage.org/wiki/Senggigi"
+    },
+    {
+      "label": "Wikivoyage: Mount Rinjani",
+      "url": "https://en.wikivoyage.org/wiki/Mount_Rinjani"
+    },
+    {
+      "label": "The Broke Backpacker: Kuta Lombok",
+      "url": "https://www.thebrokebackpacker.com/kuta-lombok-travel-guide"
+    },
+    {
+      "label": "Rough Guides: Lombok and the Gili Islands",
+      "url": "https://www.roughguides.com/indonesia/lombok-gili-islands/"
+    },
+    {
+      "label": "Time Out: Lombok like a local",
+      "url": "https://www.timeout.com/asia/news/i-was-born-and-raised-in-lombok-heres-how-to-experience-it-like-a-local-030626"
+    },
+    {
+      "label": "Indonesia Travel: food of Lombok",
+      "url": "https://www.indonesia.travel/us-en/travel-ideas/gastronomy/mau-kulineran-di-mandalika-lombok-7-makanan-khas-ini-wajib-masuk-daftarmu"
+    },
+    {
+      "label": "Wikipedia: Bau Nyale",
+      "url": "https://en.wikipedia.org/wiki/Bau_Nyale"
+    },
+    {
+      "label": "Media Indonesia: Rinjani closed in early 2027",
+      "url": "https://mediaindonesia.com/nusantara/971191/pendakian-gunung-rinjani-ditutup-1-januari-31-maret-2027-ini-penyebabnya"
+    },
+    {
+      "label": "GOV.UK: safety in Indonesia",
+      "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+    },
+    {
+      "label": "Government of Indonesia: public holidays of 2027",
+      "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

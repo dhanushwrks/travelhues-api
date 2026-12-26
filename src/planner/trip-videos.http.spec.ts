@@ -10,7 +10,7 @@ import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
-import { YoutubeCheck } from './trip-videos.service.js';
+import { InstagramCheck, YoutubeCheck } from './trip-videos.service.js';
 
 const media = mkdtempSync(join(tmpdir(), 'th-media-'));
 process.env.MEDIA_DIR = media;
@@ -56,6 +56,8 @@ describe('creator videos over HTTP', () => {
       .useValue({ canActivate: attach })
       .overrideGuard(OptionalUserGuard)
       .useValue({ canActivate: (context: ExecutionContext) => attach(context) || true })
+      .overrideProvider(InstagramCheck)
+      .useValue({ shows: async (url: string) => !url.includes('closed') })
       .overrideProvider(YoutubeCheck)
       .useValue({ look: async (url: string) => (url.includes('private') ? null : { title: 'Slow boats' }) })
       .compile();
@@ -93,10 +95,15 @@ describe('creator videos over HTTP', () => {
     const part = await fetch(`${base}${up.body.url}`, { headers: { range: 'bytes=4-7' } });
     expect([part.status, await part.text(), part.headers.get('content-type')]).toEqual([206, 'ftyp', 'video/mp4']);
 
-    const added = await call('aarav', 'POST', '/me/studio/videos', { tripId: trips.aarav, url: up.body.url, caption: '  Low tide\nat Railay ' });
+    const added = await call('aarav', 'POST', '/me/studio/videos', { tripId: trips.aarav, url: up.body.url, caption: '  Low tide\nat Railay ', instagram: 'instagram.com/reel/AbC123xyz/?igsh=1' });
     expect(added.status).toBe(201);
+    expect(added.body.instagramUrl).toMatch(/^https:\/\/www\.instagram\.com\/reel\/AbC123xyz\/?$/);
+    expect((await call('aarav', 'PATCH', `/me/studio/videos/${added.body.id}`, { instagram: 'youtu.be/abcdefghijk' })).status).toBe(400);
+    expect((await call('aarav', 'PATCH', `/me/studio/videos/${added.body.id}`, { instagram: '' })).body.instagramUrl).toBe('');
+    await call('aarav', 'PATCH', `/me/studio/videos/${added.body.id}`, { instagram: added.body.instagramUrl });
     expect(added.body).toMatchObject({ source: 'upload', caption: 'Low tide at Railay', showing: true, plays: 0 });
     const [first] = await home();
+    expect(first.instagram).toBe(added.body.instagramUrl);
     expect(first).toMatchObject({ source: 'upload', url: up.body.url, trip: { id: trips.aarav, creator: { username: 'aarav' } } });
     expect(first).not.toHaveProperty('plays');
 
@@ -109,7 +116,7 @@ describe('creator videos over HTTP', () => {
     const experts = async () => (await call('', 'GET', `/planner/experts?country=${first.trip.country}`)).body;
     expect(await experts()).toEqual([]);
     expect((await call('aarav', 'PUT', '/me/services/dm', { enabled: true, priceInr: 499, slaHours: 24 })).status).toBe(200);
-    expect(await experts()).toEqual([expect.objectContaining({ creator: expect.objectContaining({ username: 'aarav' }), trips: 1, services: [{ kind: 'dm', priceInr: 499, durationMin: null, slaHours: 24 }] })]);
+    expect(await experts()).toEqual([expect.objectContaining({ creator: expect.objectContaining({ username: 'aarav' }), trips: 1, services: [{ kind: 'dm', priceInr: 499, durationMin: null, slaHours: 24, acceptHours: 0 }] })]);
     expect((await call('', 'GET', '/planner/experts')).body).toEqual([]);
 
     // A play counts once a day for each person, and never the creator's own.
@@ -139,6 +146,7 @@ describe('creator videos over HTTP', () => {
     for (const [url, says] of [
       ['https://youtu.be/abc123xyz', 'already'],
       ['https://youtu.be/privateone', 'private'],
+      ['https://www.instagram.com/reel/closed12345/', 'allows embeds'],
       ['https://www.tiktok.com/@a/video/12', 'Instagram reel'],
       ['https://example.com/a.mp4', 'Instagram reel'],
       ['/media/../store.json', 'Upload'],

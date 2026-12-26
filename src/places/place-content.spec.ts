@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { guidePlaces } from '../month-guides/places.js';
+import { guidePlaces, islands } from '../month-guides/places.js';
 import { bestWords, monthLevels, withBest, type Level } from './best-months.js';
 import { PlaceContent, slug } from './place-content.js';
 import { StatesService } from './states.js';
@@ -13,9 +13,9 @@ describe('the guides in content/', () => {
   });
 
   it('belong to places we know, with their weather', () => {
-    const known = new Set(guidePlaces.map((row) => `${slug(row.name)} ${row.land}`));
+    const known = new Set([...guidePlaces, ...islands].map((row) => `${slug(row.name)} ${row.land}`));
     for (const file of content.places.values()) expect(known).toContain(`${file.id} ${file.land}`);
-    for (const row of guidePlaces) expect(content.climate[slug(row.name)]?.rain).toHaveLength(12);
+    for (const row of [...guidePlaces, ...islands]) expect(content.climate[slug(row.name)]?.rain).toHaveLength(12);
   });
 
   it('show a dish with a free photo and its maker', () => {

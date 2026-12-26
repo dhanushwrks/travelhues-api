@@ -523,6 +523,8 @@ describe('trip planner over HTTP', () => {
     const trip = await call('nila', 'POST', '/me/studio/trips', { title: 'Lanta for Dev', country: 'Thailand', price: 0, freeDays: 1, status: 'draft', stops: [{ place: 'Koh Lanta', nights: 2, stayName: 'Beach hut', stayPick: 'a', nightly: 2000 }] });
     expect(trip.status).toBe(201);
     const plan = await buy({ kind: 'custom_plan', creator: 'nila', details: { brief: { destination: 'Koh Lanta', days: 3 } } });
+    expect((await call('nila', 'POST', `/me/creator/orders/${plan}/deliver`, { tripId: trip.body.id })).body.message).toBe('Accept it first');
+    expect((await call('nila', 'POST', `/me/creator/orders/${plan}/accept`)).status).toBe(200);
     expect((await call('nila', 'POST', `/me/creator/orders/${plan}/deliver`, {})).status).toBe(400);
     expect((await call('dev', 'GET', `/planner/templates/${trip.body.id}`)).status).toBe(404);
     expect((await call('dev', 'POST', '/plans', { answers, mode: 'creator', templateId: trip.body.id })).status).toBe(404);
@@ -557,11 +559,13 @@ describe('trip planner over HTTP', () => {
       const flexible = { dateMode: 'flexible', days: 6, month: 'Mar 2027', who: 'Solo', adults: 1, children: 0, infants: 0, budget: 'Comfort', pace: 'Balanced', interests: [], brief: '' };
       const known = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...flexible, destination: 'Thailand', areas: ['Bangkok', 'Krabi'] }, route: [{ place: 'Bangkok', nights: 2 }, { place: 'Krabi', nights: 3 }], items: [] })).body;
       expect(known.stops.map((st: any) => [st.lat, st.lng])).toEqual([[13.7563, 100.5018], [8.04, 98.82]]);
+      // What to read about each stop.
+      expect(known.stops.map((st: any) => st.page)).toEqual([{ kind: 'place', id: 'bangkok', name: 'Bangkok' }, { kind: 'place', id: 'krabi', name: 'Krabi' }]);
       expect(seen).toEqual([]);
 
       const typed = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { ...flexible, destination: 'Portugal', areas: ['Lisbon', 'Nowhere'] }, route: [{ place: 'Lisbon', nights: 2 }, { place: 'Nowhere', nights: 3 }], items: [] })).body;
       expect(typed.stops.map((st: any) => [st.place, st.lat, st.lng])).toEqual([['Lisbon', 38.7, -9.1], ['Nowhere', null, null]]);
-      expect((await call('dev', 'GET', `/plans/${typed.id}`)).body.stops[0]).toMatchObject({ lat: 38.7, lng: -9.1 });
+      expect((await call('dev', 'GET', `/plans/${typed.id}`)).body.stops[0]).toMatchObject({ lat: 38.7, lng: -9.1, page: null });
       expect(seen).toEqual(['Lisbon, Portugal', 'Nowhere, Portugal']);
     } finally {
       search.mockRestore();

@@ -273,3 +273,19 @@ Creators add a group of products with one name; each product has a name, descrip
 ## [2026-12-26] feature | Creators build trips in the planner
 
 `POST /me/studio/trips/build`, `/:id/plan` and `/:id/publish`. A plan with `builds_template_id` is the working copy of a creator's trip and is kept out of trip lists, reminders and booking emails. Migration `20270112120000_creator_builds.sql`. The older `builder/*` routes stay for older apps.
+
+## [2026-12-26] feature | Creators accept requests first
+
+Calls, custom plans and plan reviews wait for the creator's yes (`POST /me/creator/orders/:id/accept`); priority DMs start at once. See `concepts/creator-commerce.md`, which also has what we found about real payments, fees and refunds.
+
+## [2026-12-26] feature | What creators add to a trip
+
+Photos and own booking links on places and stays, a name for each day, notes to read, and the Instagram page of an uploaded video. Migration `20270113120000_creator_trip_extras.sql` must run before the deploy. See `concepts/trip-planner.md`.
+
+## [2026-12-26] feature | Reels play in the app, and "We grow as you grow"
+
+Instagram reels creators add are checked with Meta's oEmbed (`InstagramCheck`) and play in Instagram's own embed. The invite email has a card "We grow as you grow". See `concepts/trip-planner.md` and `concepts/partner-invites.md`.
+
+## [2026-12-26] feature | Explore a place from the days of a trip
+
+Stops of a plan carry `page`, every place that can be planned has a page, and Bali and Lombok have full ones. Places without a file borrow the country's food, getting around and tips, and say so. No migration. See `concepts/place-pages.md`.

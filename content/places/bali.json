@@ -1,0 +1,671 @@
+{
+  "id": "bali",
+  "place": "Bali",
+  "land": "Indonesia",
+  "checkedOn": "2026-12-26",
+  "tagline": "Temples on cliffs, rice terraces, surf beaches and a ceremony on every corner",
+  "intro": "An island where daily offerings, dance and temples sit next to surf beaches and rice fields. The south is for beaches, Ubud for culture, and the east and Nusa Penida for quieter days. Pick two bases, because the roads are slow.",
+  "days": {
+    "from": 7,
+    "to": 7,
+    "text": "A week shows the highlights: about three nights on the south coast and three in Ubud.",
+    "source": "https://www.earthtrekkers.com/7-day-bali-itinerary/"
+  },
+  "sights": [
+    {
+      "name": "Uluwatu Temple",
+      "text": "A cliff temple at the southern tip, with a kecak dance staged every day.",
+      "area": "Bukit Peninsula",
+      "wiki": "Uluwatu Temple",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Bali",
+      "lat": -8.82889,
+      "lng": 115.08528
+    },
+    {
+      "name": "Tanah Lot",
+      "text": "A temple on a rock in the sea. The way across is cut off at high tide.",
+      "area": "West coast",
+      "wiki": "Tanah Lot",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.62107,
+      "lng": 115.08716
+    },
+    {
+      "name": "Sacred Monkey Forest",
+      "text": "A forest of temples and macaques. Keep glasses and bags out of reach.",
+      "area": "Ubud",
+      "wiki": "Ubud Monkey Forest",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.51882,
+      "lng": 115.25838
+    },
+    {
+      "name": "Tegallalang rice terraces",
+      "text": "Classic stepped rice fields by the main road. Go at sunrise to miss the crowd.",
+      "area": "North of Ubud",
+      "wiki": "Tegallalang, Gianyar",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.4316,
+      "lng": 115.2794,
+      "pin": true
+    },
+    {
+      "name": "Tirta Empul",
+      "text": "A holy spring temple where visitors may join the bathing ritual or just watch.",
+      "area": "Tampaksiring",
+      "wiki": "Tirta Empul Temple",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.41639,
+      "lng": 115.31472
+    },
+    {
+      "name": "Goa Gajah",
+      "text": "A cave from the 9th century, entered through a carved mouth.",
+      "area": "Near Ubud",
+      "wiki": "Goa Gajah",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Ubud",
+      "lat": -8.52339,
+      "lng": 115.28636
+    },
+    {
+      "name": "Gunung Kawi",
+      "text": "A royal burial site from the 11th century in a rice valley, down 371 steps.",
+      "area": "Tampaksiring",
+      "wiki": "Gunung Kawi",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Ubud",
+      "lat": -8.42339,
+      "lng": 115.31233
+    },
+    {
+      "name": "Ubud Palace",
+      "text": "Home of the old kings of Ubud. Legong dance most evenings, from about 7:30 pm.",
+      "area": "Ubud",
+      "wiki": "Puri Saren Agung",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.5068,
+      "lng": 115.2626
+    },
+    {
+      "name": "Besakih Temple",
+      "text": "The mother temple of Bali, high on the slopes of Mount Agung.",
+      "area": "East Bali",
+      "wiki": "Besakih Temple",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Bali",
+      "lat": -8.37437,
+      "lng": 115.45094
+    },
+    {
+      "name": "Ulun Danu Beratan Temple",
+      "text": "A lake temple with an 11 tier tower, in cool hill country. Come early.",
+      "area": "Bedugul",
+      "wiki": "Pura Ulun Danu Bratan",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.27528,
+      "lng": 115.16639
+    },
+    {
+      "name": "Tirta Gangga",
+      "text": "Water gardens and koi ponds of a former royal palace. Early or late is quietest.",
+      "area": "East Bali",
+      "wiki": "Tirta Gangga",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.41194,
+      "lng": 115.5875
+    },
+    {
+      "name": "Tegenungan Waterfall",
+      "text": "A strong fall in the forest, a short walk down steps. Mornings are quieter.",
+      "area": "South of Ubud",
+      "wiki": "",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Ubud",
+      "lat": -8.57523,
+      "lng": 115.2907
+    },
+    {
+      "name": "Penglipuran Village",
+      "text": "A tidy traditional village of bamboo lined lanes, with vehicles kept outside.",
+      "area": "Bangli",
+      "wiki": "Penglipuran",
+      "ahead": false,
+      "source": "https://en.wikivoyage.org/wiki/Ubud",
+      "lat": -8.422,
+      "lng": 115.359
+    },
+    {
+      "name": "Kelingking Beach",
+      "text": "A cliff shaped like a dinosaur, best seen from the top. On Nusa Penida.",
+      "area": "Nusa Penida",
+      "wiki": "Kelingking Beach",
+      "ahead": false,
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit",
+      "lat": -8.7507,
+      "lng": 115.4746,
+      "pin": true
+    }
+  ],
+  "areas": [
+    {
+      "name": "Ubud",
+      "text": "The centre of art and dance, in the foothills, with museums, yoga and cooking classes.",
+      "goodFor": "Culture, a first visit",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Seminyak",
+      "text": "Calmer and smarter than Legian next door, with villas, restaurants and bars by the beach.",
+      "goodFor": "Couples, dining out",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Canggu",
+      "text": "On the south coast and a main draw for surfers. Expect heavy traffic.",
+      "goodFor": "Surfers, long stays",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Uluwatu and the Bukit",
+      "text": "Cliffs, great surf and good beaches. It gets far less rain than the rest of Bali.",
+      "goodFor": "Surfers, wet months",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Sanur",
+      "text": "Seaside resorts and beaches that older families like.",
+      "goodFor": "Families, slower days",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Nusa Dua",
+      "text": "An enclave of high end resorts on a long golden beach.",
+      "goodFor": "Resort holidays",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Amed",
+      "text": "A string of quiet fishing villages with black sand, reefs and very good diving.",
+      "goodFor": "Divers, peace and quiet",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    }
+  ],
+  "food": [
+    {
+      "name": "Nasi campur Bali",
+      "text": "Rice with small helpings of many things. Vegetarian places fill it with tempeh, tofu and vegetables.",
+      "veg": false,
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    },
+    {
+      "name": "Gado gado",
+      "text": "Cold vegetables under a peanut sauce.",
+      "veg": true,
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/"
+    },
+    {
+      "name": "Jukut urab",
+      "text": "Blanched beans and sprouts with grated coconut.",
+      "veg": true,
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/"
+    },
+    {
+      "name": "Tipat cantok",
+      "text": "Rice cake, vegetables and tofu in a peanut dressing.",
+      "veg": false,
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    },
+    {
+      "name": "Tempeh satay",
+      "text": "Skewers of tempeh, a firm cake of soybeans, with peanut sauce.",
+      "veg": true,
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/"
+    },
+    {
+      "name": "Lawar",
+      "text": "Chopped vegetables with coconut, garlic, chilli and minced meat. There is a version without meat, so ask.",
+      "veg": false,
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    },
+    {
+      "name": "Bebek betutu",
+      "text": "Duck rubbed with spices, wrapped in leaves and cooked slowly in embers.",
+      "veg": false,
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    },
+    {
+      "name": "Babi guling",
+      "text": "Spit roasted pig with turmeric, garlic and ginger.",
+      "veg": false,
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    },
+    {
+      "name": "Sate lilit",
+      "text": "Spiced minced meat pressed onto sticks of lemongrass.",
+      "veg": false,
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    }
+  ],
+  "eatAt": [
+    {
+      "name": "Melting Wok",
+      "text": "Curries on Jalan Gootama in Ubud. Try the one with tempeh and coconut.",
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/",
+      "lat": -8.50953,
+      "lng": 115.26421
+    },
+    {
+      "name": "Warung Sharaswaty",
+      "text": "Vegetarian Indian food on Jalan Raya Penestanan, Ubud.",
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/"
+    },
+    {
+      "name": "The Elephant",
+      "text": "Vegetarian dishes from many countries, on Jalan Raya Sanggingan in Ubud.",
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/",
+      "lat": -8.49885,
+      "lng": 115.25341
+    },
+    {
+      "name": "Sage",
+      "text": "A vegan kitchen on Jalan Nyuh Bulan in Ubud, with bowls and Mexican style plates.",
+      "source": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/",
+      "lat": -8.52746,
+      "lng": 115.25582
+    }
+  ],
+  "activities": [
+    {
+      "name": "Kecak fire dance at Uluwatu",
+      "text": "Up to 250 dancers chant in circles while one acts out the story. Staged daily at the temple.",
+      "takes": "About 1 hour",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/bali-l347/bali-uluwatu-temple-kecak-fire-dance-show-ticket-t1088422/"
+        }
+      ],
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Mount Batur at sunrise",
+      "text": "A guided walk in the dark up an active volcano, about two hours to the top.",
+      "takes": "5 to 7 hours, from about 3:30 am",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/mount-batur-l84533/mount-batur-sunrise-hike-and-natural-hot-spring-visit-t102566/"
+        }
+      ],
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit"
+    },
+    {
+      "name": "Nusa Penida day trip",
+      "text": "By speedboat to the cliffs and beaches of the wild island next door.",
+      "takes": "A full day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/batoemadeg-l189824/from-bali-nusa-penida-day-tour-snorkeling-t571215/"
+        }
+      ],
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit"
+    },
+    {
+      "name": "Balinese cooking class",
+      "text": "Shop at a market, pick herbs and cook your own lunch. Several schools take vegetarians.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "GetYourGuide",
+          "url": "https://www.getyourguide.com/ubud-l32246/ubud-cooking-class-with-market-visit-and-hotel-pickup-t891197/"
+        }
+      ],
+      "source": "https://en.wikivoyage.org/wiki/Ubud"
+    },
+    {
+      "name": "Rafting on the Ayung river",
+      "text": "Down the river near Ubud with a guide. The water runs higher in the rainy season.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [
+        {
+          "partner": "Viator",
+          "url": "https://www.viator.com/tours/Ubud/Amazing-Ayung-River-White-Water-Rafting-Ubud/d5467-7854P56"
+        }
+      ],
+      "source": "https://www.viator.com/tours/Ubud/Amazing-Ayung-River-White-Water-Rafting-Ubud/d5467-7854P56"
+    },
+    {
+      "name": "First surf lesson",
+      "text": "The sandy stretch between Kuta and Legian is gentle enough to learn on.",
+      "takes": "",
+      "ahead": false,
+      "links": [],
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "name": "Diving at Tulamben",
+      "text": "The wreck of the Liberty lies off the east coast near Amed.",
+      "takes": "Half a day",
+      "ahead": true,
+      "links": [],
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    }
+  ],
+  "around": [
+    {
+      "mode": "Ride app",
+      "title": "Grab and Gojek",
+      "text": "Fixed fares shown up front. Local drivers put up signs against them in Canggu, Jimbaran and Uluwatu, so your driver may ask you to be discreet.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "mode": "Car",
+      "title": "Car with a driver",
+      "text": "Hired by the day, and the easiest way to see temples far apart. Check that fuel is included.",
+      "when": "Usually 10 hours",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "mode": "Taxi",
+      "title": "Blue Bird taxis",
+      "text": "Sky blue, with a meter. Common in the south, rare elsewhere.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "mode": "Bus",
+      "title": "Trans Metro Dewata",
+      "text": "Air conditioned city buses for the south and Ubud. You need an electronic money card.",
+      "when": "3 or 4 an hour",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "mode": "Motorbike",
+      "title": "Scooters",
+      "text": "Only for confident riders. Accidents have gone up, so wear a good helmet.",
+      "when": "",
+      "source": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+    }
+  ],
+  "arriving": [
+    {
+      "mode": "Ride app",
+      "title": "Grab lounge at the airport",
+      "text": "Walk past the taxi drivers to the lounge. Staff book the car for you, even without the app.",
+      "when": "",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "mode": "Bus",
+      "title": "Line 2 to Denpasar",
+      "text": "The cheapest way out of the airport, but slow.",
+      "when": "3 or 4 an hour",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "mode": "Ferry",
+      "title": "From Java",
+      "text": "Ketapang to Gilimanuk in the west, about 30 minutes plus loading.",
+      "when": "Every 15 minutes, day and night",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    }
+  ],
+  "ease": {
+    "level": "Some planning",
+    "text": "Distances are short but traffic is slow in the south and in Ubud. Most people use ride apps, or a car with a driver for a day out.",
+    "source": "https://en.wikivoyage.org/wiki/Bali"
+  },
+  "know": [
+    {
+      "title": "Temple dress",
+      "text": "You need a sarong and a sash in every temple. Big ones lend or rent them, but it is nicer to buy your own.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Offerings on the ground",
+      "text": "Small trays of flowers are left out every day. Step around them, never on them.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Traffic",
+      "text": "Jams are normal in the south and in the middle of Ubud. Walking can be faster.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Narrow pavements",
+      "text": "Many are only 60 cm wide and blocked by motorbikes. Take care with small children.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Cool hills",
+      "text": "Bedugul and Kintamani get chilly after sunset. Take a jacket.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    }
+  ],
+  "scams": [
+    {
+      "title": "Money changers",
+      "text": "Notes go missing in the last count. Use an authorised changer and count the money yourself before you leave.",
+      "source": "https://thesmartlocal.com/read/bali-travel-scams/"
+    },
+    {
+      "title": "Scooter damage",
+      "text": "You are charged for old scratches. Photograph the bike from all sides before you ride.",
+      "source": "https://thesmartlocal.com/read/bali-travel-scams/"
+    },
+    {
+      "title": "Temple entrance fees",
+      "text": "Someone names a high fee for a special ceremony. Pay only at the ticket window.",
+      "source": "https://thesmartlocal.com/read/bali-travel-scams/"
+    },
+    {
+      "title": "Free guides",
+      "text": "They ask for a donation at the end. Say no, or take a licensed guide with a photo pass.",
+      "source": "https://thesmartlocal.com/read/bali-travel-scams/"
+    },
+    {
+      "title": "Taxis without a meter",
+      "text": "Choose Blue Bird, and check that it is the real one, not a car painted to look like it.",
+      "source": "https://thesmartlocal.com/read/bali-travel-scams/"
+    }
+  ],
+  "safety": [
+    {
+      "title": "Red flags on the beach",
+      "text": "They mark rip currents. Do not swim there. If you are caught, stay calm and swim sideways.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Alcohol with methanol",
+      "text": "It has killed visitors, and you cannot taste it. Avoid cheap spirits and mixed drinks you did not see made.",
+      "source": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+    },
+    {
+      "title": "Monkeys and dogs",
+      "text": "Rabies is present. Keep away from animals, and see a doctor at once after a bite.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Bag snatching",
+      "text": "It is often reported in Bali. Carry little and keep it out of sight.",
+      "source": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Look out for temple festivals",
+      "text": "Each of the island's many temples has one at least twice a year, so there is always one near you.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Start early",
+      "text": "Rice terraces, lake temples and waterfalls are calm before the tour cars arrive.",
+      "source": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit"
+    },
+    {
+      "title": "Rain in the afternoon",
+      "text": "In the wet months plan sights before 11 am, when it is usually clear.",
+      "source": "https://blog.wego.com/bali-rainy-season/"
+    },
+    {
+      "title": "Go south for sun",
+      "text": "When it rains in Ubud, the Bukit Peninsula is often dry.",
+      "source": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "title": "Ask about shrimp paste",
+      "text": "The Balinese spice base usually has some, also in vegetable dishes.",
+      "source": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    }
+  ],
+  "months": {
+    "1": {
+      "why": [
+        {
+          "title": "Wettest month",
+          "text": "Rain on about 19 days, mostly short and heavy in the afternoon. Mornings are often clear.",
+          "source": "https://blog.wego.com/bali-rainy-season/"
+        },
+        {
+          "title": "Waterfalls at their best",
+          "text": "They run full after the rain.",
+          "source": "https://blog.wego.com/bali-rainy-season/"
+        },
+        {
+          "title": "Good for indoor days",
+          "text": "A month for cooking classes, spas and dance shows.",
+          "source": "https://www.airasia.com/blog/indonesia/bali/bali-weather/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Galungan and Kuningan",
+          "text": "Ten days when ancestors visit. Tall bamboo poles hung with gifts line every street.",
+          "source": "https://www.detik.com/bali/berita/d-8811243/daftar-lengkap-hari-raya-dan-rerainan-hindu-bali-selama-januari-2027",
+          "when": "13 to 23 January 2027"
+        }
+      ]
+    },
+    "2": {
+      "why": [
+        {
+          "title": "Fewer visitors",
+          "text": "One of the wetter months, and quieter outside the holidays.",
+          "source": "https://www.airasia.com/blog/indonesia/bali/bali-weather/"
+        },
+        {
+          "title": "Surf in the east",
+          "text": "Keramas, Sanur and Nusa Dua have their best waves from November to March.",
+          "source": "https://blog.wego.com/bali-rainy-season/"
+        },
+        {
+          "title": "Keep boat days flexible",
+          "text": "Boats to Nusa Penida and the Gilis are often late or cancelled until the end of the month.",
+          "source": "https://blog.wego.com/bali-rainy-season/"
+        }
+      ],
+      "festivals": []
+    },
+    "3": {
+      "why": [
+        {
+          "title": "Rain eases",
+          "text": "Toward the end of the month there is more sun between the showers.",
+          "source": "https://blog.wego.com/bali-rainy-season/"
+        },
+        {
+          "title": "Giants in the streets",
+          "text": "In the days before Nyepi each neighbourhood builds a huge ogoh ogoh and parades it on the eve.",
+          "source": "https://en.wikivoyage.org/wiki/Bali"
+        },
+        {
+          "title": "Warm days",
+          "text": "Usually about 25 to 31 degrees.",
+          "source": "https://www.airasia.com/blog/indonesia/bali/bali-weather/"
+        }
+      ],
+      "festivals": [
+        {
+          "title": "Nyepi, the day of silence",
+          "text": "The whole island stops for 24 hours. The airport closes, and you stay inside your hotel.",
+          "source": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027",
+          "when": "8 March 2027"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "label": "Wikivoyage: Bali",
+      "url": "https://en.wikivoyage.org/wiki/Bali"
+    },
+    {
+      "label": "Wikivoyage: Ubud",
+      "url": "https://en.wikivoyage.org/wiki/Ubud"
+    },
+    {
+      "label": "BucketListly: Bali",
+      "url": "https://www.bucketlistly.blog/posts/bali-best-places-to-visit"
+    },
+    {
+      "label": "Earth Trekkers: seven days in Bali",
+      "url": "https://www.earthtrekkers.com/7-day-bali-itinerary/"
+    },
+    {
+      "label": "AirAsia: weather in Bali",
+      "url": "https://www.airasia.com/blog/indonesia/bali/bali-weather/"
+    },
+    {
+      "label": "Never Ending Voyage: vegetarian Ubud",
+      "url": "https://www.neverendingvoyage.com/ubud-vegetarian-restaurants/"
+    },
+    {
+      "label": "Wikipedia: Balinese cuisine",
+      "url": "https://en.wikipedia.org/wiki/Balinese_cuisine"
+    },
+    {
+      "label": "TheSmartLocal: scams in Bali",
+      "url": "https://thesmartlocal.com/read/bali-travel-scams/"
+    },
+    {
+      "label": "GOV.UK: safety in Indonesia",
+      "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+    },
+    {
+      "label": "Wego: rainy season in Bali",
+      "url": "https://blog.wego.com/bali-rainy-season/"
+    },
+    {
+      "label": "Government of Indonesia: public holidays of 2027",
+      "url": "https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027"
+    },
+    {
+      "label": "Detik: Balinese holy days in January 2027",
+      "url": "https://www.detik.com/bali/berita/d-8811243/daftar-lengkap-hari-raya-dan-rerainan-hindu-bali-selama-januari-2027"
+    },
+    {
+      "label": "Viator: rafting on the Ayung river",
+      "url": "https://www.viator.com/tours/Ubud/Amazing-Ayung-River-White-Water-Rafting-Ubud/d5467-7854P56"
+    },
+    {
+      "label": "Some map positions: OpenStreetMap contributors, ODbL",
+      "url": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}
