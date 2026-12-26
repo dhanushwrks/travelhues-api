@@ -1,6 +1,6 @@
 import { joinNames, ourName } from './country-names.js';
 import { codeOf, visaArea } from './entry-rules.js';
-import { areaNamed, areas, areasFor } from './planner.areas.js';
+import { areaNamed, areas, areasFor, islandNamed } from './planner.areas.js';
 import { destinations } from './planner.catalog.js';
 
 /**
@@ -90,7 +90,7 @@ export function splitCountries(typed: string): string[] {
 /** The country a place of this trip is in: as said, else the one of the trip that has it, else the first. */
 export function countryOf(place: string, said: string | undefined, trip: string[]) {
   if (said) return ourName(said);
-  const has = (country: string) => !!areasFor(country).length && !!areaNamed(place, country);
+  const has = (country: string) => !!areasFor(country).length && !!(areaNamed(place, country) ?? islandNamed(place, country));
   const found = trip.find(has);
   if (found) return found;
   // "Hong Kong" typed as a town of a Korea trip.

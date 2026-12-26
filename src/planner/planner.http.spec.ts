@@ -240,6 +240,26 @@ describe('trip planner over HTTP', () => {
     expect((await call('dev', 'PATCH', `${path}/items/${stay.id}`, { details: { checkOut: '25:00' } })).status).toBe(400);
   });
 
+  it('offers whole islands beside their towns, and counts the ride between two places', async () => {
+    const names = async (country: string) => (await call('', 'GET', `/planner/areas?destination=${country}`)).body.areas.map((row: any) => row.name);
+    const indonesia = await names('Indonesia');
+    expect(indonesia.slice(0, 2)).toEqual(['Bali', 'Ubud']);
+    expect(indonesia.indexOf('Lombok')).toBe(indonesia.indexOf('Gili Trawangan') - 1);
+    expect(await names('Bali')).not.toContain('Bali');
+
+    const route = [{ place: 'Bali', nights: 2 }, { place: 'Lombok', nights: 2 }];
+    const plan = (await call('dev', 'POST', '/plans', { mode: 'self', answers: { destination: 'Indonesia', areas: route.map((row) => row.place), dateMode: 'flexible', days: 5, month: 'May 2027', who: 'Couple', budget: 'Comfort' }, items: [] })).body;
+    expect(plan.stops.map((row: any) => [row.place, row.page.id, row.lat])).toEqual([['Bali', 'bali', -8.42], ['Lombok', 'lombok', -8.65]]);
+    // Two flights, two stays and the way across: what is listed is what is counted.
+    expect(plan.todo.map((row: any) => row.kind)).toEqual(['Flight', 'Stay', 'Move', 'Stay', 'Flight']);
+    expect(plan.bookings).toMatchObject({ done: 0, total: 5, text: '0 of 5 booked' });
+    // A boat they just take needs no booking, so it is off the list and out of the count.
+    const across = (await call('dev', 'POST', `/plans/${plan.id}/items`, { day: 3, kind: 'Commute', title: 'Boat to Lombok' })).body;
+    expect(across.todo.map((row: any) => row.kind)).toEqual(['Flight', 'Stay', 'Stay', 'Flight']);
+    expect(across.bookings.total).toBe(4);
+    await call('dev', 'DELETE', `/plans/${plan.id}`);
+  });
+
   it('answers guests before they sign in, and reads bookings only after', async () => {
     const areas = await call('', 'GET', '/planner/areas?destination=thailand');
     expect(areas.body.areas.map((a: any) => a.name)).toEqual(expect.arrayContaining(['Bangkok', 'Chiang Mai', 'Koh Samui']));

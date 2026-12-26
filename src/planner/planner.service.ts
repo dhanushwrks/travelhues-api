@@ -22,7 +22,7 @@ import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { pageOf } from '../places/plannable.js';
-import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
+import { areaNamed, areasToPick, hopBetween, islandNamed, movesBetween, type Area } from './planner.areas.js';
 import { backTo, bestSlot, checkOutOf, dayEnds, endsBack, stayOfNight } from './day-base.js';
 import type { DraftItem } from './planner.types.js';
 import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
@@ -326,7 +326,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   async areas(destination: string, who: string) {
     const name = destination.trim().slice(0, 80);
     if (!name) throw new BadRequestException('Pick a place first');
-    const own = areasFor(name);
+    const own = areasToPick(name);
     // `modes`: how people can get there from home. More than one only inside India.
     const answer = (areas: Omit<Area, 'lat' | 'lng'>[]) => ({ destination: name, areas, modes: modesTo(name, this.isIndia(name)) });
     if (own.length) return answer(own);
@@ -916,7 +916,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return modesTo(plan.destination, this.allIndia(plan, this.stopsOf(plan.id)) || items.some((row) => (row.details?.ways?.length ?? 0) > 1));
   }
 
-  /** `open` counts flights and stays nobody has added yet, so a trip is never "all booked" with a night missing. */
+  /** `open` counts what nobody has sorted yet, the same rows the app lists, so a trip is never "all booked" with a night or a ride missing. */
   private bookingStats(items: PlanItem[], open: number) {
     // A journey that is still to book is counted under `open`.
     const bookable = items.filter((row) => row.booking !== 'none' && !openLeg(row));
@@ -942,7 +942,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   private summary(plan: TripPlan) {
     const stops = this.stopsOf(plan.id);
     const items = this.itemsOf(plan.id);
-    const open = this.todo(items, this.daysOf(plan, stops), plan, stops).filter((row) => row.kind !== 'Move').length;
+    const open = this.todo(items, this.daysOf(plan, stops), plan, stops).length;
     const nights = nightsIn(stops);
     const end = addDays(plan.startDate, nights);
     // The day it is in India: in UTC a trip would read a day further off until 5:30 in the morning.
@@ -976,7 +976,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   private readonly typedPlaces = new Map<string, { lat: number; lng: number } | null>();
 
   private pointOf(place: string, destination: string) {
-    const known = areaNamed(place, destination);
+    const known = areaNamed(place, destination) ?? islandNamed(place, destination);
     if (known) return { lat: known.lat, lng: known.lng };
     return this.typedPlaces.get(`${place}|${destination}`.toLowerCase()) ?? null;
   }
@@ -986,7 +986,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     if (!process.env.GOOGLE_MAPS_SERVER_KEY) return;
     if (this.typedPlaces.size > 2000) this.typedPlaces.clear();
     const key = (row: { place: string; country?: string }) => `${row.place}|${row.country}`.toLowerCase();
-    const places = new Map(this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !this.typedPlaces.has(key(row))).map((row) => [key(row), row]));
+    const places = new Map(this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !islandNamed(row.place, row.country ?? '') && !this.typedPlaces.has(key(row))).map((row) => [key(row), row]));
     await Promise.all(
       [...places].map(async ([at, { place, country = '' }]) => {
         try {

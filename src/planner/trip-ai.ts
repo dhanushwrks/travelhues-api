@@ -414,6 +414,7 @@ crowd: how busy it usually is. crowdNote: when it is at its busiest and quietest
 best: the best time to go, at most 24 characters, such as "Before 9 am" or "Just before sunset".
 takes: how long people usually stay, at most 20 characters, such as "2 to 3 hours".
 tips: 2 or 3 useful things: what to wear or carry, rules, food for vegetarians when it matters. Each at most 90 characters.
+Read it over before you answer: correct spelling, and a space between all words.
 No sales talk, no exclamation marks.`,
       parts: [{ text: `<place>${name}</place>\n<kind>${kind}</kind>\n<where>${[town, country].filter(Boolean).join(', ')}</where>` }],
       schema: guideSchema,
