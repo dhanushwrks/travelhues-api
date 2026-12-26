@@ -1,7 +1,7 @@
 ---
 title: Pages about places, countries and Indian states
 tags: [api, planner, content]
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 # Pages about places, countries and Indian states
@@ -50,7 +50,13 @@ To look into another place: write its file, run both scripts, add it to `content
 
 A month in `content/months.json` shows those places on Home; only what is trending is looked up each week. For other months the weekly run chooses and writes as before. `GET /planner/month-guides` also returns `months`: this one and the next two, as far as they are ready. A card has `page`, the id of its own page, when there is one. See [[concepts/month-guides]].
 
-A known place without a file still has a page (`full: false`): weather, the rough daily budget, and what the weekly run wrote about it, if anything.
+## Every place of a trip has a page
+
+`plannable.ts` lists every place someone can pick for a trip, not only those of the weekly guides. One without a file has a short page (`full: false`): weather, the rough daily budget, and what the weekly run wrote about it, if anything. What is still empty of food, getting around, good to know and tips comes from the country's file: `wide: {name, parts}` says which, and the app says "for all of Thailand". It is null when the country has no file.
+
+Bali and Lombok are whole islands: `islands` in `month-guides/places.ts`, with their `parts` (Ubud, Seminyak, Gili Trawangan and so on). The weekly run does not choose from them. A part keeps its short page, with `within` as the way to the island.
+
+`pageOf(place, country)` is what a stop of a trip links to (`page: {kind, id, name}` in the plan view): the island, else the place, else the country, else null. It is worked out on each read and stored nowhere.
 
 ## Routes
 

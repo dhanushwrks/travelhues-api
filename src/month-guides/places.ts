@@ -99,4 +99,14 @@ export const guidePlaces: GuidePlace[] = [
   at('Kazakhstan', 'Astana', 'Astana', 51.1694, 71.4491),
 ];
 
+/**
+ * A page for a whole island, for all of its parts that have none of their own.
+ * The weekly guides do not choose from these.
+ */
+export type GuideIsland = GuidePlace & { parts: string[] };
+export const islands: GuideIsland[] = [
+  { ...sea('Indonesia', 'Bali', 'Bali', -8.42, 115.18, 'Ubud', 'Bukit Peninsula'), parts: ['Ubud', 'Sidemen', 'Canggu', 'Seminyak', 'Uluwatu', 'Amed', 'Nusa Penida'] },
+  { ...sea('Indonesia', 'Lombok', 'Lombok', -8.65, 116.32, 'Kuta (Lombok)', 'Senggigi', 'Gili Islands', 'Mount Rinjani'), parts: ['Gili Trawangan', 'Kuta Lombok'] },
+];
+
 export const landOf = (name: string) => lands.find((row) => row.name === name)!;

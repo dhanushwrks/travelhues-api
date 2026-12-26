@@ -21,6 +21,7 @@ import type { Profile } from '../people/people.types.js';
 import { ControlsService } from '../controls/controls.service.js';
 import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
+import { pageOf } from '../places/plannable.js';
 import { areaNamed, areasFor, hopBetween, movesBetween, type Area } from './planner.areas.js';
 import { backTo, bestSlot, checkOutOf, dayEnds, endsBack, stayOfNight } from './day-base.js';
 import type { DraftItem } from './planner.types.js';
@@ -1053,7 +1054,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       stops: stops.map((st) => {
         const stay = items.find((row) => row.ref === `stay-${st.position}`);
         const point = this.pointOf(st.place, st.country || plan.destination);
-        return { id: st.id, position: st.position, place: st.place, country: st.country, overnight: st.overnight ?? false, early: st.early ?? '', dayTrip: isDayTrip(stops, st.position), day: arrivesOn(days, st.position), nights: st.nights, stayName: st.stayName, nightly: rupeesOf(st.nightlyPaise), booking: stay?.booking ?? 'to_book', itemId: stay?.id ?? null, lat: point?.lat ?? null, lng: point?.lng ?? null };
+        return { id: st.id, position: st.position, place: st.place, country: st.country, overnight: st.overnight ?? false, early: st.early ?? '', dayTrip: isDayTrip(stops, st.position), day: arrivesOn(days, st.position), nights: st.nights, stayName: st.stayName, nightly: rupeesOf(st.nightlyPaise), booking: stay?.booking ?? 'to_book', itemId: stay?.id ?? null, lat: point?.lat ?? null, lng: point?.lng ?? null, page: pageOf(st.place, st.country || plan.destination) };
       }),
       todo,
       days: days.map((day) => ({

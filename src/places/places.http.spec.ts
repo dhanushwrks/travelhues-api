@@ -9,6 +9,9 @@ import { comingMonth, monthAfter } from '../month-guides/choose.js';
 import { MonthGuidesService } from '../month-guides/month-guides.service.js';
 import { GuideSources } from '../month-guides/sources.js';
 import { GeminiClient } from '../reels/gemini.client.js';
+import { islands } from '../month-guides/places.js';
+import { areaNamed } from '../planner/planner.areas.js';
+import { pageOf } from './plannable.js';
 import { PlaceContent, type CountryFile, type PlaceFile } from './place-content.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-places-')), 'store.json');
@@ -52,6 +55,26 @@ const place: PlaceFile = {
   safety: [line('Crossing the road')],
   months: { [m]: { why: [line('Cool and dry')], festivals: [{ ...line('Lunar new year'), when: 'One day' }] }, [next]: { why: [line('Still dry')], festivals: [] } },
 };
+
+describe('the page for a place of a trip', () => {
+  it.each([
+    ['Bangkok', 'Thailand', 'place', 'bangkok'],
+    ['Ubud', 'Indonesia', 'place', 'bali'],
+    ['Seminyak', 'Bali', 'place', 'bali'],
+    ['Bali', 'Indonesia', 'place', 'bali'],
+    ['Gili Trawangan', 'Indonesia', 'place', 'lombok'],
+    ['Yogyakarta', 'Indonesia', 'place', 'yogyakarta'],
+    ['Kanazawa', 'Japan', 'country', 'japan'],
+  ])('of %s in %s is the %s %s', (place, land, kind, id) => {
+    expect(pageOf(place, land)).toMatchObject({ kind, id });
+  });
+
+  it('is none where we have nothing, and every part of an island can be picked', () => {
+    expect(pageOf('Lisbon', 'Portugal')).toBeNull();
+    expect(pageOf('Kovalam', 'Kerala')).toBeNull();
+    for (const island of islands) for (const part of island.parts) expect(areaNamed(part, island.land)?.name).toBe(part);
+  });
+});
 
 describe('pages about places and countries', () => {
   let app: INestApplication;
@@ -128,6 +151,14 @@ describe('pages about places and countries', () => {
     expect(status).toBe(200);
     expect(body).toMatchObject({ place: 'Kyoto', full: false, sights: [], activities: [], countryId: '' });
     expect((await call('GET', '/planner/guide/places/atlantis')).status).toBe(404);
+    // Sapa has no file here, so what holds in all of Vietnam stands in, with its sources.
+    const { body: sapa } = await call('GET', '/planner/guide/places/sapa');
+    expect(sapa).toMatchObject({ full: false, within: null, wide: { name: 'Vietnam', parts: ['food', 'around', 'know', 'tips'] }, checkedOn: country.checkedOn, sources: [{ url: blog }] });
+    expect(sapa.know[0]).toMatchObject({ title: 'Shoes off', source: { label: 'A blog: Hanoi', url: blog } });
+    // Places people plan that the weekly guides leave out, countries without a guide among them.
+    expect((await call('GET', '/planner/guide/places/ha-long-bay')).body).toMatchObject({ place: 'Ha Long Bay', tagline: 'Overnight cruise', cover: 'halong' });
+    expect((await call('GET', '/planner/guide/places/maafushi')).body).toMatchObject({ country: 'Maldives', full: false, wide: null });
+    expect((await call('GET', '/planner/guide/places/ubud')).body.within).toEqual({ id: 'bali', name: 'Bali' });
     const { body: all } = await call('GET', '/planner/guide/places');
     expect(all.countries).toEqual([expect.objectContaining({ id: 'vietnam', name: 'Vietnam' })]);
     expect(all.places.filter((row: any) => row.full)).toHaveLength(1);

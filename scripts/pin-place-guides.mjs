@@ -4,7 +4,7 @@
 // Run: node scripts/pin-place-guides.mjs [id...]
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { guidePlaces } from '../src/month-guides/places.ts';
+import { guidePlaces, islands } from '../src/month-guides/places.ts';
 import { listings } from '../src/month-guides/wikitext.ts';
 
 const dir = 'content/places';
@@ -34,7 +34,7 @@ for (let i = 0; i < titles.length; i += 50) {
 const flat = (name) => name.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd').replaceAll('Đ', 'D').toLowerCase().replace(/\(.*?\)|[^a-z0-9 ]|\b(the|of|and)\b/g, ' ').replace(/\s+/g, ' ').trim();
 /** The page of a place on Wikivoyage, and those of its towns: name and spot. */
 async function listed(id) {
-  const place = guidePlaces.find((row) => flat(row.name).replaceAll(' ', '-') === id);
+  const place = [...guidePlaces, ...islands].find((row) => flat(row.name).replaceAll(' ', '-') === id);
   const query = new URLSearchParams({ action: 'query', prop: 'revisions', rvprop: 'content', rvslots: 'main', redirects: '1', format: 'json', formatversion: '2', titles: [place.page, ...place.towns].join('|') });
   const response = await fetch(`https://en.wikivoyage.org/w/api.php?${query}`, { headers: { 'user-agent': 'travel-guide-job/1.0' } });
   if (!response.ok) throw new Error(`Wikivoyage answered ${response.status}`);
@@ -110,7 +110,7 @@ for (const [name, guide] of guides) {
     }
     delete row.lat;
     delete row.lng;
-    const spot = await onOsm(row.name, centre, guide.eatAt.includes(row) ? 0.08 : 0.35);
+    const spot = await onOsm(row.name, centre, guide.eatAt.includes(row) && !islands.some((one) => flat(one.name) === guide.id) ? 0.08 : 0.35);
     if (!spot) continue;
     [row.lat, row.lng] = [spot.lat, spot.lng].map((n) => Math.round(n * 1e5) / 1e5);
     console.log(`${guide.id}: ${row.name} = ${spot.name} on OpenStreetMap`);

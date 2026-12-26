@@ -2,7 +2,7 @@ import { Injectable, Logger, type OnApplicationBootstrap, type OnApplicationShut
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { guidePlaces } from '../month-guides/places.js';
+import { guidePlaces, islands } from '../month-guides/places.js';
 import { AiAllowance } from '../planner/ai-allowance.js';
 import { openDays } from '../planner/creator-days.js';
 import { PlannerService } from '../planner/planner.service.js';
@@ -202,7 +202,7 @@ function pagesOf(content: PlaceContent, places: PlacesService, states: StatesSer
     ...list.countries.map((row) => page('country', row.id, row.name, `Country. ${row.tagline}. ${content.countries.get(row.id)!.intro}`, row)),
     ...list.places.map((row) => {
       const file = content.places.get(row.id);
-      const beach = guidePlaces.find((at) => slug(at.name) === row.id)?.beach;
+      const beach = [...guidePlaces, ...islands].find((at) => slug(at.name) === row.id)?.beach;
       return page('place', row.id, row.place, `${beach ? 'Beach place' : 'Town'} in ${row.country}. ${file ? `${file.tagline}. ${file.intro} To see: ${names(file.sights)}.` : ''}`, row);
     }),
   ];

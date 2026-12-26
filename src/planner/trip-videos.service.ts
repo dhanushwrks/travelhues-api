@@ -43,11 +43,27 @@ export class YoutubeCheck {
   }
 }
 
+/** Asks Instagram whether a reel may be shown in other apps. Nothing of the answer is kept: Meta allows its embeds to be shown, not read. */
+@Injectable()
+export class InstagramCheck {
+  async shows(url: string): Promise<boolean> {
+    try {
+      const response = await fetch(`https://graph.facebook.com/v27.0/instagram_oembed?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(8000) });
+      if (response.ok) return true;
+      const body = (await response.json().catch(() => null)) as { error?: { error_subcode?: number } } | null;
+      // Not found, private or embeds switched off; or no post at all. Anything else is their trouble, not the creator's.
+      return ![2207045, 2207047].includes(body?.error?.error_subcode ?? 0);
+    } catch {
+      return true;
+    }
+  }
+}
+
 /**
  * Short videos creators put on their trips. A video always belongs to a trip,
- * so a tap has somewhere to go. Uploads are played by the app, YouTube by
- * YouTube's own player, and Instagram opens in Instagram: neither may be
- * copied or played any other way.
+ * so a tap has somewhere to go. Uploads are played by the app, YouTube
+ * and Instagram by their own players: neither may be copied or played any
+ * other way.
  */
 @Injectable()
 export class TripVideosService {
@@ -60,6 +76,7 @@ export class TripVideosService {
     private readonly trips: PlannerService,
     private readonly store: StoreService,
     private readonly youtube: YoutubeCheck,
+    private readonly instagram: InstagramCheck,
     private readonly rate: RateLimit,
     private readonly files: TripVideoFiles,
   ) {}
@@ -150,6 +167,7 @@ export class TripVideosService {
         const key = link.urlKey.slice('youtube:'.length);
         made = { source: 'youtube', url: link.url, poster: `https://i.ytimg.com/vi/${key}/hqdefault.jpg`, caption: caption || found.title.slice(0, 100) };
       } else if (link.platform === 'instagram') {
+        if (!(await this.instagram.shows(link.url))) throw new BadRequestException('Instagram does not show that reel in other apps. Check that your account is public and allows embeds, or upload the video here.');
         made = { source: 'instagram', url: link.url, poster: '', caption };
       } else {
         throw new BadRequestException('Use an Instagram reel or a YouTube link, or upload the video');

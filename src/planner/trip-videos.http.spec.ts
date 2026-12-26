@@ -10,7 +10,7 @@ import { OptionalUserGuard } from '../auth/optional-user.guard.js';
 import { UserGuard } from '../auth/user.guard.js';
 import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
-import { YoutubeCheck } from './trip-videos.service.js';
+import { InstagramCheck, YoutubeCheck } from './trip-videos.service.js';
 
 const media = mkdtempSync(join(tmpdir(), 'th-media-'));
 process.env.MEDIA_DIR = media;
@@ -56,6 +56,8 @@ describe('creator videos over HTTP', () => {
       .useValue({ canActivate: attach })
       .overrideGuard(OptionalUserGuard)
       .useValue({ canActivate: (context: ExecutionContext) => attach(context) || true })
+      .overrideProvider(InstagramCheck)
+      .useValue({ shows: async (url: string) => !url.includes('closed') })
       .overrideProvider(YoutubeCheck)
       .useValue({ look: async (url: string) => (url.includes('private') ? null : { title: 'Slow boats' }) })
       .compile();
@@ -144,6 +146,7 @@ describe('creator videos over HTTP', () => {
     for (const [url, says] of [
       ['https://youtu.be/abc123xyz', 'already'],
       ['https://youtu.be/privateone', 'private'],
+      ['https://www.instagram.com/reel/closed12345/', 'allows embeds'],
       ['https://www.tiktok.com/@a/video/12', 'Instagram reel'],
       ['https://example.com/a.mp4', 'Instagram reel'],
       ['/media/../store.json', 'Upload'],

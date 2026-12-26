@@ -281,3 +281,11 @@ Calls, custom plans and plan reviews wait for the creator's yes (`POST /me/creat
 ## [2026-12-26] feature | What creators add to a trip
 
 Photos and own booking links on places and stays, a name for each day, notes to read, and the Instagram page of an uploaded video. Migration `20270113120000_creator_trip_extras.sql` must run before the deploy. See `concepts/trip-planner.md`.
+
+## [2026-12-26] feature | Reels play in the app, and "We grow as you grow"
+
+Instagram reels creators add are checked with Meta's oEmbed (`InstagramCheck`) and play in Instagram's own embed. The invite email has a card "We grow as you grow". See `concepts/trip-planner.md` and `concepts/partner-invites.md`.
+
+## [2026-12-26] feature | Explore a place from the days of a trip
+
+Stops of a plan carry `page`, every place that can be planned has a page, and Bali and Lombok have full ones. Places without a file borrow the country's food, getting around and tips, and say so. No migration. See `concepts/place-pages.md`.

@@ -152,7 +152,7 @@ The Korean autumn dates are our own estimate, without a source yet.
 - **upload**: MP4, MOV or WebM up to 40 MB, streamed to `MEDIA_DIR` (default `data/media`) and recognised by its first bytes. `src/http/mp4-start.ts` then moves the file's index to the front, so a phone plays it from the first bytes. When the creator adds it to a trip, `trip-video-files.ts` moves the video and its picture to the public `trip-videos` storage bucket (`<creator id>/<name>`, cached for a year) and saves the bucket's address. If storage refuses, the file stays under `GET /media/:name`. Both answer byte ranges, which iPhones need. A file is only deleted when no video, profile or story still shows it.
 - **youtube**: kept only when YouTube's oEmbed says it is public and may be embedded.
 - An upload may also name the same reel on Instagram (`instagram` in `POST` and `PATCH /me/studio/videos`, column `instagram_url`); `GET /planner/videos` returns it and the app shows "See it on Instagram".
-- **instagram**: link only. Instagram does not let other apps autoplay reels, so the app shows a picture that opens Instagram.
+- **instagram**: kept unless Instagram says other apps may not show it (`InstagramCheck`, Meta's oEmbed, no token needed since June 2026). The app plays it in Instagram's own embed after a tap. Nothing read from the embed is stored and its plays are not counted, because Meta forbids it.
 
 Home gets ten at most: promoted first, then creators take turns, newest first. A video shows while its trip is live and it is not hidden. Plays and opens count once a day for each person, never the creator's own, and only the creator and TravelHues see them. Thirty videos per creator. Rows and files go with the video, the trip or the account.
 
