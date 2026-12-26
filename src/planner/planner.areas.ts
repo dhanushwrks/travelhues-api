@@ -170,6 +170,25 @@ export function areasFor(destination: string): Area[] {
   return key ? areas[key] : [];
 }
 
+/** Whole islands, for who has not chosen a town yet. `before`: its first town in the list. */
+const wholeIslands: Record<string, { before: string; area: Area }[]> = {
+  Indonesia: [
+    { before: 'Ubud', area: area('Bali', 'Bali', 'The whole island, choose a town later', 5, 'DPS', -8.42, 115.18) },
+    { before: 'Gili Trawangan', area: area('Lombok and the Gilis', 'Lombok', 'The whole island, choose a town later', 3, 'LOP', -8.65, 116.32) },
+  ],
+};
+
+export const islandNamed = (place: string, country: string) => {
+  const name = place.trim().toLowerCase();
+  return wholeIslands[ourName(country)]?.find((row) => row.area.name.toLowerCase() === name)?.area;
+};
+
+/** What to pick from: the towns, with a whole island right before its own. Plans we suggest use the towns only. */
+export function areasToPick(destination: string): Area[] {
+  const islands = wholeIslands[ourName(destination)] ?? [];
+  return areasFor(destination).flatMap((row) => [...islands.filter((it) => it.before === row.name).map((it) => it.area), row]);
+}
+
 /** With a country we hold places for, only its own: Kochi is a town in Japan too. */
 export function areaNamed(place: string, country = ''): Area | undefined {
   const name = place.trim().toLowerCase();

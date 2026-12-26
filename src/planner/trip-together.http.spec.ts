@@ -220,8 +220,8 @@ describe('planning together, the assistant and bookings', () => {
     );
     expect(saved.days[0].items).toHaveLength(2);
     expect(titles(saved, 4)).toEqual(['Four islands tour']);
-    // Nights and flights nobody added yet still count: three are booked, the trip is not done.
-    const open = saved.todo.filter((row: any) => row.kind !== 'Move').length;
+    // Nights, flights and rides nobody added yet still count, as listed: three are booked, the trip is not done.
+    const open = saved.todo.length;
     expect(open).toBeGreaterThan(0);
     expect(saved.bookings).toMatchObject({ done: 3, total: 3 + open, text: `3 of ${3 + open} booked` });
 

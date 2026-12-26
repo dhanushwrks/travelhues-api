@@ -50,10 +50,10 @@ Left out: one search for a whole multi-city ticket (the flight sheet says to sea
 - **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
 - **People:** Solo is 1 and Couple is 2. Friends and Family count `adults`, `children` (2 to 11) and `infants` (under 2), 12 at most.
 - **Budget:** Budget / Comfort / Luxury. Old app versions may still send `Splurge`; it is read as Luxury.
-- **Areas:** parts of the country in visit order, from `planner.areas.ts` or, for other countries, the agent. Empty means "suggest places".
+- **Areas:** parts of the country in visit order, from `planner.areas.ts` or, for other countries, the agent. Empty means "suggest places". Bali and Lombok can be picked whole (`areasToPick`), each right before its own towns; plans we suggest still use the towns.
 - Migration: `20261223120000_easy_trip_planning.sql` (also adds `trip_plan_items.details`: nights, from, to, carrier, number, arrive, url).
 
-Plans hold only what the traveler or the agent added; nothing is invented. The view's `todo` list names what is still open (`Flight`, `Stay`, `Move`).
+Plans hold only what the traveler or the agent added; nothing is invented. The view's `todo` list names what is still open (`Flight`, `Stay`, `Move`). `bookings.total` counts every one of those rows, so "0 of 5 booked" is what the app lists. A ride that needs no booking settles its `Move` and leaves the count.
 
 Items can carry a Google place (`place_id`, `lat`, `lng`, `address`, `maps_url`, `photo_name`) and the traveler's own `note`; files are indexed in `trip_plan_files` and stored on disk under `TRIP_FILES_DIR/plans` (migration `20261222120000_planner_places_files.sql`). The before-you-go list is built from [entry-rules.md](entry-rules.md).
 

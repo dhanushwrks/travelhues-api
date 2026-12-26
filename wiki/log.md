@@ -289,3 +289,7 @@ Instagram reels creators add are checked with Meta's oEmbed (`InstagramCheck`) a
 ## [2026-12-26] feature | Explore a place from the days of a trip
 
 Stops of a plan carry `page`, every place that can be planned has a page, and Bali and Lombok have full ones. Places without a file borrow the country's food, getting around and tips, and say so. No migration. See `concepts/place-pages.md`.
+
+## [2026-12-26] fix | Whole islands to pick, and a booking count that matches its list
+
+`GET /planner/areas` for Indonesia has Bali and Lombok beside their towns. `bookings.total` also counts the ride between two places while it is open. The place-guide prompt asks the model to read its text over. No migration. See `concepts/trip-planner.md`.

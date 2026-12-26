@@ -1,5 +1,5 @@
 import { partnerLink, type PartnerLink, type Search } from '../partners/partner-links.js';
-import { areaNamed } from './planner.areas.js';
+import { areaNamed, islandNamed } from './planner.areas.js';
 import { destinationFor } from './planner.catalog.js';
 import { addDays, placesOf } from './plan-builder.js';
 import { leavesFrom } from './trip-route.js';
@@ -31,7 +31,7 @@ export function stayLinks(search: Search): PartnerLink[] {
 
 /** The airport for a place: its own, or the main one of its country. */
 export function airportOf(place: string, country: string) {
-  return code(areaNamed(place, country)?.airport) || code(destinationFor(country).airports[0]);
+  return code((areaNamed(place, country) ?? islandNamed(place, country))?.airport) || code(destinationFor(country).airports[0]);
 }
 
 /**
