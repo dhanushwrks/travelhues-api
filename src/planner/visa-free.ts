@@ -50,7 +50,7 @@ export const visaFree: VisaFree[] = [
     steps: ['Your passport, a return ticket and your hotel address.', 'File the free arrival card in the 3 days before you land.'],
     passport: six,
     cash: ['baht', ''],
-    sources: [{ label: 'Royal Thai Embassy, New Delhi: visa exemption', url: 'https://newdelhi.thaiembassy.org/en/visa-exemption-en/' }],
+    sources: [{ label: 'Royal Thai Embassy, New Delhi: visa exemption', url: 'https://newdelhi.thaiembassy.org/en/page/visa' }],
   },
   {
     name: 'Nepal',
