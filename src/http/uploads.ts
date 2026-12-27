@@ -86,6 +86,11 @@ export function mediaDir() {
   return process.env.MEDIA_DIR ?? join(process.cwd(), 'data', 'media');
 }
 
+/** Names of our own uploads (`/media/<name>`) mentioned anywhere in the value. */
+export function mediaNames(value: unknown) {
+  return new Set([...(JSON.stringify(value) ?? '').matchAll(/\/media\/([a-f0-9]{16}\.[a-z0-9]{3,4})/g)].map((match) => match[1]));
+}
+
 export const mediaTypes: Record<string, string> = {
   mp4: 'video/mp4',
   mov: 'video/quicktime',

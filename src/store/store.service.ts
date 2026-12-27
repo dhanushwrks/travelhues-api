@@ -12,6 +12,7 @@ import type { Listing, ListingEvent } from '../listings/listings.types.js';
 import type { CreatorInvite, Profile, WaitlistRequest } from '../people/people.types.js';
 import type { Settings } from './store.types.js';
 import { seedSpotCatalog, type SpotCatalogItem } from '../content/spot-catalog.js';
+import { mediaNames } from '../http/uploads.js';
 import { seedGlimpses } from './seed-glimpses.js';
 
 type StoreFile = {
@@ -514,6 +515,50 @@ export class StoreService implements OnModuleInit {
       () => undefined,
     );
     await run;
+  }
+
+  /**
+   * Stories and short videos carry a copy of their creator's name and picture.
+   * Puts what the profile says now on them, in the database too: a restart
+   * would bring the old picture back. Returns the uploads they showed before.
+   * Fails when it could not be kept, and then nothing changed here either.
+   */
+  async refreshCreator(profileId: string): Promise<string[]> {
+    await this.ready;
+    let before: string[] = [];
+    const run = this.queue.then(async () => {
+      const profile = this.data.profiles.find((item) => item.id === profileId);
+      if (!profile) return;
+      const { username, displayName, bio, avatarUrl } = profile;
+      const creator = { username, displayName, bio, avatarUrl };
+      const stories = this.data.stories.filter(
+        (item) => (item.ownerId === profileId || item.creator.username === username) && JSON.stringify(item.creator) !== JSON.stringify(creator),
+      );
+      const glimpses = this.data.glimpses.filter((item) => (item.creatorId === profileId || item.username === username) && item.avatarUrl !== avatarUrl);
+      if (!stories.length && !glimpses.length) return;
+      if (this.usesDatabase() && this.supabase) {
+        if (stories.length) {
+          const row = { creator_username: username, creator_display_name: displayName, creator_bio: bio, creator_avatar_url: avatarUrl };
+          kept(await this.supabase.from('stories').update(row).in('slug', stories.map((item) => item.slug)));
+        }
+        if (glimpses.length) kept(await this.supabase.from('glimpses').update({ avatar_url: avatarUrl }).in('id', glimpses.map((item) => item.id)));
+      }
+      before = [...mediaNames([stories.map((item) => item.creator), glimpses.map((item) => item.avatarUrl)])];
+      for (const story of stories) story.creator = { ...creator };
+      for (const glimpse of glimpses) glimpse.avatarUrl = avatarUrl;
+      if (!this.usesDatabase()) await this.persistFile();
+    });
+    this.queue = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    await run;
+    return before;
+  }
+
+  /** Whether anything here mentions this upload. */
+  mentions(name: string) {
+    return JSON.stringify(this.data).includes(name);
   }
 
   /** Requests go before the invites that name them, and are removed after them. */
@@ -1473,11 +1518,6 @@ function mapCommute(value: unknown): CommuteLeg | undefined {
         ? row.minutesSource
         : undefined,
   };
-}
-
-/** Names of our own uploads (`/media/<name>`) mentioned anywhere in the value. */
-function mediaNames(value: unknown) {
-  return new Set([...JSON.stringify(value).matchAll(/\/media\/([a-f0-9]{16}\.[a-z0-9]{3,4})/g)].map((match) => match[1]));
 }
 
 function kept({ error }: { error: { message: string } | null }) {

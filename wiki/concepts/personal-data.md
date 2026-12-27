@@ -1,7 +1,7 @@
 ---
 title: Files and personal data
 tags: [api, security, privacy, admin]
-sources: [src/http/sealed-files.ts, src/controls/masking.ts, src/store/store.service.ts]
+sources: [src/http/sealed-files.ts, src/people/replaced-uploads.ts, src/file-backup/unused-uploads.ts, src/controls/masking.ts, src/store/store.service.ts]
 updated: 2026-12-27
 ---
 
@@ -16,6 +16,20 @@ updated: 2026-12-27
 - **Trip photos** are cleaned first (`src/http/clean-photo.ts`): where, when and with which phone they were taken is not kept. They are in `plans/` with the tickets.
 - **Backup**: a locked copy of each file goes to a private bucket and leaves it when the file is deleted, see [[concepts/upload-backup]]. The key never goes there.
 - **Not locked by us**: creators' trip videos. They are public, and live in the `trip-videos` storage bucket.
+
+## Replaced and unused uploads
+
+- **A new profile picture, cover or intro video deletes the old file**, after the profile was saved (`dropReplaced` in `people.service.ts`). One that anything still mentions stays: `mentions` on the content, planner, commerce and trips stores reads all they hold. A refused or failed save deletes nothing.
+- **Stories and short videos carry a copy of the creator's picture.** `StoreService.refreshCreator` first puts the new one on them, in the database too. When that fails the old file stays, because they still show it, and the next profile change tries again.
+- A page somebody has open can point at the old picture until it is loaded again.
+- **Not deleted by the app**: an upload that was never used (`POST /media` does not note whose it is), a picture taken off a story, and pictures replaced before this. They stay after the account is deleted, until somebody runs:
+
+```
+npm run files:unused                lists them, changes nothing
+npm run files:unused -- --delete    deletes them for good, also from the backup
+```
+
+Run it on the server, in the folder of the API, after a build. It looks for each file of `MEDIA_DIR` in every table of the migrations and in the JSON files beside `STORE_PATH`. In doubt a file stays: when it is newer than 7 days (by the date on disk, which locking or restoring a file renews), or when only a JSON file mentions it. It stops without a list when a table cannot be read, when the database shows no profiles, or when none of the files is mentioned anywhere. Look at a listed file at `/media/<name>` on the API before deleting: nothing brings it back. Tickets and trip photos are not looked at.
 
 ## Personal data
 

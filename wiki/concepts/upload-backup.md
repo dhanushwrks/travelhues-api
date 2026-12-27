@@ -66,5 +66,5 @@ Without the key nobody can open the files, not even from the backup.
 ## Limits
 
 - Files that were deleted less than an hour before the server was lost, while Supabase was not answering, could come back with a restore.
-- The backup follows what the app deletes. A profile picture that was replaced is not deleted by the app today, not from the disk either, so both stay after the account is deleted.
+- The backup follows what the app deletes. Uploads that were never used, and pictures replaced before the app deleted those, stay in both until `npm run files:unused -- --delete` ([how](personal-data.md#replaced-and-unused-uploads)). Run it with `FILE_BACKUP=on`, or the copies stay.
 - Failures are only in the server's log; nobody is told.

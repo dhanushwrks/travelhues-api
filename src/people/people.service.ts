@@ -14,7 +14,7 @@ import type { Channel } from '../controls/controls.types.js';
 import { isHeld } from '../controls/held.js';
 import { maskRequest } from '../controls/masking.js';
 import { saveFile } from '../http/sealed-files.js';
-import { mediaDir } from '../http/uploads.js';
+import { mediaDir, mediaNames } from '../http/uploads.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { AuthService } from '../auth/auth.service.js';
 import { publicStory, entitlementSet } from '../content/public-story.js';
@@ -32,6 +32,7 @@ import {
   parseUsernameQuery,
   parseWaitlist,
 } from './people.parse.js';
+import { ReplacedUploads } from './replaced-uploads.js';
 import type {
   CreatorInvite,
   Profile,
@@ -52,6 +53,7 @@ export class PeopleService {
     private readonly channels: Channels,
     private readonly codes: EmailCodes,
     private readonly controls: ControlsService,
+    private readonly replaced: ReplacedUploads,
   ) {}
 
   async submitWaitlist(body: unknown) {
@@ -360,10 +362,12 @@ export class PeopleService {
         ? await this.saveVideo(patch.introVideoDataUrl)
         : undefined;
     let next: Profile | undefined;
+    let before: string[] = [];
     await this.store.updateCommunity((draft) => {
       const profile = draft.profiles.find((item) => item.id === user.id);
       if (!profile) throw new NotFoundException('Profile was not found');
       normalizeProfileInPlace(profile);
+      before = [...picturesOf(profile)];
       if (patch.username && patch.username !== profile.username) {
         const canChange =
           profile.role === 'tcc' || profile.usernameChangedAt === null;
@@ -407,24 +411,29 @@ export class PeopleService {
         throw new BadRequestException('Only a creator can set an introduction video');
       }
       if (profile.role === 'tcc') requireCreatorBasics(profile);
-      for (const story of draft.stories) {
-        const owned = story.ownerId === profile.id || story.creator.username === profile.username;
-        if (!owned) continue;
-        story.creator = {
-          username: profile.username,
-          displayName: profile.displayName,
-          bio: profile.bio,
-          avatarUrl: profile.avatarUrl,
-        };
-      }
       next = structuredClone(profile);
     });
     if (!next) throw new NotFoundException('Profile was not found');
+    await this.dropReplaced(next, before);
     if (patch.homeAirport !== undefined || patch.homeCity !== undefined) {
       await this.store.patchProfileHome(user.id, next.homeAirport, next.homeCity);
     }
     await this.auth.syncProfile(user.id, next.username, next.displayName);
     return this.present(next, true, user.id);
+  }
+
+  /**
+   * After the profile was saved. When their stories could not get the new
+   * picture they still show the old one, so it stays. Never fails the save.
+   */
+  private async dropReplaced(profile: Profile, before: string[]) {
+    try {
+      const copies = await this.store.refreshCreator(profile.id);
+      const now = picturesOf(profile);
+      await this.replaced.remove([...new Set([...before, ...copies])].filter((name) => !now.has(name)));
+    } catch (error) {
+      this.logger.error(`Old pictures of ${profile.id} stay: ${error instanceof Error ? error.message : error}`);
+    }
   }
 
   async changePassword(user: AuthUser, body: unknown) {
@@ -657,6 +666,8 @@ export class PeopleService {
     return `/media/${name}`;
   }
 }
+
+const picturesOf = ({ avatarUrl, coverUrl, introVideoUrl }: Profile) => mediaNames([avatarUrl, coverUrl, introVideoUrl]);
 
 function blankProfile(user: AuthUser): Profile {
   return {

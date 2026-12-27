@@ -7,13 +7,15 @@ import { CommerceCoreModule } from '../commerce/commerce-core.module.js';
 import { PartnerInvitesModule } from '../partner-invites/partner-invites.module.js';
 import { PlannerCoreModule } from '../planner/planner-core.module.js';
 import { StoreModule } from '../store/store.module.js';
+import { TripAccessModule } from '../trips/trip-access.module.js';
 import { JoinController } from './join.controller.js';
 import { PeopleAdminController, PeopleController } from './people.controller.js';
 import { PeopleService } from './people.service.js';
+import { ReplacedUploads } from './replaced-uploads.js';
 
 @Module({
-  imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, PartnerInvitesModule, ControlsModule],
+  imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, PartnerInvitesModule, ControlsModule, TripAccessModule],
   controllers: [JoinController, PeopleController, PeopleAdminController],
-  providers: [PeopleService, AdminGuard, RateLimit],
+  providers: [PeopleService, ReplacedUploads, AdminGuard, RateLimit],
 })
 export class PeopleModule {}

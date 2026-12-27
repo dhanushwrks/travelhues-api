@@ -89,6 +89,11 @@ export class PlannerStore implements OnModuleInit {
     await this.ready;
   }
 
+  /** Whether anything here mentions this upload. */
+  mentions(name: string) {
+    return JSON.stringify(this.data).includes(name);
+  }
+
   all<K extends PlannerKind>(kind: K): RowOf<K>[] {
     return this.data[kind] as RowOf<K>[];
   }

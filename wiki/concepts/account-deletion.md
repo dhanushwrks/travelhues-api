@@ -18,7 +18,7 @@ The message says which, and nothing is changed.
 - Creators they referred.
 - Creator page: stories, short videos, trip videos (also in storage), trips and their reviews, services, hours, their own share, kits, templates, products, offers, storefront, extraction jobs, the application and its invite.
 - Personal trips, also for the people they were shared with.
-- Uploaded photos and videos that nothing else uses.
+- Uploaded photos and videos that nothing else uses. Pictures they replaced went when they replaced them; ones from before that, and uploads never used, are not found here ([why, and the script](personal-data.md#replaced-and-unused-uploads)).
 - The sign-in: sessions, password, Google link. The email can sign up again as a new person.
 
 ## What stays

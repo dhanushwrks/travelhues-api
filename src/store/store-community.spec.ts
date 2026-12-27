@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { CreatorInvite, Profile, WaitlistRequest } from '../people/people.types.js';
 import { StoreService } from './store.service.js';
 
-type Write = { table: string; kind: 'upsert' | 'delete'; rows: Record<string, unknown>[] | string[] };
+type Write = { table: string; kind: 'upsert' | 'update' | 'delete'; rows: Record<string, unknown>[] | string[] };
 
 /** A store that is connected to a database which only writes down what it was asked. */
 async function store(problem: (table: string) => string | undefined = () => undefined) {
@@ -17,6 +17,12 @@ async function store(problem: (table: string) => string | undefined = () => unde
         writes.push({ table, kind: 'upsert', rows: [rows].flat() });
         return answer(table);
       },
+      update: (row: Record<string, unknown>) => ({
+        in: (_: string, keys: string[]) => {
+          writes.push({ table, kind: 'update', rows: [{ ...row, keys }] });
+          return answer(table);
+        },
+      }),
       delete: () => ({
         in: (_: string, keys: string[]) => {
           writes.push({ table, kind: 'delete', rows: keys });
@@ -116,5 +122,38 @@ describe('profiles, requests and invites in the database', () => {
     })).rejects.toThrow('already in use');
     expect(service.getProfiles()[0].username).toBe('one');
     expect(writes).toEqual([]);
+  });
+
+  describe('a new picture on stories and short videos', () => {
+    const old = '/media/0123456789abcdef.jpg';
+    const now = '/media/fedcba9876543210.jpg';
+    async function withCopies(problem?: (table: string) => string | undefined) {
+      const { service, writes } = await store(problem);
+      const creator = (username: string) => ({ username, displayName: username, bio: '', avatarUrl: old });
+      const { data } = service as unknown as { data: { stories: unknown[]; glimpses: unknown[]; profiles: Profile[] } };
+      data.stories = [{ slug: 's1', ownerId: 'one', creator: creator('one') }, { slug: 's2', ownerId: 'two', creator: creator('two') }];
+      data.glimpses = [{ id: 'g1', creatorId: 'one', username: 'one', avatarUrl: old }];
+      Object.assign(data.profiles[0], { avatarUrl: now, bio: 'Hi' });
+      return { service, writes };
+    }
+
+    it('is written to the database, only for theirs, and once', async () => {
+      const { service, writes } = await withCopies();
+      expect(await service.refreshCreator('one')).toEqual(['0123456789abcdef.jpg']);
+      expect(writes).toEqual([
+        { table: 'stories', kind: 'update', rows: [{ creator_username: 'one', creator_display_name: 'one', creator_bio: 'Hi', creator_avatar_url: now, keys: ['s1'] }] },
+        { table: 'glimpses', kind: 'update', rows: [{ avatar_url: now, keys: ['g1'] }] },
+      ]);
+      expect(service.getStories().map((row) => row.creator.avatarUrl)).toEqual([now, old]);
+      expect(await service.refreshCreator('one')).toEqual([]);
+      expect(writes).toHaveLength(2);
+    });
+
+    it('is not on them here either when the database refuses', async () => {
+      const { service } = await withCopies((table) => (table === 'glimpses' ? 'no connection' : undefined));
+      await expect(service.refreshCreator('one')).rejects.toThrow('Not saved');
+      expect(service.mentions('0123456789abcdef.jpg')).toBe(true);
+      expect(service.getStories()[0].creator.avatarUrl).toBe(old);
+    });
   });
 });
