@@ -1,4 +1,3 @@
-import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { AuthService } from '../auth/auth.service.js';
@@ -8,6 +7,7 @@ import type { Order, OrderStatus } from '../commerce/commerce.types.js';
 import { isOrderFile, orderFilePath } from '../commerce/order-files.js';
 import type { Story } from '../content/content.types.js';
 import { ControlsService } from '../controls/controls.service.js';
+import { removeFile } from '../http/sealed-files.js';
 import { filesDir, mediaDir } from '../http/uploads.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import type { Profile } from '../people/people.types.js';
@@ -77,7 +77,7 @@ export class AccountRemovalService {
     });
 
     const paths = [...files, ...media.map((name) => join(mediaDir(), name))];
-    await Promise.all(paths.map((path) => unlink(path).catch(() => undefined)));
+    await Promise.all(paths.map(removeFile));
   }
 
   private assertNothingOwed(id: string) {

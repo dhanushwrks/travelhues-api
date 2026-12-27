@@ -26,6 +26,7 @@ Listens on **port 4000** on all interfaces. Copy `.env.example` → `.env` (`ADM
 | Notifications | `src/notifications/` |
 | Creator trips for the website | `src/website/` |
 | Deleting an account | `src/account/` |
+| Backup of uploads | `src/file-backup/`, see [upload-backup](concepts/upload-backup.md) |
 | Google Maps | `src/maps/` |
 | Flight deals, ads between videos, creator referrals | `src/flight-deals/`, `src/hue-ads/`, `src/referrals/` |
 | Content: stories and finds | `src/content/` |

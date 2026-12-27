@@ -317,3 +317,7 @@ Creators keep 85% of what is left after the store or payment fee; 20 founding cr
 ## [2026-12-27] feature | Files in a Priority DM
 
 A creator can ask for files in a Priority DM, and the traveller sends PDFs or pictures of up to 10 MB each, as the body of the request. Asking does not answer the DM and does not move its deadline. No migration: the ask is in `orders.details`, the files in `order_messages.attachments`. See `concepts/creator-commerce.md`.
+
+## [2026-12-27] feature | Backup of uploads
+
+`src/file-backup/` keeps a locked copy of every upload in the private bucket `upload-backup`: sent when saved, removed when deleted, compared once a day. `npm run files:restore` brings files back or, with `--check`, tests the backup and the safe copy of the key. Deletions go through `removeFile` in `sealed-files.ts`. Migration `20270115120000_upload_backup.sql` and setting `FILE_BACKUP=on`. Not merged, not deployed, not switched on. Details: [concepts/upload-backup.md](concepts/upload-backup.md).

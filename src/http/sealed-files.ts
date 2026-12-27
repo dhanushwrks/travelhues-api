@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto';
 import { createReadStream, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { mkdir, open, readdir, rename, rm, stat, type FileHandle } from 'node:fs/promises';
+import { mkdir, open, readdir, rename, rm, stat, unlink, type FileHandle } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import type { Request, Response } from 'express';
@@ -69,6 +69,9 @@ function keys(): Key[] {
   return held;
 }
 
+/** Whether there is a key already. Asking for one makes it, which is wrong for files that were locked elsewhere. */
+export const hasKey = () => Boolean(process.env.FILE_KEY || savedKey());
+
 /** Tests change the key. */
 export const forgetKeys = () => {
   held = null;
@@ -117,8 +120,34 @@ async function writeSealed(path: string, size: number, read: Reader) {
   }
 }
 
+/** Hears of every upload that is saved or deleted: the copy in the bucket follows the disk. */
+export type FileWatcher = { saved(path: string): void; removing(path: string): Promise<void>; removed(path: string): void };
+
+let watcher: FileWatcher | null = null;
+
+export const watchFiles = (next: FileWatcher | null) => {
+  watcher = next;
+};
+
 /** Saves an upload, locked. */
-export const saveFile = (path: string, bytes: Buffer) => writeSealed(path, bytes.length, (from, length) => Promise.resolve(bytes.subarray(from, from + length)));
+export async function saveFile(path: string, bytes: Buffer) {
+  await writeSealed(path, bytes.length, (from, length) => Promise.resolve(bytes.subarray(from, from + length)));
+  watcher?.saved(path);
+}
+
+/**
+ * Deletes an upload, here and in the backup. The only way to do it: a file
+ * that is gone any other way counts as lost, and its copy is kept. A file left
+ * behind is not worth failing for.
+ */
+export async function removeFile(path: string) {
+  await watcher?.removing(path);
+  await unlink(path).catch(() => undefined);
+  watcher?.removed(path);
+}
+
+/** Whether these are the first bytes of a locked file. */
+export const looksSealed = (bytes: Buffer) => bytes.subarray(0, magic.length).equals(magic);
 
 async function readFully(file: FileHandle, from: number, length: number) {
   const bytes = Buffer.alloc(length);
@@ -136,7 +165,7 @@ async function headOf(path: string) {
   try {
     const { size } = await file.stat();
     const head = size >= headLength + tag ? await readFully(file, 0, headLength) : Buffer.alloc(0);
-    return { size, head: head.subarray(0, 4).equals(magic) ? head : null };
+    return { size, head: looksSealed(head) ? head : null };
   } finally {
     await file.close();
   }

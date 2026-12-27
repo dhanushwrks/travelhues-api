@@ -1,6 +1,6 @@
-import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { cleanPhoto } from '../http/clean-photo.js';
+import { removeFile } from '../http/sealed-files.js';
 import { filesDir, uploadTypes } from '../http/uploads.js';
 import type { Order, OrderAttachment, OrderFile, OrderStatus } from './commerce.types.js';
 
@@ -26,7 +26,7 @@ export const isOrderFile = (row: OrderAttachment): row is OrderFile => 'id' in r
 /** With the tickets of trips, so it is locked and copied like them. */
 export const orderFilePath = (file: OrderFile) => join(filesDir(), 'plans', `${file.id}.${uploadTypes[file.mimeType].ext}`);
 
-export const deleteOrderFiles = (files: OrderFile[]) => Promise.all(files.map((file) => unlink(orderFilePath(file)).catch(() => undefined)));
+export const deleteOrderFiles = (files: OrderFile[]) => Promise.all(files.map((file) => removeFile(orderFilePath(file))));
 
 /** Where and when a picture was taken is nobody else's business. PDFs, WebP and HEIC stay as they are. */
 export const withoutPlace = (bytes: Buffer, mimeType: string) => (mimeType === 'image/jpeg' || mimeType === 'image/png' ? cleanPhoto(bytes, mimeType) : bytes);

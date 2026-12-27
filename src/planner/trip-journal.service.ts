@@ -1,10 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { unlink } from 'node:fs/promises';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { obj, text } from '../commerce/commerce.parse.js';
 import { cleanPhoto } from '../http/clean-photo.js';
-import { openFile, saveFile } from '../http/sealed-files.js';
+import { openFile, removeFile, saveFile } from '../http/sealed-files.js';
 import { decodeUpload, fileSignatureOk } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { StoreService } from '../store/store.service.js';
@@ -100,7 +99,7 @@ export class TripJournalService {
     try {
       await this.planner.put('photos', row, room);
     } catch (error) {
-      await unlink(photoPath(row)).catch(() => undefined);
+      await removeFile(photoPath(row));
       throw error;
     }
     return this.view(user, id);

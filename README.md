@@ -21,6 +21,8 @@ The box is one `t4g.micro` in `ap-south-1`, defined in `infra/ec2.yaml`. `script
 
 Copy `.env.example` to `.env` and set `ADMIN_TOKEN` plus the Supabase URL and keys before starting. For the admin site also set `ADMIN_EMAIL` and `ADMIN_PASSWORD_HASH` (from `node scripts/admin-password.mjs`). `POST /admin/login` gives a pass for 12 hours; admin routes expect it, or `ADMIN_TOKEN` from a script, as `Authorization: Bearer <token>`.
 
+Uploads are on the server's disk, with a locked copy in a private bucket when `FILE_BACKUP=on`. After losing the server: `npm run files:restore`, see [`wiki/concepts/upload-backup.md`](wiki/concepts/upload-backup.md).
+
 Content and settings live in Supabase. Apply `supabase/migrations/20260928124017_content_schema.sql` in the SQL editor before the first start. The first start seeds the Thailand story. A `STORE_PATH` override keeps tests on a local JSON file.
 
 ## Routes

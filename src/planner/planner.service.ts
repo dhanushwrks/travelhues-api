@@ -2,11 +2,10 @@ import { CreatorDays, type LikeDay } from './creator-days.js';
 import { ProService } from './pro.service.js';
 import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException, type OnApplicationBootstrap, type OnApplicationShutdown } from '@nestjs/common';
 import { isHeld } from '../controls/held.js';
-import { openFile, saveFile } from '../http/sealed-files.js';
+import { openFile, removeFile, saveFile } from '../http/sealed-files.js';
 import { cleanFileName, decodeUpload, fileSignatureOk, filesDir, signFile } from '../http/uploads.js';
 import { RateLimit } from '../maps/rate-limit.js';
 import { PlacesSearch } from '../reels/places-search.js';
@@ -2227,7 +2226,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   }
 
   private async deleteFile(row: PlanFile) {
-    await unlink(this.filePath(row)).catch(() => undefined);
+    await removeFile(this.filePath(row));
   }
 }
 
