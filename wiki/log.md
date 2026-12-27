@@ -329,3 +329,7 @@ A new profile picture, cover or intro video deletes the old file, also from the 
 ## [2026-12-28] fix | No sample videos on the live server
 
 On every start `StoreService` put five sample glimpses on the first creator with a trip, in the database too. Now only the local file store gets them (`ensureDefaultGlimpses`), so the live server shows videos of creators only. Deleting the last glimpse used to read all of them back from the database before saving; it no longer does.
+
+## [2026-12-28] fix | Deleting an account with a trip that has spots
+
+`DELETE /me` failed for owners of a story whose itinerary days use spots: the database removed the spots first and `itinerary_blocks` still pointed at them. Migration `20270116120000_story_delete_rule.sql` checks that rule at the end of the transaction. No code change, no deploy needed. See `concepts/account-deletion.md`.
