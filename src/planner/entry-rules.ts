@@ -83,7 +83,7 @@ export const destinationCountry: Record<string, string> = {
 const countryNames: Record<string, string> = { ...Object.fromEntries(Object.entries(otherCountries).reverse().map(([name, code]) => [code, name])), TH: 'Thailand', VN: 'Vietnam', JP: 'Japan', ID: 'Indonesia', MY: 'Malaysia', KR: 'South Korea', IN: 'India', ...Object.fromEntries(visaFree.map((row) => [row.country, row.name])) };
 
 const TH_SOURCES: EntryLink[] = [
-  { label: 'Royal Thai Embassy, New Delhi: visa exemption', url: 'https://newdelhi.thaiembassy.org/en/visa-exemption-en/' },
+  { label: 'Royal Thai Embassy, New Delhi: visa exemption', url: 'https://newdelhi.thaiembassy.org/en/page/visa' },
   { label: 'Thailand Digital Arrival Card (official, free)', url: 'https://tdac.immigration.go.th' },
   { label: 'Thai e-Visa (official)', url: 'https://www.thaievisa.go.th' },
 ];
