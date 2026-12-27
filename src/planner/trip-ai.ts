@@ -537,9 +537,9 @@ change: "cancelled" only when the email says a booking was cancelled, "changed" 
       system: `You read one or two sentences about a trip and fill in a form. ${GUARD}
 Fill in only what is said or plainly meant; use "" or 0 or an empty list for the rest. Today is ${today}.
 countries: every country of the trip in the order they visit it, as people say it ("Thailand"), without India unless the trip itself is there; for a trip inside India the state or city instead. For a city or island use its country (Bali is in Indonesia, Seoul in Korea) and put the city in places. "Korea, Hong Kong and Macau" are three countries.
-places: towns or islands named, in the order they visit them, each with its country spelled as in countries. A town they come back to is named again: "Seoul, Busan and back to Seoul" is Seoul, Busan, Seoul. A country is not a place, unless they give it nights or a day and name no town there: "Hong Kong 3 nights with a day in Macau" is Hong Kong, 3 nights, and Macau, dayTrip. nights: only when they say how many, else 0. dayTrip: true when they go there for the day and sleep elsewhere. overnight: true when they travel to it by night from the place before it, such as on a night train.
+places: towns or islands named, in the order they visit them, each with its country spelled as in countries. A town they come back to is named again: "Seoul, Busan and back to Seoul" is Seoul, Busan, Seoul. A country is not a place, unless they give it nights or a day and name no town there: "Hong Kong 3 nights with a day in Macau" is Hong Kong, 3 nights, and Macau, dayTrip. nights: only when they say how many nights, else 0. Days are not nights: "three days in Bali" is days 3 and nights 0. dayTrip: true when they go there for the day and sleep elsewhere. overnight: true when they travel to it by night from the place before it, such as on a night train.
 overnight (of the trip): true only when they say they leave home at night, or on an overnight or red-eye flight there.
-startDate and endDate: YYYY-MM-DD, only when exact dates are said; both in the future. days: number of days including the first and last ("a week" is 7, "5 nights" is 6). month: like "Mar 2027", the next one that is not over, when a month but no exact date is said.
+startDate and endDate: YYYY-MM-DD, only when exact dates are said; both in the future. days: number of days of the whole trip including the first and last ("three days" is 3, "a week" is 7, "5 nights" is 6). A day trip is inside those days and never adds one. month: like "Mar 2027", the next one that is not over, when a month but no exact date is said.
 who: exactly Solo, Couple, Family or Friends. Solo for one person, Couple for two partners, Family with parents or children, Friends for friends or an adult group. adults, children (2 to 11) and infants (under 2) only for Friends and Family, counting the writer.
 budget: exactly Budget for cheap, Comfort for mid-range, Luxury for high-end. pace: exactly Relaxed for slow, Balanced, or Packed for seeing a lot.`,
       parts: [{ text: `<wish>\n${text}\n</wish>` }],
@@ -548,7 +548,7 @@ budget: exactly Budget for cheap, Comfort for mid-range, Luxury for high-end. pa
       timeoutMs: 15_000,
       backupAfterMs: 3_000,
     });
-    return readWish(value, today);
+    return countedAsSaid(readWish(value, today), text);
   }
 
   warn(what: string, error: unknown) {
@@ -824,6 +824,30 @@ export function readWish(value: unknown, today: string): Wish {
   };
 }
 
+const numberWords = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen'];
+const daysPattern = new RegExp(`\\b(\\d{1,2}|${numberWords.join('|')})[\\s-]*days?\\b(?!\\s*trips?)`, 'g');
+
+/** The days they wrote, "3 days" or "three days", when that is the only length in the sentence. Else 0. */
+function daysSaid(text: string) {
+  const lower = text.toLowerCase();
+  if (/\b(nights?|weeks?|weekend|months)\b/.test(lower)) return 0;
+  const found = [...lower.matchAll(daysPattern)];
+  if (found.length !== 1) return 0;
+  const [, count] = found[0];
+  return /^\d/.test(count) ? Number(count) : numberWords.indexOf(count) + 2;
+}
+
+/**
+ * The AI now and then reads "three days in Bali" as three nights, which makes
+ * four days. What they wrote wins, and nights that no longer fit are left open.
+ */
+export function countedAsSaid(wish: Wish, text: string): Wish {
+  const said = daysSaid(text);
+  if (said < 2 || (wish.days !== said && wish.days !== said + 1)) return wish;
+  const nights = wish.places.reduce((sum, at) => sum + (at.nights ?? 0), 0);
+  return { ...wish, days: said, places: nights < said ? wish.places : wish.places.map((at) => (at.nights ? { ...at, nights: null } : at)) };
+}
+
 /** The countries in a sentence, in the order they are named. */
 function countriesSaid(lower: string, known: string[]) {
   const words = ` ${lower.replace(/\bsouth korea\b/g, 'korea').replace(/\bmacau\b/g, 'macao').replace(/\bhongkong\b/g, 'hong kong')} `;
@@ -838,9 +862,9 @@ function countriesSaid(lower: string, known: string[]) {
 export function readWishText(text: string, known: string[], today: string): Wish {
   const lower = text.toLowerCase();
   const nights = /(\d{1,2})\s*nights?/.exec(lower);
-  const daysSaid = /(\d{1,2})\s*days?/.exec(lower);
+  const inDays = /(\d{1,2})\s*days?/.exec(lower);
   const weeks = /\b(\d|a|one|two)\s+(?:\w+\s+)?weeks?\b/.exec(lower);
-  const days = daysSaid ? Number(daysSaid[1]) : nights ? Number(nights[1]) + 1 : weeks ? 7 * ({ a: 1, one: 1, two: 2 }[weeks[1]] ?? Number(weeks[1])) : 0;
+  const days = daysSaid(text) || (inDays ? Number(inDays[1]) : nights ? Number(nights[1]) + 1 : weeks ? 7 * ({ a: 1, one: 1, two: 2 }[weeks[1]] ?? Number(weeks[1])) : 0);
   // "May" only with its capital: "we may go" is not a month.
   const at = monthWords.findIndex((name) => (name === 'may' ? /\bMay\b/.test(text) : new RegExp(`\\b(${name}|${name.slice(0, 3)})\\b`).test(lower)));
   const year = Number(today.slice(0, 4)) + (at >= 0 && at + 1 < Number(today.slice(5, 7)) ? 1 : 0);
