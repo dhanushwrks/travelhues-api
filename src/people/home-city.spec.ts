@@ -11,10 +11,11 @@ function service(profile: Record<string, unknown>) {
     getEntitlements: () => new Set(),
     updateCommunity: async (change: (d: typeof draft) => void) => change(draft),
     patchProfileHome,
+    refreshCreator: async () => [],
   };
   const auth = { syncProfile: async () => undefined };
   const people = Object.create(PeopleService.prototype) as PeopleService;
-  Object.assign(people, { store, auth, present: (row: unknown) => row });
+  Object.assign(people, { store, auth, replaced: { remove: async () => undefined }, present: (row: unknown) => row });
   return { people, patchProfileHome };
 }
 const row = () => ({ id: 'u1', role: 'traveler', username: 'asha', homeAirport: 'BLR', homeCity: 'Mysuru' });
