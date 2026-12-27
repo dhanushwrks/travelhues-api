@@ -297,3 +297,7 @@ Stops of a plan carry `page`, every place that can be planned has a page, and Ba
 ## [2026-12-27] fix | No taxi across the sea, and temples by their local names
 
 Travel lines between places, from the stay and from an airport know islands without a road (`src/planner/by-sea.ts`). `confidentMatch` treats "Pura", "Candi" and "Wat" as temple, "Pantai" as beach and so on, so "Pura Luhur Uluwatu" is Google's "Uluwatu Temple". No migration. See `concepts/trip-planner.md`.
+
+## [2026-12-27] lint | Overview, index and ecosystem match the code again
+
+Read against `main` after pull request 42. The overview listed only the first modules; it now has all of them and says that a merge does not deploy. The index names every country with written entry rules. The ecosystem page has the landing page and the app's real role. Still open: [pull request 41](https://github.com/dhanushwrks/travelhues-api/pull/41), because the Thai embassy page the rules link to is gone.

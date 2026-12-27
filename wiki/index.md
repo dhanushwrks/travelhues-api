@@ -5,7 +5,7 @@
 | Page | Summary |
 |------|---------|
 | [overview.md](overview.md) | Nest API, modules, deploy |
-| [ecosystem.md](ecosystem.md) | Three-repo integration |
+| [ecosystem.md](ecosystem.md) | How the five repos connect |
 | [SCHEMA.md](SCHEMA.md) | Wiki conventions |
 
 ## Concepts
@@ -17,7 +17,7 @@
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved places: from reels (Supadata transcript → Gemini day-wise places → Google Places) and any place kept with a heart |
 | [concepts/admin-desk.md](concepts/admin-desk.md) | What admins see and set: accounts, creator content, trip costs, AI limits, history |
 | [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, availability, kits, extraction jobs, creator referrals |
-| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination, or per country of a longer trip, and passport (Thailand, Indonesia, Malaysia and eight visa-free countries for Indian passports), the before-you-go list with files, choices and travellers' passport dates |
+| [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination, or per country of a longer trip, and passport (for Indian passports: Thailand, Indonesia, Malaysia, Vietnam, Japan, South Korea, the Schengen area and nine visa-free countries), the before-you-go list with files, choices and travellers' passport dates |
 | [concepts/personal-data.md](concepts/personal-data.md) | How uploads are encrypted, the file key, what is hidden from admins and the public, and unmasking with a reason |
 | [concepts/booking-emails.md](concepts/booking-emails.md) | Confirmations forwarded by email: who may send, reading, matching to a trip, confirming, what is deleted when |
 | [concepts/month-guides.md](concepts/month-guides.md) | Best places of the coming month: the weekly run, choosing, writing only from sources, licences, routes |
