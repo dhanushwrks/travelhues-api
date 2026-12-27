@@ -313,3 +313,7 @@ Read against `main` after pull request 42. The overview listed only the first mo
 ## [2026-12-27] feature | Each creator can have their own share
 
 Creators keep 85% of what is left after the store or payment fee; 20 founding creators keep 90% for 12 months from the day payments open. Payment fees are admin settings (0 until set). The payment fee and the share are kept with each order and paid trip unlock; older ones do not change. New admin routes for shares and founding creators, all in the admin history. Migration `20270114120000_creator_shares.sql` must run before the deploy; not applied yet. See `concepts/creator-commerce.md`.
+
+## [2026-12-27] feature | Files in a Priority DM
+
+A creator can ask for files in a Priority DM, and the traveller sends PDFs or pictures of up to 10 MB each, as the body of the request. Asking does not answer the DM and does not move its deadline. No migration: the ask is in `orders.details`, the files in `order_messages.attachments`. See `concepts/creator-commerce.md`.

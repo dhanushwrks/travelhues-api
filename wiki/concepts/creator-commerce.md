@@ -62,6 +62,7 @@ pending_payment ──pay──▶ paid ──accept──▶ in_progress ──
 - **content**: paid → `completed` at once and written to `content_purchases`, so existing unlock logic keeps working.
 - `paid` on a call, custom plan or review means **it waits for the creator's yes** (`isWaiting`). `dueAt` is then the time to accept by; `accept` sets it to the delivery deadline (counted from the yes) or the start of the call. Before the yes: no meeting link, no delivery, and the money does not count as the creator's. Both sides can write. Refund reason when the time runs out: `not_accepted`.
 - **dm**: `in_progress` as soon as it is paid; `accept` is refused. The creator's first message marks it `delivered`. Deadline = service `sla_hours` (default 24).
+- **Files in a dm** (27 Dec 2026): the creator can ask for files while the order is `in_progress` or `delivered` (`details.fileAsk {note, askedAt}`). Asking is not a message, so it does **not** answer the DM, and the **deadline stays as it is**. The traveller can then send up to 5 files for each ask, 20 for one order, each a PDF or picture of up to 10 MB. A file is a message with an attachment `{id, name, mimeType, sizeBytes}`; plain links `{name, url}` stay possible. Files are locked on disk in `plans/` like tickets, and JPEG and PNG lose where they were taken. Both sides open them through a link that works for 10 minutes; after a refund the creator cannot. The traveller can remove a file. They go with the traveller's account, otherwise they stay. `src/commerce/order-files.ts`.
 - **custom_plan / plan_review**: `deliver` attaches `{storySlug, itinerarySlug}` or a studio trip `{tripId}` (one is required for custom plans). A trip is given to the buyer as a ₹0 unlock; drafts stay private to the creator and the buyers they were given to.
 - **call**: a `held` booking is made at checkout (30 min), still `held` while it waits for the creator (nobody else gets the time), `booked` when they accept. Overlaps are refused (DB exclusion constraint + in-memory check). Completed automatically 24 h after the call ends.
 - `OrdersService.sweep()` runs every minute: expires holds, refunds what was not accepted or answered in time, auto-completes. The creator is reminded 6 hours before (or in the last quarter of a shorter time).
@@ -86,6 +87,8 @@ Public / traveler (signed in unless noted):
 | `POST /orders/:id/cancel` | Buyer, before paying. |
 | `POST /orders/:id/complete` | Buyer, after delivery. |
 | `GET|POST /orders/:id/messages` | Buyer or creator, once paid. `{body, attachments:[{name,url}]}`. |
+| `POST /orders/:id/files` | Buyer, after the creator asked. The file is the body; its type in `Content-Type`, its name percent-encoded in `X-File-Name`. Returns the message. |
+| `DELETE /orders/:id/files/:fileId`, `GET /orders/:id/files/:fileId/link` | Buyer removes; buyer or creator gets a short signed link to `GET /order-files/:id`. |
 | `GET /kits/:id` | Public. Logs a view. Items carry `buyPath`, never the raw link. |
 | `GET /r/kits/items/:id` | Public. 302 to the creator's affiliate link, logs a click. |
 | `GET|POST /trips/:slug/packing`, `POST /trips/:slug/packing/from-kit/:kitId`, `PATCH|DELETE /trips/:slug/packing/:id` | Trip members; viewers can only tick `have`. "Add all" skips books and items already added. |
@@ -105,6 +108,7 @@ Creator studio (`/me/*`, role `tcc`):
 | `GET /me/slots` | The creator's own open slots. |
 | `PUT /me/storefront` | `{shelves:[{shelf, hidden, items:[{ref, pinned}]}], coverPreset}`. |
 | `GET /me/creator/orders?kind=&status=` | Comma-separated filters; sorted by due time. The creator sees `feeInr` and `youGetInr`, and on newer orders `paymentFeeInr`, `travelhuesFeeInr` and `sharePercent`. |
+| `POST /me/creator/orders/:id/ask-files` | `{note?}`. Priority DM only. Orders then have `fileAsk {note, askedAt, sent, left, open}`. |
 | `POST /me/creator/orders/:id/accept|decline|deliver` | decline `{reason}` refunds 100%; deliver `{message?, itinerary?, tripId?}`. |
 | `PUT /me/creator/orders/:id/meeting-link` | `{meetingUrl}` (https). |
 | `GET /me/creator/earnings` | available / pending / paid-out, last 7 days, by kind, payouts, `share`. |

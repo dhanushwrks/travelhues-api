@@ -4,7 +4,8 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { AuthService } from '../auth/auth.service.js';
 import type { AuthUser } from '../auth/auth.user.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
-import type { OrderStatus } from '../commerce/commerce.types.js';
+import type { Order, OrderStatus } from '../commerce/commerce.types.js';
+import { isOrderFile, orderFilePath } from '../commerce/order-files.js';
 import type { Story } from '../content/content.types.js';
 import { ControlsService } from '../controls/controls.service.js';
 import { filesDir, mediaDir } from '../http/uploads.js';
@@ -54,7 +55,7 @@ export class AccountRemovalService {
     this.assertNothingOwed(user.id);
 
     const files: string[] = [];
-    await this.removeSales(user.id);
+    await this.removeSales(user.id, files);
     await this.commerce.remove('prefills', (row) => profile.role === 'tcc' && row.handle === profile.username);
     await this.removePlans(user.id, files);
     await this.removeSaved(user.id);
@@ -103,7 +104,7 @@ export class AccountRemovalService {
   }
 
   /** Orders and payments stay as money records, without what the person wrote. */
-  private async removeSales(id: string) {
+  private async removeSales(id: string, files: string[]) {
     const { commerce } = this;
     const now = new Date().toISOString();
     const orders = commerce
@@ -111,12 +112,14 @@ export class AccountRemovalService {
       .map((row) => ({
         ...row,
         status: row.status === 'pending_payment' ? ('cancelled' as const) : row.status,
-        details: row.buyerId === id ? {} : row.details,
+        details: row.buyerId === id ? {} : withoutAsk(row.details),
         serviceId: row.creatorId === id ? null : row.serviceId,
         updatedAt: now,
       }));
     if (orders.length) await commerce.put('orders', orders);
     const messages = commerce.filter('messages', (row) => row.senderId === id);
+    // Files they sent to creators.
+    files.push(...messages.flatMap((row) => row.attachments.filter(isOrderFile).map(orderFilePath)));
     if (messages.length) await commerce.put('messages', messages.map((row) => ({ ...row, body: removedMessage, attachments: [] })));
     const calls = commerce.filter('bookings', (row) => row.buyerId === id || row.creatorId === id);
     if (calls.length) {
@@ -247,6 +250,11 @@ export class AccountRemovalService {
     if (plans.length) await this.planner.put('plans', plans.map((row) => ({ ...row, storySlug: null })));
     return stories;
   }
+}
+
+/** What a creator wrote when they asked for files. */
+function withoutAsk({ fileAsk: _ask, ...details }: Order['details']) {
+  return details;
 }
 
 function ownedBy(story: Story, profile: Profile) {
