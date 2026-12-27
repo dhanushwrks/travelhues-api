@@ -59,6 +59,7 @@ Public / traveler (signed in unless noted):
 |---|---|
 | `GET /commerce/settings` | Public. Fee percent and provider. |
 | `GET /creators/:username/storefront` | Public. Profile, shelves, stories with itinerary prices, enabled services, published kits, `stats {completedOrders, replyHours}` (median hours from payment to the creator's first message over 90 days; null under 3 orders). Owner also sees drafts and hidden shelves. |
+| `GET /creators?ask=dm` | Public. The list of creators; each has `dm {priceInr, slaHours, description}` or null, and the page has `paymentsOpen`. `ask=dm` puts those who take questions first. |
 | `GET /creators/:username/slots?days=` | Public. Open call slots. |
 | `POST /orders` | `{kind:'content', ref:{storySlug,itemKind,itemId}}` or `{kind:'dm'|'call'|'custom_plan'|'plan_review', creator:'username', details}`. Returns `{order, checkout}`. |
 | `POST /payments/mock/:orderId/confirm` | `{outcome:'success'|'failure'}`. Failure keeps the order pending for retry. |

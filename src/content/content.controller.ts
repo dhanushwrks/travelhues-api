@@ -234,8 +234,9 @@ export class ContentController {
     @Query('country') country = '',
     @Query('page') page = '',
     @Query('limit') limit = '',
+    @Query('ask') ask = '',
   ) {
-    return this.content.listCreators({ q, country, page, limit });
+    return this.content.listCreators({ q, country, page, limit, ask });
   }
 
   @Get('creators/:username')

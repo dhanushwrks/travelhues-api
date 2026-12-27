@@ -22,7 +22,11 @@ export type CreatorListItem = {
   reviews: number;
   /** Their Instagram name, from the link on their profile. */
   instagram: string;
+  /** The Priority DM they offer now; null when they take no questions. */
+  dm: DmOffer | null;
 };
+
+export type DmOffer = { kind: string; priceInr: number | null; slaHours: number | null; description: string };
 
 export type CreatorTrips = { trips: number; rating: number | null; reviews: number };
 
@@ -31,6 +35,8 @@ export type CreatorsPage = {
   limit: number;
   total: number;
   hasMore: boolean;
+  /** Whether a question can be sent at all. */
+  paymentsOpen: boolean;
   items: CreatorListItem[];
 };
 
@@ -42,11 +48,14 @@ export function listCreatorsCatalog(
     country?: string;
     page?: string;
     limit?: string;
+    /** `dm`: those who take questions come first. */
+    ask?: string;
   },
   stories: Story[],
   profiles: Profile[],
   likeCounts: { key: string; likes: number }[] = [],
   trips: Map<string, CreatorTrips> = new Map(),
+  asking: { paymentsOpen: boolean; dmOf: (creatorId: string) => DmOffer | null } = { paymentsOpen: false, dmOf: () => null },
 ): CreatorsPage {
   const names = new Map(listCountries().map((item) => [item.code, item]));
   const needle = (input.q ?? '').trim().toLowerCase();
@@ -70,7 +79,7 @@ export function listCreatorsCatalog(
     if (!profile.username) continue;
     seen.add(profile.username);
     const owned = stories.filter((story) => story.creator.username === profile.username);
-    const item = { ...buildCreator(profile, owned, storyLikes, names), ...trips.get(profile.id) };
+    const item = { ...buildCreator(profile, owned, storyLikes, names), ...trips.get(profile.id), dm: asking.dmOf(profile.id) };
     if (country && !creatorMatchesCountry(profile, owned, country, names)) continue;
     if (needle && !matchesName(needle, [profile.displayName, profile.username, profile.headline, profile.bio])) {
       continue;
@@ -90,6 +99,7 @@ export function listCreatorsCatalog(
 
   const ranked = [...byUsername.values()].sort(
     (left, right) =>
+      (input.ask === 'dm' ? Number(!!right.dm) - Number(!!left.dm) : 0) ||
       right.trips + right.stories - (left.trips + left.stories) ||
       right.popular - left.popular ||
       left.displayName.localeCompare(right.displayName),
@@ -102,6 +112,7 @@ export function listCreatorsCatalog(
     limit,
     total: ranked.length,
     hasMore: start + limit < ranked.length,
+    paymentsOpen: asking.paymentsOpen,
     items,
   };
 }
@@ -152,6 +163,7 @@ function buildCreator(
     rating: null,
     reviews: 0,
     instagram: instagramName(profile),
+    dm: null,
     popular,
   };
 }

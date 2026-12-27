@@ -1,4 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { CreatorsService } from '../commerce/creators.service.js';
+import { paymentsOpen } from '../commerce/payments.js';
 import { TripReviews } from '../planner/trip-reviews.js';
 import { StoreService } from '../store/store.service.js';
 import { TripAccessService } from '../trips/trip-access.service.js';
@@ -24,6 +26,7 @@ export class ContentService {
     private readonly store: StoreService,
     private readonly trips: TripAccessService,
     private readonly reviews: TripReviews,
+    private readonly commerce: CreatorsService,
   ) {}
 
   getPublicSettings(): PublicSettings {
@@ -101,6 +104,7 @@ export class ContentService {
     country?: string;
     page?: string;
     limit?: string;
+    ask?: string;
   }): CreatorsPage {
     return listCreatorsCatalog(
       query,
@@ -108,6 +112,7 @@ export class ContentService {
       this.store.getProfiles(),
       this.likeCounts(),
       this.reviews.creators(),
+      { paymentsOpen: paymentsOpen(), dmOf: (id) => this.commerce.bookable(id).find((row) => row.kind === 'dm') ?? null },
     );
   }
 

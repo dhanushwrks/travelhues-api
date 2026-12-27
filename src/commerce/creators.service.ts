@@ -555,6 +555,11 @@ export class CreatorsService {
     };
   }
 
+  /** What a traveler can book now: nothing while the creator is not live. */
+  bookable(creatorId: string) {
+    return this.creatorSettings(creatorId).status === 'live' ? this.serviceCards(creatorId) : [];
+  }
+
   /** Enabled services as a traveler sees them. */
   serviceCards(creatorId: string) {
     return this.services(creatorId)
