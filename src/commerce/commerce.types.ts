@@ -4,6 +4,8 @@ export const serviceKinds = ['dm', 'call', 'custom_plan', 'plan_review'] as cons
 export type ServiceKind = (typeof serviceKinds)[number];
 
 export type OrderKind = 'content' | ServiceKind;
+/** Everything a creator can sell. `trip` is a trip from their builder, unlocked without an order for now. */
+export type SaleKind = OrderKind | 'trip';
 export type OrderStatus =
   | 'pending_payment'
   | 'paid'
@@ -21,7 +23,12 @@ export const isWaiting = (order: Pick<Order, 'kind' | 'status'>) => order.status
 
 export type CommerceSettings = {
   id: string;
+  /** What Travelhues keeps of what is left after the payment fee. The rest is the standard creator share. */
   platformFeeBps: number;
+  /** What the store or payment provider takes of the price, in basis points. Not set: nothing. */
+  paymentFees: Partial<Record<SaleKind, number>>;
+  /** The day real payments opened, or will. An admin sets it; months of a founding share count from it. */
+  paymentsOpenedAt: string | null;
   paymentProvider: 'mock' | 'razorpay';
   updatedAt: string;
 };
@@ -42,6 +49,22 @@ export type CreatorSettings = {
   coverPreset: string;
   storefront: StorefrontShelf[];
   updatedAt: string;
+};
+
+/** A share of their own for one creator. Rows stay when they are over, so it can be seen what applied when. */
+export type CreatorShare = {
+  id: string;
+  creatorId: string;
+  shareBps: number;
+  /** `founding`, or what the admin wrote. Creators do not see it. */
+  reason: string;
+  startsAt: string | null;
+  endsAt: string | null;
+  /** Set instead of the two dates: this many months from the day payments open. */
+  months: number | null;
+  /** An admin ended it, or another share took its place. */
+  endedAt: string | null;
+  createdAt: string;
 };
 
 export type InvitePrefill = {
@@ -110,7 +133,10 @@ export type Order = {
   /** Traveler input: DM question, call time, custom plan brief, shared trip, delivered itinerary. */
   details: Record<string, unknown>;
   amountPaise: number;
+  /** All that the creator does not get. The next two say why; orders from before they were kept have neither. */
   feePaise: number;
+  paymentFeePaise?: number | null;
+  shareBps?: number | null;
   status: OrderStatus;
   refundReason: string;
   expiresAt: string | null;
@@ -237,6 +263,7 @@ export type ExtractionJob = {
 export type CommerceData = {
   settings: CommerceSettings[];
   creators: CreatorSettings[];
+  shares: CreatorShare[];
   prefills: InvitePrefill[];
   bands: PriceBand[];
   services: CreatorService[];

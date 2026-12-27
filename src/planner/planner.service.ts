@@ -47,6 +47,7 @@ import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, t
 import { partnerLink, partnerName, type PartnerLink, type Search } from '../partners/partner-links.js';
 import { ViatorDeals } from '../partners/viator.js';
 import { TripWeather } from './trip-weather.js';
+import { CreatorsService } from '../commerce/creators.service.js';
 import { requireMockPayments } from '../commerce/payments.js';
 import { cleanInviteCode, maxMembers, missingTripPage, newInviteCode, publicTripPage, type PlanRole } from './plan-share.js';
 import { PlacePhotos } from './place-photos.js';
@@ -92,6 +93,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     private readonly creatorDays: CreatorDays,
     private readonly pro: ProService,
     private readonly creatorPhotos: PromoPhotos,
+    private readonly creators: CreatorsService,
   ) {}
 
   private syncTimer?: NodeJS.Timeout;
@@ -295,6 +297,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       templateId: template.id,
       userId: user.id,
       pricePaise: template.pricePaise,
+      ...(template.creatorId && template.pricePaise > 0 ? this.creators.split(template.creatorId, 'trip', template.pricePaise) : {}),
       provider: 'mock',
       createdAt: new Date().toISOString(),
     });

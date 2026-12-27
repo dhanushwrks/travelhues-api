@@ -236,6 +236,7 @@ describe('deleting an account', () => {
       draft.glimpseComments = [{ id: 'n1', glimpseId: 'g2', userId: people.caro.id } as never];
     });
     await commerce.put('services', { id: 'svc', creatorId: people.caro.id } as never);
+    await commerce.put('shares', { id: 'share', creatorId: people.caro.id } as never);
     await planner.put('templates', { id: 't1', creatorId: people.caro.id } as never);
     await planner.put('plans', plan('copy', 'ben', { templateId: 't1' }));
     expect((await remove('caro')).status).toBe(204);
@@ -243,6 +244,7 @@ describe('deleting an account', () => {
     expect(store.getGlimpses().map((row) => row.id)).toEqual(['g2']);
     expect(store.getGlimpseComments()).toEqual([]);
     expect(commerce.all('services')).toEqual([]);
+    expect(commerce.all('shares')).toEqual([]);
     expect(planner.all('templates')).toEqual([]);
     expect(planner.all('plans')).toMatchObject([{ id: 'copy', templateId: null }]);
   });

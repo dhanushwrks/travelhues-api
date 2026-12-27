@@ -310,6 +310,10 @@ Read against `main` after pull request 42. The overview listed only the first mo
 
 `GET /creators` says for each creator which Priority DM they offer (`dm`, null when none) and whether payments are open. `ask=dm` puts those who take questions first, for the app's "Ask a creator" page. No migration. See `concepts/creator-commerce.md`.
 
+## [2026-12-27] feature | Each creator can have their own share
+
+Creators keep 85% of what is left after the store or payment fee; 20 founding creators keep 90% for 12 months from the day payments open. Payment fees are admin settings (0 until set). The payment fee and the share are kept with each order and paid trip unlock; older ones do not change. New admin routes for shares and founding creators, all in the admin history. Migration `20270114120000_creator_shares.sql` must run before the deploy; not applied yet. See `concepts/creator-commerce.md`.
+
 ## [2026-12-27] feature | Backup of uploads
 
 `src/file-backup/` keeps a locked copy of every upload in the private bucket `upload-backup`: sent when saved, removed when deleted, compared once a day. `npm run files:restore` brings files back or, with `--check`, tests the backup and the safe copy of the key. Deletions go through `removeFile` in `sealed-files.ts`. Migration `20270115120000_upload_backup.sql` and setting `FILE_BACKUP=on`. Not merged, not deployed, not switched on. Details: [concepts/upload-backup.md](concepts/upload-backup.md).

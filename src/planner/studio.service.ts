@@ -4,6 +4,7 @@ import { isHeld } from '../controls/held.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
 import { isWaiting, type Order } from '../commerce/commerce.types.js';
 import { CreatorsService } from '../commerce/creators.service.js';
+import { tripNetPaise } from '../commerce/shares.js';
 import { storeName } from '../commerce/kits.service.js';
 import { paymentsOpen, requireMockPayments } from '../commerce/payments.js';
 import { publicHttpUrl, readOpenGraph } from '../trips/link-preview.js';
@@ -307,7 +308,7 @@ export class StudioService {
       unpublished: row !== now && !(isDeepStrictEqual(row.dayPlan, now.dayPlan) && isDeepStrictEqual(row.stops, now.stops)),
       views: row.views,
       unlocks: unlocks.length,
-      planSales: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)),
+      planSales: rupeesOf(unlocks.reduce((a, u) => a + tripNetPaise(u), 0)),
       link: `travelhues.app/${this.store.getProfiles().find((p) => p.id === row.creatorId)?.username ?? 'creator'}/${row.slug}`,
       stops: row.stops,
       days: row.dayPlan,
@@ -797,7 +798,10 @@ export class StudioService {
       steps,
       done: steps.filter((step) => step.done).length,
       total: steps.length,
-      platformFeePercent: this.creators.settings().platformFeeBps / 100,
+      /** Of what is left after the store or payment fee. `keepPercent` is of the full price. */
+      platformFeePercent: this.creators.feePercent(user.id),
+      share: this.creators.shareView(user.id),
+      keepPercent: this.creators.keepPercents(user.id),
       paymentsOpen: paymentsOpen(),
     };
   }
@@ -839,6 +843,7 @@ export class StudioService {
     };
   }
 
+  /** Sums of what was kept with each sale, so a new share never changes them. */
   earnings(user: Actor) {
     const templates = new Set(this.planner.filter('templates', (row) => row.creatorId === user.id).map((row) => row.id));
     const unlocks = this.planner.filter('unlocks', (u) => templates.has(u.templateId));
@@ -849,7 +854,7 @@ export class StudioService {
     const groupPaid = this.planner.filter('signups', (s) => groups.has(s.groupTripId) && s.status !== 'cancelled').reduce((a, s) => a + s.paidPaise, 0);
     const products = this.planner.filter('products', (row) => row.creatorId === user.id);
     const rows = [
-      { key: 'unlocks', label: 'Trip unlocks', sub: `${unlocks.filter((u) => u.pricePaise > 0).length} plans sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + Math.round(u.pricePaise * 0.8), 0)) },
+      { key: 'unlocks', label: 'Trip unlocks', sub: `${unlocks.filter((u) => u.pricePaise > 0).length} plans sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + tripNetPaise(u), 0)) },
       { key: 'bookings', label: 'Booking commissions', sub: 'Stays, ferries, activities', amount: 0 },
       { key: 'calls', label: '1:1 calls', sub: `${count('call')} calls`, amount: rupeesOf(net('call')) },
       { key: 'dms', label: 'Priority DMs', sub: `${count('dm')} answered`, amount: rupeesOf(net('dm')) },

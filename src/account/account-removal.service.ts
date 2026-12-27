@@ -133,6 +133,7 @@ export class AccountRemovalService {
     await commerce.remove('services', (row) => row.creatorId === id);
     await commerce.remove('availability', (row) => row.creatorId === id);
     await commerce.remove('blocks', (row) => row.creatorId === id);
+    await commerce.remove('shares', (row) => row.creatorId === id);
     await commerce.remove('creators', (row) => row.creatorId === id);
     await commerce.remove('extractions', (row) => row.userId === id);
   }

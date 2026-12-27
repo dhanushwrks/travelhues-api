@@ -6,9 +6,11 @@ import type { CommerceData, CommerceKind } from './commerce.types.js';
 
 type RowOf<K extends CommerceKind> = CommerceData[K][number];
 
-const tables: Record<CommerceKind, { table: string; key: string }> = {
+/** `later`: added after launch. Missing, it is only empty; the rest keeps working. */
+const tables: Record<CommerceKind, { table: string; key: string; later?: boolean }> = {
   settings: { table: 'commerce_settings', key: 'id' },
   creators: { table: 'creator_settings', key: 'creatorId' },
+  shares: { table: 'creator_shares', key: 'id', later: true },
   prefills: { table: 'invite_prefills', key: 'token' },
   bands: { table: 'price_bands', key: 'id' },
   services: { table: 'creator_services', key: 'id' },
@@ -33,6 +35,7 @@ function blank(): CommerceData {
   return {
     settings: [],
     creators: [],
+    shares: [],
     prefills: [],
     bands: [],
     services: [],
@@ -187,7 +190,7 @@ export class CommerceStore implements OnModuleInit {
   private async loadDatabase(client: SupabaseClient): Promise<boolean> {
     const next = blank();
     for (const kind of Object.keys(tables) as CommerceKind[]) {
-      const { table } = tables[kind];
+      const { table, later } = tables[kind];
       if (writeOnly.has(kind)) {
         const counts = await client.from('kit_events').select('kit_id, event');
         if (counts.error) {
@@ -203,6 +206,10 @@ export class CommerceStore implements OnModuleInit {
       for (let from = 0; ; from += 1000) {
         const result = await client.from(table).select('*').range(from, from + 999);
         if (result.error) {
+          if (later && isMissing(result.error.message)) {
+            console.error(`public.${table} does not exist yet. Apply the migrations in supabase/migrations, then restart the API.`);
+            break;
+          }
           if (isMissing(result.error.message)) return this.missing(table);
           throw new Error(result.error.message);
         }
