@@ -305,3 +305,7 @@ Read against `main` after pull request 42. The overview listed only the first mo
 ## [2026-12-27] fix | Three days are three days
 
 `POST /planner/wish` read "three days in Bali" as three nights, so the form said 4 days. The prompt says it plainly and `countedAsSaid` in `trip-ai.ts` checks it. Lengths in words ("three days") are also read without the AI. No migration. See `concepts/trip-planner.md`.
+
+## [2026-12-27] feature | Who takes a Priority DM
+
+`GET /creators` says for each creator which Priority DM they offer (`dm`, null when none) and whether payments are open. `ask=dm` puts those who take questions first, for the app's "Ask a creator" page. No migration. See `concepts/creator-commerce.md`.

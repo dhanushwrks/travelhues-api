@@ -557,11 +557,18 @@ describe('trip planner over HTTP', () => {
     const env = process.env.NODE_ENV;
     process.env.NODE_ENV = 'production';
     expect((await call('', 'GET', '/creators/nila/page')).body.paymentsOpen).toBe(false);
+    expect((await call('', 'GET', '/creators?ask=dm')).body.paymentsOpen).toBe(false);
     expect((await call('dev', 'POST', '/orders', { kind: 'dm', creator: 'nila', details: { question: 'Hi?' } })).status).toBe(403);
     process.env.NODE_ENV = env;
 
+    // The list says who takes questions, and puts them first when asked to.
+    const asked = (await call('', 'GET', '/creators?ask=dm&limit=24')).body;
+    expect(asked.paymentsOpen).toBe(true);
+    expect(asked.items[0]).toMatchObject({ username: 'nila', dm: { kind: 'dm', priceInr: expect.any(Number), slaHours: expect.any(Number) } });
+
     // Pausing takes the services off the page.
     await call('nila', 'PATCH', '/me/creator/settings', { status: 'paused' });
+    expect((await call('', 'GET', '/creators?q=nila')).body.items[0].dm).toBeNull();
     expect((await call('', 'GET', '/creators/nila/page')).body.services).toEqual([]);
   });
 

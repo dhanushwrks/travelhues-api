@@ -86,6 +86,16 @@ describe('profiles, requests and invites in the database', () => {
     expect(writes[0].rows[0]).toMatchObject({ id: 'two', countries_traveled: ['JP'], has_password: true, username_changed_at: null });
   });
 
+  it('writes a new profile picture, and keeps it when something else changes', async () => {
+    const { service, writes } = await store();
+    await service.updateCommunity((draft) => void (draft.profiles[0].avatarUrl = '/media/0123456789abcdef.jpg'));
+    await service.updateCommunity((draft) => void (draft.profiles[0].displayName = 'New name'));
+    expect(writes.map((row) => row.rows[0])).toEqual([
+      expect.objectContaining({ id: 'one', avatar_url: '/media/0123456789abcdef.jpg' }),
+      expect.objectContaining({ id: 'one', avatar_url: '/media/0123456789abcdef.jpg', display_name: 'New name' }),
+    ]);
+  });
+
   it('keeps nothing and says so when the database refuses, a missing column included', async () => {
     let broken = false;
     const { service } = await store((table) => (broken && table === 'profiles' ? "Could not find the 'has_password' column of 'profiles' in the schema cache" : undefined));

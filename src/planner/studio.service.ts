@@ -753,7 +753,8 @@ export class StudioService {
       .map((row) => this.groupView(row, false));
     const gear = shelf(this.planner.filter('products', (row) => row.creatorId === owner.id && row.listed && !this.controls.takenDown('products', row.id)))
       .map((row) => ({ id: row.id, title: row.title, group: row.groupName ?? '', description: row.description ?? '', photos: row.photos ?? [], category: row.category, partner: row.partner, openPath: `/r/products/${row.id}` }));
-    const bookable = this.creators.creatorSettings(owner.id).status === 'live';
+    const services = this.creators.bookable(owner.id);
+    const calls = services.some((row) => row.kind === 'call');
     return {
       creator: { username: owner.username, displayName: owner.displayName, avatarUrl: owner.avatarUrl ?? '' },
       sections: layout.sections.filter((key) => !layout.hidden.includes(key)),
@@ -761,8 +762,8 @@ export class StudioService {
       trips,
       groups,
       gear,
-      services: bookable ? this.creators.serviceCards(owner.id) : [],
-      nextCall: bookable ? (this.creators.slots(owner.id)[0]?.startsAt ?? null) : null,
+      services,
+      nextCall: calls ? (this.creators.slots(owner.id)[0]?.startsAt ?? null) : null,
       stats: this.creators.storefrontStats(owner.id),
       paymentsOpen: paymentsOpen(),
       reelLinks: layout.reelLinks,
