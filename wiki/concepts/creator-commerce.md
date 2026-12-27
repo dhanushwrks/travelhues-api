@@ -2,12 +2,12 @@
 title: Creator commerce (v2.0)
 tags: [api, commerce, creators, payments, kits, extraction]
 sources: [../../../travelhues-v2-db-api-plan.md]
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Creator commerce (v2.0)
 
-`CommerceModule` (`src/commerce/`). Creators sell services, sell content, share affiliate kits and turn reels into itineraries. Migration: `supabase/migrations/20261213120000_creator_commerce.sql`. Without it (or without Supabase) data lives in `COMMERCE_PATH` (default `commerce.json` next to `STORE_PATH`).
+`CommerceModule` (`src/commerce/`). Creators sell services, sell content, share affiliate kits and turn reels into itineraries. Migrations: `supabase/migrations/20261213120000_creator_commerce.sql` and `20270114120000_creator_shares.sql`. Without it (or without Supabase) data lives in `COMMERCE_PATH` (default `commerce.json` next to `STORE_PATH`).
 
 Money is integer **paise** in the database and **rupees** (`…Inr`) in JSON.
 
@@ -16,12 +16,31 @@ Money is integer **paise** in the database and **rupees** (`…Inr`) in JSON.
 | Topic | Rule |
 |---|---|
 | Payments | **Mock** for now. `POST /payments/mock/:orderId/confirm` stands in for a gateway webhook. Off in production unless `MOCK_PAYMENTS=on` (`src/commerce/payments.ts`). While payments are closed, `POST /orders` is refused and settings, setup and page responses carry `paymentsOpen: false`, so the app says "Booking opens soon". A real gateway replaces only that step (`markPaid` / `markFailed`). |
-| Platform fee | One setting, `commerce_settings.platform_fee_bps` (default 1500 = 15%). Fixed on each order when it is created. Final number not decided yet. |
+| Creator's share | **85% of what is left after the store or payment fee** (27 Dec 2026). The first 20 founding creators keep **90% for 12 months from the day payments open**. See [Who gets what](#who-gets-what). |
 | Price suggestions | Admin-set `price_bands` per service and follower band; `default` band is the fallback. Creators may charge anything. |
 | Kits | Creators paste **their own** affiliate links. TravelHues logs views/clicks; no commission split yet. |
 | Accepting | A call, a personalised itinerary and a plan review are **requests**: nothing is agreed until the creator accepts (26 Dec 2026). They have `acceptHours` (24), and for a call at the latest until an hour before it starts. A **Priority DM is accepted by itself**; the creator has to answer within the time they set. |
 | Refunds | **100%** when the creator does not accept in time, misses the deadline, declines, or cancels a call. Traveler cancellation after payment is not offered yet. |
 | Calls | Creator pastes a meeting link (Google Meet / Teams integration later). |
+
+## Who gets what
+
+`src/commerce/shares.ts`. `splitSale(price, paymentFeeBps, shareBps)` is the only place where a price is divided; `CreatorsService.split(creatorId, kind, price)` fills in the fee and the share of today.
+
+```
+price ₹499 → payment fee 15% = 74.85 → left 424.15 → creator 85% = 360.53, Travelhues 63.62
+```
+
+- **Payment fee**: `commerce_settings.payment_fees`, basis points for each kind of sale (`content`, `trip`, `dm`, `call`, `custom_plan`, `plan_review`). An admin sets them; nothing is in the code. Not set means 0, so until someone fills them in, creators are shown their share of the full price.
+- **Standard share**: 100% less `platform_fee_bps` (1500).
+- **A share of their own**: rows in `creator_shares` with a reason, and either a start and an end, or `months` from the day payments open. It is looked up by time, so it ends by itself; nothing has to run. A new share ends the one before it at the moment it starts. Rows are kept.
+- **Founding** (`reason: 'founding'`): always 90%, 12 months, 20 places. It applies as soon as it is given. The 12 months count from `commerce_settings.payments_opened_at`, also for someone who gets it later. **Until an admin records that day, it has no end.** Recording it does not open payments, and `MOCK_PAYMENTS` does not record it. When its months are over, the place stays taken; it is free again only when an admin ends or replaces the share, or the creator deletes their account.
+- **Kept with the sale**: `orders.fee_paise` is all that the creator does not get (payment fee and ours), so price less `fee_paise` is what they are owed everywhere. `payment_fee_paise` and `share_bps` say how it was made up. They are null on orders from before 27 Dec 2026, and nothing about those is worked out again. A paid trip unlock (`template_unlocks`) keeps the same three; unlocks without them count at 80%, as creators were shown then.
+- Halves of a paisa go to the creator.
+- The fee is an estimate from the settings, fixed when the order is made. With a real gateway, decide whether the fee it reports replaces it.
+- **Group trips are apart**: `groupFeeBps` in `studio.service.ts` is 8% of what was collected, with no payment fee. Open question for the owner.
+
+What creators see: `share {sharePercent, standardSharePercent, founding, startsAt, endsAt, months}` in the setup and earnings answers, never the admin's reason. `platformFeePercent` there is 100 less **their own** share, for older apps. Those work out price × (1 − `platformFeePercent`), which is too much once a payment fee is set: use `keepPercent[kind]` (percent of the full price, in the setup answer) instead.
 
 ## Services
 
@@ -57,7 +76,7 @@ Public / traveler (signed in unless noted):
 
 | Route | Notes |
 |---|---|
-| `GET /commerce/settings` | Public. Fee percent and provider. |
+| `GET /commerce/settings` | Public. Standard fee percent and provider. |
 | `GET /creators/:username/storefront` | Public. Profile, shelves, stories with itinerary prices, enabled services, published kits, `stats {completedOrders, replyHours}` (median hours from payment to the creator's first message over 90 days; null under 3 orders). Owner also sees drafts and hidden shelves. |
 | `GET /creators?ask=dm` | Public. The list of creators; each has `dm {priceInr, slaHours, description}` or null, and the page has `paymentsOpen`. `ask=dm` puts those who take questions first. |
 | `GET /creators/:username/slots?days=` | Public. Open call slots. |
@@ -79,16 +98,16 @@ Creator studio (`/me/*`, role `tcc`):
 |---|---|
 | `GET|PATCH /me/creator/settings` | `livesIn` (ISO-2), `timezone`, `onboardingStep`, `coverPreset`, `status` (`live` needs one enabled service, plus hours when calls are on; or `paused`). |
 | `GET /me/creator/dashboard` | 7-day stats, needs-you orders, extraction drafts, setup checklist. |
-| `GET /me/services`, `PUT /me/services/:kind` | `{enabled, priceInr (≥49), durationMin (call), slaHours, maxPerDay (call), description}`. Each row includes `youGetInr` and `suggestion`. |
+| `GET /me/services`, `PUT /me/services/:kind` | `{enabled, priceInr (≥49), durationMin (call), slaHours, maxPerDay (call), description}`. Each row includes `youGetInr`, `paymentFeeInr`, `sharePercent` (their own) and `suggestion`. |
 | `GET /me/pricing/suggestions?kind=` | Suggested range for the creator's follower band. |
 | `GET|PUT /me/availability` | `{timezone, weekly, slotMin, gapMin, horizonDays, maxPerDay}`. Response includes `weeklyCallEstimate` and upcoming blocks. |
 | `POST /me/availability/blocks`, `DELETE /me/availability/blocks/:id` | `{startsAt, endsAt, reason}`; response lists clashing booked orders. |
 | `GET /me/slots` | The creator's own open slots. |
 | `PUT /me/storefront` | `{shelves:[{shelf, hidden, items:[{ref, pinned}]}], coverPreset}`. |
-| `GET /me/creator/orders?kind=&status=` | Comma-separated filters; sorted by due time. |
+| `GET /me/creator/orders?kind=&status=` | Comma-separated filters; sorted by due time. The creator sees `feeInr` and `youGetInr`, and on newer orders `paymentFeeInr`, `travelhuesFeeInr` and `sharePercent`. |
 | `POST /me/creator/orders/:id/accept|decline|deliver` | decline `{reason}` refunds 100%; deliver `{message?, itinerary?, tripId?}`. |
 | `PUT /me/creator/orders/:id/meeting-link` | `{meetingUrl}` (https). |
-| `GET /me/creator/earnings` | available / pending / paid-out, last 7 days, by kind, payouts. |
+| `GET /me/creator/earnings` | available / pending / paid-out, last 7 days, by kind, payouts, `share`. |
 | `GET|POST /me/kits`, `GET|PATCH|DELETE /me/kits/:id`, `POST /me/kits/:id/publish` | Publish needs `{disclosureAccepted:true}` and one item. Delete archives. |
 | `POST /me/kits/:id/items`, `PATCH|DELETE /me/kits/:id/items/:itemId` | Paste `{url}`; title/image come from the page when not given; store name from the host. `position` reorders. |
 | `GET|POST /me/extractions`, `GET /me/extractions/:id`, `PATCH /me/extractions/:id/draft`, `POST /me/extractions/:id/published`, `DELETE /me/extractions/:id` | 1–5 Instagram/YouTube links; at most 3 running. Either `POST /me/extractions/:id/story` `{title?, slug?, placeIds?}` builds a new story, one spot per kept place with a resolved location (unknown categories fall back to `sightseeing`) and one `from-reels` itinerary from the draft's days, then marks the job published; or build the story yourself and mark it published with `{storySlug, itinerarySlug}`. |
@@ -97,7 +116,11 @@ Admin token:
 
 | Route | Notes |
 |---|---|
-| `GET|PUT /admin/commerce/settings` | `{platformFeeBps}`. |
+| `GET|PUT /admin/commerce/settings` | `{platformFeeBps?, paymentFeeBps?: {call: 236, …}, paymentsOpenedAt?}`; only what is sent changes. `paymentsOpenedAt` is a time, a plain date (that day in India) or null. In the admin history. |
+| `GET /admin/creators/:id/share` | The share that counts now, and `shares`: all they were given, with `state` (`waiting`, `active`, `over`), `startsAt`, `endsAt`. |
+| `PUT /admin/creators/:id/share` | `{reason: 'founding'}`, or `{sharePercent (50 to 100), reason, startsAt?, endsAt}`. 409 when all 20 places are taken or they have one already. In the admin history. |
+| `DELETE /admin/creators/:id/share` | Back to the standard share now. In the admin history. |
+| `GET /admin/founding-creators` | `{places, taken, left, sharePercent, months, paymentsOpenedAt, creators}`. |
 | `GET|PUT /admin/price-bands` | Replace the list: `[{kind, followerBand, lowInr, highInr}]`. |
 | `PUT /admin/creators/:id/follower-band` | `{followerBand}`. |
 | `PUT /admin/invites/:token/prefill` | `{displayName, handle, platform, socialUrl}`. Shown as `creator` on `GET /invites/:token`. |
@@ -125,7 +148,7 @@ Nothing is built or signed up for. Prices change; read the pages again before de
 - Traveler cancellation and reschedule rules.
 - The extractor worker calling `/internal/extractions/*` (the routes exist; `travelhues-extractor` still runs as a CLI).
 - Push notifications for new orders, replies and call reminders.
-- travelhues-admin screens for fee, price bands, prefill and payouts.
+- travelhues-admin screens for a creator's share, payment fees, the day payments open, and prefill.
 
 ## Referring a creator
 

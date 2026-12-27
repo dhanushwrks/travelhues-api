@@ -16,7 +16,7 @@ The message says which, and nothing is changed.
 - Travellers with their passport dates and visas, packing lists, links they added, reviews they wrote, and notifications to them or about them.
 - Forwarded confirmations, the raw emails on disk, and the addresses they send from.
 - Creators they referred.
-- Creator page: stories, short videos, trip videos (also in storage), trips and their reviews, services, hours, kits, templates, products, offers, storefront, extraction jobs, the application and its invite.
+- Creator page: stories, short videos, trip videos (also in storage), trips and their reviews, services, hours, their own share, kits, templates, products, offers, storefront, extraction jobs, the application and its invite.
 - Personal trips, also for the people they were shared with.
 - Uploaded photos and videos that nothing else uses.
 - The sign-in: sessions, password, Google link. The email can sign up again as a new person.

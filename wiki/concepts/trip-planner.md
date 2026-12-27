@@ -242,8 +242,8 @@ Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between t
 | Route | Purpose |
 |-------|---------|
 | `GET /me/studio` | Stats, earnings and "needs you" to-dos (DMs, calls, custom plans from commerce orders; brand offers; group trips; drafts) |
-| `GET /me/studio/setup` | Guided setup progress: `{status, seen, steps [{key, done}], done, total, platformFeePercent, paymentsOpen}`. Keys: `page`, `services`, `hours` (only when calls are on), `promo`, `trip`, `live` |
-| `GET /me/studio/earnings` | Rows by source: unlocks (80% to creator), calls, DMs, custom plans, group trips (less 8% fee); booking and product commissions read 0 until partner reports exist |
+| `GET /me/studio/setup` | Guided setup progress: `{status, seen, steps [{key, done}], done, total, platformFeePercent, share, keepPercent, paymentsOpen}` ([creator-commerce.md](creator-commerce.md#who-gets-what)). Keys: `page`, `services`, `hours` (only when calls are on), `promo`, `trip`, `live` |
+| `GET /me/studio/earnings` | Rows by source: unlocks (the creator's share, kept with each unlock; 80% on older ones), calls, DMs, custom plans, group trips (less 8% fee); booking and product commissions read 0 until partner reports exist |
 | `GET /me/studio/builder/presets[/:name]`, `GET /me/studio/builder/catalog?place` | Build-a-trip presets (stay options A / B / own affiliate link) and day catalog |
 | `POST /me/studio/trips/build` | Same body as `POST /plans`, with a number of days instead of dates. Makes a draft trip and the plan it is built in; answers with the plan, `buildsTripId` set |
 | `POST /me/studio/trips/:id/plan` | `{planId}`: where the days are changed. Trips from the first builder get their plan now |

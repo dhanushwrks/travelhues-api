@@ -6,6 +6,7 @@ import type { Profile } from '../people/people.types.js';
 import { StoreService } from '../store/store.service.js';
 import { CommerceStore } from './commerce.store.js';
 import { paymentsOpen } from './payments.js';
+import { founding, keepPercent, saleKinds, shareAt, shareWindow, splitSale, type Split } from './shares.js';
 import {
   bool,
   hhmm,
@@ -33,6 +34,7 @@ import {
   type CreatorService,
   type CreatorSettings,
   type PriceBand,
+  type SaleKind,
   type ServiceKind,
   type StorefrontShelf,
   type TimeWindow,
@@ -68,25 +70,16 @@ export class CreatorsService {
   // ---- platform settings -------------------------------------------------
 
   settings(): CommerceSettings {
-    return (
-      this.commerce.find('settings', (row) => row.id === 'default') ?? {
-        id: 'default',
-        platformFeeBps: 1500,
-        paymentProvider: 'mock',
-        updatedAt: new Date(0).toISOString(),
-      }
-    );
-  }
-
-  async updateSettings(body: unknown) {
-    const record = obj(body);
-    const next: CommerceSettings = {
-      ...this.settings(),
-      platformFeeBps: int(record.platformFeeBps, 'Platform fee (basis points)', 0, 5000),
-      updatedAt: new Date().toISOString(),
+    return {
+      id: 'default',
+      platformFeeBps: 1500,
+      paymentFees: {},
+      paymentsOpenedAt: null,
+      paymentProvider: 'mock',
+      updatedAt: new Date(0).toISOString(),
+      // A row from before the fee columns has none of them.
+      ...this.commerce.find('settings', (row) => row.id === 'default'),
     };
-    await this.commerce.put('settings', next);
-    return this.settingsView();
   }
 
   settingsView() {
@@ -94,8 +87,44 @@ export class CreatorsService {
     return { platformFeePercent: settings.platformFeeBps / 100, platformFeeBps: settings.platformFeeBps, paymentProvider: settings.paymentProvider, paymentsOpen: paymentsOpen() };
   }
 
-  feeFor(amountPaise: number) {
-    return Math.round((amountPaise * this.settings().platformFeeBps) / 10000);
+  // ---- what a creator keeps ------------------------------------------------
+
+  /** Their own share while it runs, otherwise the standard one. */
+  shareBps(creatorId: string, now = new Date()) {
+    const { platformFeeBps, paymentsOpenedAt } = this.settings();
+    const own = shareAt(this.commerce.filter('shares', (row) => row.creatorId === creatorId), paymentsOpenedAt, now);
+    return own?.shareBps ?? 10_000 - platformFeeBps;
+  }
+
+  /** How a sale by this creator is divided today. Keep the answer with the sale. */
+  split(creatorId: string, kind: SaleKind, pricePaise: number, now = new Date()): Split {
+    return splitSale(pricePaise, this.settings().paymentFees[kind] ?? 0, this.shareBps(creatorId, now));
+  }
+
+  /** The other side of their share, as older versions of the app ask for it. */
+  feePercent(creatorId: string) {
+    return (10_000 - this.shareBps(creatorId)) / 100;
+  }
+
+  /** The share as the creator sees it. `startsAt` and `endsAt` are null for the standard share, and for a founding one until the day payments open is known. */
+  shareView(creatorId: string, now = new Date()) {
+    const { platformFeeBps, paymentsOpenedAt } = this.settings();
+    const own = shareAt(this.commerce.filter('shares', (row) => row.creatorId === creatorId), paymentsOpenedAt, now);
+    return {
+      sharePercent: this.shareBps(creatorId, now) / 100,
+      standardSharePercent: (10_000 - platformFeeBps) / 100,
+      founding: own?.reason === founding.reason,
+      ...(own ? shareWindow(own, paymentsOpenedAt) : { startsAt: null, endsAt: null }),
+      /** Counted from the day payments open; null when it has its own dates. */
+      months: own?.months ?? null,
+    };
+  }
+
+  /** Percent of the full price they keep, for each kind of sale. */
+  keepPercents(creatorId: string) {
+    const { paymentFees } = this.settings();
+    const share = this.shareBps(creatorId);
+    return Object.fromEntries(saleKinds.map((kind) => [kind, keepPercent(paymentFees[kind] ?? 0, share)])) as Record<SaleKind, number>;
   }
 
   // ---- creator profile settings ------------------------------------------
@@ -246,16 +275,18 @@ export class CreatorsService {
   }
 
   myServices(user: AuthUser) {
-    const fee = this.settings().platformFeeBps;
     return serviceKinds.map((kind) => {
       const row = this.service(user.id, kind);
       const pricePaise = row?.pricePaise ?? serviceDefaults[kind].pricePaise;
+      const split = this.split(user.id, kind, pricePaise);
       return {
         kind,
         configured: Boolean(row),
         enabled: row?.enabled ?? false,
         priceInr: inr(pricePaise),
-        youGetInr: inr(pricePaise - Math.round((pricePaise * fee) / 10000)),
+        youGetInr: inr(pricePaise - split.feePaise),
+        paymentFeeInr: inr(split.paymentFeePaise),
+        sharePercent: split.shareBps / 100,
         durationMin: row?.durationMin ?? serviceDefaults[kind].durationMin,
         slaHours: row?.slaHours ?? serviceDefaults[kind].slaHours,
         maxPerDay: row?.maxPerDay ?? null,

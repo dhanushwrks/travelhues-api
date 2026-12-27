@@ -104,6 +104,10 @@ export type TemplateUnlock = {
   templateId: string;
   userId: string;
   pricePaise: number;
+  /** As on an order. Only on trips that were paid for, and not on the first ones. */
+  feePaise?: number | null;
+  paymentFeePaise?: number | null;
+  shareBps?: number | null;
   provider: 'mock' | 'razorpay';
   createdAt: string;
 };
