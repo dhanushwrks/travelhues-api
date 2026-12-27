@@ -1,4 +1,4 @@
-import { openFile, saveFile } from '../http/sealed-files.js';
+import { openFile, removeFile, saveFile } from '../http/sealed-files.js';
 import { decodeUpload, filesDir, maxUploadBytes } from '../http/uploads.js';
 import {
   createHmac,
@@ -7,7 +7,6 @@ import {
   timingSafeEqual,
 } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
   BadRequestException,
@@ -463,7 +462,7 @@ export class TripsService {
   }
 
   private async deleteFile(row: TripAttachment) {
-    await unlink(this.filePath(row)).catch(() => undefined);
+    await removeFile(this.filePath(row));
   }
 
   // ── Expenses ────────────────────────────────────────────────────────────

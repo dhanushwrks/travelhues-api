@@ -4,7 +4,7 @@ import { basename, extname, join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { Injectable, Logger } from '@nestjs/common';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { openFile } from '../http/sealed-files.js';
+import { openFile, removeFile } from '../http/sealed-files.js';
 import { mediaDir, mediaTypes } from '../http/uploads.js';
 import { StoreService } from '../store/store.service.js';
 import { PlannerStore } from './planner.store.js';
@@ -60,7 +60,7 @@ export class TripVideoFiles {
     } finally {
       await rm(plain, { force: true }).catch(() => undefined);
     }
-    if (!this.used(path)) await rm(file, { force: true }).catch(() => undefined);
+    if (!this.used(path)) await removeFile(file);
     return this.base() + key;
   }
 
@@ -80,7 +80,7 @@ export class TripVideoFiles {
     for (const row of rows) {
       for (const path of [row.url, row.poster]) {
         const name = /^\/media\/([a-f0-9]{16}\.[a-z0-9]+)$/.exec(path)?.[1];
-        if (name && !this.used(path)) await rm(join(mediaDir(), name), { force: true }).catch(() => undefined);
+        if (name && !this.used(path)) await removeFile(join(mediaDir(), name));
         const own = `${this.base()}${row.creatorId}/`;
         if (path.startsWith(own) && !this.used(path)) stored.push(path.slice(this.base().length));
       }

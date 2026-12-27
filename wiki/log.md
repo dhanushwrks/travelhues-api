@@ -309,3 +309,7 @@ Read against `main` after pull request 42. The overview listed only the first mo
 ## [2026-12-27] feature | Who takes a Priority DM
 
 `GET /creators` says for each creator which Priority DM they offer (`dm`, null when none) and whether payments are open. `ask=dm` puts those who take questions first, for the app's "Ask a creator" page. No migration. See `concepts/creator-commerce.md`.
+
+## [2026-12-27] feature | Backup of uploads
+
+`src/file-backup/` keeps a locked copy of every upload in the private bucket `upload-backup`: sent when saved, removed when deleted, compared once a day. `npm run files:restore` brings files back or, with `--check`, tests the backup and the safe copy of the key. Deletions go through `removeFile` in `sealed-files.ts`. Migration `20270114120000_upload_backup.sql` and setting `FILE_BACKUP=on`. Not merged, not deployed, not switched on. Details: [concepts/upload-backup.md](concepts/upload-backup.md).

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
-import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
+import { removeFile } from '../http/sealed-files.js';
 import { filesDir, signFile } from '../http/uploads.js';
 import { addDays, daysBetween } from './plan-builder.js';
 import type { PlannerStore } from './planner.store.js';
@@ -27,7 +27,7 @@ export async function removePhotos(store: PlannerStore, match: (row: TripPhoto) 
   if (!rows.length) return;
   const ids = new Set(rows.map((row) => row.id));
   await store.remove('photos', (row) => ids.has(row.id));
-  await Promise.all(rows.map((row) => unlink(photoPath(row)).catch(() => undefined)));
+  await Promise.all(rows.map((row) => removeFile(photoPath(row))));
 }
 
 /** The dates of a trip changed: photos stay with their day. */

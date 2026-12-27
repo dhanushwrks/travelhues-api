@@ -3,10 +3,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ExecutionContext, INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { fakeStorage } from '../../test/fake-storage.js';
 import { AppModule } from '../app.module.js';
 import { AuthService } from '../auth/auth.service.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { FileBackup } from '../file-backup/file-backup.service.js';
+import { saveFile } from '../http/sealed-files.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { PartnerInvitesStore } from '../partner-invites/partner-invites.store.js';
@@ -126,6 +129,36 @@ describe('deleting an account', () => {
     expect(JSON.stringify(row)).not.toMatch(/asha/i);
     expect((await remove('asha')).status).toBe(401);
     expect(store.getProfiles().find((profile) => profile.id === people.ben.id)?.displayName).toBe('Ben');
+  });
+
+  it('takes their tickets and pictures out of the backup, and nobody else’s', async () => {
+    const cloud = await fakeStorage('upload-backup');
+    const env = { ...process.env };
+    Object.assign(process.env, { FILE_BACKUP: 'on', SUPABASE_URL: cloud.url, SUPABASE_SECRET_KEY: 'made-up', MEDIA_DIR: join(dir, 'media') });
+    const backup = new FileBackup();
+    try {
+      backup.onModuleInit();
+      const [mine, theirs] = [`${id(8)}.pdf`, `${id(9)}.pdf`];
+      for (const name of [mine, theirs]) await saveFile(join(dir, 'files', 'plans', name), Buffer.from('ticket'));
+      const pictures = ['00000000000000a1.jpg', '00000000000000b1.jpg'];
+      for (const name of pictures) await saveFile(join(dir, 'media', name), Buffer.from('picture'));
+      await store.updateCommunity((draft) => {
+        draft.profiles.find((row) => row.id === people.asha.id)!.avatarUrl = `/media/${pictures[0]}`;
+        draft.profiles.find((row) => row.id === people.ben.id)!.avatarUrl = `/media/${pictures[1]}`;
+      });
+      await planner.put('plans', [plan('mine', 'asha'), plan('theirs', 'ben')]);
+      await planner.put('files', [mine, theirs].map((name, i) => ({ id: name, planId: ['mine', 'theirs'][i], itemId: 'x', storageName: name, uploadedBy: [people.asha, people.ben][i].id }) as never));
+      await backup.settled();
+      expect(cloud.files.size).toBe(4);
+
+      expect((await remove('asha')).status).toBe(204);
+      await backup.settled();
+      expect([...cloud.files.keys()].sort()).toEqual([`media/${pictures[1]}`, `trip-files/plans/${theirs}`]);
+    } finally {
+      backup.onModuleDestroy();
+      process.env = env;
+      await cloud.close();
+    }
   });
 
   it('leaves nothing about them in what was added later: travellers, forwarded emails, lists, reviews, notices, referrals', async () => {

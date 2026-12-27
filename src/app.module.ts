@@ -23,6 +23,7 @@ import { PlannerModule } from './planner/planner.module.js';
 import { BookingMailModule } from './booking-mail/booking-mail.module.js';
 import { MonthGuidesModule } from './month-guides/month-guides.module.js';
 import { PartnerInvitesModule } from './partner-invites/partner-invites.module.js';
+import { FileBackupModule } from './file-backup/file-backup.module.js';
 import { WebsiteModule } from './website/website.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 
@@ -52,6 +53,7 @@ import { NotificationsModule } from './notifications/notifications.module.js';
     DeskModule,
     PartnerInvitesModule,
     WebsiteModule,
+    FileBackupModule,
   ],
   controllers: [AppController],
   providers: [AppService],

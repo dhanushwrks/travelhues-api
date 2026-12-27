@@ -1,9 +1,9 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { readdir, rm, stat } from 'node:fs/promises';
+import { readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { cleanPhoto } from '../http/clean-photo.js';
-import { saveFile } from '../http/sealed-files.js';
+import { removeFile, saveFile } from '../http/sealed-files.js';
 import { decodeUpload, mediaDir, signFile } from '../http/uploads.js';
 import { PlannerStore } from './planner.store.js';
 
@@ -44,7 +44,7 @@ export class PromoPhotos {
   /** A file left behind is not worth failing for. */
   async forget(creatorId: string, paths: string[]) {
     const own = paths.filter((path) => this.mine(creatorId, path));
-    await Promise.all(own.map((path) => rm(join(mediaDir(), path.slice('/media/'.length)), { force: true }).catch(() => undefined)));
+    await Promise.all(own.map((path) => removeFile(join(mediaDir(), path.slice('/media/'.length)))));
   }
 
   /**
