@@ -1,6 +1,6 @@
 import { daysFromStops } from './plan-builder.js';
 import { parseAnswers } from './planner.parse.js';
-import { readTrip, readWish, readWishText, schedule } from './trip-ai.js';
+import { countedAsSaid, readTrip, readWish, readWishText, schedule } from './trip-ai.js';
 import { countriesIn, countryOf, joinStops, nightsIn, routeProblem, splitCountries, turnNight, visitsOf } from './trip-route.js';
 
 const who = { who: 'Couple', budget: 'Comfort', pace: 'Balanced', interests: [] };
@@ -104,5 +104,23 @@ describe('what Niya writes', () => {
     const lands = readWish({ countries: ['Korea', 'Hong Kong', 'Macau'], places: [{ name: 'Seoul', country: 'Korea', nights: 3 }, { name: 'Hong Kong', country: 'Hong Kong', nights: 3 }, { name: 'Macau', country: 'Macau', dayTrip: true }] }, '2026-12-23');
     expect(lands.places.map((at) => [at.place, at.country, at.nights])).toEqual([['Seoul', 'Korea', 3], ['Hong Kong', 'Hong Kong', 3], ['Macao', 'Macao', 0]]);
     expect(readWishText('10 days in Korea, Hong Kong and Macau in May', ['Thailand', 'Korea', 'Hong Kong', 'Macao'], '2026-12-23').countries).toEqual(['Korea', 'Hong Kong', 'Macao']);
+  });
+
+  it('counts three days as three days, also when the AI reads them as nights', () => {
+    const today = '2026-12-27';
+    const bali = (days: number, nights: number) => readWish({ countries: ['Indonesia'], places: [{ name: 'Bali', country: 'Indonesia', nights }, { name: 'Komodo', country: 'Indonesia', dayTrip: true }], days }, today);
+    const said = 'Three days in Bali in May. Sunset at Uluwatu temple, and a day trip to Komodo';
+    const fixed = countedAsSaid(bali(4, 3), said);
+    expect(fixed.days).toBe(3);
+    expect(fixed.places.map((at) => at.nights)).toEqual([null, 0]);
+    // Right already, or right days with a night too many.
+    expect(countedAsSaid(bali(3, 2), said)).toEqual(bali(3, 2));
+    expect(countedAsSaid(bali(3, 3), said).places[0].nights).toBeNull();
+    // Nights, weeks, or a length for each place: the AI knows better.
+    for (const other of ['3 nights in Bali', 'A week in Bali with 3 days in Ubud', '3 days in Ubud and 2 days in Amed', 'Bali in May, with a day trip to Komodo']) expect(countedAsSaid(bali(4, 3), other), other).toEqual(bali(4, 3));
+    // A length that is nowhere near what they wrote is something else, such as the days until they leave.
+    expect(countedAsSaid(bali(8, 0), 'Leaving in 3 days for Bali').days).toBe(8);
+    expect(readWishText('Three days in Indonesia in May', ['Indonesia'], today).days).toBe(3);
+    expect(readWishText('5 nights in Indonesia', ['Indonesia'], today).days).toBe(6);
   });
 });
