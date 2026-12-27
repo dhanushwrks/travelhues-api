@@ -119,6 +119,14 @@ export const officialName = (name: string) => officialNames.find(([said]) => sai
 /** Lower case without accents: "Hoàn Kiếm" and "Đồng Xuân" are typed "Hoan Kiem" and "Dong Xuan". */
 export const plainLetters = (text: string) => text.toLowerCase().normalize('NFKD').replace(/\p{M}+/gu, '').replace(/đ/g, 'd').replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/ı/g, 'i');
 
+/**
+ * Words that say what a place is, in the language people there use: Google lists
+ * "Pura Luhur Uluwatu" as "Uluwatu Temple" and "Pantai Kuta" as "Kuta Beach".
+ */
+const sameWord: Record<string, string> = { pura: 'temple', candi: 'temple', wat: 'temple', pantai: 'beach', hat: 'beach', haad: 'beach', danau: 'lake', danu: 'lake', gunung: 'mount', ko: 'island', koh: 'island', pulau: 'island' };
+/** A title of respect some temples carry and Google leaves out. */
+const titles = new Set(['luhur']);
+
 /** True when Google's top result is clearly the place the reel meant. */
 export function confidentMatch(mentioned: string, match: PlaceMatch, country: string) {
   if (country && match.country && match.country !== country) return false;
@@ -127,7 +135,8 @@ export function confidentMatch(mentioned: string, match: PlaceMatch, country: st
       plainLetters(text)
         .replace(/[^a-z0-9 ]+/g, ' ')
         .split(/\s+/)
-        .filter((word) => word.length > 1 && !['the', 'of', 'and'].includes(word)),
+        .filter((word) => word.length > 1 && !['the', 'of', 'and'].includes(word) && !titles.has(word))
+        .map((word) => sameWord[word] ?? word),
     );
   const said = words(mentioned);
   const found = words(match.name);

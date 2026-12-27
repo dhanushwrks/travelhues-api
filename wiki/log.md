@@ -293,3 +293,7 @@ Stops of a plan carry `page`, every place that can be planned has a page, and Ba
 ## [2026-12-26] fix | Whole islands to pick, and a booking count that matches its list
 
 `GET /planner/areas` for Indonesia has Bali and Lombok beside their towns. `bookings.total` also counts the ride between two places while it is open. The place-guide prompt asks the model to read its text over. No migration. See `concepts/trip-planner.md`.
+
+## [2026-12-27] fix | No taxi across the sea, and temples by their local names
+
+Travel lines between places, from the stay and from an airport know islands without a road (`src/planner/by-sea.ts`). `confidentMatch` treats "Pura", "Candi" and "Wat" as temple, "Pantai" as beach and so on, so "Pura Luhur Uluwatu" is Google's "Uluwatu Temple". No migration. See `concepts/trip-planner.md`.

@@ -1,3 +1,4 @@
+import { boatFromAirport } from './by-sea.js';
 import { partnerLink, type PartnerLink } from '../partners/partner-links.js';
 import { areas, directionsUrl, type CommuteOption } from './planner.areas.js';
 import type { Answers, PlanItem } from './planner.types.js';
@@ -132,5 +133,6 @@ export const airportName = (airport: string) => (names[airport] ? `${names[airpo
 /** From an airport to the first place of the day. */
 export function airportWays(airport: string, to: { name: string; lat: number; lng: number }): CommuteOption[] {
   const way = (mode: string, travel: 'driving' | 'transit'): CommuteOption => ({ mode, kind: 'Commute', title: `${mode} to ${to.name}`.slice(0, 160), sub: `from ${airport}`, url: directionsUrl(airport, `${to.lat},${to.lng}`, travel) });
+  if (boatFromAirport(airport, to)) return [{ ...way('Boat', 'transit'), kind: 'Ferry', sub: `from ${airport}, with a ride to the pier` }];
   return [way('Taxi', 'driving'), way('Public transport', 'transit')];
 }
