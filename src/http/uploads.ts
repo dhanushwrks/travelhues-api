@@ -1,6 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { dirname, join } from 'node:path';
+import type { IncomingHttpHeaders } from 'node:http';
+import type { Readable } from 'node:stream';
 
 /** Tickets, vouchers and confirmations: PDFs and pictures up to 8 MB. */
 export const maxUploadBytes = 8_000_000;
@@ -21,14 +23,33 @@ uploadTypes['image/heif'] = { ...uploadTypes['image/heic'], ext: 'heif' };
 export function decodeUpload(dataUrl: unknown) {
   const matched = /^data:([a-z0-9.+/-]+);base64,([a-z0-9+/=\s]+)$/i.exec(typeof dataUrl === 'string' ? dataUrl : '');
   if (!matched) throw new BadRequestException('Attach a PDF or a picture');
-  const mimeType = matched[1].toLowerCase();
-  const kind = uploadTypes[mimeType];
-  if (!kind) throw new BadRequestException('Files must be a PDF, JPEG, PNG, WebP, or HEIC');
   const bytes = Buffer.from(matched[2], 'base64');
-  if (bytes.length === 0) throw new BadRequestException('That file is empty');
   if (bytes.length > maxUploadBytes) throw new BadRequestException('Files must be under 8 MB');
+  return checkUpload(matched[1], bytes);
+}
+
+function checkUpload(type: string, bytes: Buffer) {
+  const mimeType = type.toLowerCase();
+  const kind = Object.hasOwn(uploadTypes, mimeType) ? uploadTypes[mimeType] : undefined;
+  if (!kind) throw new BadRequestException('Files must be a PDF, JPEG, PNG, WebP, or HEIC');
+  if (bytes.length === 0) throw new BadRequestException('That file is empty');
   if (!kind.matches(bytes)) throw new BadRequestException('That file does not look like a real ' + kind.ext.toUpperCase());
   return { mimeType, ext: kind.ext, bytes };
+}
+
+/** Reads an upload that is the body of the request itself, and stops at `max` bytes. */
+export async function readUpload(request: Readable & { headers: IncomingHttpHeaders }, max: number) {
+  const tooBig = () => new BadRequestException(`Files can be up to ${Math.floor(max / 1024 / 1024)} MB`);
+  // Said before the bytes arrive, while the phone is still listening.
+  if (Number(request.headers['content-length'] ?? 0) > max) throw tooBig();
+  const parts: Buffer[] = [];
+  let size = 0;
+  for await (const part of request) {
+    size += (part as Buffer).length;
+    if (size > max) throw tooBig();
+    parts.push(part as Buffer);
+  }
+  return checkUpload((request.headers['content-type'] ?? '').split(';')[0].trim(), Buffer.concat(parts));
 }
 
 export function cleanFileName(name: string, ext: string) {

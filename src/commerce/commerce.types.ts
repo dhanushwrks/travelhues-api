@@ -167,9 +167,15 @@ export type OrderMessage = {
   orderId: string;
   senderId: string;
   body: string;
-  attachments: { name: string; url: string }[];
+  attachments: OrderAttachment[];
   createdAt: string;
 };
+
+/** A plain link. */
+export type OrderLink = { name: string; url: string };
+/** A file the traveller sent after the creator asked for it. */
+export type OrderFile = { id: string; name: string; mimeType: string; sizeBytes: number };
+export type OrderAttachment = OrderLink | OrderFile;
 
 export type CallBooking = {
   id: string;
