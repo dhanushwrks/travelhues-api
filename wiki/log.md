@@ -324,4 +324,4 @@ A creator can ask for files in a Priority DM, and the traveller sends PDFs or pi
 
 ## [2026-12-27] feature | Replaced pictures are deleted
 
-A new profile picture, cover or intro video deletes the old file, also from the backup, unless something still mentions it. Stories and short videos get the new picture in the database first (`refreshCreator`); before, the old one came back on them after a restart. `npm run files:unused` lists uploads nothing uses, and deletes them only with `--delete`. Not run on the server yet. No migration. Needs the branch `upload-backup`. See `concepts/personal-data.md`.
+A new profile picture, cover or intro video deletes the old file, also from the backup, unless something still mentions it. Stories and short videos get the new picture in the database first (`refreshCreator`); before, the old one came back on them after a restart. `npm run files:unused` lists uploads nothing uses, and deletes them only with `--delete`. Not run on the server yet. No migration. See `concepts/personal-data.md`.
