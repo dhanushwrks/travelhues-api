@@ -9,7 +9,7 @@ updated: 2026-12-27
 
 ## Uploaded files are encrypted
 
-`src/http/sealed-files.ts` is the only way uploads touch the disk: `saveFile`, `openFile`, `removeFile`, `sealFile`, `sendFile`. Tickets, visas and vouchers (`TRIP_FILES_DIR`, `plans/`), profile pictures and videos (`MEDIA_DIR`) are kept as AES-256-GCM in pieces of 64 KB, each file with its own key made from the server's key. A piece that was changed does not open. Byte ranges still work.
+`src/http/sealed-files.ts` is the only way uploads touch the disk: `saveFile`, `openFile`, `removeFile`, `sealFile`, `sendFile`. Tickets, visas and vouchers, and files sent in a Priority DM (`TRIP_FILES_DIR`, `plans/`), profile pictures and videos (`MEDIA_DIR`) are kept as AES-256-GCM in pieces of 64 KB, each file with its own key made from the server's key. A piece that was changed does not open. Byte ranges still work.
 
 - **The key**: `FILE_KEY` (32 bytes, hex or base64). Without it the server makes one on first use in `FILE_KEY_PATH`, or `file.key` next to `STORE_PATH`, readable only by its own user. **Keep a copy somewhere else: without the key the files are lost** ([how](upload-backup.md#keep-a-safe-copy-of-the-key)). A key next to the files protects a copied file or folder, not someone who has the whole disk; `FILE_KEY` from a secrets store does. When `FILE_KEY` is set later, files locked with `file.key` still open while that file is there.
 - **Older files** are locked when the server starts, and can be read meanwhile. After that, an older version of the API cannot read them, so going back means going back with this module.

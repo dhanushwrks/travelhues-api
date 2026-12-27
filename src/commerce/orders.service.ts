@@ -7,8 +7,12 @@ import {
   OnModuleInit,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import type { IncomingMessage } from 'node:http';
 import type { AuthUser } from '../auth/auth.user.js';
 import type { ContentPurchase } from '../purchases/purchases.types.js';
+import { openFile, saveFile } from '../http/sealed-files.js';
+import { cleanFileName, fileSignatureOk, readUpload, signFile } from '../http/uploads.js';
 import { StoreService } from '../store/store.service.js';
 import { CommerceStore } from './commerce.store.js';
 import { iso, obj, oneOf, text } from './commerce.parse.js';
@@ -18,6 +22,9 @@ import {
   isWaiting,
   serviceKinds,
   type CallBooking,
+  type OrderAttachment,
+  type OrderFile,
+  type OrderMessage,
   type Order,
   type OrderKind,
   type OrderStatus,
@@ -26,11 +33,13 @@ import {
 import { NotificationsService, type News } from '../notifications/notifications.service.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { CreatorsService } from './creators.service.js';
+import { creatorOpensFiles, deleteOrderFiles, fileAsk, isOrderFile, maxFilesPerAsk, maxFilesPerOrder, maxOrderFileBytes, orderFilePath, takesFiles, withoutPlace } from './order-files.js';
 import { requireMockPayments } from './payments.js';
 
 const HOLD_MS = 30 * 60 * 1000;
 const AUTO_COMPLETE_MS = 3 * 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
+const FILE_LINK_SECONDS = 600;
 
 /** In a sentence: "sent you a ...". */
 const called: Record<OrderKind, string> = { content: 'guide', dm: 'Priority DM', call: 'call', custom_plan: 'custom plan', plan_review: 'plan review' };
@@ -391,18 +400,107 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     return saved;
   }
 
+  // ---- files ----------------------------------------------------------------------
+
+  /**
+   * The creator has read a Priority DM and needs a file to answer it. This is
+   * not the answer: the order stays open and its deadline stays as it is.
+   */
+  async askForFiles(user: AuthUser, orderId: string, body: unknown) {
+    const order = this.creatorOrder(user, orderId);
+    if (order.kind !== 'dm') throw new BadRequestException('Files can be asked for in a Priority DM');
+    if (!takesFiles.includes(order.status)) throw new BadRequestException('This order is closed');
+    const note = text(obj(body ?? {}).note, 'What you need', 300);
+    if (this.filesOf(order).length >= maxFilesPerOrder) throw new BadRequestException(`They have sent ${maxFilesPerOrder} files already`);
+    const now = new Date().toISOString();
+    const next: Order = { ...order, details: { ...order.details, fileAsk: { note, askedAt: now } }, updatedAt: now };
+    await this.commerce.put('orders', next);
+    await this.tell(next, order.buyerId, { kind: 'order_message', title: `${this.notifications.nameOf(user.id)} asked you for files`, body: 'PDFs or pictures, up to 10 MB each' });
+    return this.view(next, user.id);
+  }
+
+  /** One file from the traveller, as the body of the request. It becomes a message of its own. */
+  async sendFile(user: AuthUser, orderId: string, request: IncomingMessage) {
+    const mayStill = () => {
+      const order = this.partyOrder(user, orderId);
+      if (order.buyerId !== user.id) throw new BadRequestException('Only the traveller sends files here');
+      if (!takesFiles.includes(order.status)) throw new BadRequestException('This order is closed');
+      const { left } = this.asked(order) ?? {};
+      if (left === undefined) throw new BadRequestException('You can send files once the creator asks for them');
+      if (!left) throw new BadRequestException(`You have sent all ${maxFilesPerAsk} files. The creator can ask for more.`);
+      return order;
+    };
+    const order = mayStill();
+    const { bytes: sent, mimeType, ext } = await readUpload(request, maxOrderFileBytes);
+    const bytes = withoutPlace(sent, mimeType);
+    const file: OrderFile = { id: randomUUID(), name: cleanFileName(nameFrom(request.headers['x-file-name']), ext), mimeType, sizeBytes: bytes.length };
+    await saveFile(orderFilePath(file), bytes);
+    try {
+      const saved = await this.addMessage(order, user.id, '', [file], true, mayStill);
+      await this.notifications.settle(user.id, `order:${order.id}`);
+      return saved;
+    } catch (error) {
+      await deleteOrderFiles([file]);
+      throw error;
+    }
+  }
+
+  /** The traveller takes a file back. The message stays, so the creator knows. */
+  async removeFile(user: AuthUser, orderId: string, fileId: string) {
+    const order = this.partyOrder(user, orderId);
+    const { message, file } = this.findFile(fileId, (row) => row.orderId === order.id && row.senderId === user.id);
+    await this.commerce.put('messages', { ...message, body: message.body || 'File removed', attachments: message.attachments.filter((row) => row !== file) });
+    await deleteOrderFiles([file]);
+  }
+
+  /** A short-lived link, so the phone can open the file in a viewer without a token. */
+  fileLink(user: AuthUser, orderId: string, fileId: string) {
+    const order = this.partyOrder(user, orderId);
+    if (user.id !== order.buyerId && !creatorOpensFiles.includes(order.status)) throw new BadRequestException('This order was refunded, so its files are closed');
+    const { file } = this.findFile(fileId, (row) => row.orderId === order.id);
+    const expires = Math.floor(Date.now() / 1000) + FILE_LINK_SECONDS;
+    return { url: `/order-files/${file.id}?exp=${expires}&sig=${signFile(`order:${file.id}`, expires)}`, expiresAt: new Date(expires * 1000).toISOString() };
+  }
+
+  async openFile(fileId: string, exp: string, sig: string) {
+    if (!fileSignatureOk(`order:${fileId}`, exp, sig)) throw new NotFoundException('That link has expired');
+    const { file } = this.findFile(fileId);
+    const path = orderFilePath(file);
+    if (!existsSync(path)) throw new NotFoundException('That file was not found');
+    return { ...(await openFile(path)), mimeType: file.mimeType, fileName: file.name };
+  }
+
+  private findFile(fileId: string, match: (row: OrderMessage) => boolean = () => true) {
+    const message = this.commerce.find('messages', (row) => match(row) && row.attachments.some((item) => isOrderFile(item) && item.id === fileId));
+    const file = message?.attachments.filter(isOrderFile).find((item) => item.id === fileId);
+    if (!message || !file) throw new NotFoundException('That file was not found');
+    return { message, file };
+  }
+
+  private filesOf(order: Order, since = '') {
+    return this.commerce.filter('messages', (row) => row.orderId === order.id && row.createdAt >= since).flatMap((row) => row.attachments.filter(isOrderFile));
+  }
+
+  /** What the creator asked for, and how many files can still come. */
+  private asked(order: Order) {
+    const ask = fileAsk(order);
+    if (!ask) return undefined;
+    const sent = this.filesOf(order, ask.askedAt).length;
+    return { ...ask, sent, left: Math.max(0, Math.min(maxFilesPerAsk - sent, maxFilesPerOrder - this.filesOf(order).length)), open: takesFiles.includes(order.status) };
+  }
+
   /** One line for the other side of an order. */
   private tell(order: Order, to: string, news: Pick<News, 'title'> & Partial<News>) {
     const from = to === order.buyerId ? order.creatorId : order.buyerId;
     return this.notifications.tell(to, { kind: 'order', topic: `order:${order.id}`, go: `/orders/${order.id}`, actorId: from, ...news });
   }
 
-  private async addMessage(order: Order, senderId: string, body: string, attachments: { name: string; url: string }[], tell = true) {
+  private async addMessage(order: Order, senderId: string, body: string, attachments: OrderAttachment[], tell = true, check?: () => void) {
     const row = { id: randomUUID(), orderId: order.id, senderId, body, attachments, createdAt: new Date().toISOString() };
-    await this.commerce.put('messages', row);
+    await this.commerce.put('messages', row, check);
     const name = this.notifications.nameOf(senderId);
     const first = order.kind === 'dm' && senderId === order.creatorId && needsCreator.includes(order.status);
-    if (tell) await this.tell(order, senderId === order.buyerId ? order.creatorId : order.buyerId, { kind: 'order_message', title: first ? `${name} answered your Priority DM` : `${name} sent you a message`, joined: (count) => ({ title: `${name} sent you ${count} messages` }) });
+    if (tell) await this.tell(order, senderId === order.buyerId ? order.creatorId : order.buyerId, { kind: 'order_message', title: first ? `${name} answered your Priority DM` : attachments.some(isOrderFile) ? `${name} sent you a file` : `${name} sent you a message`, joined: (count) => ({ title: `${name} sent you ${count} messages` }) });
     return row;
   }
 
@@ -694,6 +792,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     };
     const booking = this.booking(order.id);
     const isCreator = viewerId === order.creatorId;
+    const { fileAsk: _ask, ...details } = order.details;
     return {
       id: order.id,
       kind: order.kind,
@@ -702,7 +801,8 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       buyer: person(order.buyerId),
       creator: person(order.creatorId),
       ref: order.ref,
-      details: order.details,
+      details,
+      fileAsk: this.asked(order),
       amountInr: inr(order.amountPaise),
       ...(isCreator ? { feeInr: inr(order.feePaise), youGetInr: inr(order.amountPaise - order.feePaise), ...this.why(order) } : {}),
       refundReason: order.refundReason || undefined,
@@ -722,4 +822,13 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
 /** Most people here are in India, so times are said that way. */
 function when(at: string) {
   return `${new Date(at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })} India time`;
+}
+
+/** The name comes in a header, so it is in no address and no log. */
+function nameFrom(header: string | string[] | undefined) {
+  try {
+    return decodeURIComponent(typeof header === 'string' ? header : '');
+  } catch {
+    return '';
+  }
 }

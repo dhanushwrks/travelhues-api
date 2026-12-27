@@ -24,7 +24,7 @@ The message says which, and nothing is changed.
 ## What stays
 
 - One nameless `profiles` row ("Deleted account", `deleted-<id>`, no email). Orders point at it. Supabase keeps the bare auth id (soft delete), because removing it cascades into `profiles`.
-- Finished orders, payments and payouts. The buyer's text is cleared and their messages become "Message removed".
+- Finished orders, payments and payouts. The buyer's text is cleared and their messages become "Message removed"; files they sent to a creator are deleted.
 - Shared expenses on someone else's trip, so they still add up.
 - Partner clicks without the person, so commissions still match.
 - Trips travelers copied from a creator's template.
