@@ -325,3 +325,7 @@ A creator can ask for files in a Priority DM, and the traveller sends PDFs or pi
 ## [2026-12-27] feature | Replaced pictures are deleted
 
 A new profile picture, cover or intro video deletes the old file, also from the backup, unless something still mentions it. Stories and short videos get the new picture in the database first (`refreshCreator`); before, the old one came back on them after a restart. `npm run files:unused` lists uploads nothing uses, and deletes them only with `--delete`. Not run on the server yet. No migration. See `concepts/personal-data.md`.
+
+## [2026-12-28] fix | No sample videos on the live server
+
+On every start `StoreService` put five sample glimpses on the first creator with a trip, in the database too. Now only the local file store gets them (`ensureDefaultGlimpses`), so the live server shows videos of creators only. Deleting the last glimpse used to read all of them back from the database before saving; it no longer does.

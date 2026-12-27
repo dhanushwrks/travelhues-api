@@ -606,10 +606,11 @@ export class StoreService implements OnModuleInit {
     }
   }
 
+  /** Sample videos for a laptop without a database. Real ones only come from creators. */
   private async ensureDefaultGlimpses() {
+    if (this.usesDatabase()) return;
     const desired = seedGlimpses(this.data.stories, this.data.profiles);
     if (!desired.length) return;
-    const known = new Set(this.data.glimpses.map((item) => item.id));
     const toAdd: Glimpse[] = [];
     const toRefresh: Glimpse[] = [];
     for (const seed of desired) {
@@ -626,25 +627,7 @@ export class StoreService implements OnModuleInit {
       toRefresh.push(existing);
     }
     if (toAdd.length) this.data.glimpses.unshift(...toAdd);
-    const persist = [...toAdd, ...toRefresh];
-    if (!persist.length) return;
-    await this.persistSeededGlimpses(persist);
-  }
-
-  private async persistSeededGlimpses(glimpses: Glimpse[]) {
-    if (this.supabase) {
-      for (const glimpse of glimpses) {
-        const row = mapGlimpseRow(glimpse);
-        const result = await this.supabase.from('glimpses').upsert(row);
-        if (result.error && !isMissingSchema(result.error.message)) {
-          throw new Error(result.error.message);
-        }
-      }
-      return;
-    }
-    if (!this.usesDatabase()) {
-      await this.persistFile();
-    }
+    if (toAdd.length || toRefresh.length) await this.persistFile();
   }
 
   private storePath() {
@@ -1001,7 +984,6 @@ export class StoreService implements OnModuleInit {
 
   private async persistDatabase() {
     if (!this.supabase) throw new Error('Supabase is not configured');
-    await this.syncGlimpsesBeforeCommunitySave();
     let result = await this.supabase.rpc('save_content', { payload: this.data });
     if (result.error?.message.includes('profiles_id_fkey')) {
       await this.dropOrphanProfiles();
@@ -1043,13 +1025,6 @@ export class StoreService implements OnModuleInit {
     }
     const kept = this.data.profiles.filter((profile) => ids.has(profile.id));
     if (kept.length !== this.data.profiles.length) this.data.profiles = kept;
-  }
-
-  private async syncGlimpsesBeforeCommunitySave() {
-    if (!this.supabase || this.data.glimpses.length > 0) return;
-    const loaded = await this.supabase.from('glimpses').select('*');
-    if (loaded.error || !(loaded.data ?? []).length) return;
-    this.data.glimpses = (loaded.data ?? []).map((row) => mapGlimpse(row as GlimpseRow));
   }
 
   private async persistHomes() {
@@ -2036,27 +2011,6 @@ function mapDealEvent(row: DealEventRow): FlightDealEvent {
     eventType: row.event_type,
     metadata: row.metadata ?? {},
     createdAt: row.created_at,
-  };
-}
-
-function mapGlimpseRow(glimpse: Glimpse) {
-  return {
-    id: glimpse.id,
-    creator_id: glimpse.creatorId,
-    username: glimpse.username,
-    display_name: glimpse.displayName,
-    avatar_url: glimpse.avatarUrl,
-    caption: glimpse.caption,
-    video_url: glimpse.videoUrl,
-    poster_url: glimpse.posterUrl,
-    country: glimpse.country,
-    created_at: glimpse.createdAt,
-    link_kind: glimpse.link?.kind ?? null,
-    link_story_slug: glimpse.link?.storySlug ?? null,
-    link_itinerary_slug: glimpse.link?.itinerarySlug ?? null,
-    link_spot_id: glimpse.link?.spotId ?? null,
-    link_label: glimpse.link?.label ?? null,
-    deleted_at: glimpse.deletedAt ?? null,
   };
 }
 
