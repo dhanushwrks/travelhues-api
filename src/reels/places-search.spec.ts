@@ -28,6 +28,18 @@ describe('places on Google', () => {
     expect(samePlace('Hoan Kiem Lake', match('Hoàn Kiếm Lake'), 'VN', { place: 'Hanoi', destination: 'Vietnam' })).toBe(true);
   });
 
+  it('knows a temple or beach by its local name', () => {
+    expect(confidentMatch('Pura Luhur Uluwatu', match('Uluwatu Temple'), 'VN')).toBe(true);
+    expect(confidentMatch('Pura Besakih', match('Besakih Great Temple'), 'VN')).toBe(true);
+    expect(confidentMatch('Pura Ulun Danu Bratan', match('Ulun Danu Beratan Temple'), 'VN')).toBe(true);
+    expect(confidentMatch('Wat Chalong', match('Chalong Temple'), 'VN')).toBe(true);
+    expect(confidentMatch('Pantai Kuta', match('Kuta Beach'), 'VN')).toBe(true);
+    // Another temple is still another temple.
+    expect(confidentMatch('Pura Luhur Uluwatu', match('Pura Luhur Batukaru'), 'VN')).toBe(false);
+    expect(confidentMatch('Wat Arun', match('Wat Pho'), 'VN')).toBe(false);
+    expect(confidentMatch('Koh Samui', match('Koh Tao'), 'VN')).toBe(false);
+  });
+
   it('asks only for places to sleep, and once more with "hotel" when a name finds none', async () => {
     const first = google(() => ['Lotte Hotel Hanoi']);
     expect((await first.search.stays('Lotte', 'VN', null)).map((row) => row.name)).toEqual(['Lotte Hotel Hanoi']);

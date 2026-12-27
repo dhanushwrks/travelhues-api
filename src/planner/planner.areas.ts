@@ -1,3 +1,4 @@
+import { overWhat } from './by-sea.js';
 import { ourName } from './country-names.js';
 import type { ItemKind } from './planner.types.js';
 
@@ -319,10 +320,14 @@ export function streetKm(from: Point, to: Point) {
   return 2 * 6371 * Math.asin(Math.sqrt(a)) * 1.3;
 }
 
-/** The usual minutes between two places: on foot when it is close, else by road. */
+const between = (from: Point, to: Point, km: number) => overWhat({ lat: from.lat!, lng: from.lng! }, { lat: to.lat!, lng: to.lng! }, km);
+
+/** The usual minutes between two places: on foot when it is close, else by road, or by boat with a wait at the pier. */
 export function streetMinutes(from: Point, to: Point) {
   const km = streetKm(from, to);
-  return km === null ? null : Math.max(2, Math.round((km / speedFor(km)) * 60));
+  if (km === null) return null;
+  if (between(from, to, km) === 'boat') return Math.round(30 + (km / 25) * 60);
+  return Math.max(2, Math.round((km / speedFor(km)) * 60));
 }
 const speedFor = (km: number) => (km <= 1.5 ? 4.5 : km < 15 ? 20 : 45);
 
@@ -342,7 +347,11 @@ export function hopBetween(from: Point, to: Point, country = 'Thailand'): Commut
     sub,
     url: directionsUrl(origin, end, travel),
   });
+  const over = between(from, to, km);
+  // Farther than this over water is a flight, and that is an item of its own.
+  if (over === 'boat') return km > 200 ? [] : [{ ...option('Boat', `${far}, check the times and the last one back`, 'transit'), kind: 'Ferry' }];
   const walk = option('Walk', `${far}, ${say(minutes(4.5))}`, 'walking');
+  if (over === 'foot') return [walk];
   const ride = option(country === 'Thailand' ? 'Taxi or tuk-tuk' : 'Taxi', `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`, 'driving');
   return [
     ...(km <= 1.5 ? [walk, ride] : km <= 3 ? [ride, walk] : [ride]),
