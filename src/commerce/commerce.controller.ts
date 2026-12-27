@@ -12,6 +12,7 @@ import {
   Query,
   Req,
   Res,
+  StreamableFile,
   UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
@@ -108,6 +109,40 @@ export class CommerceController {
   @UseGuards(UserGuard)
   postMessage(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.orders.postMessage(request.user, id, body);
+  }
+
+  /** The file is the body. Its type is `Content-Type`, its name `X-File-Name`, percent-encoded. */
+  @Post('orders/:id/files')
+  @UseGuards(UserGuard)
+  sendFile(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.orders.sendFile(request.user, id, request);
+  }
+
+  @Delete('orders/:id/files/:fileId')
+  @HttpCode(204)
+  @UseGuards(UserGuard)
+  removeFile(@Req() request: AuthedRequest, @Param('id') id: string, @Param('fileId') fileId: string) {
+    return this.orders.removeFile(request.user, id, fileId);
+  }
+
+  @Get('orders/:id/files/:fileId/link')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  fileLink(@Req() request: AuthedRequest, @Param('id') id: string, @Param('fileId') fileId: string) {
+    return this.orders.fileLink(request.user, id, fileId);
+  }
+
+  /** Opened from the signed link above, so it needs no bearer token. */
+  @Get('order-files/:id')
+  async openFile(@Param('id') id: string, @Query('exp') exp: string, @Query('sig') sig: string, @Res({ passthrough: true }) response: Response) {
+    const file = await this.orders.openFile(id, exp, sig);
+    response.set({
+      'Content-Type': file.mimeType,
+      'Content-Disposition': `inline; filename*=UTF-8''${encodeURIComponent(file.fileName)}`,
+      'Cache-Control': 'private, no-store',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    return new StreamableFile(file.stream, { length: file.size });
   }
 
   // Kits (traveler)
@@ -277,6 +312,12 @@ export class CreatorStudioController {
   @HttpCode(200)
   decline(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.orders.decline(request.user, id, body);
+  }
+
+  @Post('creator/orders/:id/ask-files')
+  @HttpCode(200)
+  askForFiles(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.orders.askForFiles(request.user, id, body);
   }
 
   @Post('creator/orders/:id/deliver')

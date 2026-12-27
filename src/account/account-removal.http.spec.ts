@@ -7,6 +7,8 @@ import { AppModule } from '../app.module.js';
 import { AuthService } from '../auth/auth.service.js';
 import { UserGuard } from '../auth/user.guard.js';
 import { CommerceStore } from '../commerce/commerce.store.js';
+import { orderFilePath } from '../commerce/order-files.js';
+import { saveFile } from '../http/sealed-files.js';
 import { PartnersStore } from '../partners/partners.store.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { PartnerInvitesStore } from '../partner-invites/partner-invites.store.js';
@@ -194,6 +196,19 @@ describe('deleting an account', () => {
     expect(commerce.find('orders', (row) => row.id === 'o2')?.status).toBe('cancelled');
     expect(commerce.all('messages').map((row) => row.body)).toEqual(['Message removed', 'Answer']);
     expect(JSON.stringify(commerce.all('orders'))).not.toContain('secret');
+  });
+
+  it('deletes the files they sent to a creator, and what they asked for as a creator', async () => {
+    const file = { id: '00000000-0000-4000-8000-0000000000f1', name: 'visa.pdf', mimeType: 'application/pdf', sizeBytes: 5 };
+    await saveFile(orderFilePath(file), Buffer.from('%PDF-'));
+    await commerce.put('orders', { ...order('o1', 'completed'), details: { question: 'Visa?', fileAsk: { note: 'Your visa', askedAt: at } } });
+    await commerce.put('messages', { id: 'a', orderId: 'o1', senderId: people.asha.id, body: '', attachments: [file], createdAt: at });
+    expect((await remove('caro')).status).toBe(204);
+    expect(commerce.find('orders', (row) => row.id === 'o1')?.details).toEqual({ question: 'Visa?' });
+    expect(existsSync(orderFilePath(file))).toBe(true);
+    expect((await remove('asha')).status).toBe(204);
+    expect(existsSync(orderFilePath(file))).toBe(false);
+    expect(commerce.all('messages')[0]).toMatchObject({ body: 'Message removed', attachments: [] });
   });
 
   it('removes a creator’s page and keeps the trips travelers copied from it', async () => {
