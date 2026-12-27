@@ -33,3 +33,5 @@ The message says which, and nothing is changed.
 ## Order of steps
 
 Data, then sign-in, then profile. Each step can run twice, so a failure half way leaves an account that can try again. New tables that hold personal data need a line in the removal service and in this page. `account-removal.http.spec.ts` fails when a kind is added to the planner store and not thought of here.
+
+A story goes from the database with its spots and itineraries in one delete. The rule that a day's spot must exist is checked at the end of the transaction (migration `20270116120000_story_delete_rule.sql`); before that, deleting anyone whose trip had spots on its days failed. The tests use the file store, so they cannot catch a database rule like this one: a new reference between a story's own tables needs `on delete cascade` or a deferred check.
