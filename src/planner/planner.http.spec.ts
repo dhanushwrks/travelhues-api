@@ -491,7 +491,7 @@ describe('trip planner over HTTP', () => {
     const home = await call('aarav', 'GET', '/me/studio');
     expect(home.body.stats.unlocks).toBe(1);
     expect(home.body.todos.some((t: any) => t.mark === 'GROUP')).toBe(true);
-    expect(home.body.earnings.rows.find((r: any) => r.key === 'unlocks').amount).toBeCloseTo(399.2);
+    expect(home.body.earnings.rows.find((r: any) => r.key === 'unlocks').amount).toBeCloseTo(424.15);
   });
 
   it('takes a new creator from an empty page to a paid DM, call and custom plan', async () => {

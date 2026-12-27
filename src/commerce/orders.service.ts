@@ -140,7 +140,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
         order.details = { ...order.details, startsAt: slot.startsAt, endsAt: slot.endsAt };
       }
     }
-    order.feePaise = this.creators.feeFor(order.amountPaise);
+    Object.assign(order, this.creators.split(order.creatorId, kind, order.amountPaise, now));
 
     const payment: Payment = {
       id: randomUUID(),
@@ -445,7 +445,8 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const weekAgo = Date.now() - 7 * 24 * HOUR_MS;
     const settled = all.filter((row) => row.status === 'completed');
     return {
-      platformFeePercent: this.creators.settings().platformFeeBps / 100,
+      platformFeePercent: this.creators.feePercent(user.id),
+      share: this.creators.shareView(user.id),
       availableInr: sum(settled.filter((row) => !row.payoutId)),
       // A request nobody accepted is not theirs yet.
       pendingInr: sum(all.filter((row) => !isWaiting(row) && ['paid', 'in_progress', 'delivered'].includes(row.status))),
@@ -679,6 +680,12 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     return order;
   }
 
+  /** What makes up `feeInr`, as it was when they were booked. Older orders only know the sum. */
+  private why(order: Order) {
+    if (typeof order.paymentFeePaise !== 'number' || typeof order.shareBps !== 'number') return {};
+    return { paymentFeeInr: inr(order.paymentFeePaise), travelhuesFeeInr: inr(order.feePaise - order.paymentFeePaise), sharePercent: order.shareBps / 100 };
+  }
+
   view(order: Order, viewerId: string) {
     const profiles = this.store.getProfiles();
     const person = (id: string) => {
@@ -697,7 +704,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       ref: order.ref,
       details: order.details,
       amountInr: inr(order.amountPaise),
-      ...(isCreator ? { feeInr: inr(order.feePaise), youGetInr: inr(order.amountPaise - order.feePaise) } : {}),
+      ...(isCreator ? { feeInr: inr(order.feePaise), youGetInr: inr(order.amountPaise - order.feePaise), ...this.why(order) } : {}),
       refundReason: order.refundReason || undefined,
       expiresAt: order.expiresAt,
       dueAt: order.dueAt,

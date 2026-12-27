@@ -15,7 +15,7 @@
 | `GET /admin/desk/entry-rules` | Visa rules for an Indian passport, due again 60 days after `checkedOn`. Read only: rules stay in code with their sources |
 | `GET`, `PUT /admin/desk/ai` | Today's use, limits (over `AI_DAILY_LIMIT` and the others), `paused` |
 | `GET /admin/desk/payouts` | Owed by the rule of `POST /admin/payouts/run`, and what was recorded |
-| `GET /admin/desk/history` | The last 300 changes made here |
+| `GET /admin/desk/history` | The last 300 changes made here, and changes to fees and creators' shares ([creator-commerce.md](creator-commerce.md)) |
 
 **Suspended** is not `profile.disabled`. A person sets `disabled` themselves and signing in lifts it. A suspension is only lifted by an admin: sign-in and every signed-in request are refused. It also sets `disabled`, so everything that hides a switched-off creator hides them too, and restoring puts back what `disabled` was.
 

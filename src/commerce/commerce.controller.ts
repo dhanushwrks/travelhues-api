@@ -25,6 +25,7 @@ import { CreatorsService } from './creators.service.js';
 import { ExtractionsService } from './extractions.service.js';
 import { KitsService } from './kits.service.js';
 import { OrdersService } from './orders.service.js';
+import { SharesService } from './shares.service.js';
 
 /** Traveler-facing and public commerce routes. */
 @Controller()
@@ -387,7 +388,7 @@ export class CreatorStudioController {
   }
 }
 
-/** Admin token routes: fee, price bands, invite prefill, payouts, extractor worker. */
+/** Admin token routes: fees, creators' shares, price bands, invite prefill, payouts, extractor worker. */
 @Controller()
 @UseGuards(AdminGuard)
 export class CommerceAdminController {
@@ -395,16 +396,40 @@ export class CommerceAdminController {
     private readonly creators: CreatorsService,
     private readonly orders: OrdersService,
     private readonly extractions: ExtractionsService,
+    private readonly shares: SharesService,
   ) {}
 
   @Get('admin/commerce/settings')
+  @Header('Cache-Control', 'private, no-store')
   settings() {
-    return this.creators.settingsView();
+    return this.shares.settings();
   }
 
   @Put('admin/commerce/settings')
   putSettings(@Body() body: unknown) {
-    return this.creators.updateSettings(body);
+    return this.shares.updateSettings(body);
+  }
+
+  @Get('admin/creators/:id/share')
+  @Header('Cache-Control', 'private, no-store')
+  share(@Param('id') id: string) {
+    return this.shares.share(id);
+  }
+
+  @Put('admin/creators/:id/share')
+  setShare(@Param('id') id: string, @Body() body: unknown) {
+    return this.shares.setShare(id, body);
+  }
+
+  @Delete('admin/creators/:id/share')
+  endShare(@Param('id') id: string) {
+    return this.shares.endShare(id);
+  }
+
+  @Get('admin/founding-creators')
+  @Header('Cache-Control', 'private, no-store')
+  foundingCreators() {
+    return this.shares.foundingCreators();
   }
 
   @Get('admin/price-bands')
