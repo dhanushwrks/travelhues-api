@@ -1,7 +1,7 @@
 ---
 title: Backup of uploads
 tags: [api, security, privacy, deploy]
-sources: [src/file-backup/, src/http/sealed-files.ts, supabase/migrations/20270114120000_upload_backup.sql]
+sources: [src/file-backup/, src/http/sealed-files.ts, supabase/migrations/20270115120000_upload_backup.sql]
 updated: 2026-12-27
 ---
 
@@ -52,7 +52,7 @@ Without the key nobody can open the files, not even from the backup.
 
 ### Switch the backup on
 
-1. Run `supabase/migrations/20270114120000_upload_backup.sql` in the Supabase SQL editor. It makes the private bucket.
+1. Run `supabase/migrations/20270115120000_upload_backup.sql` in the Supabase SQL editor. It makes the private bucket.
 2. Set `FILE_BACKUP=on` in `.env` on the server, and wherever the master copy of `.env` is kept. Deploy.
 3. After five minutes `pm2 logs travelhues-api` shows "Uploads compared with the backup: … 0 failed".
 4. Test the safe copy of the key: `npm run files:restore -- --check --ask-key`, and paste it from the password manager. It opens every copy and changes nothing. Repeat this every few months.
