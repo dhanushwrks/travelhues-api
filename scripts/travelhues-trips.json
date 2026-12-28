@@ -1,0 +1,2918 @@
+[
+ {
+  "slug": "tokyo-kyoto",
+  "trip": {
+   "title": "Tokyo and Kyoto, first time",
+   "country": "Japan",
+   "mood": "Culture",
+   "who": "Couples",
+   "styles": [
+    "Temples",
+    "Food",
+    "Early mornings"
+   ],
+   "price": 0,
+   "freeDays": 6,
+   "stops": [
+    {
+     "place": "Tokyo",
+     "nights": 2,
+     "stayName": "Hotel near Shinjuku station"
+    },
+    {
+     "place": "Kyoto",
+     "nights": 3,
+     "stayName": "Small inn near Gion"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Tokyo",
+     "sub": "Dinner in the lanes of Shinjuku",
+     "place": "Tokyo",
+     "stay": "Hotel near Shinjuku station",
+     "items": [
+      {
+       "name": "Shinjuku lanes",
+       "sub": "Tiny counters, grilled skewers, noodles. Train from the airport",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Old Tokyo to neon Tokyo",
+     "sub": "A temple, a forest, a crossing",
+     "place": "Tokyo",
+     "stay": "Hotel near Shinjuku station",
+     "items": [
+      {
+       "name": "Senso-ji",
+       "sub": "The old temple of Asakusa. Metro to Asakusa",
+       "kind": "Place"
+      },
+      {
+       "name": "Meiji Jingu",
+       "sub": "A shrine inside a city forest. Metro across the city, about 35 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Shibuya crossing",
+       "sub": "Best as the lights come on. Train or walk, 1.3 km",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Bullet train to Kyoto",
+     "sub": "Wooden streets at dusk",
+     "place": "Kyoto",
+     "stay": "Small inn near Gion",
+     "items": [
+      {
+       "name": "Bullet train to Kyoto",
+       "sub": "Sit on the right for Mount Fuji. Bullet train from Tokyo, about 2 hours 10 minutes",
+       "kind": "Train"
+      },
+      {
+       "name": "Gion",
+       "sub": "Wooden streets and lanterns. Bus or taxi, 3 km, about 15 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Red gates and old lanes",
+     "sub": "Red gates early, a hillside temple later",
+     "place": "Kyoto",
+     "stay": "Small inn near Gion",
+     "items": [
+      {
+       "name": "Fushimi Inari",
+       "sub": "Climb past the first crowds. Train to Inari station",
+       "kind": "Place"
+      },
+      {
+       "name": "Kiyomizu-dera",
+       "sub": "The wooden stage above the trees. Bus or taxi, 5 km, about 20 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Bamboo and gold",
+     "sub": "A bamboo path, then gold on a pond",
+     "place": "Kyoto",
+     "stay": "Small inn near Gion",
+     "items": [
+      {
+       "name": "Arashiyama bamboo path",
+       "sub": "Free, and calmest at sunrise. Train to Saga-Arashiyama, then walk",
+       "kind": "Place"
+      },
+      {
+       "name": "Kinkaku-ji",
+       "sub": "The golden pavilion. Taxi, 7 km, about 25 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly home from Osaka",
+     "sub": "Straight to Kansai airport",
+     "place": "Kyoto",
+     "stay": "",
+     "items": [
+      {
+       "name": "Haruka express",
+       "sub": "From Kyoto station to Kansai airport. Haruka express to the airport, 75 to 80 minutes. Be there 4 hours before your flight",
+       "kind": "Train"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "18:30"
+   ],
+   [
+    "08:30",
+    "13:00",
+    "17:00"
+   ],
+   [
+    "12:30",
+    "17:00"
+   ],
+   [
+    "07:00",
+    "14:00"
+   ],
+   [
+    "07:30",
+    "13:00"
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "The two cities everyone hopes to see, joined by a bullet train. Tokyo gets two nights for the noise and the neon. Kyoto gets three for the temples, the gardens and the early mornings.\n\nYou fly into Tokyo and home from Osaka’s Kansai airport, which saves half a day of going back.\n\nDay 1: Land in Tokyo\nKeep the first night simple. Take the train in from Haneda, which is the closer airport, and find dinner in the small lanes around Shinjuku station.\n\nDay 2: Old Tokyo to neon Tokyo\nOld, quiet, then loud. Begin at Senso-ji, a temple since 645. Cross the city to the forest around Meiji Jingu, and finish at the Shibuya crossing as the screens light up.\n\nDay 3: Bullet train to Kyoto\nThe bullet train to Kyoto takes about two hours and ten minutes. Drop your bags, then walk the wooden streets of Gion at dusk. Ask before you take a photo of anyone.\n\nDay 4: Red gates and old lanes\nGet to Fushimi Inari early and keep climbing: the crowds thin out as the red gates go up the hill. In the afternoon, visit Kiyomizu-dera and the old lanes below it.\n\nDay 5: Bamboo and gold\nThe bamboo path at Arashiyama is free, and calmest just after sunrise. Then cross town for Kinkaku-ji, the golden pavilion on its pond.\n\nDay 6: Fly home from Osaka\nFly home from Kansai airport so you do not have to go back to Tokyo. The Haruka express runs there straight from Kyoto station."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: March to May, October and November.\n\nHow long is the train from Tokyo to Kyoto?\nAbout two hours and ten minutes on the Tokaido Shinkansen.\n\nWhen are the cherry blossoms in Kyoto?\nUsually around the start of April. Rooms are hard to find then, so book early or stay in Osaka.\n\nIs the bamboo forest free?\nYes. You do not need to go through the Tenryu-ji temple garden to reach it.\n\nWhen should you avoid?\nJune is rainy, and July and August are very hot and humid.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "ubud-uluwatu",
+  "trip": {
+   "title": "Ubud paths and Uluwatu cliffs",
+   "country": "Indonesia",
+   "mood": "Culture",
+   "who": "Couples",
+   "styles": [
+    "Rice fields",
+    "Temples",
+    "Sunsets"
+   ],
+   "price": 0,
+   "freeDays": 5,
+   "stops": [
+    {
+     "place": "Ubud",
+     "nights": 3,
+     "stayName": "Guesthouse in the rice fields"
+    },
+    {
+     "place": "Uluwatu",
+     "nights": 1,
+     "stayName": "Clifftop room near Bingin"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land and head inland",
+     "sub": "Settle in, then an early dinner",
+     "place": "Ubud",
+     "stay": "Guesthouse in the rice fields",
+     "items": [
+      {
+       "name": "Bali airport to Ubud",
+       "sub": "Meet your driver at arrivals. Land at Bali airport",
+       "kind": "Commute"
+      },
+      {
+       "name": "Ubud Palace",
+       "sub": "The heart of the town. Car, 35 km. Allow an hour and a half in traffic",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Rice terraces and holy water",
+     "sub": "A day with a driver",
+     "place": "Ubud",
+     "stay": "Guesthouse in the rice fields",
+     "items": [
+      {
+       "name": "Tegallalang rice terraces",
+       "sub": "Go early for soft light and space. Car, 10 km, about 25 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Tirta Empul",
+       "sub": "A temple around a holy spring. Car, 7 km, about 20 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A ridge walk and the monkeys",
+     "sub": "Ubud on foot",
+     "place": "Ubud",
+     "stay": "Guesthouse in the rice fields",
+     "items": [
+      {
+       "name": "Campuhan ridge walk",
+       "sub": "About 2 km, paved, little shade. Walk from the centre of Ubud",
+       "kind": "Place"
+      },
+      {
+       "name": "Monkey Forest",
+       "sub": "Keep food and phones out of sight. Walk or a short ride through town",
+       "kind": "Place"
+      },
+      {
+       "name": "Take a cooking class",
+       "sub": "Many farms around Ubud teach one",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Down to the cliffs",
+     "sub": "A beach, then the fire dance",
+     "place": "Uluwatu",
+     "stay": "Clifftop room near Bingin",
+     "items": [
+      {
+       "name": "Padang Padang beach",
+       "sub": "Small, pretty, between rocks. Car from Ubud, 52 km. Allow two hours",
+       "kind": "Place"
+      },
+      {
+       "name": "Uluwatu temple and Kecak",
+       "sub": "Daily from 6 pm to 7 pm. Car, 4 km, about 10 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "One last swim",
+     "place": "Uluwatu",
+     "stay": "",
+     "items": [
+      {
+       "name": "Bali airport",
+       "sub": "Leave more time than the map says. Car, 21 km. Allow an hour. Be there 4 hours before your flight",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "15:00",
+    "18:00"
+   ],
+   [
+    "08:00",
+    "10:30"
+   ],
+   [
+    "07:00",
+    "14:00",
+    ""
+   ],
+   [
+    "13:00",
+    "17:00"
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Three nights among rice fields, then one on the cliffs in the south. It is a short trip that still shows you both sides of Bali: green and quiet, then blue and dramatic.\n\nYou change hotels once. Mornings start early to beat the heat and the traffic, and most afternoons are free for a pool or a long lunch.\n\nDay 1: Land and head inland\nUbud is about 35 km inland from the airport, and the last part is slow. Drop your bags, walk to the palace in the middle of town, and eat nearby.\n\nDay 2: Rice terraces and holy water\nHire a car with a driver for the day. See the rice terraces before the crowds, then go on to Tirta Empul, a temple built around a holy spring. Bring a sarong, or borrow one at the gate.\n\nDay 3: A ridge walk and the monkeys\nWalk the Campuhan ridge while it is cool: a paved path of about 2 km along a green hilltop. After lunch, visit the Monkey Forest, and keep food, glasses and phones out of reach.\n\nDay 4: Down to the cliffs\nSwap rice fields for cliffs. Swim at Padang Padang, a small beach between rocks, then be at the temple before six for the Kecak fire dance as the sun sets.\n\nDay 5: Fly home\nOne more swim if your flight is late. The airport is close, but the traffic is not kind."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: April to October.\n\nIs 5 days enough for Bali?\nYes, if you pick two bases. Trying to see the whole island in five days means spending most of it in a car.\n\nHow do you get around Bali?\nHire a car with a driver for the day, or use metered taxis. Trips outside the south can cost more, because the driver returns empty.\n\nWhat time is the Kecak dance at Uluwatu?\nEvery day from 6 pm to 7 pm. Arrive early for a good seat.\n\nDo visitors pay a tourist levy?\nYes. Bali has a levy for foreign visitors. Check the amount and pay on the official Love Bali site.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "hanoi-hoi-an",
+  "trip": {
+   "title": "Hanoi streets, Hoi An lanterns",
+   "country": "Vietnam",
+   "mood": "Food",
+   "who": "Friends",
+   "styles": [
+    "Street food",
+    "Bicycles",
+    "Old towns"
+   ],
+   "price": 0,
+   "freeDays": 6,
+   "stops": [
+    {
+     "place": "Hanoi",
+     "nights": 2,
+     "stayName": "Small hotel in the Old Quarter"
+    },
+    {
+     "place": "Hoi An",
+     "nights": 3,
+     "stayName": "Homestay near the Old Town"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Hanoi",
+     "sub": "Street food, then a walk by the water",
+     "place": "Hanoi",
+     "stay": "Small hotel in the Old Quarter",
+     "items": [
+      {
+       "name": "Old Quarter",
+       "sub": "Follow the busiest little stools. Taxi from the airport, 27 km, about 45 minutes. Use the taxi stand outside arrivals",
+       "kind": "Food"
+      },
+      {
+       "name": "Hoan Kiem Lake",
+       "sub": "Traffic-free at weekends. Walk, about 10 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A quiet morning in Hanoi",
+     "sub": "A solemn morning, then quiet courtyards",
+     "place": "Hanoi",
+     "stay": "Small hotel in the Old Quarter",
+     "items": [
+      {
+       "name": "Ho Chi Minh Mausoleum",
+       "sub": "Mornings only; cover shoulders and knees. Taxi from the Old Quarter",
+       "kind": "Place"
+      },
+      {
+       "name": "Temple of Literature",
+       "sub": "Courtyards, gates and stone turtles. Walk, 1.3 km, about 15 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly south to Hoi An",
+     "sub": "Lanterns by the river",
+     "place": "Hoi An",
+     "stay": "Homestay near the Old Town",
+     "items": [
+      {
+       "name": "Fly to Da Nang",
+       "sub": "The nearest airport to Hoi An. Morning flight from Hanoi",
+       "kind": "Flight"
+      },
+      {
+       "name": "Hoi An Old Town",
+       "sub": "Come after dark. Taxi or shuttle, 31 km, about an hour",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Bicycles, herbs and the beach",
+     "sub": "A slow loop on two wheels",
+     "place": "Hoi An",
+     "stay": "Homestay near the Old Town",
+     "items": [
+      {
+       "name": "Tra Que vegetable village",
+       "sub": "Herb gardens and cooking classes. Bicycle, 3.4 km, about 15 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "An Bang beach",
+       "sub": "Rest under a palm umbrella. Bicycle, 1.6 km, about 8 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "My Son and a paper lantern",
+     "sub": "Old temples, then the river",
+     "place": "Hoi An",
+     "stay": "Homestay near the Old Town",
+     "items": [
+      {
+       "name": "My Son",
+       "sub": "Brick temples in a green valley. Car, 40 km, about an hour",
+       "kind": "Place"
+      },
+      {
+       "name": "Lantern boat",
+       "sub": "Small boats leave from the riverfront. Car back to Hoi An, then walk",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Fly home from Da Nang",
+     "sub": "Collect your tailoring first",
+     "place": "Hoi An",
+     "stay": "",
+     "items": [
+      {
+       "name": "Da Nang airport",
+       "sub": "About an hour from Hoi An. Taxi or shuttle, 31 km, about an hour. Be there 3 hours before your flight",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "16:30",
+    "18:30"
+   ],
+   [
+    "08:00",
+    "10:30"
+   ],
+   [
+    "12:00",
+    "17:30"
+   ],
+   [
+    "08:00",
+    "10:30"
+   ],
+   [
+    "07:30",
+    "18:00"
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Two cities that could not be more different. Hanoi is loud, close and full of food. Hoi An is lanterns, bicycles and a beach ten minutes away.\n\nOne short flight joins them, so you spend your days on foot or on two wheels and not on a bus.\n\nDay 1: Land in Hanoi\nThe Old Quarter is a maze of small streets, best on foot. Walk down to Hoan Kiem Lake, where the road closes to traffic at weekends, and eat wherever the stools are full.\n\nDay 2: A quiet morning in Hanoi\nStart early at the Ho Chi Minh Mausoleum, which opens in the morning only and closes for a couple of months around the end of the year. Then cool off in the courtyards of the Temple of Literature.\n\nDay 3: Fly south to Hoi An\nFly south to Da Nang and drive down to Hoi An. The Old Town is at its best after dark, when silk lanterns light the riverfront.\n\nDay 4: Bicycles, herbs and the beach\nHoi An is made for bicycles, and many guesthouses lend them. Ride through the vegetable gardens at Tra Que, then keep going to the sea at An Bang.\n\nDay 5: My Son and a paper lantern\nMy Son is a valley of brick temples built by the Cham kingdom. Go early or late, when there are few tourists. Back in town, take a small boat on the river and float a paper lantern.\n\nDay 6: Fly home from Da Nang\nPick up anything the tailors made for you, have one last bowl of cao lau, and head for Da Nang."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: February to April.\n\nHow do you get from Hanoi to Hoi An?\nFly to Da Nang, then take a taxi or shuttle for about an hour. Hoi An has no airport of its own.\n\nDo you need a ticket for Hoi An Old Town?\nWalking around is free. The historic houses and halls use a ticket that covers several of them.\n\nWhen does it rain in Hoi An?\nThere is a short, heavy rainy season with the northeast monsoon late in the year. From February it is dry and pleasant, and by July it is very hot.\n\nIs Hoi An good for beginners on a bicycle?\nYes. It is flat, the distances are short, and cycling is one of the best ways to get around.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "kerala-family",
+  "trip": {
+   "title": "Kerala with family: sea, tea, backwaters",
+   "country": "Kerala",
+   "mood": "Nature",
+   "who": "Families",
+   "styles": [
+    "Easy pace",
+    "Vegetarian friendly"
+   ],
+   "price": 0,
+   "freeDays": 6,
+   "stops": [
+    {
+     "place": "Kochi",
+     "nights": 2,
+     "stayName": "Heritage homestay in Fort Kochi"
+    },
+    {
+     "place": "Munnar",
+     "nights": 2,
+     "stayName": "Cottage above the tea gardens"
+    },
+    {
+     "place": "Alleppey",
+     "nights": 1,
+     "stayName": "Houseboat"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Kochi",
+     "sub": "Fishing nets at sunset",
+     "place": "Kochi",
+     "stay": "Heritage homestay in Fort Kochi",
+     "items": [
+      {
+       "name": "Kochi airport to Fort Kochi",
+       "sub": "Agree the fare at the counter. Land at Kochi airport",
+       "kind": "Commute"
+      },
+      {
+       "name": "Chinese fishing nets",
+       "sub": "They rise and fall by hand. Taxi, 40 km, about an hour and a half",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fort Kochi on foot",
+     "sub": "Spices, murals and a show",
+     "place": "Kochi",
+     "stay": "Heritage homestay in Fort Kochi",
+     "items": [
+      {
+       "name": "Fort Kochi streets",
+       "sub": "Shady lanes, cafés and old churches. Walk from your hotel",
+       "kind": "Place"
+      },
+      {
+       "name": "Mattancherry Palace",
+       "sub": "Painted walls and the spice market. Auto, 2.5 km, about 10 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Kathakali show",
+       "sub": "Come early to watch the make-up",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Up to the tea hills",
+     "sub": "A long, green drive",
+     "place": "Munnar",
+     "stay": "Cottage above the tea gardens",
+     "items": [
+      {
+       "name": "Drive to Munnar",
+       "sub": "Carry something for motion sickness. Car, 129 km. Allow four hours",
+       "kind": "Commute"
+      }
+     ]
+    },
+    {
+     "title": "Mountain goats and tea",
+     "sub": "Mountain goats, then tea",
+     "place": "Munnar",
+     "stay": "Cottage above the tea gardens",
+     "items": [
+      {
+       "name": "Eravikulam National Park",
+       "sub": "At the counter before 8:30 am. Car, about 45 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Tea Museum",
+       "sub": "How the leaf becomes the cup. Car back to town, about 45 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A night on the backwaters",
+     "sub": "Down the hills to the water",
+     "place": "Alleppey",
+     "stay": "Houseboat",
+     "items": [
+      {
+       "name": "Alleppey houseboat",
+       "sub": "Lunch on board, then drift. Car, 155 km. Allow five hours, so leave early",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Fly home from Kochi",
+     "sub": "Back up the coast",
+     "place": "Alleppey",
+     "stay": "",
+     "items": [
+      {
+       "name": "Kochi airport",
+       "sub": "Leave after breakfast. Car, 87 km. Allow two and a half hours. Be there 5 hours before your flight",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "14:00",
+    "17:30"
+   ],
+   [
+    "08:30",
+    "11:00",
+    ""
+   ],
+   [
+    "14:00"
+   ],
+   [
+    "08:00",
+    "14:30"
+   ],
+   [
+    "13:00"
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Sea, hills and backwaters in under a week. You start in old Kochi, climb to the tea gardens of Munnar, and finish on the water in Alleppey.\n\nThere are two long drives, on days three and five. The rest is gentle, and good vegetarian food is easy to find everywhere.\n\nDay 1: Land in Kochi\nThe airport is a long way from the old town, so do little else today. Reach Fort Kochi in time to see the Chinese fishing nets rise and fall against the sunset.\n\nDay 2: Fort Kochi on foot\nWalk the shady streets of Fort Kochi before it gets hot, then see the painted walls of Mattancherry Palace and the spice shops around it. In the evening, watch a Kathakali show.\n\nDay 3: Up to the tea hills\nThe drive climbs from the coast into tea country. Leave after breakfast, and stop for tea and a stretch: the last hour is all bends.\n\nDay 4: Mountain goats and tea\nReach the ticket counter at Eravikulam before 8:30 am, or the queue can take hours. It is home to a rare mountain goat, the Nilgiri tahr. Keep the afternoon for the tea museum and a slow cup.\n\nDay 5: A night on the backwaters\nCome down from the hills to the backwaters and sleep on a houseboat, or take a small boat for a few hours if the children prefer dry land. Book ahead in the busy season.\n\nDay 6: Fly home from Kochi\nBreakfast on the water, then back up the coast to the airport."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: October to March.\n\nHow far is Munnar from Kochi?\nAbout 130 km. Allow four hours by car, because the last part is steep and winding.\n\nWhen is the best time to visit Munnar?\nFrom October to March, after the monsoon.\n\nCan families stay on a houseboat?\nYes. Many have two or more bedrooms. Book ahead in the busy season, and look at the boat before you pay the rest.\n\nIs the monsoon a bad time?\nIt rains hard, but some people come for exactly that. Hill roads can be slow, so leave spare time.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "krabi-koh-lanta",
+  "trip": {
+   "title": "Krabi and Koh Lanta, no rush",
+   "country": "Thailand",
+   "mood": "Beaches",
+   "who": "Couples",
+   "styles": [
+    "Beaches",
+    "Snorkelling",
+    "Slow days"
+   ],
+   "price": 0,
+   "freeDays": 7,
+   "stops": [
+    {
+     "place": "Krabi",
+     "nights": 3,
+     "stayName": "Ao Nang beach stay"
+    },
+    {
+     "place": "Koh Lanta",
+     "nights": 3,
+     "stayName": "Long Beach bungalow"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Krabi",
+     "sub": "Ao Nang and the sunset",
+     "place": "Krabi",
+     "stay": "Ao Nang beach stay",
+     "items": [
+      {
+       "name": "Ao Nang beach at sunset",
+       "sub": "Walk the beach road to the west end. Car from Krabi airport, 28 km, about 40 minutes. The shared shuttle takes about an hour",
+       "kind": "Place"
+      },
+      {
+       "name": "Ao Nang night market",
+       "sub": "Grilled seafood and roti. Walk or tuk-tuk, 1.7 km",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Railay by longtail",
+     "sub": "Beaches you can only reach by boat",
+     "place": "Krabi",
+     "stay": "Ao Nang beach stay",
+     "items": [
+      {
+       "name": "Longtail to Railay",
+       "sub": "From Ao Nang beach; boats leave when full. Walk to the boat stand on Ao Nang beach",
+       "kind": "Commute"
+      },
+      {
+       "name": "Phra Nang beach",
+       "sub": "Limestone cliffs and the cave shrine. Longtail boat, about 10 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Railay viewpoint",
+       "sub": "Steep and muddy: go only in dry weather. A short walk back from the beach",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Four islands by boat",
+     "sub": "Snorkel day out of Ao Nang",
+     "place": "Krabi",
+     "stay": "Ao Nang beach stay",
+     "items": [
+      {
+       "name": "Four islands boat trip",
+       "sub": "Book the day before; pay the park fee on board. Most trips pick you up from your hotel",
+       "kind": "Activity"
+      },
+      {
+       "name": "Reef-safe sunscreen",
+       "sub": "Bring your own; the boats do not supply it",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Over to Koh Lanta",
+     "sub": "Van and car ferry, about three hours",
+     "place": "Koh Lanta",
+     "stay": "Long Beach bungalow",
+     "items": [
+      {
+       "name": "Van with ferry to Lanta",
+       "sub": "Hotel pickup in Ao Nang; book it a day ahead. Hotel pickup in Ao Nang",
+       "kind": "Commute"
+      },
+      {
+       "name": "Long Beach sunset",
+       "sub": "Quiet beach bars, early nights. Shared van and car ferry, about three hours",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Lanta old town",
+     "sub": "Stilt houses, a lighthouse, seafood",
+     "place": "Koh Lanta",
+     "stay": "Long Beach bungalow",
+     "items": [
+      {
+       "name": "Lanta old town",
+       "sub": "Wooden stilt houses on the east coast. Taxi or scooter, 15 km, about 30 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Mu Ko Lanta national park",
+       "sub": "Lighthouse walk at the southern tip. By road, 19 km, about 45 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Seafood in Saladan",
+       "sub": "Pick your fish by weight. By road, 24 km, about 50 minutes",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Snorkel day",
+     "sub": "Islands south of Lanta",
+     "place": "Koh Lanta",
+     "stay": "Long Beach bungalow",
+     "items": [
+      {
+       "name": "Four islands snorkel from Lanta",
+       "sub": "Emerald Cave swim if the tide allows. Most trips pick you up from your hotel",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Fly home from Krabi",
+     "sub": "Ferry and van back to the airport",
+     "place": "Krabi",
+     "stay": "",
+     "items": [
+      {
+       "name": "Leave early",
+       "sub": "Allow three to four hours to the airport by shared van. Shared van and car ferry, three to four hours",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "17:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    "09:45",
+    "11:30"
+   ],
+   [
+    "08:30",
+    ""
+   ],
+   [
+    "09:00",
+    "18:00"
+   ],
+   [
+    "09:30",
+    "12:30",
+    "18:30"
+   ],
+   [
+    "08:30"
+   ],
+   [
+    "08:00"
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "This week pairs the two sides of the Andaman coast. You get three nights in Ao Nang, close to the boats, cliffs and night markets, then three on Koh Lanta, where the beaches are long and the evenings are quiet.\n\nYou move hotels once, and you reach the island by road and ferry, with no second flight. Three days have a boat trip or a transfer. The others leave the afternoon free for the beach.\n\nDay 1: Land in Krabi\nBase yourself in Ao Nang, which has the most hotels, food and boats in Krabi. Leave your bags, walk the beach while the light goes, then eat your way through the night market.\n\nDay 2: Railay by longtail\nCliffs cut Railay off from the road, so everyone comes by boat. You step through shallow water to board: wear shorts and carry little. Phra Nang, at the tip, is the prettiest beach.\n\nDay 3: Four islands by boat\nA day of swimming and snorkelling off the islands you can see from the beach. Before you pay, ask what is included and whether the park fee is extra.\n\nDay 4: Over to Koh Lanta\nToday you swap the busy coast for a quiet island. Queues for the car ferry can be long in high season, so take a morning van. Settle on the west coast, where the beaches and sunsets are.\n\nDay 5: Lanta old town\nLanta Old Town was a harbour for Chinese and Arab traders, and still mixes Thai, Chinese and sea-gypsy families. Go on to the lighthouse at the southern tip, then end in Saladan for dinner.\n\nDay 6: Snorkel day\nThe best-known stop is the Emerald Cave: you swim 80 metres through the dark, in a life jacket and behind a guide, to a hidden lagoon. Not for you? Stay on the boat and snorkel at the other stops.\n\nDay 7: Fly home from Krabi\nShared vans stop for other people, so give yourself plenty of time. If your flight is before noon, spend the last night near Krabi airport instead."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: November to April.\n\nIs 7 days enough for Krabi and Koh Lanta?\nYes. Three nights in each gives you Railay, two boat days and time to do nothing, with one hotel change.\n\nHow do you get from Krabi to Koh Lanta?\nA shared van takes about three hours from Ao Nang and includes the car ferry. In high season the ferry queue can be long, so go in the morning.\n\nWhen should you not go?\nFrom May to October the sea on this coast can be rough, many places on Lanta close, and boats run less often.\n\nDo you need cash?\nBring some for boats, park fees and small places to eat.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "bangkok-phuket-family",
+  "trip": {
+   "title": "Bangkok and Phuket with family",
+   "country": "Thailand",
+   "mood": "Beaches",
+   "who": "Families",
+   "styles": [
+    "Easy pace",
+    "Vegetarian friendly"
+   ],
+   "price": 0,
+   "freeDays": 8,
+   "stops": [
+    {
+     "place": "Bangkok",
+     "nights": 3,
+     "stayName": "Family room near the BTS"
+    },
+    {
+     "place": "Phuket",
+     "nights": 4,
+     "stayName": "Kata beach resort"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Bangkok",
+     "sub": "Settle in, an early dinner",
+     "place": "Bangkok",
+     "stay": "Family room near the BTS",
+     "items": [
+      {
+       "name": "Rest after the flight",
+       "sub": "Most flights from India land early; book early check-in",
+       "kind": "Tip"
+      },
+      {
+       "name": "Vegetarian dinner",
+       "sub": "Look for the yellow “jay” flags for vegetarian food",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Grand Palace and Wat Pho",
+     "sub": "Before the heat, back for a nap",
+     "place": "Bangkok",
+     "stay": "Family room near the BTS",
+     "items": [
+      {
+       "name": "Grand Palace",
+       "sub": "Long trousers and covered shoulders for everyone. Taxi from your hotel",
+       "kind": "Place"
+      },
+      {
+       "name": "Wat Pho",
+       "sub": "Shady, and the kids like the giant Buddha. Walk, 1.3 km, about 15 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A day for the kids",
+     "sub": "Aquarium and the river",
+     "place": "Bangkok",
+     "stay": "Family room near the BTS",
+     "items": [
+      {
+       "name": "SEA LIFE Bangkok Ocean World",
+       "sub": "Under Siam Paragon; good on a hot afternoon. BTS Skytrain to Siam",
+       "kind": "Activity"
+      },
+      {
+       "name": "Dinner cruise on the river",
+       "sub": "Book a sitting that ends by 9 pm. Taxi, 8 km. Allow 40 minutes in evening traffic",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Fly to Phuket",
+     "sub": "Short flight, pool afternoon",
+     "place": "Phuket",
+     "stay": "Kata beach resort",
+     "items": [
+      {
+       "name": "Book a hotel transfer",
+       "sub": "Airport to Kata is about an hour. Morning flight from Bangkok",
+       "kind": "Commute"
+      },
+      {
+       "name": "Kata beach",
+       "sub": "Gentle water in the dry season (November to April). Car, 50 km, about an hour and 15 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Old town and the Big Buddha",
+     "sub": "Colourful lanes, a hilltop view",
+     "place": "Phuket",
+     "stay": "Kata beach resort",
+     "items": [
+      {
+       "name": "Phuket old town",
+       "sub": "Sino-Portuguese shophouses on Thalang Road. Car, 16 km, about 30 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Big Buddha",
+       "sub": "Covered shoulders; good views over Chalong. Car, 15 km, about 30 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Islands by boat",
+     "sub": "Phang Nga Bay on a big boat",
+     "place": "Phuket",
+     "stay": "Kata beach resort",
+     "items": [
+      {
+       "name": "Phang Nga Bay day trip",
+       "sub": "Choose a larger boat with life jackets for children. Most trips pick you up from your hotel",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Slow beach day",
+     "sub": "Pool, beach, an early night",
+     "place": "Phuket",
+     "stay": "Kata beach resort",
+     "items": [
+      {
+       "name": "Kata Noi beach",
+       "sub": "Quieter end of Kata. Walk or a short ride, 1.7 km",
+       "kind": "Place"
+      },
+      {
+       "name": "Watch the flags",
+       "sub": "Red flags mean no swimming; currents are strong in the monsoon",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "Leave three hours for the airport",
+     "place": "Phuket",
+     "stay": "",
+     "items": [
+      {
+       "name": "Phuket airport",
+       "sub": "The drive from Kata is about an hour. Car, 49 km, about an hour and 15 minutes. Be there 4 hours before your flight",
+       "kind": "Commute"
+      },
+      {
+       "name": "Your next arrival card",
+       "sub": "Each entry to Thailand needs a new one",
+       "kind": "Tip"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "",
+    ""
+   ],
+   [
+    "08:30",
+    "10:30"
+   ],
+   [
+    "13:00",
+    "18:30"
+   ],
+   [
+    "12:30",
+    "16:30"
+   ],
+   [
+    "09:00",
+    "11:30"
+   ],
+   [
+    "08:00"
+   ],
+   [
+    "09:30",
+    ""
+   ],
+   [
+    "",
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Two hotels, one main sight a day, and a beach at the end. The Bangkok days start early and stop by lunch, so children can nap and grandparents can rest.\n\nPhuket is four nights in Kata, a calm beach that suits families. There is one boat day, one morning in the old town, and one day with no plan at all.\n\nDay 1: Land in Bangkok\nWith children and bags, take a metered taxi from the official queue at the airport. Do nothing else today: eat early and sleep. Look for the word “jay”, which means food without meat or fish.\n\nDay 2: Grand Palace and Wat Pho\nBe at the Grand Palace when it opens at 8:30 am, before the heat. Shoulders and knees must be covered. Wat Pho and its giant reclining Buddha are next door. Go back to the hotel for the afternoon.\n\nDay 3: A day for the kids\nKeep the hottest hours indoors at the aquarium, then get on the river as the light goes and the temples switch on.\n\nDay 4: Fly to Phuket\nKata is a one-kilometre beach, calmer than Patong and good for families. The Smart Bus runs down the west coast for 100 baht. With bags and children, book a car.\n\nDay 5: Old town and the Big Buddha\nWalk Thalang Road and the streets around it, with shophouses from the tin-mining days. Go in the morning, stop at the Big Buddha on the way back, then swim.\n\nDay 6: Islands by boat\nSteep limestone islands in calm water, among them the one from a James Bond film. Ask about life jackets in children’s sizes before you pay.\n\nDay 7: Slow beach day\nNo plan is the plan. Kata Noi is one kilometre south, smaller and quieter. From May to October the surf can be dangerous, so follow the flags.\n\nDay 8: Fly home\nThe airport is at the north end of the island and Kata is in the south, so leave early even for an afternoon flight."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: December to March.\n\nIs Thailand good for vegetarian families?\nYes, if you know the word to look for. “Jay” means food without meat or fish, and yellow flags mark stalls that serve it.\n\nWhich Phuket beach is best with children?\nKata is a good base: about a kilometre long and calmer than Patong. Kata Noi, just south, is quieter still.\n\nDo children need an arrival card?\nYes. Every traveller needs their own Thailand Digital Arrival Card, children included. It is free.\n\nIs it safe to swim in Phuket all year?\nNo. From May to October the surf and currents can be dangerous. Follow the flags on the beach.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "chiang-mai-pai",
+  "trip": {
+   "title": "Chiang Mai and Pai, the slow north",
+   "country": "Thailand",
+   "mood": "Mountains",
+   "who": "Couples",
+   "styles": [
+    "Temples",
+    "Cafés",
+    "Slow days"
+   ],
+   "price": 0,
+   "freeDays": 7,
+   "stops": [
+    {
+     "place": "Chiang Mai",
+     "nights": 4,
+     "stayName": "Old city guesthouse"
+    },
+    {
+     "place": "Pai",
+     "nights": 2,
+     "stayName": "Riverside bungalow"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Chiang Mai",
+     "sub": "An old city walk and a noodle dinner",
+     "place": "Chiang Mai",
+     "stay": "Old city guesthouse",
+     "items": [
+      {
+       "name": "Wat Chedi Luang",
+       "sub": "The ruined chedi in the old city. Taxi from the airport, 4 km, about 15 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Khao soi for dinner",
+       "sub": "Northern curry noodles",
+       "kind": "Food"
+      },
+      {
+       "name": "Cover your shoulders",
+       "sub": "Temples ask for covered shoulders and knees; carry a scarf",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Doi Suthep morning",
+     "sub": "The mountain temple before the heat",
+     "place": "Chiang Mai",
+     "stay": "Old city guesthouse",
+     "items": [
+      {
+       "name": "Wat Phra That Doi Suthep",
+       "sub": "Go early; 300-odd steps or the funicular. Red shared truck from the old city, 16 km, about 35 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Nimman cafés",
+       "sub": "Coffee grown in the hills around the city. Shared truck, 13 km, about 30 minutes",
+       "kind": "Food"
+      },
+      {
+       "name": "Red songthaews",
+       "sub": "Shared red trucks: agree the fare before you get in",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Elephants, the ethical way",
+     "sub": "A sanctuary that does not offer rides",
+     "place": "Chiang Mai",
+     "stay": "Old city guesthouse",
+     "items": [
+      {
+       "name": "Elephant sanctuary half day",
+       "sub": "Pick one with no riding and no shows",
+       "kind": "Activity"
+      },
+      {
+       "name": "Warorot market",
+       "sub": "Sai ua sausage and northern snacks. Taxi or shared truck from the old city",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Temples and the night market",
+     "sub": "A Lanna temple, then a street market",
+     "place": "Chiang Mai",
+     "stay": "Old city guesthouse",
+     "items": [
+      {
+       "name": "Wat Phra Singh",
+       "sub": "Lanna temple in the old city. Walk from your guesthouse",
+       "kind": "Place"
+      },
+      {
+       "name": "Sunday Walking Street",
+       "sub": "On Sundays; on other nights try the Night Bazaar. Walk, about 10 minutes",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Up the hill to Pai",
+     "sub": "Minivan, about three hours of curves",
+     "place": "Pai",
+     "stay": "Riverside bungalow",
+     "items": [
+      {
+       "name": "Minivan to Pai",
+       "sub": "Book a morning seat; take a motion sickness tablet",
+       "kind": "Commute"
+      },
+      {
+       "name": "Pai walking street",
+       "sub": "Evening market on the main road. Morning minivan from Chiang Mai, 129 km, about three hours",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Pai canyon and the falls",
+     "sub": "A waterfall swim, then a sunset",
+     "place": "Pai",
+     "stay": "Riverside bungalow",
+     "items": [
+      {
+       "name": "Mo Paeng waterfall",
+       "sub": "Natural rock slide in the dry season. Taxi or tour from town, 7 km, about 20 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Pai Canyon at sunset",
+       "sub": "Narrow ridges: wear shoes with grip. Taxi or tour, 14 km, about 30 minutes",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Back to Chiang Mai and home",
+     "sub": "Morning minivan to the airport",
+     "place": "Chiang Mai",
+     "stay": "",
+     "items": [
+      {
+       "name": "Chiang Mai airport",
+       "sub": "Take a van that arrives at least four hours before your flight. Minivan from Pai, about three hours, then a short taxi",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "16:30",
+    "",
+    ""
+   ],
+   [
+    "08:00",
+    "11:00",
+    ""
+   ],
+   [
+    "08:00",
+    "16:00"
+   ],
+   [
+    "16:00",
+    "17:30"
+   ],
+   [
+    "",
+    "18:00"
+   ],
+   [
+    "10:00",
+    "17:00"
+   ],
+   [
+    "08:00"
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Northern Thailand at walking pace: old temples, a mountain, good coffee, and two nights in a valley with hot days and cool evenings.\n\nChiang Mai gets four nights, so you never need to rush a morning. Pai gets two, which is enough for the waterfall, the canyon and an evening on the walking street.\n\nDay 1: Land in Chiang Mai\nChiang Mai’s old city is a square inside a moat, easy to walk. Start at Wat Chedi Luang, then find khao soi, the northern curry noodle soup, for dinner.\n\nDay 2: Doi Suthep morning\nThe temple looks over the city from a mountainside. Go early for the view, with shoulders and knees covered. Come down to Nimman for coffee grown in the hills you just saw.\n\nDay 3: Elephants, the ethical way\nChoose a place with no rides and no shows, and read recent reviews first. You are back by mid-afternoon, with time for the market.\n\nDay 4: Temples and the night market\nA slow day in the old city. On Sunday the Walking Street fills Ratchadamnoen Road from about 5 pm to 11 pm, so start this trip on a Thursday if you can.\n\nDay 5: Up the hill to Pai\nThe road to Pai has steep bends all the way, so pick a daytime seat and bring something for motion sickness. We do not suggest riding it on a scooter as a beginner.\n\nDay 6: Pai canyon and the falls\nSlide down the rocks at Mo Paeng, rest through the heat, then watch the sun go down from Pai Canyon. The paths there are narrow, so wear shoes with grip.\n\nDay 7: Back to Chiang Mai and home\nTake a morning minivan and leave several hours between it and your flight. The bends feel shorter on the way down."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: November to January.\n\nHow do you get from Chiang Mai to Pai?\nBy minivan, in about three hours on a road of steep bends. Choose a daytime seat and bring something for motion sickness.\n\nWhen is the smoky season?\nFrom about February to April, smoke from farm fires can make the air unhealthy in the north. Choose other months.\n\nAre two nights in Pai enough?\nYes, for the main sights. Add a night if you want a day with nothing booked.\n\nWhat should you pack?\nClothes that cover shoulders and knees for temples, shoes with grip for the canyon, and a warm layer from November to January.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "bangkok-food",
+  "trip": {
+   "title": "Bangkok food in three nights",
+   "country": "Thailand",
+   "mood": "Food",
+   "who": "Friends",
+   "styles": [
+    "Street food",
+    "Markets",
+    "Late nights"
+   ],
+   "price": 0,
+   "freeDays": 4,
+   "stops": [
+    {
+     "place": "Bangkok",
+     "nights": 3,
+     "stayName": "Riverside hotel"
+    }
+   ],
+   "days": [
+    {
+     "title": "Chinatown at night",
+     "sub": "Yaowarat after dark",
+     "place": "Bangkok",
+     "stay": "Riverside hotel",
+     "items": [
+      {
+       "name": "Yaowarat Road",
+       "sub": "Stalls open from about 6 pm; go hungry. MRT to Wat Mangkon, then walk",
+       "kind": "Food"
+      },
+      {
+       "name": "Chao Phraya Express boat",
+       "sub": "The orange-flag boat is the cheap way along the river",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Old town and the river",
+     "sub": "Temples in the morning, food all day",
+     "place": "Bangkok",
+     "stay": "Riverside hotel",
+     "items": [
+      {
+       "name": "Wat Pho",
+       "sub": "The reclining Buddha; open from 8 am. Taxi or river boat to Tha Tien",
+       "kind": "Place"
+      },
+      {
+       "name": "Tha Tien boat noodles",
+       "sub": "Small bowls, order three. Walk, about 5 minutes",
+       "kind": "Food"
+      },
+      {
+       "name": "Wat Arun at sunset",
+       "sub": "Cross by the ferry from Tha Tien. Small ferry from Tha Tien pier",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Markets and malls",
+     "sub": "Two markets, side by side",
+     "place": "Bangkok",
+     "stay": "Riverside hotel",
+     "items": [
+      {
+       "name": "Or Tor Kor market",
+       "sub": "Fruit and curries, very clean. MRT to Kamphaeng Phet",
+       "kind": "Food"
+      },
+      {
+       "name": "Chatuchak weekend market",
+       "sub": "Saturdays and Sundays only. Walk, about 10 minutes",
+       "kind": "Place"
+      },
+      {
+       "name": "Use the BTS and MRT",
+       "sub": "Trains beat traffic; tap a card or buy tokens",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "One last breakfast",
+     "place": "Bangkok",
+     "stay": "",
+     "items": [
+      {
+       "name": "Airport Rail Link",
+       "sub": "Phaya Thai to Suvarnabhumi in about 30 minutes. BTS Skytrain to Phaya Thai. Be there 4 hours before your flight",
+       "kind": "Train"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "18:30",
+    ""
+   ],
+   [
+    "08:30",
+    "11:30",
+    "16:30"
+   ],
+   [
+    "09:30",
+    "11:00",
+    ""
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Three nights built around meals. Chinatown after dark, boat noodles by the river, and two markets side by side, with just enough temples in between to earn the next plate.\n\nYou keep one hotel and use trains and boats, which are cheaper and often faster than a taxi. Arrive on a Thursday or Friday so that the market day lands on a weekend.\n\nDay 1: Chinatown at night\nKeep the first evening light and the stomach empty. Chinatown’s street food gets going at sunset, and small plates from many stalls beat one big dinner.\n\nDay 2: Old town and the river\nTemples first, while it is cool. Wat Pho costs 300 baht. Lunch is boat noodles by the pier: the bowls are small on purpose. Then cross the river for Wat Arun, the Temple of Dawn, as the light turns.\n\nDay 3: Markets and malls\nTwo markets that sit side by side: Or Tor Kor for perfect fruit and curries, then Chatuchak for everything else. Come on a Saturday or Sunday, and start before the heat.\n\nDay 4: Fly home\nOne last slow breakfast, then the train. The Airport Rail Link costs 45 baht and skips the traffic."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: November to February.\n\nWhat time does Chinatown street food start?\nStalls on Yaowarat Road open from about 6 pm, and the street gets busy at sunset.\n\nWhich days is Chatuchak market open?\nThe full market is open on Saturdays and Sundays. Or Tor Kor, next to it, is good on other days too.\n\nHow do you get from the airport to the city?\nThe Airport Rail Link takes about 26 minutes to Phaya Thai and costs 45 baht. It runs from about 6 am to midnight.\n\nWhat should you wear to the temples?\nCover your shoulders and knees. A light scarf in your bag solves it.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "bangkok-ayutthaya",
+  "trip": {
+   "title": "Bangkok and Ayutthaya long weekend",
+   "country": "Thailand",
+   "mood": "Culture",
+   "who": "Friends",
+   "styles": [
+    "History on a budget"
+   ],
+   "price": 0,
+   "freeDays": 4,
+   "stops": [
+    {
+     "place": "Bangkok",
+     "nights": 3,
+     "stayName": "Budget hotel near Hua Lamphong"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Bangkok",
+     "sub": "Into the city, then street food",
+     "place": "Bangkok",
+     "stay": "Budget hotel near Hua Lamphong",
+     "items": [
+      {
+       "name": "Airport Rail Link",
+       "sub": "Cheapest way in from Suvarnabhumi. Airport Rail Link, about 26 minutes",
+       "kind": "Train"
+      },
+      {
+       "name": "Chinatown dinner",
+       "sub": "Yaowarat Road after 6 pm. Taxi, 5 km. Allow 30 minutes in traffic",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Day trip to Ayutthaya",
+     "sub": "The old capital by train",
+     "place": "Ayutthaya",
+     "stay": "Budget hotel near Hua Lamphong",
+     "items": [
+      {
+       "name": "Train to Ayutthaya",
+       "sub": "80 minutes to two hours from Bangkok",
+       "kind": "Train"
+      },
+      {
+       "name": "Rent bicycles",
+       "sub": "The ruins are spread out; bikes are cheap at the station. Train from Bangkok, 80 minutes to two hours",
+       "kind": "Activity"
+      },
+      {
+       "name": "Wat Mahathat",
+       "sub": "The Buddha head in the tree roots. Bicycle, 5 km by road",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Temples and the river",
+     "sub": "Two temples, a ferry, a rooftop",
+     "place": "Bangkok",
+     "stay": "Budget hotel near Hua Lamphong",
+     "items": [
+      {
+       "name": "Wat Pho",
+       "sub": "Open from 8 am. Taxi or MRT to Sanam Chai",
+       "kind": "Place"
+      },
+      {
+       "name": "Wat Arun",
+       "sub": "Ferry across from Tha Tien. Walk to Tha Tien, then a small ferry across",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "Morning market, then the airport",
+     "place": "Bangkok",
+     "stay": "",
+     "items": [
+      {
+       "name": "Leave three hours",
+       "sub": "Traffic to the airport can be slow in the morning",
+       "kind": "Tip"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "15:00",
+    "18:30"
+   ],
+   [
+    "",
+    "09:30",
+    "10:00"
+   ],
+   [
+    "08:00",
+    "10:00"
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "A long weekend with street food, riverside temples and the ruins of Thailand’s old capital, all from one hotel.\n\nAyutthaya is an easy day trip by train. You hire a bicycle at the station and ride between the ruins, then come back in time for dinner.\n\nDay 1: Land in Bangkok\nFrom Suvarnabhumi, the Airport Rail Link runs from about 6 am to midnight and reaches Phaya Thai in about 26 minutes for 45 baht. Drop your bags, then go straight to Chinatown for dinner.\n\nDay 2: Day trip to Ayutthaya\nThe old capital, with ruins close enough to cycle between. See the Buddha head held by tree roots at Wat Mahathat. There is little shade, so start early, and look up the last train back before you leave the station.\n\nDay 3: Temples and the river\nStart at Wat Pho when it opens, then take the small ferry from Tha Tien to Wat Arun, the Temple of Dawn. Rest through the afternoon heat and save a rooftop for the evening.\n\nDay 4: Fly home\nTake a slow breakfast and leave early for the airport. Flying late? The floating markets at Damnoen Saduak run in the morning."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: November to February.\n\nCan you visit Ayutthaya in a day from Bangkok?\nYes. The train takes 80 minutes to two hours each way. Start early and check the last train back.\n\nIs a bicycle a good way to see it?\nYes. The ruins are close together and the paths are paved, but there is little shade. Bring water and a hat.\n\nHow much are the main Bangkok temples?\nThe Grand Palace is 500 baht and Wat Pho is 300 baht.\n\nDo you need to dress for temples in Ayutthaya?\nYes. Cover shoulders and knees, even among the ruins.\n\nFacts from Wikivoyage (CC BY-SA 4.0), read on 22 December 2026. Times of day are suggestions."
+   }
+  ]
+ },
+ {
+  "slug": "dubai-abu-dhabi",
+  "trip": {
+   "title": "Dubai first time, with a day in Abu Dhabi",
+   "country": "Dubai",
+   "mood": "Culture",
+   "who": "Families",
+   "styles": [
+    "City sights",
+    "Desert",
+    "Easy pace"
+   ],
+   "price": 0,
+   "freeDays": 5,
+   "stops": [
+    {
+     "place": "Dubai",
+     "nights": 4,
+     "stayName": "Family room near a Red Line metro station"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land and see the fountain",
+     "sub": "An easy evening around Dubai Mall",
+     "place": "Dubai",
+     "stay": "Family room near a Red Line metro station",
+     "items": [
+      {
+       "name": "Metro to your hotel",
+       "sub": "The Red Line runs from the airport along the coast",
+       "kind": "Commute"
+      },
+      {
+       "name": "Dubai Fountain",
+       "sub": "Free to watch from outside Dubai Mall. Evening shows are the best; check the times that day",
+       "kind": "Place"
+      },
+      {
+       "name": "Dinner at Dubai Mall",
+       "sub": "A food court with something for everyone, right next to the fountain",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Old Dubai by the creek",
+     "sub": "Wind towers, a boat ride, gold and spices",
+     "place": "Dubai",
+     "stay": "Family room near a Red Line metro station",
+     "items": [
+      {
+       "name": "Al Fahidi Historical Neighbourhood",
+       "sub": "Old lanes with small galleries and cafés",
+       "kind": "Place"
+      },
+      {
+       "name": "Cross Dubai Creek by abra",
+       "sub": "A short ride on a wooden water taxi, from Bur Dubai to Deira. Carry small change",
+       "kind": "Activity"
+      },
+      {
+       "name": "Spice Souk",
+       "sub": "Small shops of saffron, dried lemon and incense. Bargain before you buy",
+       "kind": "Place"
+      },
+      {
+       "name": "Gold Souk",
+       "sub": "Windows full of gold, mostly 22 carat. Looking is free",
+       "kind": "Place"
+      },
+      {
+       "name": "Dubai Frame",
+       "sub": "Old Dubai on one side, new Dubai on the other, from a bridge 150 metres up",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Up high, then into the desert",
+     "sub": "Burj Khalifa in the morning, dunes at sunset",
+     "place": "Dubai",
+     "stay": "Family room near a Red Line metro station",
+     "items": [
+      {
+       "name": "Burj Khalifa observation deck",
+       "sub": "Book a time ahead. The way in is on the lower ground floor of Dubai Mall",
+       "kind": "Activity"
+      },
+      {
+       "name": "Dubai Aquarium",
+       "sub": "A walk-through tunnel in the middle of Dubai Mall, good for children",
+       "kind": "Activity"
+      },
+      {
+       "name": "Desert safari with dinner",
+       "sub": "About five hours, with dunes, a camp and dinner. Hotel pick-up is usual; confirm the time",
+       "kind": "Activity"
+      },
+      {
+       "name": "Dress for the desert",
+       "sub": "Closed shoes fill with sand, so wear sandals. Winter nights get cool: bring a layer",
+       "kind": "Tip"
+      }
+     ]
+    },
+    {
+     "title": "A day in Abu Dhabi",
+     "sub": "The white mosque, the Louvre and the sea",
+     "place": "Abu Dhabi",
+     "stay": "Family room near a Red Line metro station",
+     "items": [
+      {
+       "name": "Dubai to Abu Dhabi",
+       "sub": "Car, 130 km, about 1 hour 20 minutes. Buses take about two hours",
+       "kind": "Commute"
+      },
+      {
+       "name": "Sheikh Zayed Grand Mosque",
+       "sub": "82 white domes. Cover arms and legs; women also cover their hair. Do not plan it for a Friday without checking the hours",
+       "kind": "Place"
+      },
+      {
+       "name": "Louvre Abu Dhabi",
+       "sub": "Art from many countries under one great dome. Closed on Mondays",
+       "kind": "Place"
+      },
+      {
+       "name": "Abu Dhabi Corniche",
+       "sub": "A long walk by the sea, with beaches and parks",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Beach, then home",
+     "sub": "A slow morning by the sea",
+     "place": "Dubai",
+     "stay": "",
+     "items": [
+      {
+       "name": "Jumeirah Beach",
+       "sub": "Go early, while the sand is still cool",
+       "kind": "Place"
+      },
+      {
+       "name": "Jumeirah Mosque",
+       "sub": "One of the few mosques here open to visitors who are not Muslim. Check the tour times",
+       "kind": "Place"
+      },
+      {
+       "name": "Dubai airport",
+       "sub": "Be there 3 hours before your flight. The Red Line goes to the airport",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "17:30",
+    "19:30",
+    ""
+   ],
+   [
+    "09:00",
+    "10:30",
+    "11:00",
+    "11:45",
+    "17:00"
+   ],
+   [
+    "09:30",
+    "11:00",
+    "15:00",
+    ""
+   ],
+   [
+    "08:00",
+    "09:30",
+    "13:00",
+    "16:30"
+   ],
+   [
+    "08:30",
+    "10:30",
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Old Dubai by the creek, new Dubai from the top of the tallest tower, one evening in the desert and one day in Abu Dhabi. You unpack once and stay in the same room for all four nights.\n\nOutdoor plans sit in the mornings and evenings, and the middle of the day goes to places with air conditioning.\n\nDay 1: Land and see the fountain\nTake the metro in: the Red Line stops at the airport and near the Burj Khalifa. Keep the first evening simple, with dinner at the mall and the fountain outside.\n\nDay 2: Old Dubai by the creek\nThis is the Dubai from before the towers. Walk the lanes of Al Fahidi, cross the creek on a small wooden boat, and let your nose lead you through the souks on the other side.\n\nDay 3: Up high, then into the desert\nGo up the Burj Khalifa early, rest at the hotel, then leave for the desert in the afternoon. The dune drive is bumpy. If anyone gets carsick, ask for a trip without it.\n\nDay 4: A day in Abu Dhabi\nThe drive is about an hour and twenty minutes, or two hours by bus. Start at the Grand Mosque, before the crowds and the heat, and finish with a walk by the water.\n\nDay 5: Beach, then home\nSpend the last hours at the beach, with a mosque visit on the way if you like buildings. Then take the metro back to the airport."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: October to April.\n\nWhen is the best time to go?\nFrom October to April the days are warm and the evenings pleasant. Summer is very hot.\n\nDo you need a car?\nNo. The metro and taxis cover the city, and buses or a day tour go to Abu Dhabi.\n\nWhat should you wear?\nLight clothes that cover shoulders and knees work everywhere. Mosques ask for more.\n\nWhat changes during Ramadan?\nOpening hours differ, and it is polite not to eat or drink in public in the daytime.\n\nDo Indian passport holders need a visa?\nYes. Ask your airline, hotel or a travel agent for a 30 or 60 day tourist visa; allow two weeks. With a US green card, or a UK or EU residence visa, you can get 14 days on arrival.\n\nMain facts from Wikivoyage (CC BY-SA 4.0), read on 28 December 2026. Times of day are suggestions; check opening hours before you go."
+   }
+  ],
+  "art": "dubai"
+ },
+ {
+  "slug": "istanbul-cappadocia",
+  "trip": {
+   "title": "Istanbul and Cappadocia, slowly",
+   "country": "Turkey",
+   "mood": "Culture",
+   "who": "Couples",
+   "styles": [
+    "Mosques",
+    "Valley walks",
+    "Cave stays"
+   ],
+   "price": 0,
+   "freeDays": 7,
+   "stops": [
+    {
+     "place": "Istanbul",
+     "nights": 3,
+     "stayName": "Small hotel in Sultanahmet"
+    },
+    {
+     "place": "Göreme",
+     "nights": 3,
+     "stayName": "Cave hotel in Göreme"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Istanbul",
+     "sub": "Sultanahmet at dusk",
+     "place": "Istanbul",
+     "stay": "Small hotel in Sultanahmet",
+     "items": [
+      {
+       "name": "Istanbul Airport to Sultanahmet",
+       "sub": "Metro line M11, then change. Buy an Istanbulkart at the airport station",
+       "kind": "Commute"
+      },
+      {
+       "name": "Sultanahmet Square",
+       "sub": "Hagia Sophia on one side, the Blue Mosque on the other",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Domes, a cistern and a palace",
+     "sub": "The old city on foot",
+     "place": "Istanbul",
+     "stay": "Small hotel in Sultanahmet",
+     "items": [
+      {
+       "name": "Hagia Sophia",
+       "sub": "Finished in 537, a church, a mosque, a museum and now a mosque again",
+       "kind": "Place"
+      },
+      {
+       "name": "Blue Mosque",
+       "sub": "Six minarets, and walls of blue tiles. Shoes come off at the door",
+       "kind": "Place"
+      },
+      {
+       "name": "Basilica Cistern",
+       "sub": "An underground water store from 532, held up by 336 columns",
+       "kind": "Place"
+      },
+      {
+       "name": "Topkapı Palace",
+       "sub": "Home of the sultans for four centuries. Closed on Tuesdays. Allow three hours with the Harem",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Bazaars and the Bosphorus",
+     "sub": "Tea, spices and a ferry",
+     "place": "Istanbul",
+     "stay": "Small hotel in Sultanahmet",
+     "items": [
+      {
+       "name": "Grand Bazaar",
+       "sub": "More than 4,400 shops under one roof. Closed on Sundays. Expect to bargain",
+       "kind": "Buy"
+      },
+      {
+       "name": "Süleymaniye Mosque",
+       "sub": "On a hill above the Golden Horn, and calmer than the Blue Mosque",
+       "kind": "Place"
+      },
+      {
+       "name": "Spice Bazaar",
+       "sub": "Spices, dried fruit and sweets, near the ferry piers",
+       "kind": "Buy"
+      },
+      {
+       "name": "Bosphorus ferry",
+       "sub": "Boats leave from Eminönü. The short trips are enough for a first look",
+       "kind": "Activity"
+      },
+      {
+       "name": "Galata Tower",
+       "sub": "The city from above, near sunset. Lifts go most of the way",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly to Cappadocia",
+     "sub": "Caves and a first sunset",
+     "place": "Göreme",
+     "stay": "Cave hotel in Göreme",
+     "items": [
+      {
+       "name": "Fly to Nevşehir",
+       "sub": "About 90 minutes from Istanbul. Kayseri airport also works, but is further away",
+       "kind": "Flight"
+      },
+      {
+       "name": "Airport to Göreme",
+       "sub": "Ask your hotel for a shuttle when you book the flight",
+       "kind": "Commute"
+      },
+      {
+       "name": "Lovers’ Hill",
+       "sub": "A viewpoint a short walk from the village centre. Good at sunset",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Balloons and painted churches",
+     "sub": "Up before the sun",
+     "place": "Göreme",
+     "stay": "Cave hotel in Göreme",
+     "items": [
+      {
+       "name": "Hot-air balloon at sunrise",
+       "sub": "About an hour in the air, and only in calm weather. Hotel pick-up before dawn",
+       "kind": "Activity"
+      },
+      {
+       "name": "Göreme Open Air Museum",
+       "sub": "Cave churches with wall paintings, 1 km from the village. The Dark Church costs extra and is worth it",
+       "kind": "Place"
+      },
+      {
+       "name": "Walk in Rose Valley",
+       "sub": "Pink rock, small churches and good evening light. Wear proper shoes",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "A city under the ground",
+     "sub": "Tunnels, then a valley walk",
+     "place": "Göreme",
+     "stay": "Cave hotel in Göreme",
+     "items": [
+      {
+       "name": "Derinkuyu underground city",
+       "sub": "Deep tunnels and rooms south of Nevşehir. Go by tour or car",
+       "kind": "Place"
+      },
+      {
+       "name": "Uçhisar Castle",
+       "sub": "A tall rock full of rooms, with a wide view",
+       "kind": "Place"
+      },
+      {
+       "name": "Pigeon Valley walk",
+       "sub": "About 4 km, mostly downhill, from Uçhisar to Göreme",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "One last look at the balloons",
+     "place": "Göreme",
+     "stay": "",
+     "items": [
+      {
+       "name": "Watch the balloons",
+       "sub": "From any open spot above the village",
+       "kind": "Place"
+      },
+      {
+       "name": "Nevşehir to Istanbul",
+       "sub": "Leave at least three hours before your next flight. Istanbul has two airports, so check which one you need",
+       "kind": "Flight"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "16:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    "10:30",
+    "12:00",
+    "14:00"
+   ],
+   [
+    "09:30",
+    "11:30",
+    "13:00",
+    "14:30",
+    "18:00"
+   ],
+   [
+    "10:00",
+    "13:00",
+    "18:00"
+   ],
+   [
+    "05:00",
+    "10:30",
+    "16:30"
+   ],
+   [
+    "09:30",
+    "14:00",
+    "15:30"
+   ],
+   [
+    "06:00",
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Three nights in the old heart of Istanbul, then a short flight to a valley of stone chimneys and rooms cut into rock.\n\nThere are three mornings in Cappadocia. Balloons fly only in calm weather, so book the first morning and keep the others as spares.\n\nDay 1: Land in Istanbul\nThe metro runs from the new airport to the city, with a change on the way. Drop your bags and walk to the square between the two great mosques as the lights come on.\n\nDay 2: Domes, a cistern and a palace\nEverything today is a few minutes apart. Both mosques are in use, so visit between prayers, with covered shoulders and knees and a scarf for women.\n\nDay 3: Bazaars and the Bosphorus\nStart with the covered bazaar when it opens, walk downhill to the spice market, and take a ferry up the water in the afternoon. End across the bridge in Galata.\n\nDay 4: Fly to Cappadocia\nThe flight takes about 90 minutes. Settle into a cave room, then climb the small hill behind the village for the evening view.\n\nDay 5: Balloons and painted churches\nThe balloon van comes in the dark. If the wind says no, you have two more mornings. After breakfast, see the cave churches before the tour groups.\n\nDay 6: A city under the ground\nWhole villages once hid below ground here. The passages are low and narrow, so skip this one if small spaces worry you. Walk back to Göreme through Pigeon Valley.\n\nDay 7: Fly home\nWatch the balloons from the village if you are up early. Then fly back through Istanbul, with plenty of time between flights."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: April to June, September and October.\n\nIs 7 days enough?\nYes, for these two places. Add three days if you also want Ephesus and Pamukkale.\n\nDo balloons fly every day?\nNo. Wind and weather stop them often, so plan more than one morning and book with someone who refunds a cancelled flight.\n\nWhen should you not go?\nWinters in Cappadocia are cold and snowy, and midsummer days are hot.\n\nIs Göreme easy without a car?\nYes. Small buses link the villages, and tours pick you up.\n\nDo Indian passport holders need a visa?\nYes. With a valid US, UK, Irish or Schengen visa you may get an e-Visa on evisa.gov.tr. Otherwise start at visa.gov.tr, at least a month before you travel.\n\nMain facts from Wikivoyage (CC BY-SA 4.0), read on 28 December 2026. Times of day are suggestions; check opening hours before you go."
+   }
+  ],
+  "art": "cappadocia"
+ },
+ {
+  "slug": "istanbul-ephesus-pamukkale",
+  "trip": {
+   "title": "Istanbul, Ephesus and Pamukkale",
+   "country": "Turkey",
+   "mood": "Culture",
+   "who": "Friends",
+   "styles": [
+    "Old cities",
+    "Trains",
+    "Hot springs"
+   ],
+   "price": 0,
+   "freeDays": 7,
+   "stops": [
+    {
+     "place": "Istanbul",
+     "nights": 3,
+     "stayName": "Guesthouse near a tram stop"
+    },
+    {
+     "place": "Selçuk",
+     "nights": 2,
+     "stayName": "Small hotel in Selçuk"
+    },
+    {
+     "place": "Pamukkale",
+     "nights": 1,
+     "stayName": "Guesthouse in Pamukkale village"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Istanbul",
+     "sub": "Across the bridge for dinner",
+     "place": "Istanbul",
+     "stay": "Guesthouse near a tram stop",
+     "items": [
+      {
+       "name": "Istanbul Airport to the city",
+       "sub": "Metro line M11, then change. Buy an Istanbulkart at the airport station",
+       "kind": "Commute"
+      },
+      {
+       "name": "Dinner by Galata Bridge",
+       "sub": "Grilled fish and a view of the old city",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "The old city",
+     "sub": "Two mosques and a cistern",
+     "place": "Istanbul",
+     "stay": "Guesthouse near a tram stop",
+     "items": [
+      {
+       "name": "Hagia Sophia",
+       "sub": "Finished in 537. Cover shoulders and knees; women cover their hair",
+       "kind": "Place"
+      },
+      {
+       "name": "Blue Mosque",
+       "sub": "Take your shoes off at the door and look up",
+       "kind": "Place"
+      },
+      {
+       "name": "Basilica Cistern",
+       "sub": "336 columns standing in an underground hall",
+       "kind": "Place"
+      },
+      {
+       "name": "Grand Bazaar",
+       "sub": "Get a little lost. Closed on Sundays",
+       "kind": "Buy"
+      }
+     ]
+    },
+    {
+     "title": "Two sides of the water",
+     "sub": "Ferry to Asia, evening in Galata",
+     "place": "Istanbul",
+     "stay": "Guesthouse near a tram stop",
+     "items": [
+      {
+       "name": "Ferry to Kadıköy",
+       "sub": "From Eminönü. Sit outside",
+       "kind": "Ferry"
+      },
+      {
+       "name": "Kadıköy market streets",
+       "sub": "Fish, olives, pickles and small places to eat",
+       "kind": "Food"
+      },
+      {
+       "name": "Galata Tower",
+       "sub": "A full circle of views from the top",
+       "kind": "Place"
+      },
+      {
+       "name": "İstiklal Avenue",
+       "sub": "A long walking street from Galata towards Taksim Square",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly to Izmir, train to Selçuk",
+     "sub": "A small town with storks and ruins",
+     "place": "Selçuk",
+     "stay": "Small hotel in Selçuk",
+     "items": [
+      {
+       "name": "Fly to Izmir",
+       "sub": "To Adnan Menderes airport",
+       "kind": "Flight"
+      },
+      {
+       "name": "Izmir airport to Selçuk",
+       "sub": "IZBAN suburban train, 55 km, with a change at Tepeköy. Check the times: the last part runs about every 90 minutes",
+       "kind": "Train"
+      },
+      {
+       "name": "Basilica of St John",
+       "sub": "On the hill above the town. Closes in the early evening",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A day in Ephesus",
+     "sub": "Marble streets, a library and a theatre",
+     "place": "Selçuk",
+     "stay": "Small hotel in Selçuk",
+     "items": [
+      {
+       "name": "Ephesus",
+       "sub": "Take a taxi to the upper gate and walk down to the lower one",
+       "kind": "Place"
+      },
+      {
+       "name": "Library of Celsus",
+       "sub": "The famous front catches the morning light",
+       "kind": "Place"
+      },
+      {
+       "name": "Terrace Houses",
+       "sub": "Homes with mosaics, under a roof. An extra ticket, and worth it",
+       "kind": "Place"
+      },
+      {
+       "name": "Ephesus Museum",
+       "sub": "In Selçuk, with the statues found at the site",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Train to the white pools",
+     "sub": "Barefoot at sunset",
+     "place": "Pamukkale",
+     "stay": "Guesthouse in Pamukkale village",
+     "items": [
+      {
+       "name": "Selçuk to Denizli",
+       "sub": "About three hours on the regional train. Check the times the day before",
+       "kind": "Train"
+      },
+      {
+       "name": "Denizli to Pamukkale",
+       "sub": "Small bus from the lower level of the bus station, 20 km",
+       "kind": "Commute"
+      },
+      {
+       "name": "Pamukkale travertines",
+       "sub": "White pools down a hillside. You walk up barefoot, so bring a bag for your shoes",
+       "kind": "Place"
+      },
+      {
+       "name": "Hierapolis",
+       "sub": "A Roman city at the top, with a large theatre",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "Denizli to Istanbul",
+     "place": "Pamukkale",
+     "stay": "",
+     "items": [
+      {
+       "name": "Denizli to Istanbul",
+       "sub": "Leave at least three hours before your next flight, and check which Istanbul airport you need",
+       "kind": "Flight"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "16:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    "10:30",
+    "12:00",
+    "15:00"
+   ],
+   [
+    "10:00",
+    "11:00",
+    "16:00",
+    "18:00"
+   ],
+   [
+    "10:00",
+    "13:00",
+    "16:00"
+   ],
+   [
+    "08:30",
+    "10:00",
+    "10:45",
+    "15:00"
+   ],
+   [
+    "09:30",
+    "13:00",
+    "16:00",
+    "17:30"
+   ],
+   [
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "A big city, a Roman city, and a hill of white pools. This one is for people who like ruins, trains and walking.\n\nYou fly once inside the country and take trains for the rest, so it is easy on the budget.\n\nDay 1: Land in Istanbul\nLeave your bags and head to the Galata Bridge, where people fish from the top and eat below.\n\nDay 2: The old city\nGo early to Hagia Sophia, then take the rest at walking pace. Mosques close to visitors at prayer times.\n\nDay 3: Two sides of the water\nA public ferry takes you from Europe to Asia for the price of a bus ride. Eat well in Kadıköy, come back, and walk up to Galata.\n\nDay 4: Fly to Izmir, train to Selçuk\nThe airport has its own train station, so there is no need to go into Izmir. Selçuk is small and easy to walk.\n\nDay 5: A day in Ephesus\nStart at the upper gate and walk downhill. There is very little shade, so be there when it opens, with a hat and water.\n\nDay 6: Train to the white pools\nThe train to Denizli takes about three hours. Go up in the late afternoon, when the light is soft and the day tours have left.\n\nDay 7: Fly home\nDenizli has an airport of its own with flights to Istanbul. Book the transfer the day before."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: April to June, September and October.\n\nCan you swim in the pools at Pamukkale?\nYou can walk in the shallow ones that are open. A separate warm pool at the top has its own ticket.\n\nHow long do you need at Ephesus?\nHalf a day, or a little more with the Terrace Houses and the museum.\n\nWhen should you avoid?\nMidsummer is very hot at both ruins. In winter the barefoot climb is cold.\n\nDo you need a car?\nNo. One flight, two trains and a short bus ride do it all.\n\nDo Indian passport holders need a visa?\nYes. With a valid US, UK, Irish or Schengen visa you may get an e-Visa on evisa.gov.tr. Otherwise start at visa.gov.tr, at least a month before you travel.\n\nMain facts from Wikivoyage (CC BY-SA 4.0), read on 28 December 2026. Times of day are suggestions; check opening hours before you go."
+   }
+  ],
+  "art": "istanbul"
+ },
+ {
+  "slug": "singapore-family",
+  "trip": {
+   "title": "Singapore with children, five easy days",
+   "country": "Singapore",
+   "mood": "Food",
+   "who": "Families",
+   "styles": [
+    "Easy pace",
+    "Theme park",
+    "Vegetarian friendly"
+   ],
+   "price": 0,
+   "freeDays": 5,
+   "stops": [
+    {
+     "place": "Singapore",
+     "nights": 4,
+     "stayName": "Family room near an MRT station"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land, then lights",
+     "sub": "Supertrees after dark",
+     "place": "Singapore",
+     "stay": "Family room near an MRT station",
+     "items": [
+      {
+       "name": "Changi airport to the city",
+       "sub": "The MRT goes to the airport. Taxis are easier with many bags",
+       "kind": "Train"
+      },
+      {
+       "name": "Satay by the Bay",
+       "sub": "Open-air food stalls next to the gardens",
+       "kind": "Food"
+      },
+      {
+       "name": "Supertree light show",
+       "sub": "Free, at Gardens by the Bay. There is a second show at 8:45 pm",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Gardens and the bay",
+     "sub": "A cool forest and the Merlion",
+     "place": "Singapore",
+     "stay": "Family room near an MRT station",
+     "items": [
+      {
+       "name": "Cloud Forest and Flower Dome",
+       "sub": "Two cooled glass houses at Gardens by the Bay. If you pick one, pick Cloud Forest",
+       "kind": "Activity"
+      },
+      {
+       "name": "ArtScience Museum",
+       "sub": "Rooms of light and play for children. A good place to be when it rains",
+       "kind": "Activity"
+      },
+      {
+       "name": "Merlion",
+       "sub": "The lion with a fish tail, across the water from the big hotel",
+       "kind": "Place"
+      },
+      {
+       "name": "Marina Bay light and water show",
+       "sub": "Free, about 15 minutes, at the front of Marina Bay Sands",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A day on Sentosa",
+     "sub": "One park, then the beach",
+     "place": "Singapore",
+     "stay": "Family room near an MRT station",
+     "items": [
+      {
+       "name": "Sentosa Express",
+       "sub": "From HarbourFront station, level 3 of the mall",
+       "kind": "Train"
+      },
+      {
+       "name": "Universal Studios Singapore",
+       "sub": "Lines are long on weekends and school holidays, so go on a weekday",
+       "kind": "Activity"
+      },
+      {
+       "name": "With small children",
+       "sub": "The Singapore Oceanarium is calmer and has more shade",
+       "kind": "Tip"
+      },
+      {
+       "name": "Palawan Beach",
+       "sub": "Sand and shallow water to end the day",
+       "kind": "Place"
+      },
+      {
+       "name": "Wings of Time",
+       "sub": "Lights, water and fire on the beach, about 20 minutes. Book ahead",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Little India and Chinatown",
+     "sub": "Two neighbourhoods and a lot of food",
+     "place": "Singapore",
+     "stay": "Family room near an MRT station",
+     "items": [
+      {
+       "name": "Sri Veeramakaliamman Temple",
+       "sub": "The busy old temple of Little India",
+       "kind": "Place"
+      },
+      {
+       "name": "Komala Vilas",
+       "sub": "Dosa and thali, all vegetarian, on Serangoon Road",
+       "kind": "Food"
+      },
+      {
+       "name": "Mustafa Centre",
+       "sub": "A huge shop that sells almost everything, open day and night",
+       "kind": "Buy"
+      },
+      {
+       "name": "Buddha Tooth Relic Temple",
+       "sub": "Four floors in Chinatown, with a roof garden",
+       "kind": "Place"
+      },
+      {
+       "name": "Maxwell Food Centre",
+       "sub": "Across the road from the temple. One of the best-known food halls",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "A garden, then home",
+     "sub": "Orchids before the airport",
+     "place": "Singapore",
+     "stay": "",
+     "items": [
+      {
+       "name": "Singapore Botanic Gardens",
+       "sub": "Free to enter. The orchid garden inside has a ticket",
+       "kind": "Place"
+      },
+      {
+       "name": "Changi airport",
+       "sub": "Be there 3 hours before your flight",
+       "kind": "Train"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "15:00",
+    "18:30",
+    "19:45"
+   ],
+   [
+    "09:30",
+    "13:00",
+    "17:30",
+    "20:00"
+   ],
+   [
+    "10:00",
+    "11:00",
+    "",
+    "17:30",
+    "19:40"
+   ],
+   [
+    "09:30",
+    "10:30",
+    "12:00",
+    "16:00",
+    "17:30"
+   ],
+   [
+    "08:30",
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "Clean, safe and simple to get around, Singapore is a kind first trip abroad with children. Trains go almost everywhere, and Indian vegetarian food is easy to find.\n\nEach day has one big thing and time to rest. It can rain on any day, so there is always something indoors close by.\n\nDay 1: Land, then lights\nTake the train in, have an early dinner, and see the garden light show. It is free, short and right for tired children.\n\nDay 2: Gardens and the bay\nGo into the glass domes in the morning, when the children are fresh. Rest in the afternoon and walk around the bay when the heat drops.\n\nDay 3: A day on Sentosa\nPick the theme park or the oceanarium, not both. The island train is quick, and getting around the island is free.\n\nDay 4: Little India and Chinatown\nToday is for walking and eating. Take your shoes off at the temples, and cover your shoulders and knees.\n\nDay 5: A garden, then home\nThe Botanic Gardens are green, wide and good for running about before a flight."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: February to April.\n\nWhen is the best time to go?\nIt is warm all year. The wettest months are November to January, and some years bring haze between May and October.\n\nIs it easy to find vegetarian food?\nYes. Little India has many vegetarian places, and most food halls have an Indian stall.\n\nHow do you get around?\nBy train and bus. You can tap a bank card to pay; check your card’s fees first.\n\nIs there a form to fill in before you land?\nYes, the SG Arrival Card. Fill it in on the official ICA site, which is free, in the three days before you arrive.\n\nDo Indian passport holders need a visa?\nYes. Apply through an authorised visa agent in the 30 days before you arrive. It costs S$30, plus the agent’s charge.\n\nMain facts from Wikivoyage (CC BY-SA 4.0), read on 28 December 2026. Times of day are suggestions; check opening hours before you go."
+   }
+  ],
+  "art": "singapore"
+ },
+ {
+  "slug": "kl-cameron-penang",
+  "trip": {
+   "title": "Kuala Lumpur, tea hills and Penang",
+   "country": "Malaysia",
+   "mood": "Food",
+   "who": "Couples",
+   "styles": [
+    "City food",
+    "Tea hills",
+    "Street art"
+   ],
+   "price": 0,
+   "freeDays": 8,
+   "stops": [
+    {
+     "place": "Kuala Lumpur",
+     "nights": 2,
+     "stayName": "Hotel near Bukit Bintang"
+    },
+    {
+     "place": "Cameron Highlands",
+     "nights": 2,
+     "stayName": "Guesthouse in Tanah Rata"
+    },
+    {
+     "place": "Penang",
+     "nights": 3,
+     "stayName": "Old shophouse stay in George Town"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land in Kuala Lumpur",
+     "sub": "The towers and a food street",
+     "place": "Kuala Lumpur",
+     "stay": "Hotel near Bukit Bintang",
+     "items": [
+      {
+       "name": "KLIA Ekspres to KL Sentral",
+       "sub": "About 30 minutes from the airport",
+       "kind": "Train"
+      },
+      {
+       "name": "Petronas Towers from KLCC Park",
+       "sub": "The park behind the mall has the best view, and a fountain",
+       "kind": "Place"
+      },
+      {
+       "name": "Jalan Alor",
+       "sub": "A whole street of grills, noodles and fruit. Check prices before you order",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Caves and the old centre",
+     "sub": "A golden statue and many steps",
+     "place": "Kuala Lumpur",
+     "stay": "Hotel near Bukit Bintang",
+     "items": [
+      {
+       "name": "Batu Caves",
+       "sub": "A Hindu temple in a hill, up a long stair. There is a train from KL Sentral. Cover your knees",
+       "kind": "Place"
+      },
+      {
+       "name": "Central Market",
+       "sub": "Crafts and batik in an old market hall",
+       "kind": "Buy"
+      },
+      {
+       "name": "Petaling Street",
+       "sub": "Chinatown: food, stalls and old shophouses",
+       "kind": "Place"
+      },
+      {
+       "name": "Petronas Towers skybridge",
+       "sub": "Book ahead. Closed on Mondays",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Up to the hills",
+     "sub": "Tea, scones and cool air",
+     "place": "Cameron Highlands",
+     "stay": "Guesthouse in Tanah Rata",
+     "items": [
+      {
+       "name": "Bus to Tanah Rata",
+       "sub": "About four and a half hours. Book a seat the day before",
+       "kind": "Commute"
+      },
+      {
+       "name": "Cameron Bharat tea estate",
+       "sub": "Tea with a view over the valley, on the road towards Ringlet",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Moss and tea",
+     "sub": "A forest in the clouds",
+     "place": "Cameron Highlands",
+     "stay": "Guesthouse in Tanah Rata",
+     "items": [
+      {
+       "name": "Mossy Forest and Mount Brinchang",
+       "sub": "A boardwalk through trees covered in moss, close to the top. Bring a jacket",
+       "kind": "Activity"
+      },
+      {
+       "name": "Strawberry farm",
+       "sub": "Pick your own near Brinchang",
+       "kind": "Activity"
+      },
+      {
+       "name": "Brinchang night market",
+       "sub": "Friday and Saturday evenings, and daily in the holidays",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Down to Penang",
+     "sub": "George Town by evening",
+     "place": "Penang",
+     "stay": "Old shophouse stay in George Town",
+     "items": [
+      {
+       "name": "Bus to Penang",
+       "sub": "About four and a half hours. Some buses stop outside George Town, so you may need a taxi",
+       "kind": "Commute"
+      },
+      {
+       "name": "Little India",
+       "sub": "Spices, music and sweets around Market Street",
+       "kind": "Place"
+      },
+      {
+       "name": "Gurney Drive food stalls",
+       "sub": "Laksa, fried noodles and iced desserts by the sea",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Street art and clan houses",
+     "sub": "George Town on foot",
+     "place": "Penang",
+     "stay": "Old shophouse stay in George Town",
+     "items": [
+      {
+       "name": "Khoo Kongsi",
+       "sub": "A clan house with a very rich carved roof",
+       "kind": "Place"
+      },
+      {
+       "name": "Armenian Street",
+       "sub": "Look for the painting of two children on a real bicycle",
+       "kind": "Place"
+      },
+      {
+       "name": "Cheong Fatt Tze Mansion",
+       "sub": "The blue house. See it on a guided tour; check the times",
+       "kind": "Place"
+      },
+      {
+       "name": "Chew Jetty",
+       "sub": "Homes on stilts over the water, with a small temple at the end. People live here, so keep your voice low",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "A temple and a hill",
+     "sub": "Cool air above the island",
+     "place": "Penang",
+     "stay": "Old shophouse stay in George Town",
+     "items": [
+      {
+       "name": "Kek Lok Si Temple",
+       "sub": "A large Buddhist temple on a hillside. Buses 203 and 204 go there",
+       "kind": "Place"
+      },
+      {
+       "name": "Penang Hill railway",
+       "sub": "A steep little train to the top, for the view",
+       "kind": "Activity"
+      },
+      {
+       "name": "Chulia Street stalls",
+       "sub": "Noodles and satay in the old town",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "Straight from the island",
+     "place": "Penang",
+     "stay": "",
+     "items": [
+      {
+       "name": "A last breakfast",
+       "sub": "Roti canai and pulled tea",
+       "kind": "Food"
+      },
+      {
+       "name": "Penang airport",
+       "sub": "Be there 3 hours before an international flight",
+       "kind": "Commute"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "16:00",
+    "18:30",
+    "20:00"
+   ],
+   [
+    "08:30",
+    "13:00",
+    "15:00",
+    "17:30"
+   ],
+   [
+    "08:30",
+    "15:30"
+   ],
+   [
+    "08:30",
+    "14:00",
+    "18:00"
+   ],
+   [
+    "08:00",
+    "17:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    "10:30",
+    "14:00",
+    "17:30"
+   ],
+   [
+    "09:00",
+    "14:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "City lights, cool green hills, then the best street food in the country. You travel by road the whole way, so there is just one flight in and one out.\n\nThe two long drives are about four and a half hours each. Both are in the morning, with the rest of the day free.\n\nDay 1: Land in Kuala Lumpur\nThe airport train reaches the city in about half an hour. See the towers lit up, then eat on Jalan Alor.\n\nDay 2: Caves and the old centre\nGo to Batu Caves early, before the heat and the crowds. Watch your bags near the monkeys. Spend the afternoon in the old centre.\n\nDay 3: Up to the hills\nTake a morning bus. The last part of the road has many bends, so sit at the front and take something for motion sickness if you need it.\n\nDay 4: Moss and tea\nThe road up Mount Brinchang is narrow, so a half-day tour is the easy way. The top is often in cloud, which suits the forest.\n\nDay 5: Down to Penang\nAnother morning on the road, then the island. Walk Little India in the evening for sweets and noise.\n\nDay 6: Street art and clan houses\nThe old town is small. Start early, stop for coffee often, and finish on the wooden jetties.\n\nDay 7: A temple and a hill\nBoth are near Air Itam, so they fit in one day. The hill train is busy on weekends.\n\nDay 8: Fly home\nPenang has its own airport, so you do not need to go back to Kuala Lumpur."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: December to March.\n\nWhen is the best time to go?\nDecember to March is good for Penang and the hills, but it can rain at any time.\n\nHow cool are the Cameron Highlands?\nDays rarely pass 25 °C, and nights can drop to about 12 °C. Bring a jacket.\n\nDo you need a car?\nNo. Buses link all three places. Use a tour for the Mossy Forest.\n\nDo Indian passport holders need a visa?\nFrom 1 January 2027, yes: an eVISA from malaysiavisa.imi.gov.my. Allow two weeks. Everyone also fills in the free arrival card, MDAC.\n\nMain facts from Wikivoyage (CC BY-SA 4.0), read on 28 December 2026. Times of day are suggestions; check opening hours before you go."
+   }
+  ]
+ },
+ {
+  "slug": "kl-malacca",
+  "trip": {
+   "title": "Kuala Lumpur and Malacca in five days",
+   "country": "Malaysia",
+   "mood": "Food",
+   "who": "Friends",
+   "styles": [
+    "Short trip",
+    "Night markets",
+    "Old port town"
+   ],
+   "price": 0,
+   "freeDays": 5,
+   "stops": [
+    {
+     "place": "Kuala Lumpur",
+     "nights": 2,
+     "stayName": "Hotel near Bukit Bintang"
+    },
+    {
+     "place": "Malacca",
+     "nights": 1,
+     "stayName": "Guesthouse near Jonker Street"
+    },
+    {
+     "place": "Kuala Lumpur",
+     "nights": 1,
+     "stayName": "Hotel near KL Sentral"
+    }
+   ],
+   "days": [
+    {
+     "title": "Land and eat",
+     "sub": "Straight to Jalan Alor",
+     "place": "Kuala Lumpur",
+     "stay": "Hotel near Bukit Bintang",
+     "items": [
+      {
+       "name": "KLIA Ekspres to KL Sentral",
+       "sub": "About 30 minutes from the airport",
+       "kind": "Train"
+      },
+      {
+       "name": "Jalan Alor",
+       "sub": "Grills, noodles and fruit from one end to the other. Check prices before you order",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Caves, markets and towers",
+     "sub": "From the oldest rock to the tallest glass",
+     "place": "Kuala Lumpur",
+     "stay": "Hotel near Bukit Bintang",
+     "items": [
+      {
+       "name": "Batu Caves",
+       "sub": "A Hindu temple in a hill, up a long stair. There is a train from KL Sentral. Cover your knees",
+       "kind": "Place"
+      },
+      {
+       "name": "Lunch on Petaling Street",
+       "sub": "Chinatown noodles and cold drinks",
+       "kind": "Food"
+      },
+      {
+       "name": "Central Market",
+       "sub": "Crafts and batik, with air conditioning",
+       "kind": "Buy"
+      },
+      {
+       "name": "Petronas Towers from KLCC Park",
+       "sub": "Best after dark, when they are lit",
+       "kind": "Place"
+      }
+     ]
+    },
+    {
+     "title": "Bus to Malacca",
+     "sub": "Red buildings and a night market",
+     "place": "Malacca",
+     "stay": "Guesthouse near Jonker Street",
+     "items": [
+      {
+       "name": "Bus to Malacca",
+       "sub": "A little over two hours. Buses leave all day; book ahead for weekends",
+       "kind": "Commute"
+      },
+      {
+       "name": "Dutch Square and Christ Church",
+       "sub": "Red buildings from the time of the Dutch",
+       "kind": "Place"
+      },
+      {
+       "name": "St Paul’s Hill",
+       "sub": "The ruins of a church from 1521, and a view to the sea",
+       "kind": "Place"
+      },
+      {
+       "name": "Jonker Street night market",
+       "sub": "Weekend evenings only. Try Nyonya laksa and cendol",
+       "kind": "Food"
+      },
+      {
+       "name": "Malacca river cruise",
+       "sub": "About 45 minutes. It is prettier after dark",
+       "kind": "Activity"
+      }
+     ]
+    },
+    {
+     "title": "Old houses, then back",
+     "sub": "Coffee, tiles and the bus",
+     "place": "Malacca",
+     "stay": "Hotel near KL Sentral",
+     "items": [
+      {
+       "name": "Cheng Hoon Teng Temple",
+       "sub": "The oldest Chinese temple in Malaysia",
+       "kind": "Place"
+      },
+      {
+       "name": "Baba and Nyonya Heritage Museum",
+       "sub": "A family house with its old furniture. By guided tour; closed on Mondays",
+       "kind": "Place"
+      },
+      {
+       "name": "Bus to Kuala Lumpur",
+       "sub": "A little over two hours, longer on a Sunday evening",
+       "kind": "Commute"
+      },
+      {
+       "name": "Dinner in Brickfields",
+       "sub": "The Little India next to KL Sentral, good for vegetarians",
+       "kind": "Food"
+      }
+     ]
+    },
+    {
+     "title": "Fly home",
+     "sub": "A last coffee",
+     "place": "Kuala Lumpur",
+     "stay": "",
+     "items": [
+      {
+       "name": "Breakfast near KL Sentral",
+       "sub": "Roti canai and pulled tea",
+       "kind": "Food"
+      },
+      {
+       "name": "KLIA Ekspres to the airport",
+       "sub": "Be there 3 hours before your flight",
+       "kind": "Train"
+      }
+     ]
+    }
+   ]
+  },
+  "times": [
+   [
+    "16:00",
+    "19:00"
+   ],
+   [
+    "08:30",
+    "12:30",
+    "14:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    "13:00",
+    "14:30",
+    "18:30",
+    "21:00"
+   ],
+   [
+    "09:30",
+    "10:30",
+    "14:00",
+    "19:00"
+   ],
+   [
+    "09:00",
+    ""
+   ]
+  ],
+  "notes": [
+   {
+    "kind": "Story",
+    "title": "About this trip",
+    "text": "A short trip for people who plan around meals. Kuala Lumpur for the towers and street food, and one night in an old port town with a river.\n\nGo so that your night in Malacca is a Friday, Saturday or Sunday. That is when the night market is on.\n\nDay 1: Land and eat\nTake the fast train in, leave your bags and get to dinner.\n\nDay 2: Caves, markets and towers\nBatu Caves first, while it is cool. Then the old centre, and the towers after dark.\n\nDay 3: Bus to Malacca\nThe bus takes a little over two hours. See the old square first, and be hungry when the market opens.\n\nDay 4: Old houses, then back\nThe streets are quiet in the morning. See inside an old family home, then take an afternoon bus to Kuala Lumpur.\n\nDay 5: Fly home\nYou are next to the airport train, so the morning is easy."
+   },
+   {
+    "kind": "Things to know",
+    "title": "Good to know",
+    "text": "Best time to go: December to March, or June to August.\n\nCan you see Malacca as a day trip?\nYes, but the evening is the best part, so stay one night.\n\nWhich days are best?\nBe in Malacca on a Friday, Saturday or Sunday night for the market.\n\nWhat should you eat?\nIn Malacca, Nyonya laksa and cendol. In Kuala Lumpur, satay and roti canai.\n\nDo Indian passport holders need a visa?\nFrom 1 January 2027, yes: an eVISA from malaysiavisa.imi.gov.my. Allow two weeks. Everyone also fills in the free arrival card, MDAC.\n\nMain facts from Wikivoyage (CC BY-SA 4.0), read on 28 December 2026. Times of day are suggestions; check opening hours before you go."
+   }
+  ]
+ }
+]

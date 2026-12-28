@@ -599,6 +599,157 @@ const vietnamForIndia: EntryGuide = {
   ],
 };
 
+const AE_SOURCES: EntryLink[] = [
+  { label: 'UAE government portal: tourist visa', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa' },
+  { label: 'Dubai immigration (GDRFA): visa on arrival for Indians', url: 'https://gdrfad.gov.ae/en/services/727c91b1-52eb-11ea-0320-0050569629e8' },
+  { label: 'Dubai immigration (GDRFA): tourist visa', url: 'https://alsaada.gdrfad.gov.ae/en/services/f9e586fe-0642-11ec-0320-0050569629e8' },
+];
+
+const emiratesForIndia: EntryGuide = {
+  country: 'AE',
+  countryName: 'United Arab Emirates',
+  passport: 'IN',
+  headline: 'Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Dubai, Abu Dhabi and the rest of the UAE. An airline, hotel or travel agent arranges a tourist visa of 30 or 60 days; embassies do not issue them. With a US green card, or a UK or EU residence visa, you can get 14 days on arrival instead.',
+  maxVisaFreeDays: null,
+  stay: { days: 60, over: 'ask your airline or agent about a longer visa' },
+  checkedOn: '2026-12-28',
+  sources: AE_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'UAE tourist visa',
+      sub: '30 or 60 days, through an airline, hotel or agent',
+      steps: [
+        'Ask the airline you fly with, your hotel or a travel agent to apply for you. UAE embassies do not issue tourist visas.',
+        'Dubai charges AED 200 for 30 days or AED 300 for 60 days, plus 5% tax. Whoever applies for you can add a charge.',
+        'You need your passport copy, a photo, a ticket out of the UAE and medical insurance that is valid there.',
+        'Dubai immigration says it takes 48 hours. Allow two weeks, in case they ask for more.',
+        'Have a US green card, or a UK or EU residence visa, valid for 6 more months? You can get 14 days on arrival, and extend once. Dubai immigration also takes that application online.',
+        'Official pages differ on whether a US visit visa is enough, and on the fee. Ask your airline before you rely on it.',
+      ],
+      links: [AE_SOURCES[0], AE_SOURCES[2], AE_SOURCES[1]],
+      urgent: true,
+      opensDaysBefore: 60,
+      dueDaysBefore: 14,
+      attach: 'Visa',
+    },
+    passportRule('the UAE'),
+    flights,
+    firstStayNoCard,
+    { ...insurance, sub: 'You need it for the tourist visa', optional: false },
+    money('dirhams', 'souks, abras and small cafés prefer cash.'),
+    esim,
+  ],
+};
+
+const TR_SOURCES: EntryLink[] = [
+  { label: 'Turkish Foreign Ministry: visa information by country', url: 'https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa' },
+  { label: 'Türkiye e-Visa (official)', url: 'https://www.evisa.gov.tr/en/' },
+  { label: 'Turkish Foreign Ministry: visa application', url: 'https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa' },
+  { label: 'Turkish Foreign Ministry: passport validity', url: 'https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa' },
+];
+
+const turkeyForIndia: EntryGuide = {
+  country: 'TR',
+  countryName: 'Turkey',
+  passport: 'IN',
+  headline: 'Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Turkey. With a valid visa or residence permit from the US, UK, Ireland or a Schengen country you may get an e-Visa online, for one entry and one month. Everyone else applies for a visa through a Turkish mission.',
+  maxVisaFreeDays: null,
+  stay: { days: 30, over: 'the e-Visa covers one month, so ask the Turkish mission which visa you need' },
+  checkedOn: '2026-12-28',
+  sources: TR_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Turkey visa or e-Visa',
+      sub: 'Which one depends on the other visas you hold',
+      steps: [
+        'Hold a valid visa or residence permit from the US, UK, Ireland or a Schengen country? Try evisa.gov.tr first. The e-Visa is for one entry and one month, and there are more conditions: the site checks them when you apply.',
+        'No such visa? Start at visa.gov.tr. Fill in the form, then take it with your passport and papers to the Turkish mission or the visa centre the site names.',
+        'The Foreign Ministry says to apply at least one month before you travel.',
+        'You need medical insurance for your whole stay, and must show you have enough money or a regular income.',
+        'Use only addresses that end in .gov.tr.',
+      ],
+      links: [TR_SOURCES[1], TR_SOURCES[2], TR_SOURCES[0]],
+      urgent: true,
+      opensDaysBefore: 90,
+      dueDaysBefore: 30,
+      attach: 'Visa or e-visa',
+    },
+    { ...passportRule('Turkey'), sub: 'Turkey advises 6 months from the day you land' },
+    flights,
+    firstStayNoCard,
+    { ...insurance, sub: 'You need it for the visa', optional: false },
+    money('lira', 'bazaars, small buses and village cafés prefer cash.'),
+    esim,
+  ],
+};
+
+const SG_SOURCES: EntryLink[] = [
+  { label: 'Singapore immigration (ICA): visa for Indian passports', url: 'https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/india' },
+  { label: 'SG Arrival Card (official, free)', url: 'https://www.ica.gov.sg/enter-transit-depart/entering-singapore/sg-arrival-card' },
+  { label: 'Singapore immigration (ICA): 96-hour transit', url: 'https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa-free-transit-facility' },
+];
+
+const singaporeForIndia: EntryGuide = {
+  country: 'SG',
+  countryName: 'Singapore',
+  passport: 'IN',
+  headline: 'Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Singapore. You apply through an authorised visa agent or a contact in Singapore, in the 30 days before you arrive. It costs S$30. Every traveller also files the free SG Arrival Card in the 3 days before landing.',
+  maxVisaFreeDays: null,
+  checkedOn: '2026-12-28',
+  sources: SG_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Singapore visa',
+      sub: 'S$30, apply in the 30 days before you arrive',
+      steps: [
+        'Apply through an authorised visa agent, or a contact in Singapore who applies for you online. You cannot get it when you land.',
+        'The fee is S$30 and is not refunded. An agent adds its own charge.',
+        'You need the signed Form 14A, a photo taken in the last 3 months and a copy of your passport page. They can ask for more.',
+        'Most take 3 working days, not counting the day you apply. Some take longer, so apply early in the 30 days.',
+        'Only passing through on the way to another country? Indians with a visa for some countries, the US and UK among them, may get up to 96 hours without a Singapore visa. Read the conditions first: it is not for a holiday in Singapore.',
+      ],
+      links: [SG_SOURCES[0], SG_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 30,
+      dueDaysBefore: 10,
+      attach: 'Visa',
+    },
+    passportRule('Singapore'),
+    {
+      key: 'arrival-card',
+      title: 'SG Arrival Card',
+      sub: 'Free, filed in the 3 days before you land',
+      steps: [
+        'Fill it in on the ICA site or in the MyICA app. The 3 days include the day you arrive.',
+        'It is free: ignore sites that charge.',
+        'It is not a visa. You need both.',
+        'Have your passport, your flight and your first address ready, and keep the email they send.',
+      ],
+      links: [SG_SOURCES[1]],
+      urgent: true,
+      opensDaysBefore: 2,
+      dueDaysBefore: 0,
+      attach: 'Arrival card',
+    },
+    ...booked,
+    insurance,
+    money('Singapore dollars', 'some food stalls take cash only.'),
+    esim,
+  ],
+};
+
 /** The guide for a country where Indians need no visa to arrange: its card, plus the lines every trip has. */
 function visaFreeGuide(row: VisaFree): EntryGuide {
   const [currency, why] = row.cash;
@@ -661,6 +812,9 @@ const writtenForIndia: Record<string, (landing: string) => EntryGuide> = {
   JP: () => japanForIndia,
   KR: koreaForIndia,
   VN: () => vietnamForIndia,
+  AE: () => emiratesForIndia,
+  TR: () => turkeyForIndia,
+  SG: () => singaporeForIndia,
 };
 const forIndia = (country: string, landing: string) => writtenForIndia[country]?.(landing) ?? visaFreeGuides.get(country) ?? null;
 

@@ -1,8 +1,8 @@
 ---
 title: Entry rules and the before-you-go list
-tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen]
+tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen, uae, turkey, singapore]
 sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22. in.emb-japan.go.jp, mofa.go.jp, services.digital.go.jp, overseas.mofa.go.kr/in-en, e-arrivalcard.go.kr, evisa.gov.vn, vietnam.travel, prearrival.immigration.gov.vn; checked 2026-12-23. immd.gov.hk, gov.hk, home-affairs.ec.europa.eu; checked 2026-12-23]
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Entry rules and the before-you-go list
@@ -23,6 +23,9 @@ The traveler's passport is `profiles.country` (the app's onboarding asks "Which 
 | Japan (`JP`) | `IN` | Visa through VFS, from 3 months before; ₹500 since 1 July 2026 plus the VFS charge; eVISA, one entry, up to 90 days, shown live on the phone at check-in. Visit Japan Web is optional |
 | South Korea (`KR`) | `IN` | Visa from the embassy or consulate of the home state; ₹3,600 single, ₹8,100 multiple since 1 August 2026, plus the centre's charge. e-Arrival card, free, within 3 days; on paper for a landing up to 6 January 2027, while the site is closed |
 | Vietnam (`VN`) | `IN` | e-Visa, US$25 single or US$50 multiple, up to 90 days. Pre-arrival form online |
+| United Arab Emirates (`AE`), also as Dubai or Abu Dhabi | `IN` | Tourist visa of 30 or 60 days through an airline, hotel or agent (Dubai: AED 200 or 300 plus 5%), with insurance and a ticket out. 14 days on arrival with a US green card or a UK or EU residence visa |
+| Turkey (`TR`) | `IN` | e-Visa (one entry, one month) with a valid US, UK, Irish or Schengen visa or permit; otherwise a visa from a Turkish mission, a month ahead, with insurance |
+| Singapore (`SG`) | `IN` | Visa through an authorised agent or local contact, S$30, in the 30 days before arrival. SG Arrival Card, free, within 3 days including the day of arrival |
 | Thailand, Indonesia, Malaysia, Japan, South Korea, Vietnam | `IN` | Also flights, first stay, insurance, money, eSIM |
 | Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao | `IN` | Written from `visa-free.ts`, see below |
 | Thailand | any other | General advice: check the Thai e-Visa site; TDAC, passport, tickets still listed |
@@ -34,6 +37,8 @@ Dates: `opensOn` / `dueOn` come from the plan's first day (TDAC opens 3 days bef
 The Malaysia rule depends on the landing date, so `entryGuide(destination, passport, landing)` takes one. Without a date it shows the eVISA rule from 2027.
 
 Not confirmed on an official page: the eVISA fee for Indian passports (we only name the RM 105 processing fee), and what applies to a stay that crosses 31 December 2026. Check both before changing the text. Nor these, read on 2026-12-23: how long a Japan or Korea visa takes (no official time is published), and when to file Vietnam's pre-arrival form or at which airports it is asked (the 3 days come from travel guides; the text says no airport list was found). After 6 January 2027 check that the Korea card is open again and drop the paper version.
+
+Not confirmed for the UAE, Turkey and Singapore, read on 2026-12-28. UAE: the embassy in New York says a US *visa* is enough for 14 days on arrival and AED 100, Dubai immigration says a green card and shows 253, so the text sends people to their airline; a 2025 embassy notice that added residence permits of more countries is no longer online, so it is not mentioned. Turkey: the e-Visa site's own conditions for Indians and the New Delhi embassy site could not be opened, so the visa centre is not named. Singapore: how long a visa lets you stay is not on the pages, so there is no `stay`.
 
 ## Several countries on a trip
 
@@ -110,4 +115,4 @@ Plan views carry `entry` (headline, summary, passport, sources, checkedOn), `ent
 
 ## Keeping it right
 
-When a rule changes: update `entry-rules.ts` (text and `checkedOn`), this page and the log. Change `visaFreeCheckedOn` only after reading every page again. Only link official sites (embassy, `tdac.immigration.go.th`, `thaievisa.go.th`, `evisa.imigrasi.go.id`, `malaysiavisa.imi.gov.my`, Passport Seva).
+When a rule changes: update `entry-rules.ts` (text and `checkedOn`), this page and the log. Change `visaFreeCheckedOn` only after reading every page again. Only link official sites (embassy, `tdac.immigration.go.th`, `thaievisa.go.th`, `evisa.imigrasi.go.id`, `malaysiavisa.imi.gov.my`, `u.ae`, `gdrfad.gov.ae`, `mfa.gov.tr`, `evisa.gov.tr`, `ica.gov.sg`, Passport Seva).
