@@ -15,7 +15,7 @@ import { GeminiClient, GeminiError } from './gemini.client.js';
 import { PlacesSearch, confidentMatch } from './places-search.js';
 import { ReelsStore } from './reels.store.js';
 import { placeCategories, type MentionedPlace, type PlaceCategory, type ReelAnalysis, type ReelPlatform, type ReelSource, type SavedPlace, type SavedReel } from './reels.types.js';
-import { ourName } from '../planner/country-names.js';
+import { countryName, ourName } from '../planner/country-names.js';
 import { codeOf } from '../planner/entry-rules.js';
 import { SupadataClient, SupadataError } from './supadata.client.js';
 
@@ -512,6 +512,8 @@ export class ReelsService implements OnModuleInit, OnModuleDestroy {
       authorHandle: source.authorHandle,
       thumbnailUrl: source.thumbnailUrl,
       country: reel.country,
+      /** As trips call it. Empty while it is read, and when the reel names none. */
+      countryName: countryName(reel.country),
       destination: reel.destination,
       createdAt: reel.createdAt,
       caption: source.caption,
@@ -571,14 +573,6 @@ function placeView(row: SavedPlace) {
 }
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
-
-const regions = new Intl.DisplayNames(['en'], { type: 'region' });
-
-/** Our name of a country from its code: "Korea", not "South Korea". */
-function countryName(code: string) {
-  if (!/^[A-Z]{2}$/.test(code)) return '';
-  return ourName(regions.of(code) ?? '').replace(/ SAR China$/, '');
-}
 
 function point(lat: unknown, lng: unknown) {
   if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;

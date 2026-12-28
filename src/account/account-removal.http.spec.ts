@@ -182,6 +182,7 @@ describe('deleting an account', () => {
     await planner.put('dayLogs', [{ id: 'd1', planId: 'mine', closedBy: asha.id } as never, { id: 'd2', planId: 'theirs', closedBy: asha.id } as never]);
     await planner.put('visits', [{ itemId: 'v1', planId: 'mine', markedBy: asha.id } as never, { itemId: 'v2', planId: 'theirs', markedBy: asha.id } as never]);
     await planner.put('passes', [{ userId: asha.id } as never, { userId: ben.id } as never]);
+    await planner.put('savedTrips', [{ id: 'v1', userId: asha.id, templateId: 'x', createdAt: at }, { id: 'v2', userId: ben.id, templateId: 'x', createdAt: at }]);
     const referrals = app.get(ReferralsStore);
     for (const [key, who] of [['a', asha.id], ['b', ben.id]]) await referrals.add({ id: key, userId: who, linkKey: key, createdAt: at } as never);
 
@@ -193,7 +194,7 @@ describe('deleting an account', () => {
 
     expect((await remove('asha')).status).toBe(204);
 
-    const kinds = ['templates', 'passes', 'unlocks', 'plans', 'members', 'stops', 'items', 'checks', 'files', 'links', 'travelers', 'packing', 'videos', 'reviews', 'bookingEmails', 'bookingSenders', 'monthGuides', 'notifications', 'groups', 'signups', 'products', 'offers', 'layouts', 'progress', 'dayLogs', 'visits', 'photos', 'journalLinks'] as const;
+    const kinds = ['templates', 'savedTrips', 'passes', 'unlocks', 'plans', 'members', 'stops', 'items', 'checks', 'files', 'links', 'travelers', 'packing', 'videos', 'reviews', 'bookingEmails', 'bookingSenders', 'monthGuides', 'notifications', 'groups', 'signups', 'products', 'offers', 'layouts', 'progress', 'dayLogs', 'visits', 'photos', 'journalLinks'] as const;
     // A kind added to the store has to be thought of here and in the removal.
     expect([...kinds].sort()).toEqual(Object.keys((planner as unknown as { data: object }).data).sort());
     for (const kind of kinds) expect(JSON.stringify(planner.all(kind)), kind).not.toMatch(new RegExp(`${asha.id}|asha`, 'i'));
@@ -203,6 +204,7 @@ describe('deleting an account', () => {
     expect([existsSync(mail('e1')), existsSync(mail('e2'))]).toEqual([false, true]);
     expect((await referrals.list()).map((row) => row.id)).toEqual(['b']);
     expect(planner.all('passes').map((row) => row.userId)).toEqual([ben.id]);
+    expect(planner.all('savedTrips').map((row) => row.id)).toEqual(['v2']);
     expect([(await invites.list('mails')).map((row) => row.token), (await invites.list('callbacks')).map((row) => row.id)]).toEqual([['ben'], ['ben']]);
   });
 

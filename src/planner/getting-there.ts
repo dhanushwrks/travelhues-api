@@ -1,4 +1,5 @@
 import { directionsUrl } from './planner.areas.js';
+import { countryName, ourName } from './country-names.js';
 import { codeOf } from './entry-rules.js';
 import { leavesFrom, nightsIn, type RouteStop } from './trip-route.js';
 import type { ItemKind, PlanItem } from './planner.types.js';
@@ -39,6 +40,9 @@ export function inIndia(name: string) {
   if (codeOf(place) === 'IN') return true;
   return /\bindia\b/i.test(place) || place.toLowerCase().split(/,|&|\band\b/).concat(place.toLowerCase()).some((part) => indian.has(part.trim()));
 }
+
+/** The country a trip's place is in, to group by: India for Kerala, Indonesia for Bali, United Arab Emirates for Dubai. */
+export const homeCountry = (place: string) => (inIndia(place) ? 'India' : countryName(codeOf(place)) || ourName(place));
 
 /** Nothing but a flight gets to the islands in a day. */
 const island = /andaman|nicobar|lakshadweep|port blair|havelock|neil island/i;

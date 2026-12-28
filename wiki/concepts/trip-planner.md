@@ -210,6 +210,8 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `POST /planner/wish` | guest | A sentence about the trip → answers |
 | `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
 | `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |
+| `GET /me/saved/trips` | user | Trips kept for later, newest first, each with `savedAt`. Hidden and unfinished ones are left out until they are live again |
+| `PUT`, `DELETE /planner/templates/:id/saved` | user | Keeps a trip, or takes it out. Table `saved_trips`, one row for a person and a trip |
 | `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
 | `PUT /plans/:id/days/:day/order` | user | `{ids, moved}`: the whole day in its new order. `moved` may come from another day. Its time is dropped when it no longer fits, a booking's never. A stay cannot change day (400); a day that changed meanwhile is a 409 |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
@@ -364,3 +366,7 @@ Tests: `src/planner/trip-mode.http.spec.ts`, `emergency.spec.ts`.
 - View-only partners do not see the journal. New dates take photos along. Deleting the trip deletes the files; deleting an account deletes the person's photos and their journal links.
 
 Tests: `src/planner/trip-journal.http.spec.ts`.
+
+## The country of a trip
+
+`homeCountry` on a trip card, `homeCountries` on a plan's `summary` and `homeCountry` on a mark (`homeCountry()` in `getting-there.ts`) is what saved things are grouped by: India for Kerala, Indonesia for Bali, United Arab Emirates for Dubai. `country` and `countries` stay as the traveller sees them.

@@ -112,6 +112,9 @@ export type TemplateUnlock = {
   createdAt: string;
 };
 
+/** A ready-made or creator's trip someone kept for later. */
+export type SavedTrip = { id: string; userId: string; templateId: string; createdAt: string };
+
 export type TripPlan = {
   id: string;
   ownerId: string;
@@ -515,6 +518,7 @@ export type StorefrontLayout = {
 export type PlannerData = {
   templates: TripTemplate[];
   unlocks: TemplateUnlock[];
+  savedTrips: SavedTrip[];
   plans: TripPlan[];
   members: PlanMember[];
   stops: PlanStop[];
