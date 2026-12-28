@@ -345,3 +345,7 @@ Trips can be kept for later (`saved_trips`, migration `20270117120000_saved_trip
 ## [2026-12-28] change | Trips first on a creator's page
 
 The default section order is now `feat`, `trips`, `help`, `group`, `gear`, `reels`. Creators who saved their own order keep it. No migration.
+
+## [2026-12-28] feature | China, Georgia, Armenia and Azerbaijan
+
+The four countries have places, legs, a starting route, budgets, airports, apps, emergency numbers, written entry rules for Indian passports, a country page (`content/countries/`), 28 guide places and their weather (`content/climate.json`). `borders` in `planner.areas.ts` never sends anyone over the closed borders of Azerbaijan. Alipay and WeChat are not in the app stores in India, so the China lists do not offer them. Cities have the short page, none has a full file in `content/places/` yet, and there is no starter trip. New cover keys `china`, `armenia`, `azerbaijan`: apps without the drawings show the dunes. No migration. See `concepts/entry-rules.md` for what is not confirmed.

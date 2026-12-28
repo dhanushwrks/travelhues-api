@@ -32,13 +32,15 @@ const names: Record<string, string> = {
   DPS: 'Bali', YIA: 'Yogyakarta', SUB: 'Surabaya', CGK: 'Jakarta', LOP: 'Lombok', LBJ: 'Labuan Bajo',
   KUL: 'Kuala Lumpur', PEN: 'Penang', LGK: 'Langkawi', ICN: 'Seoul Incheon', GMP: 'Seoul Gimpo', PUS: 'Busan', CJU: 'Jeju',
   KTM: 'Kathmandu', PKR: 'Pokhara', PBH: 'Paro', MLE: 'Malé', MRU: 'Mauritius', CEB: 'Cebu', MNL: 'Manila', ALA: 'Almaty', NAN: 'Nadi', HKG: 'Hong Kong', MFM: 'Macau', SIN: 'Singapore', DXB: 'Dubai',
+  PEK: 'Beijing Capital', PKX: 'Beijing Daxing', XIY: "Xi'an", PVG: 'Shanghai Pudong', SHA: 'Shanghai Hongqiao', HGH: 'Hangzhou', KWL: 'Guilin', DYG: 'Zhangjiajie', CAN: 'Guangzhou', TFU: 'Chengdu Tianfu', CTU: 'Chengdu Shuangliu', LJG: 'Lijiang',
+  TBS: 'Tbilisi', KUT: 'Kutaisi', BUS: 'Batumi', EVN: 'Yerevan', GYD: 'Baku',
 };
 
 const home = 'India';
 /** The first lines of [names], up to the first airport abroad. */
 const indian = new Set(Object.keys(names).slice(0, Object.keys(names).indexOf('BKK')));
 const abroad = new Map(Object.entries(areas).flatMap(([country, rows]) => rows.map((row) => [row.airport, country === 'Bali' ? 'Indonesia' : country] as const)));
-const extra: Record<string, string> = { DMK: 'Thailand', HND: 'Japan', GMP: 'Korea' };
+const extra: Record<string, string> = { DMK: 'Thailand', HND: 'Japan', GMP: 'Korea', PKX: 'China', SHA: 'China', CTU: 'China' };
 const countryOf = (code: string) => (indian.has(code) ? home : (extra[code] ?? abroad.get(code) ?? ''));
 
 const code = (value = '') => (/^[A-Z]{3}$/.test(value) ? value : '');

@@ -134,6 +134,30 @@ export const destinations: Destination[] = [
     airports: ['MFM', 'MFM'],
     stops: [stop('Macao Peninsula', 2, 'Old town hotel', 8500), stop('Taipa', 1, 'Hotel near the village', 9500)],
   },
+  {
+    name: 'China',
+    cover: 'china',
+    airports: ['PEK', 'PVG'],
+    stops: [stop('Beijing', 3, 'Hotel near the hutongs', 5500), stop("Xi'an", 2, 'Hotel inside the city wall', 4200), stop('Shanghai', 3, "Hotel near People's Square", 6500)],
+  },
+  {
+    name: 'Georgia',
+    cover: 'georgia',
+    airports: ['TBS', 'TBS'],
+    stops: [stop('Tbilisi', 2, 'Old town guesthouse', 4200), stop('Kazbegi', 2, 'Guesthouse with mountain views', 4500), stop('Sighnaghi', 1, 'Family wine guesthouse', 3500), stop('Tbilisi', 1, 'Old town guesthouse', 4200)],
+  },
+  {
+    name: 'Armenia',
+    cover: 'armenia',
+    airports: ['EVN', 'EVN'],
+    stops: [stop('Yerevan', 2, 'Hotel near Republic Square', 4500), stop('Dilijan', 1, 'Forest guesthouse', 4000), stop('Goris', 1, 'Family guesthouse', 3200), stop('Yerevan', 1, 'Hotel near Republic Square', 4500)],
+  },
+  {
+    name: 'Azerbaijan',
+    cover: 'azerbaijan',
+    airports: ['GYD', 'GYD'],
+    stops: [stop('Baku', 2, 'Hotel near the old city', 5000), stop('Gabala', 2, 'Mountain hotel', 5500), stop('Sheki', 1, 'Old town hotel', 3500), stop('Baku', 1, 'Hotel near the seafront', 5000)],
+  },
 ];
 
 export function destinationFor(name: string): Destination {
@@ -156,6 +180,18 @@ const spots: Record<string, [string, string, ItemKind][]> = {
   Kathmandu: [['Boudhanath stupa', 'Best at dusk, when people walk around it', 'Sight'], ['Pashupatinath temple', 'Hindu temple on the river', 'Sight'], ['Patan Durbar Square', 'Old palace square', 'Sight'], ['Momos in Thamel', 'Dumplings', 'Food']],
   Pokhara: [['Phewa lake by rowing boat', 'Mountain views on a clear morning', 'Sight'], ['Sarangkot sunrise', 'Annapurna views', 'Sight'], ['World Peace Pagoda', 'Walk up or take a taxi', 'Sight'], ['Lakeside dinner', 'Cafés along the water', 'Food']],
   Paro: [['Tiger\'s Nest monastery', 'Steep walk, start early', 'Sight'], ['Rinpung Dzong', 'Fortress monastery', 'Sight'], ['Kyichu Lhakhang', 'One of the oldest temples', 'Sight'], ['Ema datshi lunch', 'Chilli and cheese', 'Food']],
+  Beijing: [['Forbidden City', 'Book days ahead, with your passport', 'Sight'], ['Great Wall at Mutianyu', 'Cable car up, about 1 h 30 min away', 'Sight'], ['Temple of Heaven', 'Go early, when people exercise in the park', 'Sight'], ['Hutong lanes and dinner', 'Old lanes, small restaurants', 'Food']],
+  "Xi'an": [['Terracotta Army', 'Be there when it opens', 'Sight'], ['City wall by bicycle', 'A loop on top of the wall', 'Sight'], ['Muslim Quarter', 'Halal street food and noodles', 'Food'], ['Giant Wild Goose Pagoda', 'Old Buddhist tower', 'Sight']],
+  Shanghai: [['The Bund at night', 'Skyline across the river', 'Sight'], ['Yuyuan Garden', 'Classical garden and old bazaar', 'Sight'], ['Former French Concession walk', 'Leafy streets and cafés', 'Sight'], ['Dumpling dinner', 'Ask for a vegetable filling', 'Food']],
+  Chengdu: [['Panda base', 'Go before 8, pandas sleep later', 'Sight'], ["People's Park teahouse", 'Tea under the trees', 'Food'], ['Leshan Giant Buddha', 'Day trip', 'Sight'], ['Hot pot dinner', 'Ask for a pot without chilli', 'Food']],
+  Yangshuo: [['Bamboo raft at Xingping', 'Karst peaks on the river', 'Sight'], ['Cycle the Yulong river', 'Flat lanes between rice fields', 'Sight'], ['Xianggong hill sunrise', 'View over the Li river bend', 'Sight'], ['West Street', 'Snacks and cafés', 'Food']],
+  Tbilisi: [['Narikala fortress by cable car', 'Views over the old town', 'Sight'], ['Abanotubani sulphur baths', 'Book a private room', 'Sight'], ['Old town walk', 'Balconies, lanes, churches', 'Sight'], ['Khachapuri and khinkali dinner', 'Ask for cheese or mushroom khinkali', 'Food']],
+  Kazbegi: [['Gergeti Trinity Church', 'Walk 1.5 to 2 hours up, or a 4x4', 'Sight'], ['Dariali gorge', 'Short drive to the border', 'Sight'], ['Juta valley walk', 'Summer only', 'Sight'], ['Dinner with a mountain view', 'Soup, bread and cheese', 'Food']],
+  Yerevan: [['Cascade steps', 'City and Ararat views on a clear day', 'Sight'], ['Garni temple and Geghard monastery', 'Half day trip', 'Sight'], ['Republic Square fountains', 'Best in the evening', 'Sight'], ['Vernissage market', 'Crafts and carpets', 'Sight']],
+  Goris: [['Wings of Tatev cable car', 'Closed on Mondays; book a time', 'Sight'], ['Tatev monastery', 'Above the Vorotan gorge', 'Sight'], ['Old Goris caves', 'Short walk above town', 'Sight'], ['Herb bread for lunch', 'Zhingyalov hats, no meat', 'Food']],
+  Baku: [['Icherisheher, the old city', 'Maiden Tower and the palace', 'Sight'], ['Gobustan rock art and mud volcanoes', 'Half day trip', 'Sight'], ['Heydar Aliyev Centre', 'White curved building', 'Sight'], ['Seafront walk and Flame Towers', 'After dark', 'Sight']],
+  Gabala: [['Tufandag cable car', 'Mountain views', 'Sight'], ['Nohur lake', 'Walks and boats', 'Sight'], ['Seven Beauties waterfall', 'Steps through the forest', 'Sight'], ['Tea with jam', 'Tea house by the trees', 'Food']],
+  Sheki: [["Khan's Palace", 'Stained glass; no photos inside', 'Sight'], ['Upper caravanserai', 'Old trading inn', 'Sight'], ['Sheki halva', 'Layered nut sweet', 'Food'], ['Kish village church', 'Short drive', 'Sight']],
   Almaty: [['Medeu and Shymbulak cable car', 'Mountains above the city', 'Sight'], ['Kok Tobe hill', 'City views', 'Sight'], ['Green Bazaar', 'Dried fruit, cheese, snacks', 'Food'], ['Panfilov Park and Ascension Cathedral', 'Wooden cathedral', 'Sight']],
   Ubud: [['Tegallalang rice terraces', 'Go early, before the crowds', 'Sight'], ['Sacred Monkey Forest', 'Forest temples and monkeys', 'Sight'], ['Campuhan ridge walk', 'Easy walk, best at sunrise', 'Sight'], ['Babi guling or nasi campur lunch', 'Balinese plates', 'Food']],
   Seminyak: [['Petitenget temple', 'Sea temple by the beach', 'Sight'], ['Seminyak beach at sunset', 'Beach', 'Sight'], ['Jalan Kayu Aya cafés', 'Cafés and shops', 'Food'], ['Beach club afternoon', 'Pool and music', 'Food']],
@@ -225,6 +261,20 @@ const activities: Record<string, string> = {
   'Johor Bahru': 'Legoland Malaysia day ticket',
   'Kota Kinabalu': 'Island hopping and snorkel trip',
   Kuching: 'Semenggoh orangutan half day',
+
+  Beijing: 'Great Wall day trip to Mutianyu',
+  "Xi'an": 'Terracotta Army half day',
+  Shanghai: 'Zhujiajiao water town half day',
+  Yangshuo: 'Li river bamboo raft',
+  Zhangjiajie: 'National park day with a guide',
+  Chengdu: 'Panda base morning trip',
+  Tbilisi: 'Kakheti wine region day trip',
+  Kazbegi: 'Gergeti church by 4x4',
+  Batumi: 'Mtirala forest and waterfalls half day',
+  Yerevan: 'Garni, Geghard and Khor Virap day trip',
+  Goris: 'Tatev monastery by cable car',
+  Baku: 'Gobustan and mud volcanoes half day',
+  Gabala: 'Tufandag cable car and Nohur lake',
 
   Seoul: 'Han river evening cruise',
   Gyeongju: 'Bulguksa and Seokguram half day',
@@ -377,4 +427,4 @@ export const systemTemplates: TripTemplate[] = [
   ])),
 ];
 
-export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'hongkong', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns'];
+export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'hongkong', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns', 'china', 'armenia', 'azerbaijan'];

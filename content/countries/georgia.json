@@ -1,0 +1,244 @@
+{
+ "id": "georgia",
+ "land": "Georgia",
+ "checkedOn": "2026-12-28",
+ "tagline": "Mountain churches, old Tbilisi, wine valleys and the Black Sea",
+ "intro": "Georgia packs high mountains, vineyards and a seaside city into short drives. Tbilisi has old lanes and sulphur baths, and the peaks of Kazbegi are about three hours away. Vegetarians do well on cheese bread, beans and walnut dishes.",
+ "days": {
+  "from": 5,
+  "to": 7,
+  "text": "Enough for Tbilisi, the wine region and Kazbegi. Add three or four days for Svaneti.",
+  "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+ },
+ "best": {
+  "months": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "text": "Late spring and autumn are pleasant with fewer people, and September is harvest time. Summer suits high walks and the coast, winter suits skiing in Gudauri.",
+  "source": "https://www.outlooktraveller.com/destinations/international/georgia-travel-guide-all-about-the-caucasian-gem"
+ },
+ "areas": [
+  {
+   "name": "Tbilisi and Mtskheta",
+   "text": "Old streets, a fortress reached by cable car and sulphur baths, with the former capital Mtskheta close by.",
+   "goodFor": "First visits, food, history",
+   "source": "https://www.outlooktraveller.com/destinations/international/georgia-travel-guide-all-about-the-caucasian-gem"
+  },
+  {
+   "name": "Kazbegi and Gudauri",
+   "text": "Gergeti Trinity Church below a snow peak, reached on the Georgian Military Highway. Gudauri is the ski resort on the way.",
+   "goodFor": "Mountains, snow",
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "name": "Kakheti",
+   "text": "The dry, sunny wine region, with hilltop Sighnaghi and wineries around Telavi.",
+   "goodFor": "Wine, day trips",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "name": "Batumi and the Black Sea",
+   "text": "Palm trees, towers and a pebble beach. Two days are enough for most people.",
+   "goodFor": "Beach, nightlife",
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "name": "Svaneti",
+   "text": "Medieval stone towers in Mestia and Ushguli, below some of the highest peaks in the country.",
+   "goodFor": "Treks, villages",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "name": "Kutaisi and the west",
+   "text": "The third largest city, near old monasteries, with an airport of its own.",
+   "goodFor": "History, a stop on the way",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "name": "Borjomi and Vardzia",
+   "text": "A mineral water town with a national park, and a cave monastery of the 12th century.",
+   "goodFor": "Forests, history",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  }
+ ],
+ "food": [
+  {
+   "name": "Khachapuri",
+   "text": "Bread filled with cheese. The boat shaped one from Batumi has an egg on top.",
+   "veg": true,
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "name": "Lobio",
+   "text": "A thick bean stew, served with cornbread and pickles.",
+   "veg": true,
+   "source": "https://againstthecompass.com/en/travel-to-georgia-country/"
+  },
+  {
+   "name": "Lobiani",
+   "text": "Bread filled with beans. The Rachuli version has bacon in it.",
+   "veg": true,
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "name": "Pkhali",
+   "text": "Chopped spinach with walnut paste, eaten cold.",
+   "veg": true,
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "name": "Badrijani nigvzit",
+   "text": "Fried aubergine rolled around walnut paste.",
+   "veg": true,
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "name": "Khinkali",
+   "text": "Large soup dumplings, usually with meat. Cheese, mushroom and potato ones are easy to find, so ask.",
+   "veg": false,
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "name": "Mtsvadi",
+   "text": "Pieces of meat grilled over a fire.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "name": "Churchkhela",
+   "text": "Walnuts on a string, dipped in thickened grape juice and dried.",
+   "veg": true,
+   "source": "https://againstthecompass.com/en/travel-to-georgia-country/"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Bus",
+   "title": "Marshrutka minibuses",
+   "text": "The cheapest way between towns. They leave when full and thin out after four in the afternoon, so start early.",
+   "when": "Tbilisi to Mestia about 8 hours",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "mode": "Train",
+   "title": "Tbilisi to Batumi",
+   "text": "A comfortable train to the coast. Book ahead, above all in summer.",
+   "when": "About 5 hours",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "mode": "Ride app",
+   "title": "Bolt and Yandex",
+   "text": "Order cars in the cities with an app and avoid haggling. Drivers often speak no English.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "mode": "Car",
+   "title": "Car with a driver",
+   "text": "The easy way to Kazbegi and Kakheti, with stops on the road. Driving yourself means livestock, poor light and bold overtaking.",
+   "when": "Tbilisi to Kazbegi about 3 hours, to Kakheti about 2",
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "mode": "Flight",
+   "title": "Small planes to Mestia",
+   "text": "They save a long drive to Svaneti, but fly only in good weather.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  }
+ ],
+ "know": [
+  {
+   "title": "In churches",
+   "text": "Dress modestly. Women cover their hair, and photos inside are often not allowed.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "title": "Lari and cards",
+   "text": "Cards work well in Tbilisi. Carry cash for taxis, small shops and villages.",
+   "source": "https://againstthecompass.com/en/travel-to-georgia-country/"
+  },
+  {
+   "title": "Language",
+   "text": "Georgian has its own alphabet. Younger people often speak English, older people Russian.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "title": "Tap water",
+   "text": "Generally safe to drink. Ask your host in small villages.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "title": "Plugs",
+   "text": "Sockets take two round pins, at 220 volts.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "title": "Two regions to avoid",
+   "text": "Abkhazia and South Ossetia are outside the control of the government. Leave them out of your trip.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "title": "Protests in Tbilisi",
+   "text": "They gather in front of Parliament on Rustaveli Avenue, mostly in the evening. Walk around them.",
+   "source": "https://www.gov.uk/foreign-travel-advice/georgia/safety-and-security"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Ask for fasting food",
+   "text": "The Orthodox fasting weeks bring dishes without meat to many menus. Vegetable soups can still have meat stock, so ask.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "title": "Mind the weather",
+   "text": "Snow, heavy rain and landslides can close mountain roads. Keep a spare day after Kazbegi or Svaneti.",
+   "source": "https://www.gov.uk/foreign-travel-advice/georgia/safety-and-security"
+  },
+  {
+   "title": "Skip March and April up high",
+   "text": "Melting snow turns mountain roads to mud and many routes are still closed.",
+   "source": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "title": "Watch your drink",
+   "text": "Do not follow strangers to a bar they suggest, and keep your glass in sight.",
+   "source": "https://www.gov.uk/foreign-travel-advice/georgia/safety-and-security"
+  },
+  {
+   "title": "Street dogs",
+   "text": "They are common and mostly calm. After a bite, see a doctor at once.",
+   "source": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikivoyage: Georgia",
+   "url": "https://en.wikivoyage.org/wiki/Georgia_(country)"
+  },
+  {
+   "label": "Against the Compass: travelling in Georgia",
+   "url": "https://againstthecompass.com/en/travel-to-georgia-country/"
+  },
+  {
+   "label": "Outlook Traveller: guide to Tbilisi and Georgia",
+   "url": "https://www.outlooktraveller.com/destinations/international/georgia-travel-guide-all-about-the-caucasian-gem"
+  },
+  {
+   "label": "TripCabinet: Georgia guide for Indians",
+   "url": "https://tripcabinet.com/blog/georgia-country-travel-guide-for-indians"
+  },
+  {
+   "label": "Akbar Travels: Georgia travel guide",
+   "url": "https://www.akbartravels.com/in/blogs/georgia-travel-guide-visa-for-indians-costs-best-places/"
+  },
+  {
+   "label": "UK travel advice: safety in Georgia",
+   "url": "https://www.gov.uk/foreign-travel-advice/georgia/safety-and-security"
+  }
+ ]
+}
