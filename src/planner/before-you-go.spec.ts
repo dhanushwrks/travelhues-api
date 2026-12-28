@@ -68,6 +68,32 @@ describe('Japan, Korea and Vietnam', () => {
   });
 });
 
+describe('the UAE, Turkey and Singapore', () => {
+  const visaOf = (name: string) => entryGuide(name, 'IN')!.rules.find((rule) => rule.key === 'visa')!;
+
+  it('says a visa is needed, from government pages only', () => {
+    for (const name of ['Dubai', 'Abu Dhabi', 'United Arab Emirates', 'Turkey', 'Türkiye', 'Singapore']) {
+      const guide = entryGuide(name, 'IN')!;
+      expect(guide.specific, name).toBe(true);
+      expect(guide.headline).toBe('Visa needed before you fly');
+      expect(visaOf(name)).toMatchObject({ urgent: true, attach: expect.stringContaining('Visa') });
+      for (const { url } of [...guide.sources, ...guide.rules.flatMap((rule) => rule.links)]) expect(url).toMatch(/^https:\/\/([a-z-]+\.)*(u\.ae|gdrfad\.gov\.ae|mfa\.gov\.tr|evisa\.gov\.tr|ica\.gov\.sg|passportindia\.gov\.in)(\/|$)/);
+    }
+    expect(entryGuide('Dubai', 'IN')!.countryName).toBe('United Arab Emirates');
+  });
+
+  it('asks for the arrival card only in Singapore, and says nothing about other passports', () => {
+    expect(['Dubai', 'Turkey', 'Singapore'].filter((name) => entryGuide(name, 'IN')!.rules.some((rule) => rule.key === 'arrival-card'))).toEqual(['Singapore']);
+    for (const name of ['Dubai', 'Turkey', 'Singapore']) expect(entryGuide(name, 'US')!.specific).toBe(false);
+  });
+
+  it('warns when the trip is longer than the visa', () => {
+    const line = (nights: number) => planChecks(entryGuide('Turkey', 'IN'), '2027-04-01', nights, []).find((row) => row.key === 'visa')!;
+    expect(line(6)).toMatchObject({ sub: visaOf('Turkey').sub, dueOn: '2027-03-02' });
+    expect(line(40).sub).toContain('more than 30');
+  });
+});
+
 describe('apps to download', () => {
   it('has a list for every country we offer', () => {
     for (const { name } of destinations) {

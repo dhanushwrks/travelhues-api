@@ -333,3 +333,7 @@ On every start `StoreService` put five sample glimpses on the first creator with
 ## [2026-12-28] fix | Deleting an account with a trip that has spots
 
 `DELETE /me` failed for owners of a story whose itinerary days use spots: the database removed the spots first and `itinerary_blocks` still pointed at them. Migration `20270116120000_story_delete_rule.sql` checks that rule at the end of the transaction. No code change, no deploy needed. See `concepts/account-deletion.md`.
+
+## [2026-12-28] feature | Entry rules for the UAE, Turkey and Singapore
+
+`entry-rules.ts` has written rules for Indian passports for `AE` (also Dubai, Abu Dhabi), `TR` and `SG`, from u.ae, gdrfad.gov.ae, mfa.gov.tr and ica.gov.sg. `trip-art.ts` knows the drawings of Dubai, Istanbul, Cappadocia and Singapore. No migration. See `concepts/entry-rules.md` for what is not confirmed.
