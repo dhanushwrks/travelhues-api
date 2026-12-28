@@ -4,11 +4,11 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { setTripCosts } from '../planner/trip-budget.js';
 import type { ContentKind, Controls } from './controls.types.js';
-import { setHeld } from './held.js';
+import { setHeld, setPrivateTrips } from './held.js';
 
 const historyLength = 300;
 
-const blank = (): Controls => ({ applications: {}, suspended: {}, takenDown: { trips: {}, groups: {}, products: {} }, featured: [], website: [], costs: {}, ai: null, history: [] });
+const blank = (): Controls => ({ applications: {}, privateTrips: [], suspended: {}, takenDown: { trips: {}, groups: {}, products: {} }, featured: [], website: [], costs: {}, ai: null, history: [] });
 
 /**
  * What the admin desk has set, held in memory so any request can ask. Kept in
@@ -42,6 +42,7 @@ export class ControlsService implements OnModuleInit {
     }
     setTripCosts(this.data.costs);
     setHeld(this.data.applications);
+    setPrivateTrips(this.data.privateTrips);
   }
 
   /** Read only: change it through `change`. */
@@ -68,6 +69,7 @@ export class ControlsService implements OnModuleInit {
       this.data = next;
       setTripCosts(next.costs);
       setHeld(next.applications);
+      setPrivateTrips(next.privateTrips);
     });
     this.queue = run.catch(() => undefined);
     await run;

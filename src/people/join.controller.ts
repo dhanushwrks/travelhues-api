@@ -1,5 +1,6 @@
-import { Body, Controller, Get, Header, HttpCode, Param, Post, Req } from '@nestjs/common';
+import { Body, Controller, Get, Header, HttpCode, Param, Post, Req, UseGuards } from '@nestjs/common';
 import type { Request } from 'express';
+import { OptionalUserGuard, type MaybeAuthedRequest } from '../auth/optional-user.guard.js';
 import { RateLimit, clientAddress } from '../maps/rate-limit.js';
 import { PeopleService } from './people.service.js';
 
@@ -61,9 +62,10 @@ export class JoinController {
 
   @Post(':token/redeem')
   @HttpCode(201)
-  redeem(@Req() request: Request, @Param('token') token: string, @Body() body: unknown) {
+  @UseGuards(OptionalUserGuard)
+  redeem(@Req() request: MaybeAuthedRequest, @Param('token') token: string, @Body() body: unknown) {
     this.slow(request, 'redeem', 10);
-    return this.people.redeemInvite(token, body);
+    return this.people.redeemInvite(token, body, request.user && { user: request.user, accessToken: request.header('authorization')!.slice(7) });
   }
 
   private slow(request: Request, what: string, times: number) {

@@ -110,9 +110,6 @@ export class AuthService {
     if (input.intent === 'tcc' && user.role !== 'tcc') {
       throw new ForbiddenException('This email is a traveler account. Sign in as a user.');
     }
-    if (input.intent === 'traveler' && user.role === 'tcc') {
-      throw new ForbiddenException('This email is a creator account. Sign in as a creator.');
-    }
     await this.admit(user);
     return {
       accessToken: signedIn.data.session.access_token,
@@ -179,6 +176,12 @@ export class AuthService {
     if (updated.error) {
       throw new BadRequestException(updated.error.message);
     }
+  }
+
+  /** The same sign-in, now with a creator side too. */
+  async makeCreator(id: string) {
+    const updated = await this.adminClient().auth.admin.updateUserById(id, { app_metadata: { role: 'tcc' } });
+    if (updated.error) throw new ServiceUnavailableException('Could not open the creator side. Try again');
   }
 
   async checkPassword(email: string, password: string) {
@@ -266,13 +269,14 @@ export class AuthService {
   ): AuthUser {
     const app = asRecord(appMetadata);
     const profile = asRecord(userMetadata);
-    const role = app.role === 'tcc' ? 'tcc' : 'traveler';
     let username =
       typeof profile.username === 'string' && usernamePattern.test(profile.username)
         ? profile.username
         : `user-${id.slice(0, 8)}`;
     let displayName = firstText(profile.display_name, profile.full_name, profile.name) || 'Traveler';
     const stored = this.store.getProfiles().find((item) => item.id === id);
+    // A sign-in from before they became a creator still says traveller.
+    const role = app.role === 'tcc' || stored?.role === 'tcc' ? 'tcc' : 'traveler';
     if (stored) {
       username = stored.username;
       displayName = stored.displayName;

@@ -69,15 +69,19 @@ describe('trip travellers', () => {
     await expect(service.addMember(asha, trip.slug, { username: 'dev' })).rejects.toThrow(/owner plus 2/);
   });
 
-  it('rejects unknown users, creators, duplicates and non-owners', async () => {
+  it('rejects unknown users, duplicates and non-owners', async () => {
     const service = await setup();
     await expect(service.addMember(asha, trip.slug, { username: 'nobody' })).rejects.toThrow(/No traveller/);
-    await expect(service.addMember(asha, trip.slug, { username: 'pro' })).rejects.toThrow(/No traveller/);
     await expect(service.addMember(asha, trip.slug, { username: 'asha' })).rejects.toThrow(/already/);
     await service.addMember(asha, trip.slug, { username: 'ben', role: 'editor' });
     await expect(service.addMember(asha, trip.slug, { username: 'ben' })).rejects.toThrow(/already/);
     await expect(service.addMember(ben, trip.slug, { username: 'cara' })).rejects.toThrow(/Only the trip owner/);
     expect(() => service.trip(stranger, trip.slug)).toThrow(/not on this trip/);
+  });
+
+  it('lets a creator come along on a friend\'s trip', async () => {
+    const service = await setup();
+    expect((await service.addMember(asha, trip.slug, { username: 'pro' })).members).toHaveLength(2);
   });
 
   it('changes roles, and lets a traveller leave', async () => {

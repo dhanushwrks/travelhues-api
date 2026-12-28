@@ -25,9 +25,6 @@ export class MarksService {
   }
 
   async toggle(user: AuthUser, body: unknown) {
-    if (user.role !== 'traveler') {
-      throw new ForbiddenException('Travelers save and like itineraries and spots');
-    }
     const mark = this.parse(user.id, body);
     this.requireTarget(mark);
     await this.store.toggleContentMark(mark);

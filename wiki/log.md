@@ -337,3 +337,7 @@ On every start `StoreService` put five sample glimpses on the first creator with
 ## [2026-12-28] feature | Entry rules for the UAE, Turkey and Singapore
 
 `entry-rules.ts` has written rules for Indian passports for `AE` (also Dubai, Abu Dhabi), `TR` and `SG`, from u.ae, gdrfad.gov.ae, mfa.gov.tr and ica.gov.sg. `trip-art.ts` knows the drawings of Dubai, Istanbul, Cappadocia and Singapore. No migration. See `concepts/entry-rules.md` for what is not confirmed.
+
+## [2026-12-28] feature | One account for travelling and creating
+
+A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. Not deployed yet. See `concepts/partner-invites.md`.

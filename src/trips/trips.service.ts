@@ -173,7 +173,7 @@ export class TripsService {
     const profile = this.store
       .getProfiles()
       .find((item) => item.username === draft.username && !item.deletedAt && !item.disabled);
-    if (!profile || profile.role !== 'traveler') {
+    if (!profile) {
       throw new NotFoundException(`No traveller with the username @${draft.username}`);
     }
     if (profile.id === user.id || this.memberIds(story).includes(profile.id)) {

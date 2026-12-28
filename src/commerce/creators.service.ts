@@ -1,5 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { isHeld } from '../controls/held.js';
+import { isHeld, isPrivateTrip } from '../controls/held.js';
 import { randomUUID } from 'node:crypto';
 import type { AuthUser } from '../auth/auth.user.js';
 import type { Profile } from '../people/people.types.js';
@@ -531,7 +531,7 @@ export class CreatorsService {
     const own = profile.id === viewerId;
     const stories = this.store
       .getStories()
-      .filter((story) => (story.ownerId === profile.id || story.creator.username === profile.username) && !story.deletedAt && !story.archived)
+      .filter((story) => (story.ownerId === profile.id || story.creator.username === profile.username) && !story.deletedAt && !story.archived && !isPrivateTrip(story.slug))
       .map((story) => ({
         slug: story.slug,
         title: story.title,

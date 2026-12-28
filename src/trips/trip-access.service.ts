@@ -1,3 +1,4 @@
+import { isPrivateTrip } from '../controls/held.js';
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import type { Story } from '../content/content.types.js';
 import { StoreService } from '../store/store.service.js';
@@ -54,7 +55,7 @@ export class TripAccessService {
   }
 
   isPersonalTrip(story: Story) {
-    return this.ownerProfile(story)?.role === 'traveler';
+    return isPrivateTrip(story.slug) || this.ownerProfile(story)?.role === 'traveler';
   }
 
   ownerProfile(story: Story) {
