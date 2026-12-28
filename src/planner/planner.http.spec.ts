@@ -397,6 +397,24 @@ describe('trip planner over HTTP', () => {
     }
   });
 
+  it('plans Sri Lanka with its free ETA, its own places and help', async () => {
+    const offered = (await call(null, 'GET', '/planner/destinations')).body;
+    expect(offered.find((row: any) => row.name === 'Sri Lanka')).toMatchObject({ cover: 'srilanka', visaFree: { label: 'Free ETA online', days: 30 }, budget: { days: 8 } });
+    const page = (await call(null, 'GET', '/planner/guide/countries/sri-lanka')).body;
+    expect(page).toMatchObject({ country: 'Sri Lanka', cover: 'srilanka', best: 'January to March' });
+    expect(page.places).toHaveLength(10);
+    // Two coasts, two seasons.
+    const best = async (id: string) => (await call(null, 'GET', `/planner/guide/places/${id}`)).body.months;
+    const [south, east] = [await best('mirissa'), await best('trincomalee')];
+    expect([south[0], south[10], east[6], east[10]]).toEqual(['best', expect.stringMatching(/fair|poor/), 'best', 'poor']);
+    const made = await call('dev', 'POST', '/plans', { answers: { destination: 'Sri Lanka', areas: ['Sigiriya', 'Kandy', 'Ella', 'Galle'], dateMode: 'specific', startDate: '2027-02-10', endDate: '2027-02-17', who: 'Couple', budget: 'Comfort' }, mode: 'self' });
+    expect(made.status, JSON.stringify(made.body)).toBe(201);
+    expect(made.body.stops.map((row: any) => row.place)).toEqual(['Sigiriya', 'Kandy', 'Ella', 'Galle']);
+    const view = JSON.stringify(made.body);
+    expect(view).toContain('Free ETA needed before you fly');
+    expect(view).toContain('High Commission of India, Colombo');
+  });
+
   it('offers whole islands beside their towns, and counts the ride between two places', async () => {
     const names = async (country: string) => (await call('', 'GET', `/planner/areas?destination=${country}`)).body.areas.map((row: any) => row.name);
     const indonesia = await names('Indonesia');

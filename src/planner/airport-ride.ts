@@ -38,6 +38,7 @@ const names: Record<string, string> = {
   KTM: 'Kathmandu', PKR: 'Pokhara', PBH: 'Paro', MLE: 'Malé', MRU: 'Mauritius', CEB: 'Cebu', MNL: 'Manila', ALA: 'Almaty', NAN: 'Nadi', HKG: 'Hong Kong', MFM: 'Macau', SIN: 'Singapore', DXB: 'Dubai',
   PEK: 'Beijing Capital', PKX: 'Beijing Daxing', XIY: "Xi'an", PVG: 'Shanghai Pudong', SHA: 'Shanghai Hongqiao', HGH: 'Hangzhou', KWL: 'Guilin', DYG: 'Zhangjiajie', CAN: 'Guangzhou', TFU: 'Chengdu Tianfu', CTU: 'Chengdu Shuangliu', LJG: 'Lijiang',
   TBS: 'Tbilisi', KUT: 'Kutaisi', BUS: 'Batumi', EVN: 'Yerevan', GYD: 'Baku',
+  CMB: 'Colombo', JAF: 'Jaffna',
 };
 
 const home = 'India';

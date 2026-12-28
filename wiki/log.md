@@ -365,3 +365,7 @@ A creator account can do everything a traveller can: buy (not their own content)
 ## [2026-12-28] feature | Airports, going back to the stay, a night home, names, searches
 
 Flights in a plan view carry both airports (`leaves`, `lands`) and ways start from them. A day can go back to the stay more than once, also on the last day. `PUT /plans/:id/home-night` adds a day to get home on, `PUT /plans/:id/title` renames a trip, and `GET /plans/:id/places?want=eat|do` searches food or things to do. No migration. See `concepts/trip-planner.md`.
+
+## [2026-12-28] feature | Sri Lanka
+
+Sri Lanka as a full country: page, 13 places with legs, weather, budget, airports (CMB, JAF), apps, two season cards, the free ETA with a Home card, emergency numbers and four Indian missions. `VisaFree` rows can have their own `checkedOn`. No migration. The picture `srilanka` needs the new app; older apps show a stock one. See `concepts/entry-rules.md` and `concepts/trip-planner.md`.

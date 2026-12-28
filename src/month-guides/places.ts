@@ -36,6 +36,7 @@ export const lands: GuideLand[] = [
   { name: 'Georgia', page: 'Georgia (country)', advice: 'georgia', holidays: 'en.ge', cover: 'georgia' },
   { name: 'Armenia', page: 'Armenia', advice: 'armenia', holidays: 'en.am', cover: 'armenia' },
   { name: 'Azerbaijan', page: 'Azerbaijan', advice: 'azerbaijan', holidays: 'en.az', cover: 'azerbaijan' },
+  { name: 'Sri Lanka', page: 'Sri Lanka', advice: 'sri-lanka', holidays: 'en.lk', cover: 'srilanka' },
 ];
 
 const at = (land: string, name: string, page: string, lat: number, lng: number): GuidePlace => ({ land, name, page, lat, lng, beach: false, towns: [] });
@@ -129,6 +130,18 @@ export const guidePlaces: GuidePlace[] = [
   at('Azerbaijan', 'Sheki', 'Sheki', 41.1975, 47.1706),
   at('Azerbaijan', 'Quba', 'Quba', 41.3611, 48.5126),
   at('Azerbaijan', 'Ganja', 'Ganja', 40.6828, 46.3606),
+  // Bentota and Yala have short articles only. Nuwara Eliya is left out because NASA's square lies 1,200 m below the town and reads far too warm.
+  at('Sri Lanka', 'Colombo', 'Colombo', 6.9271, 79.8612),
+  at('Sri Lanka', 'Kandy', 'Kandy', 7.2906, 80.6337),
+  at('Sri Lanka', 'Sigiriya', 'Sigiriya', 7.957, 80.7603),
+  at('Sri Lanka', 'Anuradhapura', 'Anuradhapura', 8.3114, 80.4037),
+  at('Sri Lanka', 'Ella', 'Ella', 6.8667, 81.0466),
+  at('Sri Lanka', 'Galle', 'Galle', 6.0329, 80.2168),
+  // The coasts and the north have dry months of their own, so their weather decides, not the best months of the country.
+  sea('Sri Lanka', 'Mirissa', 'Mirissa', 5.9483, 80.4716),
+  sea('Sri Lanka', 'Trincomalee', 'Trincomalee', 8.5874, 81.2152),
+  sea('Sri Lanka', 'Arugam Bay', 'Arugam Bay', 6.8404, 81.8368),
+  sea('Sri Lanka', 'Jaffna', 'Jaffna', 9.6615, 80.0255),
 ];
 
 /**

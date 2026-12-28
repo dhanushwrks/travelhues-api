@@ -980,6 +980,63 @@ const azerbaijanForIndia: EntryGuide = {
   ],
 };
 
+const LK_SOURCES: EntryLink[] = [
+  { label: 'Sri Lanka ETA (official)', url: 'https://www.eta.gov.lk/slvisa/' },
+  { label: 'Sri Lanka immigration: free ETA for 40 countries', url: 'https://www.immigration.gov.lk/pages_e.php?id=60' },
+  { label: 'Sri Lanka immigration: what to carry', url: 'https://www.immigration.gov.lk/pages_e.php?id=14' },
+  { label: 'Sri Lanka immigration: staying longer', url: 'https://www.immigration.gov.lk/pages_e.php?id=15' },
+  mea,
+];
+
+const sriLankaForIndia: EntryGuide = {
+  country: 'LK',
+  countryName: 'Sri Lanka',
+  passport: 'IN',
+  headline: 'Free ETA needed before you fly',
+  summary:
+    'Indian passport holders need an ETA, an online travel permit, before they arrive in Sri Lanka. For tourism it has been free since 25 May 2026 and covers 30 days.',
+  maxVisaFreeDays: 30,
+  stay: { days: 30, over: 'pay to extend the ETA online or at the immigration office there' },
+  checkedOn: '2026-12-28',
+  sources: LK_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Sri Lanka ETA',
+      sub: 'Free for Indian tourists, up to 30 days',
+      steps: [
+        'Apply on eta.gov.lk before you travel. It is free for Indian tourists: a site that asks for money is not the official one.',
+        'Every traveller needs one, children too. Check the name and passport number letter by letter.',
+        'It covers 30 days from the day you first arrive. You can leave and come back once, within the same 30 days.',
+        'Staying longer? You can extend it there, for a fee.',
+        'We could not confirm on an official page whether an arrival card is also asked. Ask your airline before you fly.',
+      ],
+      links: [LK_SOURCES[0], LK_SOURCES[1], LK_SOURCES[3]],
+      urgent: true,
+      dueDaysBefore: 7,
+      attach: 'ETA approval',
+      // Good for two arrivals, so a trip over Malé and back needs no second one.
+      everyVisit: true,
+    },
+    passportRule('Sri Lanka'),
+    {
+      key: 'funds',
+      title: 'Proof of funds',
+      sub: 'Officers can ask how you pay for the trip',
+      steps: ['Carry a card or a recent bank statement. The official page names no amount.'],
+      links: [LK_SOURCES[2]],
+      urgent: false,
+      attach: 'Bank statement',
+    },
+    flights,
+    firstStayNoCard,
+    insurance,
+    money('Sri Lankan rupees', 'buses, tuk-tuks, markets and small guest houses need cash.'),
+    esim,
+  ],
+};
+
 function visaFreeGuide(row: VisaFree): EntryGuide {
   const [currency, why] = row.cash;
   const permit = row.country === 'BT';
@@ -1031,7 +1088,7 @@ function visaFreeGuide(row: VisaFree): EntryGuide {
   };
 }
 
-const visaFreeGuides = new Map(visaFree.filter((row) => row.country !== 'TH').map((row) => [row.country, visaFreeGuide(row)]));
+const visaFreeGuides = new Map(visaFree.filter((row) => row.country !== 'TH' && row.country !== 'LK').map((row) => [row.country, visaFreeGuide(row)]));
 
 /** Our Indian-passport guide for a country, or null. The day of landing matters where rules are about to change. */
 const writtenForIndia: Record<string, (landing: string) => EntryGuide> = {
@@ -1048,11 +1105,12 @@ const writtenForIndia: Record<string, (landing: string) => EntryGuide> = {
   GE: () => georgiaForIndia,
   AM: () => armeniaForIndia,
   AZ: () => azerbaijanForIndia,
+  LK: () => sriLankaForIndia,
 };
 const forIndia = (country: string, landing: string) => writtenForIndia[country]?.(landing) ?? visaFreeGuides.get(country) ?? null;
 
 /** Where any passport can look itself up. */
-const visaSites: Record<string, EntryLink> = { TH: { label: 'Thai e-Visa (official)', url: 'https://www.thaievisa.go.th' }, ID: ID_SOURCES[0], MY: MY_SOURCES[1] };
+const visaSites: Record<string, EntryLink> = { TH: { label: 'Thai e-Visa (official)', url: 'https://www.thaievisa.go.th' }, ID: ID_SOURCES[0], MY: MY_SOURCES[1], LK: LK_SOURCES[0] };
 
 /** The apps line, for a country we know apps for. */
 function appsRule(destination: string, country: string): EntryRule[] {
@@ -1162,11 +1220,11 @@ function rulesFor(destination: string, passport: string, landing: string): Entry
       ...own,
       passport: pass,
       headline: 'Check your passport\'s rules',
-      summary: `${countryName}'s visa rules depend on your passport. Every visitor files the free arrival card in the 3 days before landing.`,
+      summary: `${countryName}'s visa rules depend on your passport.${own.rules.some((rule) => rule.key === 'arrival-card' || rule.key === 'tdac') ? ' Every visitor files the free arrival card in the 3 days before landing.' : ''}`,
       maxVisaFreeDays: null,
       stay: undefined,
       specific: false,
-      sources: [site, ...own.sources.filter((row) => row.url !== site.url && !row.label.includes('New Delhi'))],
+      sources: [site, ...own.sources.filter((row) => row.url !== site.url && !row.label.includes('New Delhi') && row.url !== mea.url)],
       rules: [
         {
           key: 'visa',
