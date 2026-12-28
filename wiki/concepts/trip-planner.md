@@ -224,7 +224,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `GET /plans/:id/items/:itemId/quotes` | user | Always empty; kept for older apps |
 | `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
 | `PATCH /plans/:id/checks/:key`, `.../files`, `.../links`, `PUT /plans/:id/travelers` | user | Before-you-go list: [entry-rules.md](entry-rules.md) |
-| `GET /creators/:username/page` | guest | Public storefront in the creator's section order |
+| `GET /creators/:username/page` | guest | Public storefront in the creator's section order; trips come first until they change it (`storefrontSections`) |
 | `GET /group-trips/:slug`, `POST /group-trips/:slug/join` | guest / user | Group trip and mock deposit |
 
 The detail response for a template spreads the card and then sets `days` to the day list, so clients count days from that list.
