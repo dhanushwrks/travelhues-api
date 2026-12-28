@@ -134,9 +134,20 @@ export function isTicket(row: PlanItem, india: boolean) {
   return india && (row.kind === 'Train' || (row.kind === 'Commute' && held(row) && /\bbus\b/i.test(row.title) && !/airport|shuttle/i.test(row.title)));
 }
 
+/** A flight, a train, a ferry or a night bus: what takes them away, not a taxi. */
+export const takesAway = (row: { kind: string; title: string }) => ['Flight', 'Train', 'Ferry'].includes(row.kind) || (row.kind === 'Commute' && /\bbus\b/i.test(row.title) && !/airport|shuttle/i.test(row.title));
+
+/** One that leaves before this belongs to the night before: nobody takes a hotel for it. */
+export const nightUntil = '05:00';
+export const leavesInTheNight = (row: { kind: string; title: string; time: string }) => takesAway(row) && !!row.time && row.time < nightUntil;
+
+/** What they leave with in the night after day `n`. It is on the next day, by its date. */
+export const nightRide = (items: PlanItem[], n: number) => items.find((row) => row.day === n + 1 && row.source !== 'ai' && leavesInTheNight(row));
+
 /** Leaves out a planned journey once its ticket is there, and keeps the arrival first and the way home last. */
 export function withTickets(items: PlanItem[]) {
-  const shown = items.filter((row) => !openLeg(row) || !items.some((other) => other.day === row.day && isTicket(other, (row.details.ways?.length ?? 0) > 1)));
+  // The way home can leave after midnight, on the day after the last one.
+  const shown = items.filter((row) => !openLeg(row) || !items.some((other) => (other.day === row.day || (row.details.leg === 'home' && other.day === row.day + 1)) && isTicket(other, (row.details.ways?.length ?? 0) > 1)));
   const rank = (row: PlanItem) => (isLeg(row) && !row.time ? (row.details.leg === 'there' ? -1 : 1) : 0);
   return shown.sort((a, b) => a.day - b.day || rank(a) - rank(b) || a.position - b.position);
 }

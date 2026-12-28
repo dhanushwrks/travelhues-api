@@ -8,9 +8,9 @@ import { stayOfNight, type DayEnd } from './day-base.js';
 import { hopBetween } from './planner.areas.js';
 import { addDays, dayLabel, daysBetween, peopleText } from './plan-builder.js';
 import { destinations } from './planner.catalog.js';
-import { landsAfter } from './getting-there.js';
-import { countriesIn, countryOf, homeOfArea, routeProblem, turnNight } from './trip-route.js';
-import { parseNewItem, parseStartDate } from './planner.parse.js';
+import { isLeg, isTicket, landsAfter, leavesInTheNight, takesAway } from './getting-there.js';
+import { countriesIn, countryOf, homeOfArea, leavesFrom, routeProblem, turnNight } from './trip-route.js';
+import { maxTripDays, parseNewItem, parseStartDate } from './planner.parse.js';
 import { shiftProgress } from './trip-mode.js';
 import { inTime, keepsThePast, leftToday, parseClock, stillPossible, underWay, type UnderWay } from './under-way.js';
 import { PlannerService } from './planner.service.js';
@@ -107,7 +107,7 @@ export class TripAssistantService {
             days: view.days.filter((day) => !day.homeward).map((day) => ({
               n: day.n,
               label: day.label,
-              place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : [])].join(', '),
+              place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : []), ...(day.leaves ? [`leaves that night for the ${day.leaves.kind.toLowerCase()} at ${day.leaves.time}${this.ends(day).to ? '' : ', no hotel needed'}`] : [])].join(', '),
               ...this.ends(day),
               items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}${now?.visits.has(row.id) ? ` (${now.visits.get(row.id)})` : ''}`),
             })),
@@ -327,12 +327,16 @@ export class TripAssistantService {
     const flexible = !plan || plan.dateMode === 'flexible';
     const today = new Date().toISOString().slice(0, 10);
     // Offer to move the trip when it has no dates yet, or when a booking starts before it does.
-    const startDate = plan && first >= today && first && (flexible || first < plan.startDate) ? first : '';
+    const startDate = plan && first && (flexible ? first >= today : first < plan.startDate && (first >= today || plan.startDate < today)) ? first : '';
+    const dayOn = (date: string) => (date && plan && !flexible ? daysBetween(plan.startDate, date) + 1 : 0);
+    const rows = found.map((row) => ({ kind: row.kind, title: titleOf(row), time: row.time, day: dayOn(row.date), code: row.reference }));
+    const after = plan ? this.afterTrip(plan, rows) : '';
+    const last = plan ? (after ? days.length + 1 : this.plans.dayCount(plan)) : 0;
     return {
       startDate,
       startLabel: startDate ? dayLabel(startDate).label : '',
       bookings: found.map((row) => {
-        const n = row.date && !flexible ? daysBetween(plan.startDate, row.date) + 1 : 0;
+        const n = dayOn(row.date);
         const nights = row.kind === 'Stay' && row.date && row.endDate ? daysBetween(row.date, row.endDate) : 0;
         return {
           kind: row.kind,
@@ -350,10 +354,39 @@ export class TripAssistantService {
           number: row.number,
           ...(daysOn(row) ? { arriveDay: daysOn(row) } : {}),
           /** 0: the date is not on this trip, so the traveler picks a day. */
-          day: n >= 1 && n <= days.length ? n : 0,
+          day: n >= 1 && n <= (row.kind === 'Stay' ? days.length : last) ? n : 0,
+          /** The day after the trip: they leave in the `night`, or the trip gets a `day` longer. */
+          ...(after && n === days.length + 1 && row.kind !== 'Stay' ? { after } : {}),
         };
       }),
     };
+  }
+
+  /**
+   * What a way home on the day after the last one does. `night`: it leaves after
+   * midnight, so the last day stays the last and nobody needs a hotel. `day`:
+   * they are there one night longer. '': nothing to do, or no such booking.
+   */
+  private afterTrip(plan: TripPlan, rows: { kind: string; title: string; time: string; day: number; code: string; itemId?: string }[], stops = this.plans.stopsOf(plan.id)): '' | 'night' | 'day' {
+    const last = this.plans.daysOf(plan, stops).length;
+    const ways = rows.filter((row) => row.day === last + 1 && takesAway(row));
+    if (!ways.length || last < 2) return '';
+    // Not the one that a changed booking replaces.
+    const items = this.plans.itemsOf(plan.id).filter((item) => !rows.some((row) => (row.itemId ? row.itemId === item.id : !!row.code && row.code === item.confirmation)));
+    // On their way since the day before: a change of planes, or home the next morning.
+    const left = items.some((row) => row.day === last && !isLeg(row) && isTicket(row, true)) || rows.some((row) => row.day === last && takesAway(row));
+    if (left || ways.some(leavesInTheNight)) return 'night';
+    if (items.some((row) => row.day === last + 1 && takesAway(row))) return '';
+    return last < maxTripDays ? 'day' : '';
+  }
+
+  /** One night more in the last place. What they do on the last day stays on its date. */
+  private async stayLonger(user: Actor, id: string, before: Snapshot, last: number) {
+    const from = leavesFrom(before.stops);
+    await this.plans.applyRoute(user, before.plan, before.stops.map((row) => (row.id === from?.id ? { ...row, nights: row.nights + 1 } : row)));
+    const kept = before.items.filter((row) => row.day === last && !isLeg(row));
+    if (kept.length) await this.planner.put('items', kept);
+    await this.planner.put('plans', { ...this.planner.find('plans', (row) => row.id === id)!, dayTitles: before.plan.dayTitles ?? {} });
   }
 
   /** Files bookings on their days, with the ticket on each. Something waiting to be booked is filled in, not doubled. */
@@ -374,16 +407,25 @@ export class TripAssistantService {
     });
     const route = nightOut ? before.stops.map((row, i) => (i ? row : { ...row, overnight: true })) : before.stops;
     // With the day they get home on, when they travel through the night.
-    const total = this.plans.daysOf(plan, route).length + this.plans.dayCount(before.plan) - this.plans.daysOf(before.plan, before.stops).length;
+    const last = this.plans.daysOf(plan, route).length;
+    const dayFor = (row: Record<string, unknown>) => {
+      const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && plan.dateMode !== 'flexible' ? daysBetween(plan.startDate, row.date) + 1 : 0;
+      return Number(row.day) >= 1 ? Number(row.day) : date;
+    };
+    const after = this.afterTrip(plan, input.bookings.map((raw) => {
+      const row = obj(raw, 'Booking');
+      return { kind: String(row.kind), title: String(row.title ?? ''), time: String(row.time ?? ''), day: dayFor(row), code: String(row.confirmation ?? ''), itemId: String(row.itemId ?? '') };
+    }), route);
+    const total = after ? last + 1 : last + this.plans.dayCount(before.plan) - this.plans.daysOf(before.plan, before.stops).length;
     const rows = input.bookings.map((raw) => {
       const row = obj(raw, 'Booking');
-      const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && plan.dateMode !== 'flexible' ? daysBetween(plan.startDate, row.date) + 1 : 0;
-      const day = Number(row.day) >= 1 ? Number(row.day) : date;
+      const day = dayFor(row);
       if (day < 1 || day > total) throw new BadRequestException(`Pick a day for ${typeof row.title === 'string' && row.title ? row.title.slice(0, 80) : 'each booking'}`);
       return { ...parseNewItem({ ...row, day, booking: 'attached', source: 'search' }), itemId: text(row.itemId, 'Item', 64) };
     });
     if (nightOut) await this.plans.applyRoute(user, before.plan, route);
     if (startDate) await this.plans.setDates(user, id, { startDate });
+    if (after === 'day') await this.stayLonger(user, id, this.snapshot(id), last);
     const saved: string[] = [];
     for (const row of rows) {
       const { booking: _booking, itemId, ...fields } = row;

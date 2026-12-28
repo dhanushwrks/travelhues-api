@@ -1,4 +1,4 @@
-import { landsAfter, openLeg } from './getting-there.js';
+import { landsAfter, nightRide, openLeg } from './getting-there.js';
 import type { DayShape } from './plan-builder.js';
 import { hopBetween, type CommuteOption } from './planner.areas.js';
 import type { PlanItem } from './planner.types.js';
@@ -54,9 +54,12 @@ export const endsBack = (rows: PlanItem[]) => !!rows.at(-1)?.details?.back;
 /** The stay of the night after day `n`: the traveler's own, or the one a creator's trip came with. */
 export function stayOfNight(items: PlanItem[], days: DayShape[], n: number): PlanItem | undefined {
   const day = days[n - 1];
-  if (!day || day.last || day.overnight) return undefined;
+  if (!day || day.overnight) return undefined;
+  const own = items.find((row) => row.kind === 'Stay' && !row.ref && n >= row.day && n < row.day + (row.details?.nights ?? 1));
+  // They kept the room until they leave for a flight after midnight.
+  if (day.last) return nightRide(items, n) && own;
   return (
-    items.find((row) => row.kind === 'Stay' && !row.ref && n >= row.day && n < row.day + (row.details?.nights ?? 1)) ??
+    own ??
     items.find((row) => row.kind === 'Stay' && row.ref === `stay-${day.stopIndex}`)
   );
 }

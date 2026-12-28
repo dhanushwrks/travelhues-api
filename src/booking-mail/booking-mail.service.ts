@@ -14,6 +14,7 @@ import { codeOf } from '../planner/entry-rules.js';
 import { otherCountries } from '../planner/country-names.js';
 import { countriesIn } from '../planner/trip-route.js';
 import { addDays } from '../planner/plan-builder.js';
+import { yearsBack } from '../planner/planner.parse.js';
 import { destinations } from '../planner/planner.catalog.js';
 import { PlannerService } from '../planner/planner.service.js';
 import { PlannerStore } from '../planner/planner.store.js';
@@ -474,12 +475,12 @@ export function fits(plan: Pick<TripPlan, 'destination' | 'dateMode' | 'startDat
   return dates.filter((date) => date >= from && date <= to).length * 2 >= dates.length;
 }
 
-/** Only for places we can plan. Several countries come in the order of their bookings. */
+/** Only for places we can plan, also when they have been already. Several countries come in the order of their bookings. */
 function newTrip(bookings: MailBooking[]) {
   const codes = [...new Set([...bookings].sort((a, b) => (a.date || '9').localeCompare(b.date || '9')).map((row) => row.country).filter((code) => code && code !== 'IN'))];
   const nameOf = (code: string) => destinations.find((row) => !row.within && codeOf(row.name) === code)?.name;
   const countries = codes.flatMap((code) => nameOf(code) ?? (codes.length > 1 ? (Object.keys(otherCountries).find((name) => otherCountries[name] === code) ?? []) : []));
   const dates = bookings.flatMap((row) => [row.date, row.endDate]).filter(Boolean).sort();
-  if (!codes.some(nameOf) || !dates.length || dates[0] < new Date().toISOString().slice(0, 10)) return null;
+  if (!codes.some(nameOf) || !dates.length || dates[0] < `${new Date().getUTCFullYear() - yearsBack}-01-01`) return null;
   return { destination: countries[0], countries, startDate: dates[0], endDate: dates.at(-1)! };
 }

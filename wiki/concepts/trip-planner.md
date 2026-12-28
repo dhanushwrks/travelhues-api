@@ -196,6 +196,13 @@ Look at again: **Kerala in January 2027** (the range already covers the fares pr
 
 **A day to get home on.** `PUT /plans/:id/home-night {on}` lets the way home take the night: the last day of the trip keeps the journey, and one day more follows with `homeward: true`, `place: 'Home'` and no stay. `last` stays on the day before it. The same day comes by itself when a booked flight home lands the next day. It is kept with the journey home, so there is no migration.
 
+**A way home after midnight.** A flight, train, ferry or night bus that leaves before 05:00 (`nightUntil` in `getting-there.ts`) belongs to the night before, though its date is the next day.
+- **No hotel**: `todo` and `missing` ask for no stay on the night before it, anywhere on the trip. A stay they booked for that night is kept, also on the last day. `days[].leaves` (`{itemId, kind, title, time}` or null) is what they leave with that night.
+- **The day after the trip**: a way home on day `last + 1` makes the `homeward` day by itself. Removing it takes the day away. `PUT /home-night {on: false}` is refused while it is there.
+- **Later that day** (05:00 or after, or no time read): saving it with `POST /plans/:id/bookings` gives the last place one night more. What was on the old last day keeps its date. Not when they left the day before already: then it is the second flight of the way home.
+- `POST /plans/:id/read-bookings` and the forwarded emails say which one before anything is saved: `bookings[].after` is `night` or `day`. Undo puts all of it back.
+- **The ride** to the airport is looked for on the evening before too, starts from the last place of that day or the stay, and its booking links carry that date.
+
 ### Packing list
 
 `packing.ts` (ideas worked out from country, days, month and children), `packing.service.ts`, table `trip_packing_items` (migration `20261228120000_packing_lists.sql`). Each person on a trip has a list of their own; nobody else sees it, viewers included can keep one. Up to 150 things, no two alike. Removed with the trip, with the account, and when someone leaves the trip.

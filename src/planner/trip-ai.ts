@@ -568,7 +568,7 @@ The email and its attachments are about the same bookings: return each booking o
 change: "cancelled" only when the email says a booking was cancelled, "changed" only when it says an earlier booking was changed or rescheduled, else "none". A cancellation policy is not a cancellation.`;
     const parts: GeminiPart[] = [
       ...files.map((file) => ({ inlineData: { mimeType: file.mimeType, data: file.bytes.toString('base64') } })),
-      { text: `The email arrived on ${received}. Trips are after that day unless it says otherwise.\n${text ? `<confirmation>\n${text}\n</confirmation>` : 'Read the attached confirmation.'}` },
+      { text: `The email reached us on ${received}. Keep every year that is written: the trip may be over already. Without a year, use the first such date after the day the booking was made or its email was sent, and only without that day, the first one after ${received}.\n${text ? `<confirmation>\n${text}\n</confirmation>` : 'Read the attached confirmation.'}` },
     ];
     const { value } = await this.gemini.generate({ system, parts, schema: mailSchema, temperature: 0, timeoutMs: 60_000, backupAfterMs: 15_000 });
     return readMail(value);
