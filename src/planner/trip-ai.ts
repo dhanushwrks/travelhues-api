@@ -74,7 +74,8 @@ const travelSchema = {
   properties: { ...tripSchema.properties, inIndia: { type: 'BOOLEAN' }, there: journeySchema, home: journeySchema },
   required: [...tripSchema.required, 'inIndia', 'there', 'home'],
 };
-const CREATORS = `<creator_days> are days that travel creators planned in the same places. Learn from them what goes well together, the order and the practical tips. What this traveler asked for always comes first. Do not copy a whole day, and do not name the creators.
+const CREATORS = `<creator_days> are days that travel creators planned in the same places or close to them. Learn from them what goes well together, the order and the practical tips. What this traveler asked for always comes first. Do not copy a whole day, and do not name the creators.
+- A day marked Nearby is in another town. Take its ideas and tips, but its places only when the trip goes there or as an easy day trip.
 - used: the numbers of the creator days that a place, the order or a tip in your days comes from. Empty when none.`;
 /** Only asked when there are examples, so other requests stay as short as they were. */
 const withUsed = (schema: typeof tripSchema | typeof travelSchema, on: number) =>
@@ -357,7 +358,7 @@ export class TripAi {
     const last = edit?.previous.length
       ? `\n\nNights now: ${nightsNow(edit.previous)}. Count nights from these numbers.\nCurrent itinerary:\n<current>\n${edit.previous.map((day, i) => `Day ${i + 1}, ${day.home ? 'at home, leaving in the evening' : day.place}${day.overnight && !day.home ? `, then overnight to ${day.overnight}` : ''}: ${day.items.join('; ') || 'free'}`).join('\n')}\n</current>\n\nChange only what this asks for and keep the rest. You may add or remove days only if it asks for that:\n<change>\n${edit.change}\n</change>`
       : '';
-    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, getting ? TRAVEL : '', like.length ? CREATORS : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}${like.length ? `\n\n<creator_days>\n${like.map((row, i) => `${i + 1}. ${row.text}`).join('\n')}\n</creator_days>` : ''}` }], schema: withUsed(getting ? travelSchema : tripSchema, like.length), temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
+    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, getting ? TRAVEL : '', like.length ? CREATORS : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}${like.length ? `\n\n<creator_days>\n${like.map((row, i) => `${i + 1}. ${row.near ? `Nearby, about ${row.near.km} km from ${row.near.to}: ` : ''}${row.text}`).join('\n')}\n</creator_days>` : ''}` }], schema: withUsed(getting ? travelSchema : tripSchema, like.length), temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
     const used = list((value as { used?: unknown } | null)?.used);
     return { ...readTrip(value, answers, !!last, getting), used: like.filter((_, i) => used.includes(i + 1)) };
   }
