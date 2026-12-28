@@ -341,3 +341,7 @@ On every start `StoreService` put five sample glimpses on the first creator with
 ## [2026-12-28] feature | Saved trips, countries for Saved, forgotten passwords
 
 Trips can be kept for later (`saved_trips`, migration `20270117120000_saved_trips.sql`, applied on 28 December). Reels, trips, plans and marks say their country for grouping. `POST /auth/password/forgot` and `/reset` give a new password with an emailed code; they need `RESEND_API_KEY` on the server. See `concepts/trip-planner.md`, `concepts/password-reset.md`.
+
+## [2026-12-28] change | Trips first on a creator's page
+
+The default section order is now `feat`, `trips`, `help`, `group`, `gear`, `reels`. Creators who saved their own order keep it. No migration.

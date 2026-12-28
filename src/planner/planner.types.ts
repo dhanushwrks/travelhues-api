@@ -28,7 +28,8 @@ export const paces = ['Relaxed', 'Balanced', 'Packed'] as const;
 export const moods = ['', 'Beaches', 'Food', 'Culture', 'Mountains', 'Nature'] as const;
 export const productCategories = ['Gear', 'Toiletries', 'Snacks', 'SIM and data', 'Clothing'] as const;
 export const cancellations = ['Flexible', 'Moderate', 'Strict'] as const;
-export const storefrontSections = ['help', 'feat', 'trips', 'group', 'gear', 'reels'] as const;
+/** Also the order on a page whose creator never changed it: trips first. */
+export const storefrontSections = ['feat', 'trips', 'help', 'group', 'gear', 'reels'] as const;
 export type StorefrontSection = (typeof storefrontSections)[number];
 
 /** Builder add-sheet kinds on the creator side. */
