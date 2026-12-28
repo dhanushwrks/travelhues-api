@@ -341,3 +341,7 @@ On every start `StoreService` put five sample glimpses on the first creator with
 ## [2026-12-28] feature | Saved trips, countries for Saved, forgotten passwords
 
 Trips can be kept for later (`saved_trips`, migration `20270117120000_saved_trips.sql`, applied on 28 December). Reels, trips, plans and marks say their country for grouping. `POST /auth/password/forgot` and `/reset` give a new password with an emailed code; they need `RESEND_API_KEY` on the server. See `concepts/trip-planner.md`, `concepts/password-reset.md`.
+
+## [2026-12-28] feature | China, Georgia, Armenia and Azerbaijan
+
+The four countries have places, legs, a starting route, budgets, airports, apps, emergency numbers, written entry rules for Indian passports, a country page (`content/countries/`), 28 guide places and their weather (`content/climate.json`). `borders` in `planner.areas.ts` never sends anyone over the closed borders of Azerbaijan. Alipay and WeChat are not in the app stores in India, so the China lists do not offer them. Cities have the short page, none has a full file in `content/places/` yet, and there is no starter trip. New cover keys `china`, `armenia`, `azerbaijan`: apps without the drawings show the dunes. No migration. See `concepts/entry-rules.md` for what is not confirmed.

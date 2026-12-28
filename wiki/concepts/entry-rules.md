@@ -1,6 +1,6 @@
 ---
 title: Entry rules and the before-you-go list
-tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen, uae, turkey, singapore]
+tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen, uae, turkey, singapore, china, georgia, armenia, azerbaijan]
 sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22. in.emb-japan.go.jp, mofa.go.jp, services.digital.go.jp, overseas.mofa.go.kr/in-en, e-arrivalcard.go.kr, evisa.gov.vn, vietnam.travel, prearrival.immigration.gov.vn; checked 2026-12-23. immd.gov.hk, gov.hk, home-affairs.ec.europa.eu; checked 2026-12-23]
 updated: 2026-12-28
 ---
@@ -26,6 +26,10 @@ The traveler's passport is `profiles.country` (the app's onboarding asks "Which 
 | United Arab Emirates (`AE`), also as Dubai or Abu Dhabi | `IN` | Tourist visa of 30 or 60 days through an airline, hotel or agent (Dubai: AED 200 or 300 plus 5%), with insurance and a ticket out. 14 days on arrival with a US green card or a UK or EU residence visa |
 | Turkey (`TR`) | `IN` | e-Visa (one entry, one month) with a valid US, UK, Irish or Schengen visa or permit; otherwise a visa from a Turkish mission, a month ahead, with insurance |
 | Singapore (`SG`) | `IN` | Visa through an authorised agent or local contact, S$30, in the 30 days before arrival. SG Arrival Card, free, within 3 days including the day of arrival |
+| China (`CN`) | `IN` | Visa: form online, approval by email, then the passport to the Embassy in New Delhi or the Consulate in Mumbai (Maharashtra, Karnataka) within 30 days. ₹2,900 single, ₹4,400 double until 31 December 2027, demand draft, 7 working days. Entry within 90 days of the form. Arrival card free, online or at the airport. Police registration within 24 hours outside hotels |
+| Georgia (`GE`) | `IN` | e-Visa US$20 + 2%, identity check US$15 within 24 hours, 5 working days. No visa for 90 days in 180 with a valid visa or permit of the 50 countries of Ordinance 256. Insurance of 30,000 GEL is compulsory |
+| Armenia (`AM`) | `IN` | e-Visa in 3 working days with a visa or permit of listed countries, or with an invitation. No visa with a US, EU, Schengen or Gulf residence permit valid 6 more months, 1 July 2026 to 1 July 2027. AMD 3,000 (21 days) or 15,000 (120 days) |
+| Azerbaijan (`AZ`) | `IN` | e-Visa US$20 in 3 working days, or US$60 in 3 hours; one visit of up to 30 days. On arrival with a Gulf residence permit. Flights only: land borders are closed. Register a stay of over 15 days |
 | Thailand, Indonesia, Malaysia, Japan, South Korea, Vietnam | `IN` | Also flights, first stay, insurance, money, eSIM |
 | Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao | `IN` | Written from `visa-free.ts`, see below |
 | Thailand | any other | General advice: check the Thai e-Visa site; TDAC, passport, tickets still listed |
@@ -39,6 +43,10 @@ The Malaysia rule depends on the landing date, so `entryGuide(destination, passp
 Not confirmed on an official page: the eVISA fee for Indian passports (we only name the RM 105 processing fee), and what applies to a stay that crosses 31 December 2026. Check both before changing the text. Nor these, read on 2026-12-23: how long a Japan or Korea visa takes (no official time is published), and when to file Vietnam's pre-arrival form or at which airports it is asked (the 3 days come from travel guides; the text says no airport list was found). After 6 January 2027 check that the Korea card is open again and drop the paper version.
 
 Not confirmed for the UAE, Turkey and Singapore, read on 2026-12-28. UAE: the embassy in New York says a US *visa* is enough for 14 days on arrival and AED 100, Dubai immigration says a green card and shows 253, so the text sends people to their airline; a 2025 embassy notice that added residence permits of more countries is no longer online, so it is not mentioned. Turkey: the e-Visa site's own conditions for Indians and the New Delhi embassy site could not be opened, so the visa centre is not named. Singapore: how long a visa lets you stay is not on the pages, so there is no `stay`.
+
+Not confirmed for China, Georgia, Armenia and Azerbaijan, read on 2026-12-28. China: how long a tourist visa lets you stay (so there is no `stay`), whether tickets and hotel bookings are asked, how long the online approval takes; an October notice says multiple-entry visas may still need fingerprints. Georgia: how many days the e-Visa gives an Indian passport (the site only says under 90); the Georgian embassy in the UAE sets conditions for UAE visas. Armenia: what the e-Visa site itself charges (the fees are the ministry's). Azerbaijan: the e-Visa site's own list of countries answers 403; that Indians can use it comes from the list of India's Ministry of External Affairs. The page of the Indian mission in Tbilisi answers 403 too, so `emergency.ts` has no mission in Georgia. Armenia's exemption ends on 1 July 2027: change the text then.
+
+Sources: in.china-embassy.gov.cn, en.nia.gov.cn, evisa.gov.ge, gc-pfiles.mfa.gov.ge (Ordinance 256), gnta.ge, india.mfa.am, mfa.am, newdelhi.mfa.gov.az, migration.gov.az, mea.gov.in/vffin.
 
 ## Several countries on a trip
 

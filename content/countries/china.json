@@ -1,0 +1,272 @@
+{
+ "id": "china",
+ "land": "China",
+ "checkedOn": "2026-12-28",
+ "tagline": "The Great Wall, river peaks, pandas and cities joined by fast trains",
+ "intro": "China pairs very old sights with very modern cities. Fast trains link Beijing, Xi'an and Shanghai, and the south has limestone hills, tea and slower towns. A little preparation with payments, maps and internet makes the trip far easier.",
+ "days": {
+  "from": 10,
+  "to": 14,
+  "text": "Enough for Beijing, Xi'an, Chengdu and Shanghai by train. With seven days, choose two cities.",
+  "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+ },
+ "best": {
+  "months": [
+   4,
+   5,
+   9,
+   10
+  ],
+  "text": "Spring and autumn are mild in most of the country. Avoid the first week of October, the days around 1 May and Chinese New Year, when everyone travels and prices jump.",
+  "source": "https://www.chinahighlights.com/weather/china-best-times.htm"
+ },
+ "areas": [
+  {
+   "name": "Beijing and the Great Wall",
+   "text": "The Forbidden City, the Temple of Heaven and old hutong lanes, with the wall at Mutianyu a day trip away.",
+   "goodFor": "First visits, history",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Xi'an",
+   "text": "The Terracotta Army, a city wall you can cycle on and the food streets of the Muslim Quarter.",
+   "goodFor": "History, halal food",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Shanghai, Suzhou and Hangzhou",
+   "text": "The Bund at night, leafy old streets, classical gardens and West Lake, all on one railway line.",
+   "goodFor": "Cities, gardens, easy trains",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Guilin and Yangshuo",
+   "text": "Limestone peaks along the Li River, best seen from a bamboo raft or a bicycle.",
+   "goodFor": "Scenery, slow days",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Zhangjiajie",
+   "text": "Tall sandstone pillars in the forest, cable cars and a glass bridge over a canyon.",
+   "goodFor": "Mountains, photos",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Chengdu and Sichuan",
+   "text": "Pandas in the morning, teahouses in the afternoon and the giant Buddha of Leshan as a day trip.",
+   "goodFor": "Pandas, spicy food",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Yunnan",
+   "text": "The old town of Lijiang below Jade Dragon Snow Mountain, with cooler air and smaller towns.",
+   "goodFor": "Old towns, mountains",
+   "source": "https://maverickbird.com/?p=59276"
+  }
+ ],
+ "food": [
+  {
+   "name": "Scallion pancake",
+   "text": "A flaky flatbread with spring onion, sold on the street in many cities.",
+   "veg": true,
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Di san xian",
+   "text": "Potato, aubergine and green pepper fried together, common in the north.",
+   "veg": true,
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Buddhist temple food",
+   "text": "Vegetables, tofu and wheat made to look like meat dishes. Look for the sign 素 near temples.",
+   "veg": true,
+   "source": "https://en.wikivoyage.org/wiki/Chinese_cuisine"
+  },
+  {
+   "name": "Mapo tofu",
+   "text": "Soft tofu in a hot Sichuan sauce, normally with minced pork. Some places make it with mushrooms.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Chinese_cuisine"
+  },
+  {
+   "name": "Dry fried green beans",
+   "text": "Crisp beans with chilli. Minced pork is often added, so ask for it without.",
+   "veg": false,
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Xiaolongbao",
+   "text": "Shanghai dumplings with a meatball and hot soup inside.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Chinese_cuisine"
+  },
+  {
+   "name": "Peking duck",
+   "text": "Roast duck with crisp skin, rolled in thin pancakes.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Chinese_cuisine"
+  },
+  {
+   "name": "Cumin lamb skewers",
+   "text": "Grilled lamb with cumin and chilli, from the northwest.",
+   "veg": false,
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "name": "Hot pot",
+   "text": "You cook your own food at the table. Ask for a split pot, and check that the soup has no meat.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Chinese_cuisine"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Train",
+   "title": "High speed trains",
+   "text": "The easiest way between cities. Tickets open about 15 days ahead and are tied to your passport, which you need to board.",
+   "when": "Beijing to Xi'an from about 4 hours 20 minutes, Beijing to Shanghai about 4 hours 30",
+   "source": "https://www.seat61.com/China.htm"
+  },
+  {
+   "mode": "Flight",
+   "title": "Domestic flights",
+   "text": "Worth it for the far west and long distances. Delays are common.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/China"
+  },
+  {
+   "mode": "Metro",
+   "title": "City metros",
+   "text": "Signs and announcements are in English too. Your bag goes through a scanner at each station.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/China"
+  },
+  {
+   "mode": "Ride app",
+   "title": "DiDi",
+   "text": "The local taxi app has an English version and shows the price first.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/China"
+  },
+  {
+   "mode": "Taxi",
+   "title": "Street taxis",
+   "text": "Use only taxis with a meter, ask for a receipt and show the address in Chinese characters.",
+   "when": "",
+   "source": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+  }
+ ],
+ "know": [
+  {
+   "title": "Paying by phone",
+   "text": "Almost everyone pays with Alipay or WeChat, and some shops do not take foreign cards. Carry some yuan in cash.",
+   "source": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+  },
+  {
+   "title": "Blocked apps",
+   "text": "Google, Facebook, YouTube and X do not open on local internet. WhatsApp and Instagram are blocked too.",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "title": "Carry your passport",
+   "text": "Police can check it at any time, and a printed copy is not accepted.",
+   "source": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+  },
+  {
+   "title": "Little English",
+   "text": "English is limited outside hotels and big sights. Save your hotel address in Chinese.",
+   "source": "https://en.wikivoyage.org/wiki/China"
+  },
+  {
+   "title": "Tap water",
+   "text": "Do not drink it. Use boiled or bottled water; hotels have a kettle.",
+   "source": "https://www.responsibletravel.com/holidays/china/travel-guide/tips-for-first-time-visitors"
+  },
+  {
+   "title": "Tipping",
+   "text": "Not expected in restaurants. A tip is normal for a tour guide and driver.",
+   "source": "https://www.responsibletravel.com/holidays/china/travel-guide/tips-for-first-time-visitors"
+  },
+  {
+   "title": "Plugs",
+   "text": "The current is 220 volts. Sockets take flat and round pins of several kinds, so bring a universal adapter.",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Say you eat no meat",
+   "text": "Wo chi su, written 我吃素, says you are vegetarian. Dishes of vegetables can still have oyster sauce or dried shrimp, so ask.",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "title": "Book the Forbidden City",
+   "text": "Tickets are in your name and sell out days ahead, so book before you arrive.",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "title": "Use another map",
+   "text": "Google Maps does not work well. Amap has an English version.",
+   "source": "https://en.wikivoyage.org/wiki/China"
+  },
+  {
+   "title": "Tea house scam",
+   "text": "A friendly stranger who invites you to a tea tasting can leave you with a very large bill. Say no and walk on.",
+   "source": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+  },
+  {
+   "title": "Do not hike the wall alone",
+   "text": "Stay on the open parts of the Great Wall, and go with others.",
+   "source": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+  },
+  {
+   "title": "Be early for pandas",
+   "text": "They are awake and eating in the early morning, and there are fewer people.",
+   "source": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "title": "Check the train number",
+   "text": "Train numbers change from 28 December 2026, so look at your ticket again before you travel.",
+   "source": "https://en.wikivoyage.org/wiki/High-speed_rail_in_China"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Matrix: China guide for Indian travellers",
+   "url": "https://matrix.in/blogs/news/china-travel-guide-for-indians-travelers-2026"
+  },
+  {
+   "label": "China Highlights: best time to visit",
+   "url": "https://www.chinahighlights.com/weather/china-best-times.htm"
+  },
+  {
+   "label": "Wikivoyage: China",
+   "url": "https://en.wikivoyage.org/wiki/China"
+  },
+  {
+   "label": "Wikivoyage: rail travel in China",
+   "url": "https://en.wikivoyage.org/wiki/High-speed_rail_in_China"
+  },
+  {
+   "label": "Wikivoyage: Chinese cuisine",
+   "url": "https://en.wikivoyage.org/wiki/Chinese_cuisine"
+  },
+  {
+   "label": "Seat 61: trains in China",
+   "url": "https://www.seat61.com/China.htm"
+  },
+  {
+   "label": "UK travel advice: safety in China",
+   "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security"
+  },
+  {
+   "label": "Responsible Travel: tips for first visits to China",
+   "url": "https://www.responsibletravel.com/holidays/china/travel-guide/tips-for-first-time-visitors"
+  },
+  {
+   "label": "Maverickbird: China for first timers",
+   "url": "https://maverickbird.com/?p=59276"
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "id": "armenia",
+ "land": "Armenia",
+ "checkedOn": "2026-12-28",
+ "tagline": "Cliffside monasteries, a high blue lake and pink stone Yerevan",
+ "intro": "Armenia is small, friendly and full of old monasteries in dramatic places. Most people stay in Yerevan and take day trips to Garni, Geghard and Lake Sevan. The long cable car to Tatev is worth a night in the south.",
+ "days": {
+  "from": 5,
+  "to": 7,
+  "text": "Enough for Yerevan with day trips to Lake Sevan, Garni, Geghard and Khor Virap.",
+  "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+ },
+ "best": {
+  "months": [
+   5,
+   6,
+   9,
+   10
+  ],
+  "text": "Late spring and early autumn have pleasant days for walking, and autumn is grape harvest. Winter brings heavy snow to some areas.",
+  "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+ },
+ "areas": [
+  {
+   "name": "Yerevan",
+   "text": "Pink stone buildings, the fountains of Republic Square, museums and the Cascade steps.",
+   "goodFor": "First visits, cafés, museums",
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Garni and Geghard",
+   "text": "A temple from the 1st century above a gorge of basalt columns, and a monastery partly cut into the rock.",
+   "goodFor": "A half day trip, history",
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Lake Sevan",
+   "text": "A large lake high in the hills, with a monastery on a peninsula, beaches and fish restaurants.",
+   "goodFor": "A day trip, summer swims",
+   "source": "https://www.myvi.in/blog/armenia-travel-for-indians"
+  },
+  {
+   "name": "Dilijan",
+   "text": "A forest town with the monasteries of Haghartsin and Goshavank and good walking trails.",
+   "goodFor": "Forests, slow days",
+   "source": "https://www.myvi.in/blog/armenia-travel-for-indians"
+  },
+  {
+   "name": "Tatev and Goris",
+   "text": "A monastery above a deep gorge, reached by one of the longest cable cars in the world. Goris is the base.",
+   "goodFor": "Views, the south",
+   "source": "https://www.myvi.in/blog/armenia-travel-for-indians"
+  },
+  {
+   "name": "Khor Virap, Areni and Noravank",
+   "text": "Views of Mount Ararat, old wine country and a monastery between red cliffs.",
+   "goodFor": "A day trip south, wine",
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Gyumri",
+   "text": "The second largest city, with an old town of cobbled lanes and workshops that is coming back after the 1988 earthquake.",
+   "goodFor": "Culture, a night away",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  }
+ ],
+ "food": [
+  {
+   "name": "Lavash",
+   "text": "Thin flatbread that comes with nearly every meal.",
+   "veg": true,
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Zhingyalov hats",
+   "text": "Thin bread filled with many kinds of chopped herbs and cooked on a griddle. Some have cheese.",
+   "veg": true,
+   "source": "https://en.wikipedia.org/wiki/Zhingyalov_hats"
+  },
+  {
+   "name": "Ghapama",
+   "text": "Pumpkin baked with rice, apples, honey and raisins.",
+   "veg": true,
+   "source": "https://www.khaleejtimes.com/travel/planning-a-trip-to-armenia-heres-what-you-need-to-know"
+  },
+  {
+   "name": "Pasuts tolma",
+   "text": "Cabbage rolls with beans, lentils and wheat, made for the fasting season.",
+   "veg": true,
+   "source": "https://en.wikipedia.org/wiki/Pasuts_tolma"
+  },
+  {
+   "name": "Gata",
+   "text": "A sweet pastry with butter and sugar, sometimes with walnuts.",
+   "veg": true,
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Dolma",
+   "text": "Vine leaves filled with rice, herbs and meat. Ask for the version without.",
+   "veg": false,
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Khorovats",
+   "text": "Meat grilled over coals, the dish for guests and weekends.",
+   "veg": false,
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "name": "Harissa",
+   "text": "A thick porridge of wheat with chicken or lamb.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Ride app",
+   "title": "Yandex and gg",
+   "text": "Use an app for taxis in Yerevan. Cars waved down in the street often charge visitors too much.",
+   "when": "",
+   "source": "https://www.gov.uk/foreign-travel-advice/armenia/safety-and-security"
+  },
+  {
+   "mode": "Bus",
+   "title": "Marshrutka minibuses",
+   "text": "Cheap and often full. You pay the driver, and there is no cooling in summer.",
+   "when": "Yerevan to Gyumri 2 to 2.5 hours",
+   "source": "https://en.wikivoyage.org/wiki/Gyumri"
+  },
+  {
+   "mode": "Train",
+   "title": "Yerevan to Gyumri",
+   "text": "The express runs at weekends. Other trains are slower.",
+   "when": "Just under 2 hours on the express",
+   "source": "https://en.wikivoyage.org/wiki/Gyumri"
+  },
+  {
+   "mode": "Train",
+   "title": "Night train to Tbilisi",
+   "text": "It runs every second night outside summer. Lock the door and keep valuables with you.",
+   "when": "About 10 hours 30 minutes",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "mode": "Car",
+   "title": "Day tours and drivers",
+   "text": "Group tours from Yerevan can be booked online or in the centre. A car with a driver gives you more time at each stop.",
+   "when": "",
+   "source": "https://www.myvi.in/blog/armenia-travel-for-indians"
+  }
+ ],
+ "know": [
+  {
+   "title": "Dram and cards",
+   "text": "Pay in dram. Cards are not taken everywhere outside Yerevan, so carry cash.",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "title": "In churches",
+   "text": "Cover shoulders and knees. Women cover their hair and men take off their hats.",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "title": "Language",
+   "text": "Signs in English are common. Russian is widely spoken, English less so outside Yerevan.",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "title": "Drinking water",
+   "text": "Tap water is generally safe, and there are spring water fountains at many monasteries.",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "title": "Plugs",
+   "text": "Sockets take two round pins, at 220 volts.",
+   "source": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "title": "Closed borders",
+   "text": "The land borders with Azerbaijan and Turkey are closed. You can go on by road to Georgia.",
+   "source": "https://www.gov.uk/foreign-travel-advice/armenia/regional-risks"
+  },
+  {
+   "title": "Stay away from the eastern border",
+   "text": "Keep at least 5 kilometres from the border with Azerbaijan, and off the road between Ijevan and Noyemberyan.",
+   "source": "https://www.gov.uk/foreign-travel-advice/armenia/regional-risks"
+  }
+ ],
+ "tips": [
+  {
+   "title": "No cable car on Mondays",
+   "text": "The Wings of Tatev rests on Mondays, and bad weather can stop it. You can book a time online.",
+   "source": "https://tatever.am/en/tickets-and-hours-of-operation"
+  },
+  {
+   "title": "Vegetarian meals",
+   "text": "Herb plates, lentils, vegetable stews, cheese pastries and bread are easy to find in Yerevan.",
+   "source": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "title": "Indian food",
+   "text": "There are several Indian restaurants in the centre of Yerevan.",
+   "source": "https://www.enidhi.net/2025/10/visiting-armenia-first-impression-and.html"
+  },
+  {
+   "title": "Change money in town",
+   "text": "Change a little at the airport and the rest at a bank in the city.",
+   "source": "https://www.enidhi.net/2025/10/visiting-armenia-first-impression-and.html"
+  },
+  {
+   "title": "Winter roads",
+   "text": "From November to February roads are poor. Do not drive outside the cities after dark.",
+   "source": "https://www.gov.uk/foreign-travel-advice/armenia/safety-and-security"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikivoyage: Armenia",
+   "url": "https://en.wikivoyage.org/wiki/Armenia"
+  },
+  {
+   "label": "Wikivoyage: Gyumri",
+   "url": "https://en.wikivoyage.org/wiki/Gyumri"
+  },
+  {
+   "label": "Akbar Travels: Armenia travel guide",
+   "url": "https://www.akbartravels.com/in/blogs/ultimate-armenia-travel-guide-ancient-scenic-and-unforgettable/"
+  },
+  {
+   "label": "Vi: Armenia for Indian travellers",
+   "url": "https://www.myvi.in/blog/armenia-travel-for-indians"
+  },
+  {
+   "label": "eNidhi: first impressions of Armenia",
+   "url": "https://www.enidhi.net/2025/10/visiting-armenia-first-impression-and.html"
+  },
+  {
+   "label": "Khaleej Times: planning a trip to Armenia",
+   "url": "https://www.khaleejtimes.com/travel/planning-a-trip-to-armenia-heres-what-you-need-to-know"
+  },
+  {
+   "label": "Wings of Tatev: hours",
+   "url": "https://tatever.am/en/tickets-and-hours-of-operation"
+  },
+  {
+   "label": "Wikipedia: zhingyalov hats",
+   "url": "https://en.wikipedia.org/wiki/Zhingyalov_hats"
+  },
+  {
+   "label": "Wikipedia: pasuts tolma",
+   "url": "https://en.wikipedia.org/wiki/Pasuts_tolma"
+  },
+  {
+   "label": "UK travel advice: safety in Armenia",
+   "url": "https://www.gov.uk/foreign-travel-advice/armenia/safety-and-security"
+  },
+  {
+   "label": "UK travel advice: regional risks in Armenia",
+   "url": "https://www.gov.uk/foreign-travel-advice/armenia/regional-risks"
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "id": "azerbaijan",
+ "land": "Azerbaijan",
+ "checkedOn": "2026-12-28",
+ "tagline": "Old Baku, burning hillsides and green Caucasus valleys",
+ "intro": "Azerbaijan mixes a walled old city with bold towers on the Caspian Sea. Fire temples and mud volcanoes are a day trip from Baku, and the mountains of Gabala and Sheki are a few hours by road. It works well as a short trip.",
+ "days": {
+  "from": 5,
+  "to": 7,
+  "text": "Enough for Baku and the sights near by, with two or three nights in Gabala and Sheki.",
+  "source": "https://veryfirsttale.in/why-are-all-indians-visiting-baku-azerbaijan-is-it-really-worth-the-hype"
+ },
+ "best": {
+  "months": [
+   4,
+   5,
+   6,
+   9,
+   10
+  ],
+  "text": "Spring and autumn are mild and green. Summer is very hot in Baku and the lowlands, and winter brings snow to the mountains.",
+  "source": "https://www.akbartravels.com/in/blogs/azerbaijan-travel-guide/"
+ },
+ "areas": [
+  {
+   "name": "Baku",
+   "text": "The walled old city with the Maiden Tower and a palace, the seafront and the white curves of the Heydar Aliyev Centre.",
+   "goodFor": "First visits, architecture",
+   "source": "https://www.zostel.com/blog/azerbaijan-itinerary"
+  },
+  {
+   "name": "Absheron and Gobustan",
+   "text": "A fire temple, a hillside that always burns, rock carvings and mud volcanoes, all as day trips from Baku.",
+   "goodFor": "Day trips, history",
+   "source": "https://tripcabinet.com/blog/azerbaijan-itinerary-from-india"
+  },
+  {
+   "name": "Gabala",
+   "text": "A mountain resort with the Tufandag cable car, forest and Nohur lake.",
+   "goodFor": "Families, mountains",
+   "source": "https://in.musafir.com/blog/azerbaijan-travel-guide-beyond-baku"
+  },
+  {
+   "name": "Sheki",
+   "text": "A town in the hills with the painted Khan's Palace and an old inn of the silk road.",
+   "goodFor": "History, slow days",
+   "source": "https://in.musafir.com/blog/azerbaijan-travel-guide-beyond-baku"
+  },
+  {
+   "name": "Quba and Khinalug",
+   "text": "Mountain villages in the north, best reached by car, with very old Khinalug at the end of the road.",
+   "goodFor": "Villages, walks",
+   "source": "https://againstthecompass.com/en/azerbaijan-travel-tips/"
+  },
+  {
+   "name": "Shahdag",
+   "text": "The main ski resort, about three hours from Baku, with snow from late December to March.",
+   "goodFor": "Snow",
+   "source": "https://tripcabinet.com/blog/azerbaijan-itinerary-from-india"
+  },
+  {
+   "name": "Ganja",
+   "text": "The second largest city, with parks and the memory of the poet Nizami.",
+   "goodFor": "A stop in the west",
+   "source": "https://en.wikivoyage.org/wiki/Azerbaijan"
+  }
+ ],
+ "food": [
+  {
+   "name": "Qutab with greens",
+   "text": "A thin folded pancake with spinach and herbs. It also comes with cheese, or with lamb, so say which.",
+   "veg": true,
+   "source": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  },
+  {
+   "name": "Kuku",
+   "text": "A thick herb omelette, eaten at breakfast or cold.",
+   "veg": true,
+   "source": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  },
+  {
+   "name": "Pakhlava",
+   "text": "Layers of dough with nuts, cardamom and syrup.",
+   "veg": true,
+   "source": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  },
+  {
+   "name": "Sheki halva",
+   "text": "A sweet of nuts and syrup from the town of Sheki.",
+   "veg": true,
+   "source": "https://in.musafir.com/blog/azerbaijan-travel-guide-beyond-baku"
+  },
+  {
+   "name": "Plov",
+   "text": "Saffron rice, usually with mutton, chicken or beef. Shirin plov comes with dried fruit; ask if it has meat.",
+   "veg": false,
+   "source": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  },
+  {
+   "name": "Dolma",
+   "text": "Vine leaves with meat and rice. The aubergine, tomato and pepper kind has minced meat too.",
+   "veg": false,
+   "source": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  },
+  {
+   "name": "Piti",
+   "text": "Lamb and chickpeas cooked slowly in a clay pot, a dish of Sheki.",
+   "veg": false,
+   "source": "https://againstthecompass.com/en/azerbaijan-travel-tips/"
+  },
+  {
+   "name": "Dushbara",
+   "text": "Tiny lamb dumplings in broth.",
+   "veg": false,
+   "source": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Ride app",
+   "title": "Bolt and Uber",
+   "text": "Order by app in Baku. Street taxis often ask visitors for double.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/Baku"
+  },
+  {
+   "mode": "Metro",
+   "title": "Baku metro and buses",
+   "text": "Buy a BakiKart at a machine, or tap a contactless bank card. Do not take photos in the stations.",
+   "when": "About 6 in the morning to midnight",
+   "source": "https://en.wikivoyage.org/wiki/Baku"
+  },
+  {
+   "mode": "Car",
+   "title": "Car with a driver",
+   "text": "The simple way to the mountains. Shahdag lies in another direction, so do not join it with Sheki in one day.",
+   "when": "Baku to Gabala about 3 hours, Gabala to Sheki about 1 hour",
+   "source": "https://tripcabinet.com/blog/azerbaijan-itinerary-from-india"
+  },
+  {
+   "mode": "Bus",
+   "title": "Buses and minibuses",
+   "text": "Cheap, and often full. Buses to Sheki leave from the international bus station.",
+   "when": "Baku to Sheki about 6 hours",
+   "source": "https://en.wikivoyage.org/wiki/Sheki"
+  },
+  {
+   "mode": "Train",
+   "title": "Baku to Ganja",
+   "text": "There is a fast day train. Most other long trains run at night.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/Azerbaijan"
+  }
+ ],
+ "know": [
+  {
+   "title": "Manat and cards",
+   "text": "Cards work in Baku. Carry manat in cash for the hill towns and markets.",
+   "source": "https://againstthecompass.com/en/azerbaijan-travel-tips/"
+  },
+  {
+   "title": "Language",
+   "text": "Azerbaijani is close to Turkish. Many people speak Russian, and young people in Baku often speak English.",
+   "source": "https://againstthecompass.com/en/azerbaijan-travel-tips/"
+  },
+  {
+   "title": "What to wear",
+   "text": "Baku is relaxed. Dress modestly at mosques and outside the city.",
+   "source": "https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security"
+  },
+  {
+   "title": "Photos",
+   "text": "Do not photograph military sites or equipment. Visitors have been held for it.",
+   "source": "https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security"
+  },
+  {
+   "title": "Water",
+   "text": "Drink bottled water, above all outside Baku.",
+   "source": "https://www.akbartravels.com/in/blogs/azerbaijan-travel-guide/"
+  },
+  {
+   "title": "Plugs",
+   "text": "Sockets take two round pins, at 220 volts.",
+   "source": "https://en.wikivoyage.org/wiki/Azerbaijan"
+  },
+  {
+   "title": "Fly in and out",
+   "text": "Land borders are closed to visitors, so you cannot go on by road to Georgia or Armenia.",
+   "source": "https://againstthecompass.com/en/azerbaijan-travel-tips/"
+  },
+  {
+   "title": "Areas to stay out of",
+   "text": "Keep 5 kilometres away from the border with Armenia. Some areas in the southwest still have mines.",
+   "source": "https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Pack for wind",
+   "text": "Baku is breezy most of the year, so bring a light jacket even in spring.",
+   "source": "https://en.wikivoyage.org/wiki/Baku"
+  },
+  {
+   "title": "Indian food",
+   "text": "Baku has several Indian restaurants, and there is one in Gabala too.",
+   "source": "https://veryfirsttale.in/why-are-all-indians-visiting-baku-azerbaijan-is-it-really-worth-the-hype"
+  },
+  {
+   "title": "Buy a SIM in a shop",
+   "text": "Go to an official operator shop in the city, not to one a driver takes you to.",
+   "source": "https://veryfirsttale.in/why-are-all-indians-visiting-baku-azerbaijan-is-it-really-worth-the-hype"
+  },
+  {
+   "title": "Leave politics out",
+   "text": "Do not start talks about Armenia, Karabakh or the ruling family.",
+   "source": "https://en.wikivoyage.org/wiki/Azerbaijan"
+  },
+  {
+   "title": "Gobustan after rain",
+   "text": "The track to the mud volcanoes gets sticky, so ask before you set off.",
+   "source": "https://tripcabinet.com/blog/azerbaijan-itinerary-from-india"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikivoyage: Azerbaijan",
+   "url": "https://en.wikivoyage.org/wiki/Azerbaijan"
+  },
+  {
+   "label": "Wikivoyage: Baku",
+   "url": "https://en.wikivoyage.org/wiki/Baku"
+  },
+  {
+   "label": "Wikivoyage: Sheki",
+   "url": "https://en.wikivoyage.org/wiki/Sheki"
+  },
+  {
+   "label": "Akbar Travels: Azerbaijan travel guide",
+   "url": "https://www.akbartravels.com/in/blogs/azerbaijan-travel-guide/"
+  },
+  {
+   "label": "Musafir: Azerbaijan beyond Baku",
+   "url": "https://in.musafir.com/blog/azerbaijan-travel-guide-beyond-baku"
+  },
+  {
+   "label": "Zostel: Azerbaijan itinerary",
+   "url": "https://www.zostel.com/blog/azerbaijan-itinerary"
+  },
+  {
+   "label": "Very First Tale: is Baku worth it",
+   "url": "https://veryfirsttale.in/why-are-all-indians-visiting-baku-azerbaijan-is-it-really-worth-the-hype"
+  },
+  {
+   "label": "TripCabinet: Azerbaijan itinerary from India",
+   "url": "https://tripcabinet.com/blog/azerbaijan-itinerary-from-india"
+  },
+  {
+   "label": "Against the Compass: Azerbaijan travel tips",
+   "url": "https://againstthecompass.com/en/azerbaijan-travel-tips/"
+  },
+  {
+   "label": "Wikipedia: Azerbaijani cuisine",
+   "url": "https://en.wikipedia.org/wiki/Azerbaijani_cuisine"
+  },
+  {
+   "label": "UK travel advice: safety in Azerbaijan",
+   "url": "https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security"
+  }
+ ]
+}
