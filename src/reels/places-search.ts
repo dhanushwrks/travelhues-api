@@ -51,6 +51,13 @@ export class PlacesSearch {
     return found.length || /\bhotel\b/i.test(query) ? found : this.search(`${query} hotel`, country, near, max, only);
   }
 
+  /** Places to eat by name or by dish: "pad thai" finds who cooks it. */
+  async food(query: string, country: string, near: Center | null, max = 8): Promise<PlaceMatch[]> {
+    const found = await this.search(query, country, near, max, { includedType: 'restaurant', strictTypeFiltering: true });
+    // A cafe, a bakery or a food court is no restaurant to Google.
+    return found.length > 2 ? found : [...found, ...(await this.search(`${query} food`, country, near, max)).filter((row) => row.types.some((type) => /restaurant|cafe|bakery|food|meal|coffee|dessert/.test(type)) && !found.some((other) => other.googlePlaceId === row.googlePlaceId))].slice(0, max);
+  }
+
   /** The most popular places of these kinds around a point. */
   async nearby(types: string[], center: Center, radius: number, not: string[] = [], max = 20): Promise<PlaceMatch[]> {
     // About a kilometre, so everyone looking at the same spot shares one answer.

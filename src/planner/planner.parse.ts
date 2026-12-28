@@ -358,6 +358,9 @@ export function parseTripNote(value: unknown) {
 
 export const parseDayTitle = (value: unknown) => text(obj(value, 'Day').title, 'Day title', 80);
 
+/** Empty: called after its countries again. */
+export const parseTripTitle = (value: unknown) => text(obj(value, 'Trip').title, 'Trip name', 80);
+
 export function parseItemPatch(value: unknown) {
   const body = obj(value, 'Changes');
   return {

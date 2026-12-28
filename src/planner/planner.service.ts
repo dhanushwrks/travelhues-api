@@ -22,7 +22,7 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { pageOf } from '../places/plannable.js';
 import { areaNamed, areasToPick, hopBetween, islandNamed, movesBetween, type Area } from './planner.areas.js';
-import { backTo, bestSlot, checkOutOf, dayEnds, endsBack, stayOfNight } from './day-base.js';
+import { backTo, bestSlot, checkOutOf, closesBack, dayEnds, endsBack, leavesAt, outboundSlot, stayBehind, stayOfNight, staysOn, type DayEnd } from './day-base.js';
 import type { DraftItem } from './planner.types.js';
 import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
@@ -36,7 +36,7 @@ import { isBuild } from './creator-builds.js';
 import { creatorLink } from './creator-links.js';
 import { PromoPhotos } from './promo-photos.js';
 import { publicHttpUrl } from '../trips/link-preview.js';
-import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseCreatorExtras, parseDayTitle, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate } from './planner.parse.js';
+import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseCreatorExtras, parseDayTitle, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate, parseTripTitle } from './planner.parse.js';
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { airportOf, flightLinks, flightOptions, hopLinks, stayLinks, stayOptions } from './travel-options.js';
 import { readBookingText, TripAi, type AiTrip } from './trip-ai.js';
@@ -518,18 +518,24 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   /** Place search before a plan exists, for a stay the traveler already booked. */
   searchAround(destination: string, place: string, q: string, who: string, stays = false) {
-    return this.searchPlaces(destination.trim(), place.trim().slice(0, 80) || destination.trim(), q, `places:${who}`, 30, stays);
+    return this.searchPlaces(destination.trim(), place.trim().slice(0, 80) || destination.trim(), q, `places:${who}`, 30, stays ? 'stay' : '');
   }
 
   /**
    * Google places for one day of a plan, biased to that day's stop. Falls
    * back to the built-in list when Google is not set up or does not answer.
    */
-  async placeSearch(user: Actor, id: string, dayNumber: number, q: string) {
+  async placeSearch(user: Actor, id: string, dayNumber: number, q: string, want: 'eat' | 'do' | '' = '') {
     const plan = this.plan(user, id, 'view');
     const days = this.daysOf(plan);
     const day = days.find((d) => d.n === dayNumber) ?? days[0];
-    const near = (at: { place: string; country: string } | undefined) => this.searchPlaces(at?.country || plan.destination, at?.place ?? plan.destination, q, `plan-places:${user.id}`, 60);
+    const near = (at: { place: string; country: string } | undefined) => this.searchPlaces(at?.country || plan.destination, at?.place ?? plan.destination, q, `plan-places:${user.id}`, 60, want === 'eat' ? 'eat' : '');
+    if (want) {
+      const at = day.trips[0] ?? day;
+      const query = q.trim().slice(0, 80);
+      // Something to do is also something to book: the same words, on the partners' own pages.
+      return { ...(await near(at)), bookAt: want === 'do' && query ? activityLinks(query, at.place, at.country || plan.destination) : [] };
+    }
     if (!day?.trips.length) return near(day);
     // On a day trip most of it is there; the stay is still where they sleep.
     const [there, base] = await Promise.all([near(day.trips[0]), near(day)]);
@@ -675,14 +681,15 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     }
   }
 
-  private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number, stays = false) {
+  private async searchPlaces(destination: string, place: string, q: string, limitKey: string, perMinute: number, only: 'stay' | 'eat' | '' = '') {
     const query = q.trim().slice(0, 120);
     const country = codeOf(destination);
-    if (!query) return { place, source: 'catalog', results: this.catalogPlaces(place, '') };
+    const own = (words: string) => this.catalogPlaces(place, words).filter((row) => only !== 'eat' || row.kind === 'Food');
+    if (!query) return { place, source: 'catalog', results: own('') };
     this.limit.take(limitKey, perMinute);
     try {
       const near = await this.google.center(place, country);
-      const found = stays ? await this.google.stays(query, country, near) : await this.google.search(query, country, near, 8);
+      const found = await { stay: () => this.google.stays(query, country, near), eat: () => this.google.food(query, country, near), '': () => this.google.search(query, country, near, 8) }[only]();
       return {
         place,
         source: 'google',
@@ -696,12 +703,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
           ratingCount: row.ratingCount,
           mapsUrl: row.mapsUrl,
           photoName: row.photoName,
-          kind: stays ? 'Stay' as const : kindFor(row.types),
+          kind: only === 'stay' ? 'Stay' as const : only === 'eat' ? 'Food' as const : kindFor(row.types),
         })),
       };
     } catch (error) {
       this.logger.warn(`Place search fell back to the built-in list: ${(error as Error).message}`);
-      return { place, source: 'catalog', results: this.catalogPlaces(place, query) };
+      return { place, source: 'catalog', results: own(query) };
     }
   }
 
@@ -982,9 +989,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   private summary(plan: TripPlan) {
     const stops = this.stopsOf(plan.id);
     const items = this.itemsOf(plan.id);
-    const open = this.todo(items, this.daysOf(plan, stops), plan, stops).length;
+    const shapes = this.daysOf(plan, stops);
+    const open = this.todo(items, shapes, plan, stops).length;
     const nights = nightsIn(stops);
-    const end = addDays(plan.startDate, nights);
+    // Home the next morning is one more day away.
+    const count = nights + 1 + (this.homeDay(plan, shapes, items) ? 1 : 0);
+    const end = addDays(plan.startDate, count - 1);
     // The day it is in India: in UTC a trip would read a day further off until 5:30 in the morning.
     const today = indiaToday();
     const flexible = plan.dateMode === 'flexible';
@@ -1006,7 +1016,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       who: plan.who,
       places: stops.map((row) => row.place).filter((place, i, all) => place !== all[i - 1]),
       buildsTripId: plan.buildsTemplateId ?? '',
-      dateRange: isBuild(plan) ? `${nights + 1} days` : flexible ? `${plan.month || 'Dates open'} · ${nights + 1} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
+      dateRange: isBuild(plan) ? `${count} days` : flexible ? `${plan.month || 'Dates open'} · ${count} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
       daysToGo,
       bookings: this.bookingStats(items, open),
       progress: progressView(this.planner, plan.id),
@@ -1025,7 +1035,35 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   /** Looks up places the traveler typed, so the plan's map can open there. Known areas need no lookup. */
   private async locate(plan: TripPlan) {
     const typed = this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !islandNamed(row.place, row.country ?? ''));
-    await Promise.all([...new Map(typed.map((row) => [`${row.place}|${row.country}`.toLowerCase(), row])).values()].map((row) => this.findTown(row.place, row.country ?? '')));
+    const airports = this.flightsOf(plan).flatMap(({ from, to }) => [from, to]);
+    await Promise.all([
+      ...[...new Map(typed.map((row) => [`${row.place}|${row.country}`.toLowerCase(), row])).values()].map((row) => this.findTown(row.place, row.country ?? '')),
+      ...[...new Set(airports)].map((code) => this.findAirport(code)),
+    ]);
+  }
+
+  /** Where each airport is, once Google has answered. In memory only, like the towns. */
+  private readonly airportPoints = new Map<string, { lat: number; lng: number } | null>();
+
+  private async findAirport(code: string) {
+    const name = airportName(code);
+    if (!name || this.airportPoints.has(code) || !process.env.GOOGLE_MAPS_SERVER_KEY) return;
+    try {
+      const [match] = await this.google.search(`${name} ${code}`, '', null, 1);
+      this.airportPoints.set(code, match && /airport/i.test(match.name) ? { lat: match.lat, lng: match.lng } : null);
+    } catch {
+      // The next visit tries again.
+    }
+  }
+
+  /** The airports of every flight on the trip. */
+  private flightsOf(plan: TripPlan) {
+    const flights = this.itemsOf(plan.id).filter((row) => row.kind === 'Flight');
+    if (!flights.length) return [];
+    const stops = this.stopsOf(plan.id);
+    const days = this.daysOf(plan, stops);
+    const answers = this.answersOf(plan);
+    return flights.map((row) => this.airportsOf(row, plan, answers, days, stops).airports);
   }
 
   /** Where a typed town is. Kept in memory only; when the map does not answer, the next visit tries again. */
@@ -1067,8 +1105,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   view(user: Actor, id: string) {
     const plan = this.plan(user, id, 'view');
     const stops = this.stopsOf(id);
-    const items = this.itemsOf(id).map((row) => this.withNights(row, stops));
     const days = this.daysOf(plan, stops);
+    const saved = this.itemsOf(id).map((row) => this.withNights(row, stops));
+    const homeDay = this.homeDay(plan, days, saved);
+    const shownDays = homeDay ? [...days, homeDay] : days;
+    // What was on the day they got home comes back to the last one when that day is gone.
+    const items = saved.map((row) => (row.day > shownDays.length ? { ...row, day: shownDays.length } : row));
     const share = this.shareView(user, plan);
     const visits = new Map(this.planner.filter('visits', (row) => row.planId === id).map((row) => [row.itemId, row.state]));
     const logs = new Map(this.planner.filter('dayLogs', (row) => row.planId === id).map((row) => [row.onDate, row]));
@@ -1077,6 +1119,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const shown = (row: PlanItem) => ({
       ...this.itemView(row),
       visit: visits.get(row.id) ?? '',
+      ...(row.kind === 'Flight' ? this.airportsOn(row, plan, fullAnswers, items, days, stops) : {}),
       ...(row.kind === 'Flight' && share.role !== 'viewer' ? this.rideTo(row, plan, fullAnswers, items, days, stops) : {}),
       ...this.bookAt(row, plan, fullAnswers, days, stops),
       ...(plan.templateId && (row.booking === 'none' || row.booking === 'to_book') && row.details?.bookUrl ? { creatorLink: creatorLink(plan.templateId, row.details.bookUrl, row.details.by ?? '') } : {}),
@@ -1101,8 +1144,10 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         return { id: st.id, position: st.position, place: st.place, country: st.country, overnight: st.overnight ?? false, early: st.early ?? '', dayTrip: isDayTrip(stops, st.position), day: arrivesOn(days, st.position), nights: st.nights, stayName: st.stayName, nightly: rupeesOf(st.nightlyPaise), booking: stay?.booking ?? 'to_book', itemId: stay?.id ?? null, lat: point?.lat ?? null, lng: point?.lng ?? null, page: pageOf(st.place, st.country || plan.destination) };
       }),
       todo,
-      days: days.map((day) => ({
+      days: shownDays.map((day) => ({
         n: day.n,
+        /** They are only getting home: the trip itself ended the evening before. */
+        homeward: day === homeDay,
         title: plan.dayTitles?.[day.n] ?? '',
         date: day.date,
         dow: day.dow,
@@ -1114,16 +1159,17 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         home: day.home,
         trips: day.trips.map(({ place, country }) => ({ place, country })),
         // What arrives in the morning after a night on the way.
-        arrivals: items.filter((row) => landsAfter(row) > 0 && row.day + landsAfter(row) === day.n).map((row) => ({ itemId: row.id, kind: row.kind, title: row.title, time: row.details?.arrive ?? '' })),
+        arrivals: items.filter((row) => landsAfter(row) > 0 && row.day + landsAfter(row) === day.n).map((row) => ({ itemId: row.id, kind: row.kind, title: row.title, time: row.details?.arrive ?? '', airport: row.kind === 'Flight' ? this.landsAt(row, plan, fullAnswers, days, stops).name : '' })),
         stay: day.last || day.overnight ? day.stay : (this.stayOn(items, day.n)?.title ?? day.stay),
         last: day.last,
         closedAt: logs.get(day.date)?.closedAt ?? '',
         // Theirs, like the notes: people who only look do not see it.
         line: share.role === 'viewer' ? '' : (logs.get(day.date)?.line ?? ''),
         items: items.filter((row) => row.day === day.n).map(shown),
-        hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination, (row) => this.landsAt(row, plan, fullAnswers, days, stops)),
-        // A day starts at the stay and ends back there.
-        ...dayEnds(items, days, day.n),
+        hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination, (row) => (row.day === days.length ? null : this.landsAt(row, plan, fullAnswers, days, stops)), (row) => stayBehind(items, days, row)),
+        // A day starts at the stay and ends back there. After a night in the air it starts at the airport.
+        ...this.endsOf(items, days, day.n, (row) => this.landsAt(row, plan, fullAnswers, days, stops), day.country || plan.destination),
+        stays: staysOn(items, days, day.n),
         checkOut: checkOutOf(items, days, day.n),
       })),
       nudges: share.role === 'viewer' ? [] : this.nudges(items, days, stops),
@@ -1163,23 +1209,60 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   }
 
   /** How to get from each place of a day to the next one, where the traveler has not said so themself. */
-  private hopsOf(items: PlanItem[], country: string, airportOf: (flight: PlanItem) => string = () => '') {
+  private hopsOf(items: PlanItem[], country: string, airportOf: (flight: PlanItem) => { code: string; name: string } | null = () => null, stayOf: (back: PlanItem) => PlanItem | undefined = () => undefined) {
     const hops: { from: string; to: string; options: ReturnType<typeof hopBetween> }[] = [];
-    let before: PlanItem | null = null;
+    let before: Pick<PlanItem, 'id' | 'title' | 'lat' | 'lng'> | null = null;
     let landed: PlanItem | null = null;
     for (const row of items) {
       // A note is not a stop. A ride, or a place we cannot put on the map, breaks the chain.
       if (row.kind === 'Note') continue;
-      // From the airport they land at. How long that takes is for Google Maps: we do not know where on the map it is.
-      const airport = before === null && landed ? airportOf(landed) : '';
-      if (airport && !transport.has(row.kind) && row.lat !== null && row.lng !== null) hops.push({ from: landed!.id, to: row.id, options: airportWays(airport, { name: row.title, lat: row.lat, lng: row.lng }) });
+      // From the airport they land at.
+      const airport = before === null && landed ? airportOf(landed) : null;
+      if (airport?.name && !transport.has(row.kind) && row.lat !== null && row.lng !== null) hops.push({ from: landed!.id, to: row.id, options: this.fromAirport(airport, { name: row.title, lat: row.lat, lng: row.lng }, country) });
       landed = row.kind === 'Flight' && landsAfter(row) === 0 ? row : null;
       const next = transport.has(row.kind) || row.lat === null || row.lng === null ? null : row;
       const options = before && next ? hopBetween({ name: before.title, lat: before.lat, lng: before.lng }, { name: next.title, lat: next.lat, lng: next.lng }, country) : [];
       if (before && next && options.length) hops.push({ from: before.id, to: next.id, options });
-      before = next;
+      // Back at the stay, the next place is reached from there.
+      const stay = row.details?.back ? stayOf(row) : undefined;
+      before = stay && stay.lat !== null ? { id: row.id, title: stay.title.replace(/, \d+ nights?$/, ''), lat: stay.lat, lng: stay.lng } : next;
     }
     return hops;
+  }
+
+  /** From an airport to a place. Until we know where the airport is, how long it takes is for Google Maps to say. */
+  private fromAirport({ code, name }: { code: string; name: string }, to: { name: string; lat: number; lng: number }, country: string) {
+    const ways = airportWays(name, to);
+    const point = this.airportPoints.get(code);
+    if (!point || ways[0].kind === 'Ferry') return ways;
+    const known = hopBetween({ name, ...point }, to, country).filter((way) => way.mode !== 'Walk');
+    return known.length ? known : ways;
+  }
+
+  /** Both ends of a day. After a night flight there is no stay to leave, so the day starts at the airport. */
+  private endsOf(items: PlanItem[], days: DayShape[], n: number, airportOf: (flight: PlanItem) => { code: string; name: string }, country: string): { start: DayEnd | null; end: DayEnd | null } {
+    const ends = dayEnds(items, days, n);
+    const flight = ends.start || n > days.length ? undefined : items.find((row) => row.kind === 'Flight' && landsAfter(row) > 0 && row.day + landsAfter(row) === n);
+    const airport = flight ? airportOf(flight) : null;
+    const first = items.find((row) => row.day === n && row.kind !== 'Note');
+    if (!flight || !airport?.name || !first || transport.has(first.kind)) return ends;
+    const options = first.lat !== null && first.lng !== null ? this.fromAirport(airport, { name: first.title, lat: first.lat, lng: first.lng }, country) : [];
+    return { ...ends, start: { title: airport.name, itemId: flight.id, booked: flight.booking === 'booked' || flight.booking === 'attached', placeId: first.id, options } };
+  }
+
+  /** The day they only get home, when the way back takes the night. Nothing says so but the journey itself. */
+  private homeDay(plan: TripPlan, days: DayShape[], items: PlanItem[]): DayShape | null {
+    const last = days.at(-1)!;
+    if (isBuild(plan) || days.length < 2 || !items.some((row) => row.day === last.n && landsAfter(row) > 0)) return null;
+    const n = last.n + 1;
+    const date = last.date ? addDays(last.date, 1) : '';
+    return { ...last, n, date, ...(date ? dayLabel(date) : { dow: 'Day', num: String(n), label: `Day ${n}` }), place: 'Home', country: '', stay: '', last: false, trips: [] };
+  }
+
+  /** How many days the traveler sees, with the one they get home on. */
+  private dayCount(plan: TripPlan) {
+    const days = this.daysOf(plan);
+    return days.length + (this.homeDay(plan, days, this.itemsOf(plan.id)) ? 1 : 0);
   }
 
   /** A creator's stay is for as long as its stop. Its nights are told apart from its name, as for any other stay. */
@@ -1450,21 +1533,50 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return { airports, a };
   }
 
-  /** The airport a flight lands at, by name, or ''. Not for the flight home. */
+  /** The airport a flight lands at. Its name is '' when we do not know it. */
   private landsAt(flight: PlanItem, plan: TripPlan, answers: Answers, days: DayShape[], stops: PlanStop[]) {
-    return flight.day === days.length ? '' : airportName(this.airportsOf(flight, plan, answers, days, stops).airports.to);
+    const code = this.airportsOf(flight, plan, answers, days, stops).airports.to;
+    return { code, name: airportName(code) };
+  }
+
+  /** Both airports of a flight, as stops of the day. `through`: they land there and fly on, so nobody goes to it. */
+  private airportsOn(flight: PlanItem, plan: TripPlan, answers: Answers, items: PlanItem[], days: DayShape[], stops: PlanStop[]) {
+    const { from, to } = this.airportsOf(flight, plan, answers, days, stops).airports;
+    const at = (code: string, more: object) => (airportName(code) ? { code, name: airportName(code), ...more } : null);
+    // A new flight: the distances are there the next time the trip is opened.
+    void this.findAirport(from);
+    void this.findAirport(to);
+    return { leaves: at(from, { through: this.through(flight, from, plan, answers, items, days, stops) }), lands: at(to, { time: flight.details?.arrive ?? '' }) };
+  }
+
+  private through(flight: PlanItem, from: string, plan: TripPlan, answers: Answers, items: PlanItem[], days: DayShape[], stops: PlanStop[]) {
+    const today = items.filter((row) => row.day === flight.day && row.kind !== 'Note');
+    const before = today[today.findIndex((row) => row.id === flight.id) - 1];
+    return before?.kind === 'Flight' && landsAfter(before) === 0 && this.airportsOf(before, plan, answers, days, stops).airports.to === from;
   }
 
   /** How to get to the airport a flight leaves from. */
   private rideTo(flight: PlanItem, plan: TripPlan, answers: Answers, items: PlanItem[], days: DayShape[], stops: PlanStop[]) {
     const day = days.find((row) => row.n === flight.day);
     const { airports, a } = this.airportsOf(flight, plan, answers, days, stops);
+    if (this.through(flight, airports.from, plan, answers, items, days, stops)) return {};
     const slept = stayOfNight(items, days, flight.day - 1);
+    // What they do right before it: home on the first day, else the last place, or the stay.
+    const today = items.filter((row) => row.day === flight.day && row.kind !== 'Note');
+    const earlier = today.slice(0, today.findIndex((row) => row.id === flight.id)).filter((row) => rideAirport(row) !== airports.from);
+    const fromHome = flight.day === 1 && !earlier.some((row) => transport.has(row.kind));
+    const before = earlier.at(-1);
+    const behind = fromHome ? undefined : !before ? slept : before.details?.back ? stayBehind(items, days, before) : transport.has(before.kind) ? undefined : before;
+    const start = fromHome ? { kind: 'home' as const, title: '' } : behind ? { kind: behind.kind === 'Stay' ? ('stay' as const) : ('place' as const), title: behind.title.replace(/, \d+ nights?$/, '') } : null;
+    const point = this.airportPoints.get(airports.from);
+    const options = behind && point ? hopBetween({ name: start!.title, lat: behind.lat, lng: behind.lng }, { name: airportName(airports.from), ...point }, a?.country || day?.country || plan.destination).filter((way) => way.mode !== 'Walk') : [];
     const ride = airportRide(flight, items.filter((row) => row.day === flight.day), airports, {
       stay: slept?.title || a?.place || day?.place || '',
       country: a?.country || day?.country || plan.destination,
       date: plan.dateMode === 'flexible' ? '' : (day?.date ?? ''),
       people: { adults: answers.adults, children: answers.children, infants: answers.infants },
+      start,
+      options,
     });
     return ride ? { ride } : {};
   }
@@ -1709,7 +1821,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       }
       // The flight out stays on the first day whatever comes first now.
       if (row.kind === 'Flight' && row.day === 1) return [row];
-      return [{ ...row, day: row.ref === 'flight-home' || row.day === oldLast ? days.length : transport.has(row.kind) ? dayOfRide(row) : dayAfter(row.day) }];
+      return [{ ...row, day: row.day > oldLast ? days.length + 1 : row.ref === 'flight-home' || row.day === oldLast ? days.length : transport.has(row.kind) ? dayOfRide(row) : dayAfter(row.day) }];
     });
     await this.putStops(plan.id, stops);
     if (doomed.size) await this.dropItems(doomed);
@@ -1769,15 +1881,24 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const { booking, ...input } = parseNewItem(body);
     Object.assign(input.details, this.extrasOf(plan, input.kind, body));
     const days = this.daysOf(plan);
-    if (input.day > days.length) throw new BadRequestException(`This trip has ${days.length} days`);
+    const count = this.dayCount(plan);
+    if (input.day > count) throw new BadRequestException(`This trip has ${count} days`);
     const existing = this.itemsOf(id).filter((row) => row.day === input.day);
-    const { at, replaces } = parseSpot(body);
+    const { at: asked, replaces } = parseSpot(body);
+    const shape = days[input.day - 1];
+    // On the day they leave, a place or the way back to the stay goes before the journey home.
+    const away = transport.has(input.kind) && !input.details.back ? -1 : leavesAt(existing, shape);
+    const out = input.kind === 'Flight' && input.day === 1 && !existing.some((row) => row.kind === 'Flight' && !openLeg(row));
+    const at = asked ?? (out ? outboundSlot(existing, input) : away >= 0 && !input.time ? away : undefined);
     // The same note or taxi can be there twice.
     if (input.kind !== 'Note' && input.kind !== 'Commute' && existing.some((row) => row.title === input.title && row.id !== replaces)) throw new BadRequestException('That is already on this day');
     if (input.details.back) {
       if (input.kind !== 'Commute') throw new BadRequestException('Only a ride can go back to a stay');
-      if (!stayOfNight(this.itemsOf(id), days, input.day)) throw new BadRequestException('There is no stay to go back to that night');
-      if (endsBack(existing)) throw new BadRequestException('That day already ends at your stay');
+      if (!stayBehind(this.itemsOf(id), days, { id: '', day: input.day })) throw new BadRequestException('There is no stay to go back to that day');
+      if (at === undefined && endsBack(existing)) throw new BadRequestException('That day already ends at your stay');
+      // They can go back more than once, but not twice in a row.
+      const stops = (rows: PlanItem[]) => rows.filter((item) => item.kind !== 'Note');
+      if (at !== undefined && (stops(existing.slice(0, at)).at(-1)?.details?.back || stops(existing.slice(at))[0]?.details?.back)) throw new BadRequestException('You go back to your stay there already');
     }
     const old = replaces ? this.item(id, replaces) : null;
     if (old && (old.kind !== 'Stay' || input.kind !== 'Stay' || old.booking === 'booked' || old.booking === 'attached')) throw new BadRequestException('Only a stay that is not booked can be replaced');
@@ -1792,8 +1913,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       createdAt: new Date().toISOString(),
     };
     // After what is there, but before the ride back to the stay.
-    const slot = at ?? existing.length - Number(endsBack(existing));
-    await this.planner.put('items', input.time ? this.byTime(existing, row) : slot < existing.length ? [...existing.slice(0, slot), row, ...existing.slice(slot)].map((item, position) => ({ ...item, position })) : row);
+    const slot = at ?? existing.length - Number(closesBack(existing, shape));
+    await this.planner.put('items', input.time && !(out && asked === undefined) ? this.byTime(existing, row) : slot < existing.length ? [...existing.slice(0, slot), row, ...existing.slice(slot)].map((item, position) => ({ ...item, position })) : row);
     if (old) await this.takeOut(id, old);
     await this.changed(user, id, old ? `${row.title} instead of ${old.title}` : `Added ${called(row)} to Day ${row.day}`);
     // What to expect there is saved too. Nobody waits for the AI: it fills in behind.
@@ -1819,7 +1940,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const rest = others.filter((item) => item.id !== row.id);
     const later = rest.findIndex((item) => item.time > row.time);
     const lastTimed = rest.findLastIndex((item) => !!item.time);
-    const last = endsBack(rest) && !row.details?.back ? rest.length - 1 : -1;
+    const plan = this.planner.find('plans', (item) => item.id === row.planId);
+    const last = !row.details?.back && closesBack(rest, plan && this.daysOf(plan)[row.day - 1]) ? rest.length - 1 : -1;
     const at = !row.time ? last : later >= 0 ? later : lastTimed >= 0 ? Math.min(lastTimed + 1, last < 0 ? rest.length : last) : last;
     const list = at < 0 ? [...rest, row] : [...rest.slice(0, at), row, ...rest.slice(at)];
     return list.map((item, position) => ({ ...item, position }));
@@ -1836,7 +1958,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const all = this.itemsOf(id);
     // The one that was dragged may come from another day.
     const guest = all.find((row) => row.id === input.moved && row.day !== dayNumber);
-    if (guest && !this.daysOf(plan).some((day) => day.n === dayNumber)) throw new NotFoundException('That day was not found');
+    if (guest && !(dayNumber >= 1 && dayNumber <= this.dayCount(plan))) throw new NotFoundException('That day was not found');
     if (guest?.ref.startsWith('stay-')) throw new BadRequestException('A stay follows the nights of your trip. Change the nights instead');
     const rows = [...all.filter((row) => row.day === dayNumber), ...(guest ? [{ ...guest, day: dayNumber }] : [])];
     const ids = Array.isArray(input.ids) ? (input.ids as unknown[]) : [];
@@ -1874,10 +1996,48 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   async nameDay(user: Actor, id: string, n: number, body: unknown) {
     const plan = this.plan(user, id, 'edit');
     const title = parseDayTitle(body);
-    if (!this.daysOf(plan).some((day) => day.n === n)) throw new NotFoundException('That day was not found');
+    if (!(n >= 1 && n <= this.dayCount(plan))) throw new NotFoundException('That day was not found');
     const { [n]: _old, ...rest } = plan.dayTitles ?? {};
     await this.planner.put('plans', { ...plan, dayTitles: title ? { ...rest, [n]: title } : rest, updatedAt: new Date().toISOString() });
     await this.changed(user, id, title ? `Day ${n} is now “${title}”` : `Changed the name of Day ${n}`);
+    return this.view(user, id);
+  }
+
+  /** Gives the trip a name of their own. An empty one calls it after its countries again. */
+  async rename(user: Actor, id: string, body: unknown) {
+    const plan = this.plan(user, id, 'edit');
+    const title = parseTripTitle(body) || tripTitle(countriesIn(this.stopsOf(id)));
+    if (title === plan.title) return this.view(user, id);
+    await this.planner.put('plans', { ...plan, title, updatedAt: new Date().toISOString() });
+    await this.changed(user, id, `The trip is now called “${title}”`);
+    return this.view(user, id);
+  }
+
+  /** Whether the way home takes the night. It is kept with the journey: the ticket, or the one still to book. */
+  async setHomeNight(user: Actor, id: string, body: unknown) {
+    const plan = this.plan(user, id, 'edit');
+    const on = (body as { on?: unknown } | null)?.on;
+    if (typeof on !== 'boolean') throw new BadRequestException('Say if you travel home overnight');
+    const last = this.daysOf(plan).length;
+    if (last < 2) throw new BadRequestException('Add a night to your trip first');
+    const today = () => this.itemsOf(id).filter((row) => row.day === last);
+    let way = today().findLast((row) => transport.has(row.kind) && (row.kind !== 'Commute' || isLeg(row)));
+    if (!way && !on) return this.view(user, id);
+    if (!way) {
+      await this.setJourney(user, id, 'home', { mode: this.modesOf(plan, this.savedItems(id))[0] });
+      way = today().find((row) => row.details?.leg === 'home')!;
+    }
+    const { arriveDay: _said, ...details } = way.details;
+    if (openLeg(way)) {
+      const part = on ? ('Night' as const) : way.details.part === 'Night' ? ('' as const) : (way.details.part ?? '');
+      const ways = way.details.ways ?? [];
+      const picked = ways.find((row) => row.mode === way.details.mode) ?? { mode: way.details.mode!, about: '' };
+      const { sub } = legItem('home', picked, { from: way.details.home ?? '', place: leavesFrom(this.stopsOf(id))?.place ?? '', part });
+      await this.planner.put('items', { ...way, sub, details: { ...details, part } });
+    } else await this.planner.put('items', { ...way, details: { ...details, arriveDay: on ? 1 : 0 } });
+    // What was on the day they got home goes to the day before.
+    if (!on) for (const row of this.savedItems(id).filter((item) => item.day > last)) await this.planner.put('items', this.byTime(this.itemsOf(id).filter((item) => item.day === last), { ...row, day: last }));
+    await this.changed(user, id, on ? 'You travel home overnight' : 'You are home the same day');
     return this.view(user, id);
   }
 
@@ -1895,7 +2055,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     // Anything can carry the traveler's own booking; partner bookings need a price.
     if (patch.booking && patch.booking !== 'attached' && row.booking === 'none' && !isLeg(row)) throw new BadRequestException('There is nothing to book for this item');
     if (patch.day !== undefined) {
-      const days = this.daysOf(plan).length;
+      const days = this.dayCount(plan);
       if (patch.day > days) throw new BadRequestException(`This trip has ${days} days`);
     }
     const next: PlanItem = {

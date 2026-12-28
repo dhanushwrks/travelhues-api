@@ -103,7 +103,7 @@ export class TripAssistantService {
           {
             answers: this.plans.answersOf(plan),
             route: view.stops.map((row, i) => `[s${i + 1}] ${row.place}, ${row.country}, ${row.dayTrip ? 'day trip' : `${row.nights} ${row.nights === 1 ? 'night' : 'nights'}`}${row.overnight ? ', reached by an overnight journey' : ''}`).join('; '),
-            days: view.days.map((day) => ({
+            days: view.days.filter((day) => !day.homeward).map((day) => ({
               n: day.n,
               label: day.label,
               place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : [])].join(', '),

@@ -361,3 +361,7 @@ The search for creators' days went by the exact words, so "UAE", "Munnar", "Capp
 ## [2026-12-28] feature | One account for travelling and creating
 
 A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. See `concepts/partner-invites.md`.
+
+## [2026-12-28] feature | Airports, going back to the stay, a night home, names, searches
+
+Flights in a plan view carry both airports (`leaves`, `lands`) and ways start from them. A day can go back to the stay more than once, also on the last day. `PUT /plans/:id/home-night` adds a day to get home on, `PUT /plans/:id/title` renames a trip, and `GET /plans/:id/places?want=eat|do` searches food or things to do. No migration. See `concepts/trip-planner.md`.

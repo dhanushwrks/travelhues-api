@@ -2,7 +2,7 @@
 title: Trip planner and creator studio
 tags: [api, planner, studio]
 sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Trip planner and creator studio
@@ -64,6 +64,10 @@ A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day
 ### The ride to the airport
 
 `src/planner/airport-ride.ts`. Every flight in a plan carries `ride` for people who can edit: the airport it leaves from, when to be there (3 hours before a flight abroad, 2 inside a country; `dayBefore` for the evening before), Google Maps directions (from where the phone is at home, from the stay on the way back), the ride already on the day (`itemId`) and partners to book one with. The airport comes from the ticket (`details.from`), then the title ("BLR to BKK", "Mumbai to Phuket"), then the trip: home airport on the first day, the last stop's on the last. `sure: false` says it was a guess. Airports without a name in the file get no ride. A ride is an ordinary `Commute` item with `details.to` set to the airport code.
+
+`start` says where they set out from: `home` (never its name), `stay`, `place` with a `title`, or null when they are on the way already; `options` are the ways from there when both ends are known.
+
+**Airports as stops.** Every flight in a plan view has `leaves` `{code, name, through}` and `lands` `{code, name, time}`, or null when the airport is not known; everyone on the trip sees them. `through`: they landed there a moment ago and fly on. A way after a flight (`hops`) starts at the airport it lands at. After a night in the air without a stay to wake up in, `start` of the day is that airport (`itemId` is the flight), and `arrivals[].airport` names it. Where an airport is comes from Google at view time and stays in memory only.
 
 ### Planning together
 
@@ -164,7 +168,9 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 
 `checkOut` is the stay they leave for good that morning: `{itemId, title, time, booked}`, or null. It is worked out from the nights, so it moves with them. The time is `details.checkOut` of the stay (`HH:MM`; an empty one takes it away), and the check-in is the item's own `time`.
 
-**Back to the stay** is a `Commute` with `details.back: true`, added by the traveler (`end` then is null). Its title, way and `mapUrl` are written again for every view from where they are last and where they sleep that night, so another hotel needs no change. A new item without a place in the day goes before it. A second one, or one on a night without a stay, is a 400.
+**Back to the stay** is a `Commute` with `details.back: true`, added by the traveler. A day can have several: out, back to freshen up, out again, back for the night. `at` puts one anywhere; two in a row are a 400, and so is one without a stay. Its title, way and `mapUrl` are written again for every view (`stayBehind` in `day-base.ts`): the old stay until they check in at the new one, on the last day the one they leave. The way to what comes after it starts at the stay. `end` is null only when the day closes with a ride back. Each day carries `stays: {woke, sleeps}`.
+
+**A day to get home on.** `PUT /plans/:id/home-night {on}` lets the way home take the night: the last day of the trip keeps the journey, and one day more follows with `homeward: true`, `place: 'Home'` and no stay. `last` stays on the day before it. The same day comes by itself when a booked flight home lands the next day. It is kept with the journey home, so there is no migration.
 
 ### Packing list
 
@@ -201,8 +207,10 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
 | `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
 | `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | The whole route, `stops: [{id?, place, nights, country?, overnight?, early?}]`, what is left out stays as it is; set the first date |
+| `PUT /plans/:id/title` | user | `{title}`, 80 letters at most; empty calls the trip after its countries again |
+| `PUT /plans/:id/home-night` | user | `{on}`: travel home overnight, with a day to get home on |
 | `GET /planner/places?place&q` | guest | Built-in places (fallback list) |
-| `GET /plans/:id/places?day&q` | user | Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
+| `GET /plans/:id/places?day&q&want` | user | `want=eat`: food only. `want=do`: things to do, with `bookAt`, the same words searched on GetYourGuide, Klook and Viator (links only). Without it: Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
 | `GET /plans/:id/files/:fileId/link`, `GET /plan-files/:id?exp&sig` | user / signed | 10-minute signed link to open a file |
 | `GET /planner/entry` | optional | Visa and entry rules, see [entry-rules.md](entry-rules.md) |
