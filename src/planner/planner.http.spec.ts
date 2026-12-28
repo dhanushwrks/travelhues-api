@@ -507,6 +507,8 @@ describe('trip planner over HTTP', () => {
     await call('nila', 'PUT', '/me/services/call', { enabled: true, priceInr: 999 });
     await call('nila', 'PUT', '/me/services/custom_plan', { enabled: true, priceInr: 2999 });
     expect((await call('nila', 'GET', '/me/studio/setup')).body.steps.map((s: any) => s.key)).toContain('hours');
+    // Never changed: trips before services.
+    expect((await call('', 'GET', '/creators/nila/page')).body.sections).toEqual(['feat', 'trips', 'help', 'group', 'gear', 'reels']);
     expect((await call('', 'GET', '/creators/nila/page')).body.services).toEqual([]);
     expect((await call('dev', 'POST', '/orders', { kind: 'dm', creator: 'nila', details: { question: 'Hi?' } })).status).toBe(403);
     expect((await call('nila', 'PATCH', '/me/creator/settings', { status: 'live' })).status).toBe(400);
