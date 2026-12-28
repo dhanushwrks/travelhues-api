@@ -85,9 +85,6 @@ export class GlimpsesService {
   }
 
   async toggleLike(user: AuthUser, id: string) {
-    if (user.role !== 'traveler') {
-      throw new ForbiddenException('Travelers like shorts');
-    }
     this.requireGlimpse(id);
     const liked = await this.store.toggleGlimpseLike(id, user.id);
     const likes = this.store.getGlimpseLikes().filter((like) => like.glimpseId === id).length;

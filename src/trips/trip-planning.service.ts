@@ -283,8 +283,8 @@ export class TripPlanningService {
     const story = this.storyOf(invite.storySlug);
     if (!story) throw new NotFoundException('That trip was not found');
     const profile = this.store.getProfiles().find((item) => item.id === user.id);
-    if (!profile || profile.role !== 'traveler' || profile.deletedAt || profile.disabled) {
-      throw new ForbiddenException('Travelers can join a trip');
+    if (!profile || profile.deletedAt || profile.disabled) {
+      throw new ForbiddenException('Sign in to join a trip');
     }
     if (this.access.roleFor(story, user)) throw new ConflictException('You are already on this trip');
     await this.trips.put(

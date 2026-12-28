@@ -62,3 +62,12 @@ Deleted 30 days after someone dealt with it, or after 90 days.
 | `POST /admin/callback-requests/:id/unmask` | `{reason}`, kept in the history |
 
 `GET /admin/desk` has `calls` and `applications`, how many are waiting. See [[concepts/admin-desk]] and [[concepts/personal-data]].
+
+## One account, two sides
+
+Creators are travellers too, on the same account. The `tcc` role means "also has a creator side"; the app decides which side is open.
+
+- Redeeming an invite with the email of an existing traveller checks that account's password and adds the creator side to it. An email that already has a creator page gets 409.
+- With a valid token on the request, `email` and `password` are left out, and `refreshToken` in the answer is empty: the app keeps the one it has.
+- The person's trips from before are private because a traveller owned them. `openCreatorSide` lists them in `privateTrips` (`admin_controls`) first, so none becomes public with the new role. `isPrivateTrip` in `src/controls/held.ts` is the check: use it wherever trips are shown to others.
+- Home airport, hobbies and countries are kept. Countries visited show on the creator page.

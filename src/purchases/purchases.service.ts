@@ -19,14 +19,12 @@ export class PurchasesService {
   ) {}
 
   async purchase(user: AuthUser, body: unknown) {
-    if (user.role !== 'traveler') {
-      throw new ForbiddenException('Travelers purchase content');
-    }
     const { storySlug, kind, itemId, sourceDealId } = this.parse(body);
     const story = this.store.getStories().find((item) => item.slug === storySlug);
     if (!story || story.archived || story.deletedAt || isHeld(story.ownerId)) {
       throw new NotFoundException('That story was not found');
     }
+    if (story.ownerId === user.id) throw new BadRequestException('You cannot buy your own content');
 
     let priceInr = 99;
     let purchaseOnly = false;

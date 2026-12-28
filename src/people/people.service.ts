@@ -8,10 +8,11 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { ControlsService } from '../controls/controls.service.js';
 import type { Channel } from '../controls/controls.types.js';
-import { isHeld } from '../controls/held.js';
+import { isHeld, isPrivateTrip } from '../controls/held.js';
 import { maskRequest } from '../controls/masking.js';
 import { saveFile } from '../http/sealed-files.js';
 import { mediaDir, mediaNames } from '../http/uploads.js';
@@ -197,7 +198,7 @@ export class PeopleService {
   async checkEmail(token: string, body: unknown) {
     this.requireOpenInvite(token);
     const email = asEmail(asObject(body).email);
-    this.requireNewEmail(email);
+    this.travellerWith(email);
     if (await this.isInvited(token, email)) return { checked: true, sent: false };
     return { checked: false, ...(await this.codes.send(token, email, this.siteUrl())) };
   }
@@ -252,9 +253,20 @@ export class PeopleService {
     return !!invited?.proven && invited.email === email;
   }
 
-  private requireNewEmail(email: string) {
-    if (this.store.getProfiles().some((row) => !row.deletedAt && row.email?.toLowerCase() === email)) {
-      throw new ConflictException('That email already has a Travelhues account. Use another one for your creator page');
+  /** The traveller who has this email already: they get a creator side on the same account. */
+  private travellerWith(email: string) {
+    const found = this.store.getProfiles().find((row) => !row.deletedAt && row.email?.toLowerCase() === email);
+    if (found?.role === 'tcc') throw new ConflictException('That email already has a creator page. Sign in with it instead');
+    return found;
+  }
+
+  /** The password proves the account is theirs. */
+  private async signInTo(email: string, password: string) {
+    try {
+      return await this.auth.login({ email, password });
+    } catch (error) {
+      if (!(error instanceof UnauthorizedException) || /suspended/.test(error.message)) throw error;
+      throw new ConflictException('That email already has a Travelhues account. Use its password here, or sign in first and open your invite again');
     }
   }
 
@@ -277,13 +289,15 @@ export class PeopleService {
   }
 
   /** Makes the account. Nothing of it is public until an admin approves it. */
-  async redeemInvite(token: string, body: unknown) {
-    const input = parseInviteAccount(body);
+  async redeemInvite(token: string, body: unknown, signedIn?: { user: AuthUser; accessToken: string }) {
+    if (signedIn?.user.role === 'tcc') throw new ConflictException('You already have a creator page');
+    const input = parseInviteAccount(body, signedIn?.user);
     this.requireOpenInvite(token);
-    this.requireNewEmail(input.email);
+    const known = signedIn ? this.store.getProfiles().find((row) => row.id === signedIn.user.id) : this.travellerWith(input.email);
     const invited = await this.inviteMail.addressOf(token);
     const emailChecked = (invited?.proven && invited.email === input.email) || this.codes.check(token, input.email, input.emailCode);
-    if (!emailChecked && invited?.proven) throw new BadRequestException('Use the email we invited, or open the invite link in your browser to use another one');
+    // Their own account needs no other proof.
+    if (!known && !emailChecked && invited?.proven) throw new BadRequestException('Use the email we invited, or open the invite link in your browser to use another one');
     const channels = await this.channelsOf(token, input.socials);
     const avatarUrl = input.avatarDataUrl ? await this.saveImage(input.avatarDataUrl) : '';
     const coverUrl = input.coverDataUrl ? await this.saveImage(input.coverDataUrl) : '';
@@ -292,10 +306,17 @@ export class PeopleService {
       if (!current || current.usedAt || Date.parse(current.expiresAt) <= Date.now()) {
         throw new GoneException('This link is no longer valid');
       }
-      if (handleTaken(draft, input.username, undefined, current.waitlistId ?? undefined)) {
+      if (handleTaken(draft, input.username, known?.id, current.waitlistId ?? undefined)) {
         throw new ConflictException('That handle is already in use');
       }
     });
+    if (known) {
+      // Before anything is changed, so a wrong password changes nothing.
+      const session = signedIn ? { ...signedIn, refreshToken: '' } : await this.signInTo(input.email, input.password);
+      await this.openCreatorSide(token, known.id, input, { avatarUrl, coverUrl }, { emailChecked: !!emailChecked, channels });
+      const user: AuthUser = { ...session.user, role: 'tcc', username: input.username, displayName: input.displayName };
+      return { ...session, user, approval: this.approval(known.id) };
+    }
     const session = await this.auth.createAccount({
       email: input.email,
       password: input.password,
@@ -325,6 +346,49 @@ export class PeopleService {
     await this.inviteMail.forget(token);
     this.codes.forget(token);
     return { ...session, approval: this.approval(session.user.id) };
+  }
+
+  /** A traveller becomes a creator too. What they made and saved stays; older trips stay private. */
+  private async openCreatorSide(
+    token: string,
+    id: string,
+    input: ReturnType<typeof parseInviteAccount>,
+    images: { avatarUrl: string; coverUrl: string },
+    checked: { emailChecked: boolean; channels: Channel[] },
+  ) {
+    const own = this.store.getProfiles().find((row) => row.id === id)!;
+    const trips = this.storiesFor(own.username, id).map((story) => story.slug);
+    await this.controls.change(null, (draft) => {
+      draft.privateTrips = [...new Set([...draft.privateTrips, ...trips])];
+      draft.applications[id] = { status: 'pending', at: new Date().toISOString(), decidedAt: null, reason: '', offers: input.offers, ...checked };
+    });
+    await this.auth.makeCreator(id);
+    await this.store.updateCommunity((draft) => {
+      const invite = draft.invites.find((item) => item.token === token);
+      if (!invite || invite.usedAt) throw new GoneException('This link is no longer valid');
+      if (handleTaken(draft, input.username, id, invite.waitlistId ?? undefined)) throw new ConflictException('That handle is already in use');
+      const profile = draft.profiles.find((row) => row.id === id);
+      if (!profile) throw new NotFoundException('Profile was not found');
+      profile.role = 'tcc';
+      profile.username = input.username;
+      profile.displayName = input.displayName;
+      profile.dateOfBirth = input.dateOfBirth;
+      profile.country = input.country;
+      profile.socials = input.socials;
+      // Left empty in the form: what they had is kept.
+      profile.headline = input.headline || profile.headline;
+      profile.bio = input.bio || profile.bio;
+      profile.hobbies = input.hobbies.length ? input.hobbies : profile.hobbies;
+      // On the creator page from now on, which the app says before they join.
+      profile.countriesTraveled = [...new Set([...input.countriesTraveled, ...profile.countriesTraveled])];
+      profile.avatarUrl = images.avatarUrl || profile.avatarUrl;
+      profile.coverUrl = images.coverUrl || profile.coverUrl;
+      profile.usernameChangedAt = null;
+      invite.usedAt = new Date().toISOString();
+    });
+    await this.auth.syncProfile(id, input.username, input.displayName);
+    await this.inviteMail.forget(token);
+    this.codes.forget(token);
   }
 
   async ensureProfile(user: AuthUser) {
@@ -410,7 +474,7 @@ export class PeopleService {
       } else if (patch.introVideoUrl !== undefined || patch.introVideoDataUrl !== undefined) {
         throw new BadRequestException('Only a creator can set an introduction video');
       }
-      if (profile.role === 'tcc') requireCreatorBasics(profile);
+      if (profile.role === 'tcc') requireCreatorBasics(patch);
       next = structuredClone(profile);
     });
     if (!next) throw new NotFoundException('Profile was not found');
@@ -543,7 +607,7 @@ export class PeopleService {
 
   private present(profile: Profile, includePrivate: boolean, viewerId?: string) {
     const stories = this.storiesFor(profile.username, profile.id).filter(
-      (story) => includePrivate || !story.archived,
+      (story) => includePrivate || (!story.archived && !isPrivateTrip(story.slug)),
     );
     const entitlements = viewerId
       ? entitlementSet(
@@ -762,8 +826,9 @@ function normalizeProfileInPlace(profile: Profile) {
   }
 }
 
-function requireCreatorBasics(profile: Profile) {
-  if (!profile.dateOfBirth || !profile.country || !profile.bio || profile.socials.length === 0) {
+/** None of these may be emptied. One still missing does not stop them changing, say, their home airport. */
+function requireCreatorBasics(patch: ReturnType<typeof parseProfilePatch>) {
+  if (patch.dateOfBirth === '' || patch.country === '' || patch.bio === '' || patch.socials?.length === 0) {
     throw new BadRequestException('A creator profile needs a birthday, country, bio, and a link');
   }
 }

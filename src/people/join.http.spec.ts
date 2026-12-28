@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { INestApplication } from '@nestjs/common';
+import { UnauthorizedException, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../app.module.js';
 import { AuthService } from '../auth/auth.service.js';
@@ -9,6 +9,7 @@ import { systemTemplates } from '../planner/planner.catalog.js';
 import { PlannerService } from '../planner/planner.service.js';
 import { PlannerStore } from '../planner/planner.store.js';
 import { instagramHandle, youtubeChannel } from '../partner-invites/channels.js';
+import { StoreService } from '../store/store.service.js';
 import { RateLimit } from '../maps/rate-limit.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'th-join-'));
@@ -147,6 +148,71 @@ describe('joining from an invite', () => {
     expect((await admin('POST', `/admin/desk/applications/${row.id}/approve`)).status).toBe(400);
     const { body: history } = await admin('GET', '/admin/desk/history');
     expect(history.slice(0, 2).map((line: any) => line.text)).toEqual(['Approved the creator @mira', 'Declined the creator @mira: Add a few trips first']);
+  });
+
+  describe('with a traveller account already', () => {
+    const traveller = async (id: string, email: string) => {
+      const store = app.get(StoreService);
+      await store.updateCommunity((draft) => {
+        draft.profiles.push({ ...structuredClone(draft.profiles[0]), id, email, role: 'traveler', username: `old-${id.slice(-3)}`, displayName: 'Old Name', bio: '', homeAirport: 'BLR', hobbies: ['Food'], countriesTraveled: ['NP'], socials: [], deletedAt: null, disabled: false });
+      });
+      await store.update((draft) => {
+        draft.stories.push({ slug: `private-${id.slice(-3)}`, title: 'Our own trip', summary: '', coverUrl: '', ownerId: id, destination: { name: 'Goa', country: 'IN' }, creator: { username: `old-${id.slice(-3)}`, displayName: 'Old Name', bio: '', avatarUrl: '' }, spots: [], itineraries: [], blogs: [] } as any);
+      });
+      return { id, email, role: 'traveler' as const, username: `old-${id.slice(-3)}`, displayName: 'Old Name' };
+    };
+    let made: any;
+    beforeAll(() => {
+      const auth = app.get(AuthService);
+      made = vi.spyOn(auth, 'makeCreator').mockResolvedValue();
+      vi.spyOn(auth, 'syncProfile').mockResolvedValue();
+      vi.spyOn(auth, 'login').mockImplementation(async (body: any) => {
+        if (body.password !== 'made-up-pass') throw new UnauthorizedException('Email or password was not accepted');
+        const row = app.get(StoreService).getProfiles().find((item) => item.email === body.email)!;
+        return { accessToken: 'fresh', refreshToken: 'r', user: { id: row.id, email: row.email!, role: 'traveler', username: row.username, displayName: row.displayName } };
+      });
+    });
+    beforeEach(() => made.mockClear());
+
+    it('gives the same account a creator side, and keeps older trips private', async () => {
+      const id = '00000000-0000-4000-8000-000000000901';
+      await traveller(id, 'both@example.com');
+      const token = await invite();
+      const wrong = await call('POST', `/invites/${token}/redeem`, account('both', 'both@example.com', { password: 'not-the-one' }));
+      expect(wrong.status).toBe(409);
+      expect(app.get(StoreService).getProfiles().find((row) => row.id === id)!.role).toBe('traveler');
+      expect(made).not.toHaveBeenCalled();
+
+      const done = await call('POST', `/invites/${token}/redeem`, account('both', 'both@example.com'));
+      expect(done.status).toBe(201);
+      expect(done.body).toMatchObject({ accessToken: 'fresh', user: { id, role: 'tcc', username: 'both' }, approval: { status: 'pending' } });
+      expect(made).toHaveBeenCalledWith(id);
+      const rows = app.get(StoreService).getProfiles().filter((row) => row.email === 'both@example.com');
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ role: 'tcc', homeAirport: 'BLR', hobbies: ['Food'], countriesTraveled: ['NP'] });
+      expect((await call('POST', `/invites/${token}/redeem`, account('again', 'both@example.com'))).status).toBe(410);
+
+      expect((await admin('POST', `/admin/desk/applications/${id}/approve`)).status).toBe(200);
+      const page = await call('GET', '/profiles/both');
+      expect(page.status).toBe(200);
+      const front = await call('GET', '/creators/both/storefront');
+      const all = await call('GET', '/stories');
+      for (const seen of [page, front, all]) expect(JSON.stringify(seen.body)).not.toContain('Our own trip');
+      expect((await call('GET', '/stories/private-901')).status).toBe(404);
+    });
+
+    it('asks no password of someone signed in', async () => {
+      const id = '00000000-0000-4000-8000-000000000902';
+      const user = await traveller(id, 'inside@example.com');
+      const verify = vi.spyOn(app.get(AuthService), 'verify').mockResolvedValue(user);
+      const token = await invite({ email: 'someone.else@example.com' });
+      const done = await call('POST', `/invites/${token}/redeem`, account('inside', '', { password: '' }), { authorization: 'Bearer theirs' });
+      verify.mockRestore();
+      expect(done.status).toBe(201);
+      expect(done.body).toMatchObject({ accessToken: 'theirs', user: { id, role: 'tcc', email: 'inside@example.com' } });
+      const next = await invite();
+      expect((await call('POST', `/invites/${next}/redeem`, account('inside2', 'inside@example.com'))).status).toBe(409);
+    });
   });
 
   it('says when an address is taken or was never checked', async () => {

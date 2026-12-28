@@ -1,4 +1,4 @@
-import { isHeld } from '../controls/held.js';
+import { isHeld, isPrivateTrip } from '../controls/held.js';
 import type { Itinerary, Spot, Story, StoryBlog } from './content.types.js';
 
 export type PurchaseEntitlement = {
@@ -48,6 +48,7 @@ export function isPersonalTrip(
   story: Story,
   personal: { ids: Set<string>; names: Set<string> },
 ) {
+  if (isPrivateTrip(story.slug)) return true;
   if (story.ownerId && personal.ids.has(story.ownerId)) return true;
   return personal.names.has(story.creator.username);
 }

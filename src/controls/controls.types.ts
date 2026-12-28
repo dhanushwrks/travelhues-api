@@ -27,6 +27,8 @@ export type Application = {
 export type Controls = {
   /** By account id. Creators from before this have none, and count as approved. */
   applications: Record<string, Application>;
+  /** Slugs of the trips people made before they became creators. */
+  privateTrips: string[];
   /** By account id. `wasDisabled`: they had switched the account off themselves. */
   suspended: Record<string, Mark & { wasDisabled: boolean }>;
   /** By kind, then id. */
