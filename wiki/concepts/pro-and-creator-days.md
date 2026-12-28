@@ -29,6 +29,9 @@ For Pro travellers, a draft looks up to three days creators planned that are lik
 - `CreatorDays.sync` runs at the start and every ten minutes: new and changed days are embedded, others removed. No script to run by hand.
 - A match counts only while its trip is live and its day unchanged, checked in memory. A trip taken down is not used from that moment.
 - Vectors come from Supabase's own `gte-small` in the `embed` function (mostly English, 384 numbers). It needs no other key. It checks the project's secret key itself.
+- Which days count is decided in memory by `likeTowns` (`like-places.ts`), before the search. It goes by the country a place is in, so a trip to "UAE" finds days written under "Dubai", and "Munnar" or "India" those under "Kerala". Accents and a few other names (Cochin, Cappadocia) do not matter. A state or town typed as the whole trip gives only its own days, not all of its country.
+- With fewer than three days in the towns they asked for, days from towns within 160 km in a straight line, in the same country, fill the rest. Niya reads "Nearby, about 153 km from Chiang Rai" before them, and uses their places only when the trip goes there or as an easy day trip.
+- Towns we hold no position for (`planner.areas.ts`) are looked up on Google Maps (`PlannerService.findTown`, in memory only), at most 12 for a plan and 2 s, at the same time as the search. A late answer counts for the next plan.
 - The draft has `inspiredBy: [{id, slug, title, creator}]`: trips Niya says she used, or with a place that is in the plan. The app thanks them by name.
 - If the search is slow (3 s and 2 s), off, or finds nothing alike enough, the plan is written without examples.
 - Days with only tips (the flight home) are left out.

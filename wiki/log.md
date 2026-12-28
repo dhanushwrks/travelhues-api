@@ -349,3 +349,7 @@ The default section order is now `feat`, `trips`, `help`, `group`, `gear`, `reel
 ## [2026-12-28] feature | China, Georgia, Armenia and Azerbaijan
 
 The four countries have places, legs, a starting route, budgets, airports, apps, emergency numbers, written entry rules for Indian passports, a country page (`content/countries/`), 28 guide places and their weather (`content/climate.json`). `borders` in `planner.areas.ts` never sends anyone over the closed borders of Azerbaijan. Alipay and WeChat are not in the app stores in India, so the China lists do not offer them. Cities have the short page, none has a full file in `content/places/` yet, and there is no starter trip. New cover keys `china`, `armenia`, `azerbaijan`: apps without the drawings show the dunes. No migration. See `concepts/entry-rules.md` for what is not confirmed.
+
+## [2026-12-28] feature | Creators' days from nearby towns, and by any name
+
+The search for creators' days went by the exact words, so "UAE", "Munnar", "Cappadocia" and Chiang Rai found nothing. `like-places.ts` now goes by country and distance. Still Pro only. No migration and nothing to embed again. See `concepts/pro-and-creator-days.md`.
