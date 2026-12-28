@@ -88,6 +88,7 @@ const byCountry: Record<string, LocalApp[]> = {
   GE: [{ name: 'Bolt', why: 'Taxis with the price up front', android: 'ee.mtakso.client', ios: 675033630 }, { name: 'Yandex Go', why: 'A second ride app to compare prices', android: 'ru.yandex.taxi', ios: 472650686 }, whatsapp('How guest houses and drivers chat'), translate('Georgian')],
   AM: [{ name: 'Yandex Go', why: 'Taxis with the price up front', android: 'ru.yandex.taxi', ios: 472650686 }, { name: 'gg', why: 'The local taxi app, also between towns', android: 'am.ggtaxi.main', ios: 852874923 }, translate('Armenian')],
   AZ: [{ name: 'Bolt', why: 'Taxis with the price up front', android: 'ee.mtakso.client', ios: 675033630 }, { name: 'Uber', why: 'A second ride app in Baku', android: 'com.ubercab', ios: 368677368 }, whatsapp('How hotels and tour desks chat'), translate('Azerbaijani')],
+  LK: [{ name: 'PickMe', why: 'Tuk-tuks and taxis with the price up front', android: 'com.pickme.passenger', ios: 1000163961 }, { name: 'Uber', why: 'A second ride app in the bigger cities', android: 'com.ubercab', ios: 368677368 }, whatsapp('How drivers and guest houses chat'), translate('Sinhala and Tamil')],
   IN: [digiYatra, { name: 'IRCTC Rail Connect', why: 'Train tickets and live status', android: 'cris.org.in.prs.ima', ios: 1386197253 }, { name: 'Uber', why: 'Rides in the cities', android: 'com.ubercab', ios: 368677368 }],
 };
 

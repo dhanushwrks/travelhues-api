@@ -42,6 +42,8 @@ export const seasons: Season[] = [
   { id: 'bali-dry', country: 'Indonesia', why: 'for Bali in its sunny months', when: 'May to September', every: { from: '05-01', to: '09-30', start: '05-16' } },
   { id: 'andaman-sea', country: 'Andaman', why: 'to snorkel in calm, clear water', when: 'November to April', every: { from: '11-01', to: '04-20', start: '11-14' } },
   { id: 'el-nido', country: 'Philippines', why: 'to island hop around El Nido', when: 'December to April', every: { from: '12-01', to: '04-15', start: '12-05' } },
+  { id: 'mirissa-whales', country: 'Sri Lanka', places: ['Mirissa', 'Galle'], why: 'to look for blue whales off Mirissa', when: 'December to March', every: { from: '12-05', to: '03-31', start: '12-12' } },
+  { id: 'arugam-surf', country: 'Sri Lanka', places: ['Arugam Bay', 'Trincomalee'], why: 'for the sunny east coast', when: 'May to September', every: { from: '05-01', to: '09-30', start: '05-14' } },
 ];
 
 /** Long enough to book sensibly, near enough to picture. */

@@ -142,6 +142,7 @@ Read on 22 December 2026:
 | Bali | [Lonely Planet](https://www.lonelyplanet.com/articles/best-time-to-visit-bali) |
 | Andaman | [PADI](https://www.padi.com/diving-in/india/havelock-island-swaraj-dweep/) |
 | El Nido | [Girl on a Zebra](https://girlonazebra.com/the-best-time-to-visit-el-nido/) |
+| Mirissa whales, Sri Lanka's east coast | [Rough Guides](https://www.roughguides.com/sri-lanka/when-to-go) |
 
 The Korean autumn dates are our own estimate, without a source yet.
 
@@ -235,7 +236,9 @@ The detail response for a template spreads the card and then sets `days` to the 
 
 ## Countries
 
-Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working. China, Georgia, Armenia and Azerbaijan (visa needed) are at the same level.
+Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working. China, Georgia, Armenia and Azerbaijan (visa needed) and Sri Lanka (free ETA) are at the same level.
+
+**Sri Lanka** has two coasts with opposite seasons: the south and west are dry from December to March, the east and north from about May to September. So Mirissa, Trincomalee, Arugam Bay and Jaffna are `sea` places (their own weather decides), and the best months of the country are January to March with both coasts in the text. The railway is closed on both sides of Kandy after Cyclone Ditwah (slrailwayforum.com on 27 December 2026 and byc.lk on 28 December; the railway's own site did not answer), so the legs have no train to Kandy and send people by road to Nanu Oya for the train to Ella. Put the trains back in `planner.areas.ts` and `sri-lanka.json` when it opens. The ferry from Nagapattinam is not offered: no official page says it runs. Nuwara Eliya has a page but no weather and no month guide: NASA's square lies about 1,200 m below the town and reads about 8 degrees too warm. The trip weather there has the same fault.
 
 ## Creator studio
 

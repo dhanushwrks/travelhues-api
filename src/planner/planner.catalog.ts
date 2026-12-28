@@ -158,6 +158,13 @@ export const destinations: Destination[] = [
     airports: ['GYD', 'GYD'],
     stops: [stop('Baku', 2, 'Hotel near the old city', 5000), stop('Gabala', 2, 'Mountain hotel', 5500), stop('Sheki', 1, 'Old town hotel', 3500), stop('Baku', 1, 'Hotel near the seafront', 5000)],
   },
+  {
+    name: 'Sri Lanka',
+    cover: 'srilanka',
+    airports: ['CMB', 'CMB'],
+    // From the airport up to the rock, through the hills and down to the coast.
+    stops: [stop('Sigiriya', 2, 'Guest house near the rock', 3800), stop('Kandy', 1, 'Hotel above the lake', 4500), stop('Ella', 2, 'Guest house with a valley view', 4000), stop('Galle', 2, 'Small hotel in the fort', 5800)],
+  },
 ];
 
 export function destinationFor(name: string): Destination {
@@ -192,6 +199,19 @@ const spots: Record<string, [string, string, ItemKind][]> = {
   Baku: [['Icherisheher, the old city', 'Maiden Tower and the palace', 'Sight'], ['Gobustan rock art and mud volcanoes', 'Half day trip', 'Sight'], ['Heydar Aliyev Centre', 'White curved building', 'Sight'], ['Seafront walk and Flame Towers', 'After dark', 'Sight']],
   Gabala: [['Tufandag cable car', 'Mountain views', 'Sight'], ['Nohur lake', 'Walks and boats', 'Sight'], ['Seven Beauties waterfall', 'Steps through the forest', 'Sight'], ['Tea with jam', 'Tea house by the trees', 'Food']],
   Sheki: [["Khan's Palace", 'Stained glass; no photos inside', 'Sight'], ['Upper caravanserai', 'Old trading inn', 'Sight'], ['Sheki halva', 'Layered nut sweet', 'Food'], ['Kish village church', 'Short drive', 'Sight']],
+  Colombo: [['Galle Face Green at sunset', 'Sea breeze and snack carts', 'Sight'], ['Gangaramaya temple', 'By Beira Lake; cover shoulders and knees', 'Sight'], ['Pettah market', 'Busy lanes, go in the morning', 'Sight'], ['Hoppers for dinner', 'Ask for plain ones without egg', 'Food']],
+  Bentota: [['Kande Viharaya temple', 'Large golden Buddha', 'Sight'], ['Brief Garden', 'House and garden of Bevis Bawa', 'Sight'], ['Bentota beach', 'Calmest from December to March', 'Sight'], ['Rice and curry lunch', 'Ask for the vegetable one', 'Food']],
+  Sigiriya: [['Sigiriya Lion Rock', 'Be there at 7, before the heat', 'Sight'], ['Dambulla cave temple', 'Five painted caves; cover shoulders and knees', 'Sight'], ['Pidurangala rock', 'Best view of Sigiriya, some climbing at the top', 'Sight'], ['Village rice and curry', 'Many small vegetable curries', 'Food']],
+  Anuradhapura: [['Sri Maha Bodhi', 'Sacred fig tree; shoes off', 'Sight'], ['Ruwanwelisaya stupa', 'White stupa, lovely at dusk', 'Sight'], ['Mihintale', 'Hill temple, short drive', 'Sight'], ['Isurumuniya rock temple', 'Carvings by a pond', 'Sight']],
+  Kandy: [['Temple of the Tooth', 'Go at prayer time; cover shoulders and knees', 'Sight'], ['Peradeniya botanical gardens', 'Allow half a day', 'Sight'], ['Kandy lake walk', 'Easy walk around the water', 'Sight'], ['Kottu for dinner', 'Ask for vegetable kottu', 'Food']],
+  'Nuwara Eliya': [['Pedro tea factory', 'Tour and a cup of tea', 'Sight'], ['Seetha Amman temple', 'Linked to the Ramayana, short drive', 'Sight'], ['Gregory lake', 'Walks and boats', 'Sight'], ['Vegetarian thali lunch', 'Indian food in town', 'Food']],
+  Ella: [['Nine Arch Bridge', 'Check the train times that morning', 'Sight'], ["Little Adam's Peak", 'Easy walk, best early', 'Sight'], ['Ravana falls', 'Short drive south', 'Sight'], ['Curry dinner in Ella', 'Pumpkin and green mango curries', 'Food']],
+  Galle: [['Galle fort walls at sunset', 'Free walk around the old town', 'Sight'], ['Dutch Reformed church and lanes', 'Old streets, small shops', 'Sight'], ['Unawatuna beach', '15 min by tuk-tuk', 'Sight'], ['Peace Pagoda', 'View over the bay', 'Sight']],
+  Mirissa: [['Whale watching boat', 'Mornings, December to March', 'Sight'], ['Coconut Tree Hill', 'Short walk, best at sunset', 'Sight'], ['Turtle Bay', 'Sheltered, for snorkelling on calm days', 'Sight'], ['Roti shop lunch', 'Vegetable and coconut rotis', 'Food']],
+  Yala: [['Morning jeep safari', 'Leave about 5; stay in the jeep', 'Sight'], ['Tissa lake walk', 'Birds; keep away from the water, crocodiles', 'Sight'], ['Tissamaharama stupa', 'White dagoba in the paddy fields', 'Sight'], ['Kataragama temple', 'Holy to Hindus, Buddhists and Muslims', 'Sight']],
+  Trincomalee: [['Koneswaram temple', 'On the cliff inside Fort Frederick', 'Sight'], ['Uppuveli beach', 'Calm from about May to September', 'Sight'], ['Pigeon Island by boat', 'Snorkelling in the dry months', 'Sight'], ['Kanniya hot wells', 'Seven small wells, dress modestly', 'Sight']],
+  'Arugam Bay': [['Main Point', 'For surfers who know the reef', 'Sight'], ['Pottuvil lagoon boat trip', 'Late afternoon, birds and maybe elephants', 'Sight'], ['Kumana park by jeep', 'Half a day, bring water and snacks', 'Sight'], ['Dinner by the beach', 'Many places close from November to March', 'Food']],
+  Jaffna: [['Nallur Kandaswamy temple', 'No photos inside; closed at midday', 'Sight'], ['Jaffna fort', 'Sea views at sunset', 'Sight'], ['Nainativu island', 'Short ferry to two temples', 'Sight'], ['Banana leaf lunch', 'Vegetarian rice and curry', 'Food']],
   Almaty: [['Medeu and Shymbulak cable car', 'Mountains above the city', 'Sight'], ['Kok Tobe hill', 'City views', 'Sight'], ['Green Bazaar', 'Dried fruit, cheese, snacks', 'Food'], ['Panfilov Park and Ascension Cathedral', 'Wooden cathedral', 'Sight']],
   Ubud: [['Tegallalang rice terraces', 'Go early, before the crowds', 'Sight'], ['Sacred Monkey Forest', 'Forest temples and monkeys', 'Sight'], ['Campuhan ridge walk', 'Easy walk, best at sunrise', 'Sight'], ['Babi guling or nasi campur lunch', 'Balinese plates', 'Food']],
   Seminyak: [['Petitenget temple', 'Sea temple by the beach', 'Sight'], ['Seminyak beach at sunset', 'Beach', 'Sight'], ['Jalan Kayu Aya cafés', 'Cafés and shops', 'Food'], ['Beach club afternoon', 'Pool and music', 'Food']],
@@ -275,6 +295,20 @@ const activities: Record<string, string> = {
   Goris: 'Tatev monastery by cable car',
   Baku: 'Gobustan and mud volcanoes half day',
   Gabala: 'Tufandag cable car and Nohur lake',
+
+  Colombo: 'Tuk-tuk city tour',
+  Bentota: 'Madu river boat trip',
+  Sigiriya: 'Minneriya or Kaudulla elephant safari',
+  Anuradhapura: 'Old city by bicycle',
+  Kandy: 'Kandyan dance show',
+  'Nuwara Eliya': 'Tea factory and waterfalls half day',
+  Ella: 'Tea factory tour and Ella Rock walk',
+  Galle: 'Galle fort walk with a guide',
+  Mirissa: 'Whale watching morning, December to March',
+  Yala: 'Half-day leopard safari',
+  Trincomalee: 'Pigeon Island snorkel trip, May to September',
+  'Arugam Bay': 'Surf lesson, May to September',
+  Jaffna: 'Island day: Nainativu or Delft',
 
   Seoul: 'Han river evening cruise',
   Gyeongju: 'Bulguksa and Seokguram half day',
@@ -427,4 +461,4 @@ export const systemTemplates: TripTemplate[] = [
   ])),
 ];
 
-export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'hongkong', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns', 'china', 'armenia', 'azerbaijan'];
+export const stockCovers = ['krabi', 'bangkok', 'bali', 'japan', 'halong', 'lagoon', 'georgia', 'dunes', 'tea', 'korea', 'malaysia', 'nepal', 'bhutan', 'mauritius', 'kazakhstan', 'hongkong', 'macao', 'sakura', 'songkran', 'rhododendron', 'tulips', 'autumn', 'lanterns', 'china', 'armenia', 'azerbaijan', 'srilanka'];

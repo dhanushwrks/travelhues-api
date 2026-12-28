@@ -361,3 +361,7 @@ The search for creators' days went by the exact words, so "UAE", "Munnar", "Capp
 ## [2026-12-28] feature | One account for travelling and creating
 
 A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. See `concepts/partner-invites.md`.
+
+## [2026-12-28] feature | Sri Lanka
+
+Sri Lanka as a full country: page, 13 places with legs, weather, budget, airports (CMB, JAF), apps, two season cards, the free ETA with a Home card, emergency numbers and four Indian missions. `VisaFree` rows can have their own `checkedOn`. No migration. The picture `srilanka` needs the new app; older apps show a stock one. See `concepts/entry-rules.md` and `concepts/trip-planner.md`.

@@ -34,6 +34,7 @@ const aDay: Record<string, [number, number, number]> = {
   Georgia: [3200, 7000, 18000],
   Armenia: [3000, 6500, 16000],
   Azerbaijan: [3500, 7500, 19000],
+  'Sri Lanka': [2800, 6200, 16000],
 };
 
 /** What an admin changed, by country. Filled by ControlsService. */

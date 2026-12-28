@@ -4,8 +4,8 @@
  *
  * Every line comes from an official page in `sources`, read on `checkedOn`.
  * Countries that ask for a visa of another country first, or whose rule is
- * about to end (Malaysia, 31 December 2026), are left out. Thailand has its
- * own guide in `entry-rules.ts`; only its card is here. Update the wiki page
+ * about to end (Malaysia, 31 December 2026), are left out. Thailand and Sri
+ * Lanka have their own guides in `entry-rules.ts`; only their cards are here. Update the wiki page
  * `concepts/entry-rules.md` with any change.
  */
 
@@ -32,6 +32,8 @@ export type VisaFree = {
   arrival?: { title: string; sub: string; steps: string[]; link: Link; opensDaysBefore?: number };
   cash: [currency: string, why: string];
   sources: Link[];
+  /** When this row was read, if not with the others. */
+  checkedOn?: string;
 };
 
 export const visaFreeCheckedOn = '2026-12-22';
@@ -204,11 +206,24 @@ export const visaFree: VisaFree[] = [
     cash: ['patacas', 'small shops and buses need cash.'],
     sources: [{ label: 'Macao Government: entry of non-residents', url: 'https://www.gov.mo/en/services/ps-1474/ps-1474b/' }, mea],
   },
+  {
+    name: 'Sri Lanka',
+    country: 'LK',
+    label: 'Free ETA online',
+    days: 30,
+    stay: 'Up to 30 days',
+    over: 'pay to extend the ETA online or at the immigration office there',
+    steps: ['Apply for the ETA on eta.gov.lk before you travel. It is free for Indian tourists.', 'You can leave and come back once, within the same 30 days.', 'Carry your passport, return ticket and hotel address.'],
+    passport: six,
+    cash: ['Sri Lankan rupees', 'buses, tuk-tuks, markets and small guest houses need cash.'],
+    sources: [{ label: 'Sri Lanka ETA (official)', url: 'https://www.eta.gov.lk/slvisa/' }, { label: 'Sri Lanka immigration: free ETA for 40 countries', url: 'https://www.immigration.gov.lk/pages_e.php?id=60' }],
+    checkedOn: '2026-12-28',
+  },
 ];
 
 /** For the Home card of a destination; null when Indians need a visa there. */
 export function visaFreeCard(name: string) {
   const row = visaFree.find((item) => item.name === name);
   if (!row) return null;
-  return { label: row.label, days: row.days, stay: row.stay, steps: row.steps, sources: row.sources, checkedOn: visaFreeCheckedOn };
+  return { label: row.label, days: row.days, stay: row.stay, steps: row.steps, sources: row.sources, checkedOn: row.checkedOn ?? visaFreeCheckedOn };
 }

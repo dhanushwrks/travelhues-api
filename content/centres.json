@@ -86,5 +86,17 @@
   "lankaran": {"lat":38.7536,"lng":48.8511},
   "sheki": {"lat":41.1975,"lng":47.1706},
   "quba": {"lat":41.3611,"lng":48.5126},
-  "ganja": {"lat":40.6828,"lng":46.3606}
+  "ganja": {"lat":40.6828,"lng":46.3606},
+  "colombo": {"lat":6.9271,"lng":79.8612},
+  "kandy": {"lat":7.2906,"lng":80.6337},
+  "sigiriya": {"lat":7.957,"lng":80.7603},
+  "anuradhapura": {"lat":8.3114,"lng":80.4037},
+  "ella": {"lat":6.8667,"lng":81.0466},
+  "bentota": {"lat":6.421,"lng":80.001},
+  "galle": {"lat":6.0329,"lng":80.2168},
+  "mirissa": {"lat":5.9483,"lng":80.4716},
+  "yala": {"lat":6.279,"lng":81.2877},
+  "trincomalee": {"lat":8.5874,"lng":81.2152},
+  "arugam-bay": {"lat":6.8404,"lng":81.8368},
+  "jaffna": {"lat":9.6615,"lng":80.0255}
 }

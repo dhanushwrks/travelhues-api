@@ -1,6 +1,6 @@
 ---
 title: Entry rules and the before-you-go list
-tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen, uae, turkey, singapore, china, georgia, armenia, azerbaijan]
+tags: [api, planner, visa, thailand, indonesia, malaysia, japan, korea, vietnam, hong-kong, schengen, uae, turkey, singapore, china, georgia, armenia, azerbaijan, sri-lanka]
 sources: [Royal Thai Embassy New Delhi visa exemption page, tdac.immigration.go.th, thaievisa.go.th; checked 2026-12-21. evisa.imigrasi.go.id, allindonesia.imigrasi.go.id, lovebali.baliprov.go.id, imi.gov.my, High Commission of Malaysia New Delhi notice; checked 2026-12-22. mea.gov.in/vffin (last updated 2026-12-14), immigration.gov.np, indembkathmandu.gov.in, bhutan.travel, immigration.gov.mv, passport.govmu.org list of 2022-06-22, indembastana.gov.in, foreignaffairs.gov.fj, gov.mo; checked 2026-12-22. in.emb-japan.go.jp, mofa.go.jp, services.digital.go.jp, overseas.mofa.go.kr/in-en, e-arrivalcard.go.kr, evisa.gov.vn, vietnam.travel, prearrival.immigration.gov.vn; checked 2026-12-23. immd.gov.hk, gov.hk, home-affairs.ec.europa.eu; checked 2026-12-23]
 updated: 2026-12-28
 ---
@@ -30,6 +30,8 @@ The traveler's passport is `profiles.country` (the app's onboarding asks "Which 
 | Georgia (`GE`) | `IN` | e-Visa US$20 + 2%, identity check US$15 within 24 hours, 5 working days. No visa for 90 days in 180 with a valid visa or permit of the 50 countries of Ordinance 256. Insurance of 30,000 GEL is compulsory |
 | Armenia (`AM`) | `IN` | e-Visa in 3 working days with a visa or permit of listed countries, or with an invitation. No visa with a US, EU, Schengen or Gulf residence permit valid 6 more months, 1 July 2026 to 1 July 2027. AMD 3,000 (21 days) or 15,000 (120 days) |
 | Azerbaijan (`AZ`) | `IN` | e-Visa US$20 in 3 working days, or US$60 in 3 hours; one visit of up to 30 days. On arrival with a Gulf residence permit. Flights only: land borders are closed. Register a stay of over 15 days |
+| Sri Lanka (`LK`) | `IN` | ETA online before arrival, free for 40 countries since 25 May 2026. 30 days from the first arrival, two entries within them (`everyVisit`). Longer for a fee. Passport valid 6 months, return ticket, proof of funds without an amount |
+| Sri Lanka (`LK`) | others | Sent to eta.gov.lk (`visaSites`). No word of an arrival card: `rulesFor` only names one when the country's own rules have it |
 | Thailand, Indonesia, Malaysia, Japan, South Korea, Vietnam | `IN` | Also flights, first stay, insurance, money, eSIM |
 | Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao | `IN` | Written from `visa-free.ts`, see below |
 | Thailand | any other | General advice: check the Thai e-Visa site; TDAC, passport, tickets still listed |
@@ -47,6 +49,10 @@ Not confirmed for the UAE, Turkey and Singapore, read on 2026-12-28. UAE: the em
 Not confirmed for China, Georgia, Armenia and Azerbaijan, read on 2026-12-28. China: how long a tourist visa lets you stay (so there is no `stay`), whether tickets and hotel bookings are asked, how long the online approval takes; an October notice says multiple-entry visas may still need fingerprints. Georgia: how many days the e-Visa gives an Indian passport (the site only says under 90); the Georgian embassy in the UAE sets conditions for UAE visas. Armenia: what the e-Visa site itself charges (the fees are the ministry's). Azerbaijan: the e-Visa site's own list of countries answers 403; that Indians can use it comes from the list of India's Ministry of External Affairs. The page of the Indian mission in Tbilisi answers 403 too, so `emergency.ts` has no mission in Georgia. Armenia's exemption ends on 1 July 2027: change the text then.
 
 Sources: in.china-embassy.gov.cn, en.nia.gov.cn, evisa.gov.ge, gc-pfiles.mfa.gov.ge (Ordinance 256), gnta.ge, india.mfa.am, mfa.am, newdelhi.mfa.gov.az, migration.gov.az, mea.gov.in/vffin.
+
+Not confirmed for Sri Lanka, read on 2026-12-28: whether an arrival card is asked. No official page we could read names one, eservices.immigration.gov.lk answered 503 and airport.lk had a certificate error, and travel sites disagree. The visa line says so. The free ETA has no end date on the official pages; the MEA list agrees on the ETA, the 30 days and two entries, and sends people to eta.gov.lk for the fee. Fire service: gov.uk says 111 (what `emergency.ts` has), Colombo city says 110. The free list also has Nepal, the US and the UK, but we have written no rules for those passports.
+
+Sources: eta.gov.lk/slvisa, immigration.gov.lk (pages_e.php?id=60, 14 and 15), mea.gov.in/vffin, hcicolombo.gov.in, ahcikandy.gov.in, cgijaffna.gov.in, cgihambantota.gov.in, sltda.gov.lk.
 
 ## Several countries on a trip
 
@@ -71,6 +77,7 @@ Sources: in.china-embassy.gov.cn, en.nia.gov.cn, evisa.gov.ge, gc-pfiles.mfa.gov
 | Kazakhstan | No visa | 14 days, 42 in any 180 |
 | Fiji | No visa | 4 months |
 | Macao | No visa; MOP 5,000 or more in funds | 30 days |
+| Sri Lanka | **Free ETA online**, not visa-free; its guide is in `entry-rules.ts`, only the card is here, with its own `checkedOn` | 30 days |
 
 Left out on purpose: **Malaysia** (ends 31 December 2026), **Indonesia** (paid visa), **Seychelles** (travel authorisation with a fee), and countries that ask for a US, UK or Schengen visa first.
 
