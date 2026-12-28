@@ -10,12 +10,13 @@ import { CommerceCoreModule } from './commerce-core.module.js';
 import { CommerceAdminController, CommerceController, CreatorStudioController } from './commerce.controller.js';
 import { ExtractionsService } from './extractions.service.js';
 import { KitsService } from './kits.service.js';
+import { LiveService } from './live.service.js';
 import { OrdersService } from './orders.service.js';
 import { SharesService } from './shares.service.js';
 
 @Module({
   imports: [StoreModule, AuthModule, TripAccessModule, CommerceCoreModule, PlannerCoreModule, AdminModule, ControlsModule],
   controllers: [CommerceController, CreatorStudioController, CommerceAdminController],
-  providers: [OrdersService, SharesService, KitsService, ExtractionsService, AdminGuard],
+  providers: [OrdersService, LiveService, SharesService, KitsService, ExtractionsService, AdminGuard],
 })
 export class CommerceModule {}

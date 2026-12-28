@@ -66,6 +66,7 @@ export class CommerceStore implements OnModuleInit {
   private supabase: SupabaseClient | null = null;
   private queue: Promise<void> = Promise.resolve();
   private ready: Promise<void> = Promise.resolve();
+  private readonly watchers: { kind: CommerceKind; told: (rows: never[]) => void }[] = [];
   /** Kit event counts, kept here because kit_events is not loaded. */
   private kitCounts = new Map<string, { view: number; click: number; add_to_list: number }>();
 
@@ -95,14 +96,31 @@ export class CommerceStore implements OnModuleInit {
     return this.kitCounts.get(kitId) ?? { view: 0, click: 0, add_to_list: 0 };
   }
 
+  /** Told of every row that was written, after it is kept. */
+  watch<K extends CommerceKind>(kind: K, told: (rows: RowOf<K>[]) => void) {
+    this.watchers.push({ kind, told: told as (rows: never[]) => void });
+  }
+
+  /** Changes one row as it is when its turn comes, so nothing written in between is lost. */
+  async edit<K extends CommerceKind>(kind: K, match: (row: RowOf<K>) => boolean, change: (row: RowOf<K>) => RowOf<K>): Promise<RowOf<K> | undefined> {
+    let next: RowOf<K>[] = [];
+    await this.put(kind, () => {
+      const now = this.find(kind, match);
+      next = now ? [change(now)] : [];
+      return next;
+    });
+    return next[0];
+  }
+
   /**
    * Inserts or replaces rows in one serialised step. `check` runs first
    * inside the queue and may throw to cancel the write.
    */
-  async put<K extends CommerceKind>(kind: K, rows: RowOf<K> | RowOf<K>[], check?: () => void): Promise<void> {
-    const list = Array.isArray(rows) ? rows : [rows];
+  async put<K extends CommerceKind>(kind: K, rows: RowOf<K> | RowOf<K>[] | (() => RowOf<K>[]), check?: () => void): Promise<void> {
+    let list: RowOf<K>[] = [];
     await this.run(async () => {
       check?.();
+      list = typeof rows === 'function' ? rows() : Array.isArray(rows) ? rows : [rows];
       if (this.supabase && list.length > 0) {
         const { table, key } = tables[kind];
         const result = await this.supabase
@@ -125,8 +143,9 @@ export class CommerceStore implements OnModuleInit {
         if (index >= 0) target[index] = structuredClone(row);
         else target.push(structuredClone(row));
       }
-      if (!this.supabase) await this.persistFile();
+      if (!this.supabase && list.length) await this.persistFile();
     });
+    for (const { kind: watched, told } of this.watchers) if (watched === kind && list.length) told(list as never[]);
   }
 
   async remove<K extends CommerceKind>(kind: K, match: (row: RowOf<K>) => boolean): Promise<void> {

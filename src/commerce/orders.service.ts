@@ -32,7 +32,9 @@ import {
 } from './commerce.types.js';
 import { NotificationsService, type News } from '../notifications/notifications.service.js';
 import { PlannerStore } from '../planner/planner.store.js';
+import { RateLimit } from '../maps/rate-limit.js';
 import { CreatorsService } from './creators.service.js';
+import { LiveService } from './live.service.js';
 import { creatorOpensFiles, deleteOrderFiles, fileAsk, isOrderFile, maxFilesPerAsk, maxFilesPerOrder, maxOrderFileBytes, orderFilePath, takesFiles, withoutPlace } from './order-files.js';
 import { requireMockPayments } from './payments.js';
 
@@ -47,6 +49,11 @@ const called: Record<OrderKind, string> = { content: 'guide', dm: 'Priority DM',
 const DUE_SOON_MS = 6 * HOUR_MS;
 /** A call is agreed at least this long before it starts. */
 const CALL_NOTICE_MS = HOUR_MS;
+
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+/** While they can write to each other. */
+const talks: OrderStatus[] = ['paid', 'in_progress', 'delivered', 'completed'];
 
 /** Orders a creator still has to act on. */
 const needsCreator: OrderStatus[] = ['paid', 'in_progress'];
@@ -69,6 +76,7 @@ const needsCreator: OrderStatus[] = ['paid', 'in_progress'];
 @Injectable()
 export class OrdersService implements OnModuleInit, OnModuleDestroy {
   private timer: NodeJS.Timeout | null = null;
+  private readonly limit = new RateLimit();
 
   constructor(
     private readonly commerce: CommerceStore,
@@ -76,9 +84,14 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     private readonly store: StoreService,
     private readonly planner: PlannerStore,
     private readonly notifications: NotificationsService,
+    private readonly live: LiveService,
   ) {}
 
   onModuleInit() {
+    // Whatever changes an order, both sides see it at once.
+    this.commerce.watch('orders', (rows) => rows.forEach((row) => this.show(row.id)));
+    this.commerce.watch('bookings', (rows) => rows.forEach((row) => this.show(row.orderId)));
+    this.commerce.watch('messages', (rows) => rows.forEach((row) => this.show(row.orderId, row)));
     this.timer = setInterval(() => {
       this.sweep().catch((error: unknown) => console.error('Order sweep failed', error));
     }, 60_000);
@@ -330,8 +343,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const note = text(record.message, 'Message', 4000);
     if (note) await this.addMessage(order, user.id, note, [], false);
     const now = new Date().toISOString();
-    const next: Order = { ...order, details, status: 'delivered', deliveredAt: now, updatedAt: now };
-    await this.commerce.put('orders', next);
+    const next = await this.change(order.id, (row) => ({ ...row, details: { ...row.details, ...(details.deliverable ? { deliverable: details.deliverable } : {}) }, status: 'delivered', deliveredAt: now, updatedAt: now }));
     const creator = this.notifications.nameOf(user.id);
     if (order.kind !== 'call') await this.tell(next, order.buyerId, { title: order.kind === 'custom_plan' ? `Your plan from ${creator} is ready` : `${creator} answered your ${called[order.kind]}`, body: details.deliverable ? 'Open it and start your trip from it' : '' });
     await this.notifications.settle(user.id, `order:${order.id}`);
@@ -371,9 +383,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
 
   messages(user: AuthUser, orderId: string) {
     const order = this.partyOrder(user, orderId);
-    return this.commerce
-      .filter('messages', (row) => row.orderId === order.id)
-      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    return this.talk(order);
   }
 
   async postMessage(user: AuthUser, orderId: string, body: unknown) {
@@ -389,15 +399,95 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
         })
       : [];
     if (!message && attachments.length === 0) throw new BadRequestException('Write a message or attach something');
-    const saved = await this.addMessage(order, user.id, message, attachments);
+    // The app names its message, so one that is sent again after a bad connection is still one message.
+    const id = text(record.id, 'Message id', 36);
+    if (id && !uuid.test(id)) throw new BadRequestException('Message id is not valid');
+    const known = () => (id ? this.commerce.find('messages', (row) => row.id === id) : undefined);
+    const free = () => {
+      if (known()) throw new ConflictException('That message was sent already');
+    };
+    const saved = known() ?? (await this.addMessage(order, user.id, message, attachments, true, free, id || undefined).catch((error: unknown) => {
+      // Both tries came in at the same time.
+      const other = known();
+      if (other) return other;
+      throw error;
+    }));
+    if (saved.orderId !== order.id || saved.senderId !== user.id) throw new ConflictException('That message id is taken');
     // A creator's first reply answers a Priority DM.
     if (order.kind === 'dm' && user.id === order.creatorId && needsCreator.includes(order.status)) {
       const now = new Date().toISOString();
-      await this.commerce.put('orders', { ...order, status: 'delivered', deliveredAt: now, updatedAt: now });
+      await this.change(order.id, (row) => (needsCreator.includes(row.status) ? { ...row, status: 'delivered', deliveredAt: now, updatedAt: now } : row));
     }
     // They have seen what they answer.
     await this.notifications.settle(user.id, `order:${order.id}`);
     return saved;
+  }
+
+  // ---- live -----------------------------------------------------------------------
+
+  /** Everything that happens to this person's orders, on both sides, as it happens. */
+  watch(user: AuthUser) {
+    return this.live.open(user.id);
+  }
+
+  /** The order, and the message when that is what changed, to both of them. */
+  private show(orderId: string, message?: OrderMessage) {
+    const order = this.commerce.find('orders', (row) => row.id === orderId);
+    if (!order || order.kind === 'content') return;
+    for (const id of [order.buyerId, order.creatorId]) {
+      // Not theirs to see before it is paid.
+      if (id === order.creatorId && !order.paidAt) continue;
+      this.live.send(id, message ? 'message' : 'order', () => ({ order: this.view(order, id), ...(message ? { message } : {}) }));
+    }
+  }
+
+  /** The other one sees that they are writing. Nothing is kept. */
+  typing(user: AuthUser, orderId: string) {
+    const order = this.partyOrder(user, orderId);
+    if (!talks.includes(order.status)) return;
+    this.limit.take(`typing:${user.id}`, 40, Date.now(), 'Slow down a little');
+    this.live.send(user.id === order.buyerId ? order.creatorId : order.buyerId, 'typing', () => ({ orderId: order.id }));
+  }
+
+  /** They have the conversation open: the other one sees it, and the bell has nothing left to say about it. */
+  async seen(user: AuthUser, orderId: string) {
+    const order = this.partyOrder(user, orderId);
+    const side = sideOf(order, user.id);
+    const newest = this.talk(order).filter((row) => row.senderId !== user.id).at(-1)?.createdAt ?? order.paidAt;
+    if (newest && order.paidAt && newest > (seenOf(order)[side] ?? '')) {
+      await this.change(order.id, (row) => ({ ...row, details: { ...row.details, seen: { ...seenOf(row), [side]: newest } } }));
+    }
+    await this.notifications.settle(user.id, `order:${order.id}`);
+  }
+
+  /** Oldest first. */
+  private talk(order: Order) {
+    return this.commerce.filter('messages', (row) => row.orderId === order.id).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  }
+
+  /** What a list and the page need to know of the messages, for one of the two. */
+  private talkView(order: Order, viewerId: string) {
+    if (order.kind === 'content') return {};
+    const rows = this.talk(order);
+    const side = sideOf(order, viewerId);
+    const seen = seenOf(order);
+    // Before it was kept who saw what, writing something meant having read the rest.
+    const mine = rows.filter((row) => row.senderId === viewerId).at(-1)?.createdAt ?? '';
+    const since = [seen[side] ?? '', mine].sort().at(-1)!;
+    const last = rows.at(-1);
+    return {
+      unread: rows.filter((row) => row.senderId !== viewerId && row.createdAt > since).length,
+      /** Up to when the other one has read. */
+      seenAt: seen[side === 'buyer' ? 'creator' : 'buyer'],
+      last: last && { body: last.body.replace(/\s+/g, ' ').slice(0, 140), file: last.attachments.length > 0, mine: last.senderId === viewerId, at: last.createdAt },
+    };
+  }
+
+  /** Changes an order as it is now, whatever was read before. */
+  private async change(orderId: string, how: (row: Order) => Order) {
+    const next = await this.commerce.edit('orders', (row) => row.id === orderId, how);
+    if (!next) throw new NotFoundException('That order was not found');
+    return next;
   }
 
   // ---- files ----------------------------------------------------------------------
@@ -413,8 +503,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const note = text(obj(body ?? {}).note, 'What you need', 300);
     if (this.filesOf(order).length >= maxFilesPerOrder) throw new BadRequestException(`They have sent ${maxFilesPerOrder} files already`);
     const now = new Date().toISOString();
-    const next: Order = { ...order, details: { ...order.details, fileAsk: { note, askedAt: now } }, updatedAt: now };
-    await this.commerce.put('orders', next);
+    const next = await this.change(order.id, (row) => ({ ...row, details: { ...row.details, fileAsk: { note, askedAt: now } }, updatedAt: now }));
     await this.tell(next, order.buyerId, { kind: 'order_message', title: `${this.notifications.nameOf(user.id)} asked you for files`, body: 'PDFs or pictures, up to 10 MB each' });
     return this.view(next, user.id);
   }
@@ -495,8 +584,8 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     return this.notifications.tell(to, { kind: 'order', topic: `order:${order.id}`, go: `/orders/${order.id}`, actorId: from, ...news });
   }
 
-  private async addMessage(order: Order, senderId: string, body: string, attachments: OrderAttachment[], tell = true, check?: () => void) {
-    const row = { id: randomUUID(), orderId: order.id, senderId, body, attachments, createdAt: new Date().toISOString() };
+  private async addMessage(order: Order, senderId: string, body: string, attachments: OrderAttachment[], tell = true, check?: () => void, id: string = randomUUID()) {
+    const row: OrderMessage = { id, orderId: order.id, senderId, body, attachments, createdAt: new Date().toISOString() };
     await this.commerce.put('messages', row, check);
     const name = this.notifications.nameOf(senderId);
     const first = order.kind === 'dm' && senderId === order.creatorId && needsCreator.includes(order.status);
@@ -604,8 +693,10 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
   /** Expire unpaid holds, refund what was not accepted or answered in time, auto-complete. Runs every minute. */
   async sweep(now = new Date()) {
     const time = now.getTime();
-    for (const order of this.commerce.all('orders').slice()) {
-      await this.remind(order, time);
+    for (const { id } of this.commerce.all('orders').slice()) {
+      await this.remind(this.requireOrder(id), time);
+      // Read again: the ones before it took a while, and this one may have been answered since.
+      const order = this.requireOrder(id);
       if (order.status === 'pending_payment' && order.expiresAt && Date.parse(order.expiresAt) <= time) {
         await this.expire(order);
       } else if (isWaiting(order) && order.dueAt && Date.parse(order.dueAt) <= time) {
@@ -792,7 +883,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     };
     const booking = this.booking(order.id);
     const isCreator = viewerId === order.creatorId;
-    const { fileAsk: _ask, ...details } = order.details;
+    const { fileAsk: _ask, seen: _seen, ...details } = order.details;
     return {
       id: order.id,
       kind: order.kind,
@@ -803,6 +894,7 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
       ref: order.ref,
       details,
       fileAsk: this.asked(order),
+      ...this.talkView(order, viewerId),
       amountInr: inr(order.amountPaise),
       ...(isCreator ? { feeInr: inr(order.feePaise), youGetInr: inr(order.amountPaise - order.feePaise), ...this.why(order) } : {}),
       refundReason: order.refundReason || undefined,
@@ -818,6 +910,11 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     };
   }
 }
+
+type Seen = { buyer?: string; creator?: string };
+/** Kept with the order: the newest message each of them has had on their screen. */
+const seenOf = (order: Order) => (order.details.seen ?? {}) as Seen;
+const sideOf = (order: Order, userId: string) => (userId === order.creatorId ? 'creator' : 'buyer');
 
 /** Most people here are in India, so times are said that way. */
 function when(at: string) {
