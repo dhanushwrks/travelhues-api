@@ -21,7 +21,11 @@ export class PromoPhotos {
   constructor(private readonly planner: PlannerStore) {}
 
   async save(creatorId: string, dataUrl: unknown) {
-    const upload = decodeUpload(dataUrl);
+    return this.keep(creatorId, decodeUpload(dataUrl));
+  }
+
+  /** The same for a picture the server has already, such as one from their journal. */
+  async keep(creatorId: string, upload: { ext: string; mimeType: string; bytes: Buffer }) {
     if (!['jpg', 'png', 'webp'].includes(upload.ext)) throw new BadRequestException('Photos must be a JPEG, PNG or WebP');
     if (upload.bytes.length > maxBytes) throw new BadRequestException('Photos must be under 4 MB');
     const start = randomBytes(4).toString('hex');

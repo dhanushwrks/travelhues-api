@@ -13,7 +13,9 @@ import { StoreService } from '../store/store.service.js';
 import { isDeepStrictEqual } from 'node:util';
 import { describe, outline } from './creator-builds.js';
 import { creatorLinkOk } from './creator-links.js';
-import { addDays, daysFromStops } from './plan-builder.js';
+import { openFile } from '../http/sealed-files.js';
+import { photoPath } from './trip-photos.js';
+import { addDays, daysFromStops, monthOf } from './plan-builder.js';
 import { activityFor, destinationFor, destinations } from './planner.catalog.js';
 import { parseCreatePlan, parseGroupTrip, parseLayout, parseProduct, parseProductGroup, parseProductPatch, parsePublish, parseTemplate, parseTemplatePatch, parseTripNote } from './planner.parse.js';
 import { PlannerService } from './planner.service.js';
@@ -29,6 +31,7 @@ import {
   type StorefrontLayout,
   type TemplateDay,
   type TripNote,
+  type TripPlan,
   type TripTemplate,
 } from './planner.types.js';
 
@@ -40,7 +43,7 @@ const boostDays = 7;
 const groupFeeBps = 800;
 const maxNotes = 30;
 
-const picturesIn = (row: Pick<TripTemplate, 'dayPlan' | 'stops'>) => [...new Set([...row.dayPlan.flatMap((day) => day.items.flatMap((item) => item.photos ?? [])), ...row.stops.flatMap((stop) => stop.photos ?? [])])];
+const picturesIn = (row: Pick<TripTemplate, 'dayPlan' | 'stops' | 'notes'>) => [...new Set([...row.dayPlan.flatMap((day) => day.items.flatMap((item) => item.photos ?? [])), ...row.stops.flatMap((stop) => stop.photos ?? []), ...(row.notes ?? []).flatMap((note) => note.photos)])];
 
 function slugify(value: string) {
   return (
@@ -215,6 +218,61 @@ export class StudioService {
       await this.planner.remove('templates', (item) => item.id === row.id);
       throw error;
     }
+  }
+
+  /**
+   * A trip they came back from, as a draft to sell: its days, stays and notes,
+   * the story of their journal, and the photos they picked. Nobody sees it
+   * until they publish it. Never in it: codes, prices, tickets, the way from
+   * their home, or anything somebody else on the trip wrote or photographed.
+   */
+  async fromPlan(user: Actor, body: unknown) {
+    const input = (body ?? {}) as { planId?: unknown; story?: unknown; photos?: unknown };
+    const plan = this.traveler.viewable(user, typeof input.planId === 'string' ? input.planId : '');
+    if (plan.ownerId !== user.id) throw new ForbiddenException('Only the person who made this trip can sell it');
+    if (!this.traveler.over(plan)) throw new BadRequestException('You can sell a trip once you are back from it');
+    const source = plan.templateId ? this.planner.find('templates', (item) => item.id === plan.templateId) : undefined;
+    if (source && source.creatorId !== user.id) throw new ForbiddenException("This trip was made from another creator's itinerary, so it cannot be sold");
+    const picked = Array.isArray(input.photos) ? [...new Set(input.photos)] : [];
+    if (picked.length > 5) throw new BadRequestException('Pick up to 5 photos');
+    const chosen = picked.map((id) => {
+      const photo = this.planner.find('photos', (item) => item.id === id && item.planId === plan.id && item.uploadedBy === user.id);
+      if (!photo) throw new BadRequestException('Pick photos you added to this trip');
+      return photo;
+    });
+    const now = new Date().toISOString();
+    const row: TripTemplate = {
+      id: randomUUID(), creatorId: user.id, slug: this.uniqueSlug(plan.title, 'templates'), title: plan.title.slice(0, 120), country: plan.destination, places: [], cover: plan.cover.startsWith('/media/') ? 'dunes' : plan.cover,
+      ...describe(this.traveler.answersOf(plan)),
+      pricePaise: 0, freeDays: 2, stops: [], dayPlan: [], reels: [], addOns: [], status: 'draft', views: 0, buyers: 0, rating: null, saves: 0, createdAt: now, updatedAt: now,
+    };
+    const photos: string[] = [];
+    for (const photo of chosen) {
+      const { stream } = await openFile(photoPath(photo));
+      const parts: Buffer[] = [];
+      for await (const part of stream) parts.push(part as Buffer);
+      photos.push((await this.photos.keep(user.id, { ext: photo.storageName.split('.').at(-1)!, mimeType: photo.mimeType, bytes: Buffer.concat(parts) })).url);
+    }
+    const story = this.storyOf(plan, user.id, input.story !== false);
+    if (story || photos.length) row.notes = [{ id: randomUUID(), kind: 'Story', title: `How it went, ${plan.month || monthOf(plan.startDate)}`, text: story || 'Photos from the trip.', photos, createdAt: now, updatedAt: now }];
+    if (photos.length) row.cover = photos[0];
+    await this.planner.put('templates', row);
+    try {
+      const copy = await this.traveler.copyOf(user, plan, { dateMode: 'flexible', startDate: plan.startDate, month: '' }, row.id);
+      await this.planner.put('templates', this.worked(row));
+      return this.traveler.open(user, copy.id);
+    } catch (error) {
+      await this.planner.remove('plans', (item) => item.buildsTemplateId === row.id);
+      await this.planner.remove('templates', (item) => item.id === row.id);
+      throw error;
+    }
+  }
+
+  /** The lines they wrote themselves, day by day. */
+  private storyOf(plan: TripPlan, who: string, on: boolean) {
+    if (!on) return '';
+    const lines = new Map(this.planner.filter('dayLogs', (row) => row.planId === plan.id && row.closedBy === who).map((row) => [row.onDate, row.line]));
+    return this.traveler.daysOf(plan).flatMap((day) => (lines.get(day.date) ? [`Day ${day.n}${day.home ? '' : `, ${day.place}`}\n${lines.get(day.date)}`] : [])).join('\n\n').slice(0, 10_000);
   }
 
   async workOn(user: Actor, id: string) {

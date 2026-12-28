@@ -109,7 +109,8 @@ describe('what creators add to a trip', () => {
 
   it('shows all of it to travellers, who keep it on their own trip', async () => {
     const mine = (await call('nila', 'GET', `/me/studio/trips/${trip}`)).body;
-    expect(mine.pictures).toHaveLength(2);
+    // Two of places, and the one in the note: everybody sees notes, so it can be the cover.
+    expect(mine.pictures).toHaveLength(3);
     expect((await call('nila', 'POST', `/me/studio/trips/${trip}/publish`, { cover: '/media/0000000000000000.jpg' })).status).toBe(400);
     const live = await call('nila', 'POST', `/me/studio/trips/${trip}/publish`, { title: 'Slow Krabi', price: 499, freeDays: 1, cover: mine.pictures[0] });
     expect(live.body).toMatchObject({ status: 'live', cover: mine.pictures[0], unpublished: false, tally: { bookLinks: 2, ownLinks: 1 } });

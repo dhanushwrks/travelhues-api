@@ -179,7 +179,7 @@ describe('trip planner over HTTP', () => {
     const titles = () => view.body.days[0].items.map((i: any) => i.title);
     const [pho, arun] = view.body.days[0].items;
     // Close by: walking comes first.
-    expect(view.body.days[0].hops).toEqual([{ from: pho.id, to: arun.id, options: [expect.objectContaining({ mode: 'Walk' }), expect.objectContaining({ mode: 'Taxi or tuk-tuk' })] }]);
+    expect(view.body.days[0].hops).toEqual([{ from: pho.id, to: arun.id, options: ['Walk', 'Taxi', 'Tuk tuk', 'Drive'].map((mode) => expect.objectContaining({ mode })) }]);
 
     // A note between the two does not break the way from one to the other.
     view = await add({ kind: 'Note', title: 'Cover your knees', source: 'note', at: 1 });
@@ -306,9 +306,9 @@ describe('trip planner over HTTP', () => {
       expect(bags.map((row: any) => row.title)).toEqual(['Last lunch', 'A last temple', 'Back to Riverside', 'BKK to BLR']);
       expect(bags[3].ride.start).toEqual({ kind: 'stay', title: 'Riverside' });
       // From the airport to the first place, with how far it is.
-      expect(days[0].hops[0]).toMatchObject({ from: there.id, options: [{ sub: expect.stringMatching(/^\d+ km, about \d+ min/) }, {}] });
+      expect(days[0].hops[0]).toMatchObject({ from: there.id, options: expect.arrayContaining([expect.objectContaining({ mode: 'Taxi', sub: expect.stringMatching(/^\d+ km, about \d+ min/) })]) });
       // Going home: from the last place of the day.
-      expect(home.ride).toMatchObject({ start: { kind: 'place', title: 'Last lunch' }, options: [{ mode: 'Taxi or tuk-tuk', sub: expect.stringContaining('km') }, {}] });
+      expect(home.ride).toMatchObject({ start: { kind: 'place', title: 'Last lunch' }, options: expect.arrayContaining([expect.objectContaining({ mode: 'Taxi', sub: expect.stringContaining('km') })]) });
       expect(home).toMatchObject({ lands: { code: 'BLR', time: '20:30' } });
 
       // Landing the morning after: that day starts at the airport.
@@ -317,7 +317,7 @@ describe('trip planner over HTTP', () => {
       await call('dev', 'DELETE', `${path}/items/${days[0].items.find((row: any) => row.kind === 'Stay').id}`);
       const night = (await call('dev', 'GET', path)).body.days[1];
       expect(night.arrivals).toMatchObject([{ time: '05:10', airport: expect.stringContaining('Bangkok') }]);
-      expect(night.start).toMatchObject({ itemId: there.id, title: expect.stringContaining('Bangkok'), options: [{ sub: expect.stringContaining('km') }, {}] });
+      expect(night.start).toMatchObject({ itemId: there.id, title: expect.stringContaining('Bangkok'), options: expect.arrayContaining([expect.objectContaining({ sub: expect.stringContaining('km') })]) });
       await call('dev', 'DELETE', path);
     } finally {
       search.mockRestore();

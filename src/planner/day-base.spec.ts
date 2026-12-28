@@ -40,7 +40,7 @@ describe('a day from stay to stay', () => {
     const back = item('Back', 2, 'Commute', null, { title: 'Back to Old Hotel', details: { back: true } });
     const rows = [hotel, item('Market', 2, 'Food', 13.8), item('Tip', 2, 'Note', null), back];
     expect(dayEnds(rows, days, 2).end).toBeNull();
-    expect(backTo(back, rows, days)).toMatchObject({ title: 'Back to Hotel', sub: expect.stringMatching(/^Taxi or tuk-tuk, 7\.\d km, about \d+ min/), mapUrl: expect.stringContaining('google.com/maps') });
+    expect(backTo(back, rows, days)).toMatchObject({ title: 'Back to Hotel', sub: expect.stringMatching(/^Taxi, 7\.\d km, about \d+ min/), mapUrl: expect.stringContaining('google.com/maps') });
     expect(backTo(back, [back], days)).toEqual({ title: 'Back to your stay', sub: '', mapUrl: '' });
     expect(bestSlot([rows[1], back], { title: 'New', lat: 13.76, lng: 100.5 }, days[1], hotel, hotel)).toBeLessThan(2);
   });

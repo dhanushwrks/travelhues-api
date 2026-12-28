@@ -206,6 +206,21 @@ export class PlannerController {
     return this.journal.view(request.user, id);
   }
 
+  /** `{memories?, days?}`: draft lines for the days without one. Kept only when the app saves them with `days/:day/close`. */
+  @Post('plans/:id/journal/write')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  writeJournal(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.journal.write(request.user, id, body);
+  }
+
+  /** `{startDate}` or `{month?}`: the same days as a new trip of whoever asks. */
+  @Post('plans/:id/copy')
+  @UseGuards(UserGuard)
+  copyPlan(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.copy(request.user, id, body);
+  }
+
   @Put('plans/:id/journal/share')
   @UseGuards(UserGuard)
   shareJournal(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
@@ -842,6 +857,12 @@ export class StudioController {
   @Post('trips/build')
   buildTrip(@Req() request: AuthedRequest, @Body() body: unknown) {
     return this.studio.build(request.user, body);
+  }
+
+  /** `{planId, story?, photos?}`: a trip they made themselves becomes a draft to sell. */
+  @Post('trips/from-plan')
+  tripFromPlan(@Req() request: AuthedRequest, @Body() body: unknown) {
+    return this.studio.fromPlan(request.user, body);
   }
 
   /** `{planId}`: where the days of this trip are changed. Trips from before get theirs now. */
