@@ -189,6 +189,17 @@ export class AuthService {
     }
   }
 
+  /**
+   * Who signs in with this address, or null. Asked of Supabase, because the
+   * address on a profile can be an older one. The link it makes is not used.
+   */
+  async accountWith(email: string): Promise<string | null> {
+    const found = await this.adminClient().auth.admin.generateLink({ type: 'recovery', email });
+    if (found.error?.status === 404) return null;
+    if (found.error || !found.data.user) throw new ServiceUnavailableException('Could not look up the account');
+    return found.data.user.id;
+  }
+
   async updatePassword(id: string, password: string) {
     const admin = this.adminClient();
     const updated = await admin.auth.admin.updateUserById(id, { password });

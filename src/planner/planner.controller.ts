@@ -325,6 +325,18 @@ export class PlannerController {
     return this.planner.unlock(request.user, id);
   }
 
+  @Put('planner/templates/:id/saved')
+  @UseGuards(UserGuard)
+  saveTrip(@Param('id') id: string, @Req() request: AuthedRequest) {
+    return this.planner.saveTrip(request.user, id);
+  }
+
+  @Delete('planner/templates/:id/saved')
+  @UseGuards(UserGuard)
+  unsaveTrip(@Param('id') id: string, @Req() request: AuthedRequest) {
+    return this.planner.unsaveTrip(request.user, id);
+  }
+
   /** What travelers thought of a creator's trip, and whether the caller may add to it. */
   @Get('planner/templates/:id/reviews')
   @UseGuards(OptionalUserGuard)
@@ -576,6 +588,14 @@ export class PlannerController {
   @Header('Cache-Control', 'private, no-store')
   boughtTrips(@Req() request: AuthedRequest) {
     return this.planner.bought(request.user);
+  }
+
+  /** Ready-made and creators' trips this person kept for later. */
+  @Get('me/saved/trips')
+  @UseGuards(UserGuard)
+  @Header('Cache-Control', 'private, no-store')
+  savedTrips(@Req() request: AuthedRequest) {
+    return this.planner.savedTrips(request.user);
   }
 
   @Get('me/plans')

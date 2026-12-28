@@ -176,6 +176,7 @@ export class AccountRemovalService {
     await planner.remove('travelers', (row) => row.ownerId === id);
     await planner.remove('reviews', (row) => row.userId === id);
     await planner.remove('unlocks', (row) => row.userId === id);
+    await planner.remove('savedTrips', (row) => row.userId === id);
     await planner.remove('passes', (row) => row.userId === id);
     await planner.remove('signups', (row) => row.userId === id && row.paidPaise === 0);
     const seats = planner.filter('signups', (row) => row.userId === id);
@@ -205,6 +206,7 @@ export class AccountRemovalService {
     const signed = planner.filter('items', (row) => copied.has(row.planId) && !!(row.details?.photos || row.details?.bookUrl));
     if (signed.length) await planner.put('items', signed.map(({ details: { photos: _photos, bookUrl: _url, by: _by, ...details }, ...row }) => ({ ...row, details })));
     await planner.remove('unlocks', (row) => templates.has(row.templateId));
+    await planner.remove('savedTrips', (row) => templates.has(row.templateId));
     await planner.remove('reviews', (row) => templates.has(row.templateId));
     await planner.remove('templates', (row) => templates.has(row.id));
   }

@@ -240,7 +240,7 @@ function asEmail(value: unknown) {
   return email;
 }
 
-function asPassword(value: unknown, label = 'Password') {
+export function asPassword(value: unknown, label = 'Password') {
   if (typeof value !== 'string' || value.length < 6) {
     throw new BadRequestException(`${label} must be at least 6 characters`);
   }

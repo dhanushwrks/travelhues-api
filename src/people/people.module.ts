@@ -10,12 +10,14 @@ import { StoreModule } from '../store/store.module.js';
 import { TripAccessModule } from '../trips/trip-access.module.js';
 import { JoinController } from './join.controller.js';
 import { PeopleAdminController, PeopleController } from './people.controller.js';
+import { PasswordController } from './password.controller.js';
+import { PasswordResets } from './password-resets.js';
 import { PeopleService } from './people.service.js';
 import { ReplacedUploads } from './replaced-uploads.js';
 
 @Module({
   imports: [StoreModule, AuthModule, CommerceCoreModule, PlannerCoreModule, PartnerInvitesModule, ControlsModule, TripAccessModule],
-  controllers: [JoinController, PeopleController, PeopleAdminController],
-  providers: [PeopleService, ReplacedUploads, AdminGuard, RateLimit],
+  controllers: [JoinController, PasswordController, PeopleController, PeopleAdminController],
+  providers: [PeopleService, PasswordResets, ReplacedUploads, AdminGuard, RateLimit],
 })
 export class PeopleModule {}

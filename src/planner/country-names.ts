@@ -60,6 +60,14 @@ export function ourName(typed: string) {
   return spellings[name.toLowerCase()] ?? proper.get(name.toLowerCase()) ?? name;
 }
 
+const regions = new Intl.DisplayNames(['en'], { type: 'region' });
+
+/** Our name of a country from its code: "Korea", not "South Korea". */
+export function countryName(code: string) {
+  if (!/^[A-Z]{2}$/.test(code)) return '';
+  return ourName(regions.of(code) ?? '').replace(/ SAR China$/, '');
+}
+
 /** "Korea", "Korea and Macao", "Korea, Hong Kong and Macao", "Korea, Hong Kong + 3 more". */
 export function joinNames(names: string[]) {
   if (names.length > 4) return `${names.slice(0, 2).join(', ')} + ${names.length - 2} more`;
