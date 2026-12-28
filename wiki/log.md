@@ -361,3 +361,7 @@ The search for creators' days went by the exact words, so "UAE", "Munnar", "Capp
 ## [2026-12-28] feature | One account for travelling and creating
 
 A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. See `concepts/partner-invites.md`.
+
+## [2026-12-28] feature | Inviting to a trip by email
+
+`POST /plans/:id/invite/email` mails the invite link of a trip to up to ten people, from `trips@travelhues.in`. Addresses are not stored. `RateLimit.take` can count for longer than a minute and `giveBack` undoes a count. No migration. Deploy before the app that has the email field. See `concepts/trip-planner.md`.

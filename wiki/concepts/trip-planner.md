@@ -2,7 +2,7 @@
 title: Trip planner and creator studio
 tags: [api, planner, studio]
 sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Trip planner and creator studio
@@ -73,6 +73,16 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 - **Viewers** read the days. Codes, notes and tickets are left out of their response, and changes answer 403.
 - `GET /trip/:code` is a public page for phones without the app: title, dates, days and place names only. Flights, stays, codes, notes and tickets are never on it. It sends `noindex`.
 - `trip_plan_items.added_by` says who added an item; the app shows it on shared trips.
+
+#### Inviting by email
+
+`trip-invite-mail.ts`, templates `src/partner-invites/templates/trip-invite.html` and `.txt` (change both together). `POST /plans/:id/invite/email` turns the invite on with the chosen role and mails its link. A trip has one link, so a new role also counts for links that are out already.
+
+- The answer is `{plan, results: [{email, state, message}]}`. States: `sent`, `member` (already on the trip), `recent`, `limit`, `failed`. The app shows `message` as it is. Whether an address has an account is never said; `member` is only for people the owner sees on the trip.
+- Limits, in memory (`RateLimit`, so a restart clears them): 10 addresses at a time, 6 requests a minute, 20 emails a day for a trip, 30 for a person, 5 to one address from everybody, and one an hour to the same address for the same trip. An email that did not go out is not counted. When the mail service itself fails, the rest is not tried.
+- Addresses are not stored and not logged; the counters hold a hash. Resend gets the address to deliver to.
+- Names, titles and places are typed by people: `plainWords` shortens them and takes out web and email addresses, then the template escapes them. Only the owner's first name is in the email.
+- Settings, all optional: `TRIP_MAIL_FROM` (`Travelhues <trips@travelhues.in>` when unset), `API_PUBLIC_URL` (`https://api.travelhues.in`, for the link) and `APP_LINK`, where anybody can get the app. **Set `APP_LINK` when the app is in a store**: until then the email says to ask the person who invited. Without `RESEND_API_KEY` the route answers 503 and changes nothing.
 
 ### Niya, the assistant in a trip
 
@@ -215,6 +225,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
 | `PUT /plans/:id/days/:day/order` | user | `{ids, moved}`: the whole day in its new order. `moved` may come from another day. Its time is dropped when it no longer fits, a booking's never. A stay cannot change day (400); a day that changed meanwhile is a 409 |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
+| `POST /plans/:id/invite/email` | owner | `{emails, role}`: mails the invite link, see [Inviting by email](#inviting-by-email) |
 | `PATCH/DELETE /plans/:id/people/:userId` | owner (or yourself, to leave) | Change a partner's role, remove, leave |
 | `GET /plan-invites/:code`, `POST /plan-invites/:code/join` | guest / user | Look at an invite, join |
 | `GET /trip/:code` | public | Invite page |
