@@ -39,8 +39,8 @@ import { publicHttpUrl } from '../trips/link-preview.js';
 import { maxTripDays, parseAnswers, parseBookingRead, parseCreatePlan, parseCreatorExtras, parseDayTitle, parseDraftRequest, parseItemPatch, parseMode, parseNewItem, parseNights, parseRoute, parseSpot, parseStartDate, parseTripTitle } from './planner.parse.js';
 import { confidentMatch, officialName } from '../reels/places-search.js';
 import { airportOf, flightLinks, flightOptions, hopLinks, stayLinks, stayOptions } from './travel-options.js';
-import { readBookingText, TripAi, type AiTrip } from './trip-ai.js';
-import { progressView, shiftProgress } from './trip-mode.js';
+import { beenOn, readBookingText, TripAi, type AiTrip } from './trip-ai.js';
+import { isOver, mayBeOver, progressView, shiftProgress } from './trip-mode.js';
 import { removePhotos } from './trip-photos.js';
 import { AiAllowance, aiStop, today as indiaToday, type AiStop } from './ai-allowance.js';
 import { guideKinds, parsePlaceAsk, placeFields, toGooglePlace, type PlaceAsk, type PlaceGuide } from './place-details.js';
@@ -394,6 +394,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
    */
   async draft(body: unknown, who: string) {
     const input = parseDraftRequest(body);
+    // Nobody has to get to a trip that is over.
+    if (beenOn(input.answers)) input.getting = null;
     let stopped: AiStop | null = null;
     if (this.ai.configured()) {
       this.limit.take(`ai-draft:${who}`, 5, undefined, slowDown);
@@ -401,7 +403,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       if (input.change) await this.allowance.check(who);
       try {
         const began = Date.now();
-        const like = this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates(), (place, home) => this.findTown(place, home)) : [];
+        const like = !beenOn(input.answers) && this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates(), (place, home) => this.findTown(place, home)) : [];
         const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting, like));
         if (trip.travel?.india) this.rememberIndia(input.answers.destination);
         const days = await this.checked(input.answers, trip, Date.now() - began);
@@ -415,6 +417,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     // A change cannot be made without the AI; keep the traveler's draft instead of replacing it.
     if (input.change) throw new ServiceUnavailableException('The trip assistant is not available right now. Your draft is unchanged');
     const draft = builtInDraft(input.answers, input.nights, input.getting?.overnight);
+    // Nobody but them knows what they did: empty days, never our own ideas.
+    if (beenOn(input.answers)) return { ...draft, stopped, summary: 'Your days are ready. Add what you did to each of them.', days: draft.days.map((day) => ({ ...day, items: [] })) };
     return { ...draft, stopped, ...this.travels(input.answers, input.getting, draft.stops) };
   }
 
@@ -455,7 +459,9 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     let days = await look(trip.days);
     const problems = problemsIn(days);
     // Nobody waits a minute and a half: after a slow answer the plan stays as it is.
-    if (!onlyUnsure(problems) && tookMs < 30_000) {
+    // What people say they did is not ours to mend.
+    const been = beenOn(answers);
+    if (!been && !onlyUnsure(problems) && tookMs < 30_000) {
       const wrong = new Set(problems.map((row) => Number(/^Day (\d+)/.exec(row)?.[1])));
       try {
         const better = await this.ai.mend(answers, days.filter((row) => wrong.has(row.n)), problems, days.filter((row) => !wrong.has(row.n)).flatMap((row) => row.items.map((item) => item.title)), 25_000);
@@ -470,7 +476,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     }
     return days.map((day) => {
       // The hours of the last day follow the way home.
-      const rows = day.last ? day.items : withRoom(day.items);
+      const rows = day.last || been ? day.items : withRoom(day.items);
       const ways = waysTo(rows, day.country);
       return rows.map(({ time, kind, title, sub, unsure }, i) => ({ time, kind, title, sub, ...(ways[i] ? { way: ways[i] } : {}), ...(unsure ? { unsure } : {}) }));
     });
@@ -528,13 +534,14 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   async placeSearch(user: Actor, id: string, dayNumber: number, q: string, want: 'eat' | 'do' | '' = '') {
     const plan = this.plan(user, id, 'view');
     const days = this.daysOf(plan);
-    const day = days.find((d) => d.n === dayNumber) ?? days[0];
+    // The day they get home has no place of its own.
+    const day = days.find((d) => d.n === dayNumber) ?? (dayNumber > days.length ? days.at(-1)! : days[0]);
     const near = (at: { place: string; country: string } | undefined) => this.searchPlaces(at?.country || plan.destination, at?.place ?? plan.destination, q, `plan-places:${user.id}`, 60, want === 'eat' ? 'eat' : '');
     if (want) {
       const at = day.trips[0] ?? day;
       const query = q.trim().slice(0, 80);
       // Something to do is also something to book: the same words, on the partners' own pages.
-      return { ...(await near(at)), bookAt: want === 'do' && query ? activityLinks(query, at.place, at.country || plan.destination) : [] };
+      return { ...(await near(at)), bookAt: want === 'do' && query && !this.over(plan) ? activityLinks(query, at.place, at.country || plan.destination) : [] };
     }
     if (!day?.trips.length) return near(day);
     // On a day trip most of it is there; the stay is still where they sleep.
@@ -795,7 +802,8 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       builds,
     });
     // Everybody who uses a creator's trip starts from their own home.
-    if (!builds) built.items.push(...this.legsFor(user.id, built, input.getting, input.mode === 'creator' ? {} : input.journey, input.mode));
+    // A trip that is over has no way there left to sort.
+    if (!builds && !mayBeOver(this.daysOf(built.plan, built.stops).at(-1)?.date ?? '')) built.items.push(...this.legsFor(user.id, built, input.getting, input.mode === 'creator' ? {} : input.journey, input.mode));
     const total = nightsIn(built.stops) + 1;
     if (built.items.some((row) => row.day > total)) throw new BadRequestException(`This trip has ${total} days`);
     // Drafted items were looked up before the plan was built; a template's or built-in plan's are looked up here.
@@ -915,6 +923,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return daysFromStops(stops, plan.dateMode === 'flexible' ? '' : plan.startDate);
   }
 
+  /** A completed trip: nothing to book, prepare or be reminded of any more. */
+  over(plan: TripPlan, stops = this.stopsOf(plan.id)) {
+    const days = this.daysOf(plan, stops);
+    return isOver((this.homeDay(plan, days, this.itemsOf(plan.id)) ?? days.at(-1))?.date ?? '');
+  }
+
   /** The answers behind a saved plan, for the agent and the partner searches. */
   answersOf(plan: TripPlan): Answers {
     const stops = this.stopsOf(plan.id);
@@ -964,11 +978,11 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   }
 
   /** `open` counts what nobody has sorted yet, the same rows the app lists, so a trip is never "all booked" with a night or a ride missing. */
-  private bookingStats(items: PlanItem[], open: number) {
+  private bookingStats(items: PlanItem[], open: number, over: boolean) {
     // A journey that is still to book is counted under `open`.
     const bookable = items.filter((row) => row.booking !== 'none' && !openLeg(row));
-    const total = bookable.length + open;
     const done = bookable.filter((row) => row.booking === 'booked' || row.booking === 'attached');
+    const total = over ? done.length : bookable.length + open;
     const spent = done.reduce((a, row) => a + row.pricePaise, 0);
     const pct = total ? Math.round((done.length / total) * 100) : 0;
     return {
@@ -976,7 +990,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       done: done.length,
       spent: rupeesOf(spent),
       pct,
-      text: total === 0 ? 'Nothing to book yet' : done.length === total ? 'Everything is booked' : `${done.length} of ${total} booked`,
+      text: over ? (total ? `${total} ${total === 1 ? 'booking' : 'bookings'} kept` : 'No bookings kept') : total === 0 ? 'Nothing to book yet' : done.length === total ? 'Everything is booked' : `${done.length} of ${total} booked`,
     };
   }
 
@@ -995,6 +1009,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     // Home the next morning is one more day away.
     const count = nights + 1 + (this.homeDay(plan, shapes, items) ? 1 : 0);
     const end = addDays(plan.startDate, count - 1);
+    const over = this.over(plan, stops);
     // The day it is in India: in UTC a trip would read a day further off until 5:30 in the morning.
     const today = indiaToday();
     const flexible = plan.dateMode === 'flexible';
@@ -1016,9 +1031,9 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       who: plan.who,
       places: stops.map((row) => row.place).filter((place, i, all) => place !== all[i - 1]),
       buildsTripId: plan.buildsTemplateId ?? '',
-      dateRange: isBuild(plan) ? `${count} days` : flexible ? `${plan.month || 'Dates open'} · ${count} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}`,
+      dateRange: isBuild(plan) ? `${count} days` : flexible ? `${plan.month || 'Dates open'} · ${count} days` : `${dayLabel(plan.startDate).label} – ${dayLabel(end).label}${over ? ` ${end.slice(0, 4)}` : ''}`,
       daysToGo,
-      bookings: this.bookingStats(items, open),
+      bookings: this.bookingStats(items, open, over),
       progress: progressView(this.planner, plan.id),
     };
   }
@@ -1092,6 +1107,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   /** The weather of each day. Nothing while the trip has no dates: a month is a guess then. */
   async weatherOf(user: Actor, id: string) {
     const plan = this.plan(user, id, 'view');
+    if (this.over(plan)) return this.weather.of([]);
     await this.locate(plan);
     return this.weather.of(
       this.daysOf(plan, this.stopsOf(id)).flatMap((day) => {
@@ -1116,13 +1132,14 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const logs = new Map(this.planner.filter('dayLogs', (row) => row.planId === id).map((row) => [row.onDate, row]));
     const names = new Map(share.people.map((row) => [row.id, row.you ? 'You' : row.name.split(' ')[0]]));
     const fullAnswers = this.answersOf(plan);
+    const over = this.over(plan, stops);
     const shown = (row: PlanItem) => ({
       ...this.itemView(row),
       visit: visits.get(row.id) ?? '',
       ...(row.kind === 'Flight' ? this.airportsOn(row, plan, fullAnswers, items, days, stops) : {}),
-      ...(row.kind === 'Flight' && share.role !== 'viewer' ? this.rideTo(row, plan, fullAnswers, items, days, stops) : {}),
-      ...this.bookAt(row, plan, fullAnswers, days, stops),
-      ...(plan.templateId && (row.booking === 'none' || row.booking === 'to_book') && row.details?.bookUrl ? { creatorLink: creatorLink(plan.templateId, row.details.bookUrl, row.details.by ?? '') } : {}),
+      ...(row.kind === 'Flight' && share.role !== 'viewer' && !over ? this.rideTo(row, plan, fullAnswers, items, days, stops) : {}),
+      ...(over ? {} : this.bookAt(row, plan, fullAnswers, days, stops)),
+      ...(!over && plan.templateId && (row.booking === 'none' || row.booking === 'to_book') && row.details?.bookUrl ? { creatorLink: creatorLink(plan.templateId, row.details.bookUrl, row.details.by ?? '') } : {}),
       ...(openLeg(row) ? { mapUrl: legMap(row, days[row.day - 1]?.place ?? '', days[row.day - 1]?.country || plan.destination) } : {}),
       ...(landsAfter(row) ? { landsAfter: landsAfter(row) } : {}),
       ...(row.details?.back ? backTo(row, items, days) : {}),
@@ -1172,9 +1189,10 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         stays: staysOn(items, days, day.n),
         checkOut: checkOutOf(items, days, day.n),
       })),
-      nudges: share.role === 'viewer' ? [] : this.nudges(items, days, stops),
+      nudges: share.role === 'viewer' || over ? [] : this.nudges(items, days, stops),
       help: this.helpOf(user, plan, days),
       ...this.beforeYouGo(user, plan, share.role, stops, days, items, todo),
+      ...(over ? { checks: [] } : {}),
     };
   }
 
@@ -1287,6 +1305,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       bookAt?: PartnerLink[];
     };
     const rows: Row[] = [];
+    if (isOver(days.at(-1)?.date ?? '')) return rows;
     const modes = this.modesOf(plan, items);
     const india = modes.length > 1;
     const answers = this.answersOf(plan);
@@ -2256,7 +2275,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const plan = this.plan(user, id, 'owner');
     const members = this.planner.filter('members', (row) => row.planId === id);
     if (members.length >= maxMembers) throw new ConflictException(`A trip can have up to ${maxMembers + 1} people`);
-    const { title, startDate, endDate, month, nights, places } = this.summary(plan);
+    const { title, startDate, endDate, month, places } = this.summary(plan);
     const profiles = this.profiles();
     return {
       owner: profiles.get(plan.ownerId)?.displayName ?? '',
@@ -2264,7 +2283,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       startDate: isBuild(plan) ? '' : startDate,
       endDate,
       month,
-      days: nights + 1,
+      days: this.dayCount(plan),
       places,
       code: plan.inviteCode ?? '',
       role: plan.inviteRole ?? ('editor' as const),

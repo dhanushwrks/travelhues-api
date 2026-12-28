@@ -373,3 +373,7 @@ Sri Lanka as a full country: page, 13 places with legs, weather, budget, airport
 ## [2026-12-28] feature | Inviting to a trip by email
 
 `POST /plans/:id/invite/email` mails the invite link of a trip to up to ten people, from `trips@travelhues.in`. Addresses are not stored. `RateLimit.take` can count for longer than a minute and `giveBack` undoes a count. No migration. Deploy before the app that has the email field. See `concepts/trip-planner.md`.
+
+## [2026-12-28] feature | Trips that already happened
+
+`POST /plans`, `POST /planner/drafts` and `PUT /plans/:id/dates` take a first day up to 10 years back; before, they refused anything before today. A trip that is over has nothing to book, prepare or be reminded of, and takes ticks and lines for the journal without being started. `POST /planner/wish` answers with a new field, `past`. No new route, no migration, and older apps keep working. See `concepts/trip-planner.md`, "Trips that already happened".

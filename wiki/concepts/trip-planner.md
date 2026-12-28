@@ -47,7 +47,7 @@ Left out: one search for a whole multi-city ticket (the flight sheet says to sea
 
 ### Answers
 
-- **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
+- **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days. The first day may be up to 10 years ago (`startDay` in `planner.parse.ts`, two days of slack): see "Trips that already happened".
 - **People:** Solo is 1 and Couple is 2. Friends and Family count `adults`, `children` (2 to 11) and `infants` (under 2), 12 at most.
 - **Budget:** Budget / Comfort / Luxury. Old app versions may still send `Splurge`; it is read as Luxury.
 - **Areas:** parts of the country in visit order, from `planner.areas.ts` or, for other countries, the agent. Empty means "suggest places". Bali and Lombok can be picked whole (`areasToPick`), each right before its own towns; plans we suggest still use the towns.
@@ -92,7 +92,7 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 
 `trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`, `addPlace`, `removePlace`, `overnight`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
 
-`POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen. Days are counted as written: "three days in Bali" is 3 days, not 3 nights (`countedAsSaid` corrects the AI when that is the only length in the sentence).
+`POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen. Its `past` is true when they say the trip is over ("we went to Bali last March"); only then are old dates kept, and never a month. Days are counted as written: "three days in Bali" is 3 days, not 3 nights (`countedAsSaid` corrects the AI when that is the only length in the sentence).
 
 **Acting with few words.** `NIYA` in `trip-ai.ts` is one guide: how a trip is built, each action with the few fields it needs, and what to do for common wishes. Rules for the road are added only on a started trip. `askText` writes the trip: every item with its code, but the stay and the time on the road only for the days the message is about (`daysAsked`), entry facts and what is still to sort only when asked about. `swap` is one change for Niya and becomes `remove` and `add` for the app. A new place needs no hour: `bySpot` puts it where the detour is smallest, counting from the stay and back. `placed` looks each new place up, takes away an hour within 60 minutes of a booking, and adds `way` and `unsure` to the change.
 
@@ -354,6 +354,19 @@ A place we cannot put on the map, and a trip without dates, has no weather. We d
 - "Today" is the phone's: the server only refuses a day that has not begun anywhere on earth.
 - Only places to go to and notes can be moved when a day is closed. Stays and journeys follow the route.
 - New dates take closed days along. A trip that is now far away counts as not started.
+- A trip that is over takes ticks and lines without being started. Closing its last day then sets no `endedAt`.
+
+### Trips that already happened
+
+A trip whose last day is over everywhere on earth (`isOver` in `trip-mode.ts`, 12 hours behind UTC) is a completed trip, whether it was planned here or added afterwards. Nothing is stored for it, so no migration: new dates to come make it a trip to plan again.
+
+- `todo`, `nudges`, `checks` and the weather are empty, and items have no partner links, ride or creator link. Apps that do not know past trips show nothing to book or prepare for them either.
+- `bookings` counts only what is booked ("2 bookings kept"), and `dateRange` ends with the year.
+- `POST /plans` adds no journeys to sort, and `POST /planner/drafts` ignores `getting`. Both use `mayBeOver`, which is over as soon as it is somewhere on earth: people who came back yesterday are not asked how to get there.
+- Niya writes down what they say they did and adds one or two well-known places to a day they say nothing about, to keep or take out (`BEEN` in `trip-ai.ts`). Our checks do not repair these days and creators' days are not used. Without the AI the days are empty, never our own ideas.
+- In a trip that is over, Niya (`over`, `lookingBack`) only changes what they say they did.
+
+Tests: `src/planner/past-trip.http.spec.ts`.
 
 ### Niya on the way
 
