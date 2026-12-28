@@ -373,7 +373,8 @@ export class TripAssistantService {
       return row.kind === 'Flight' && row.date === startDate && landsAfter({ kind: 'Flight', time: String(row.time ?? ''), details: (row.details ?? {}) as PlanItem['details'] }) > 0;
     });
     const route = nightOut ? before.stops.map((row, i) => (i ? row : { ...row, overnight: true })) : before.stops;
-    const total = this.plans.daysOf(plan, route).length;
+    // With the day they get home on, when they travel through the night.
+    const total = this.plans.daysOf(plan, route).length + this.plans.dayCount(before.plan) - this.plans.daysOf(before.plan, before.stops).length;
     const rows = input.bookings.map((raw) => {
       const row = obj(raw, 'Booking');
       const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && plan.dateMode !== 'flexible' ? daysBetween(plan.startDate, row.date) + 1 : 0;

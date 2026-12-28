@@ -1,4 +1,4 @@
-import { landsAfter } from './getting-there.js';
+import { landsAfter, openLeg } from './getting-there.js';
 import type { DayShape } from './plan-builder.js';
 import { hopBetween, type CommuteOption } from './planner.areas.js';
 import type { PlanItem } from './planner.types.js';
@@ -101,6 +101,9 @@ export const closesBack = (rows: PlanItem[], day?: Leaving) => !leaves(day) && e
 
 /** Where the journey away starts on the day they leave: its ride to the airport, else the flight or train itself. -1: not a day like that. */
 export const leavesAt = (rows: PlanItem[], day?: Leaving) => (leaves(day) ? rows.findIndex((row) => (rides.has(row.kind) && row.kind !== 'Commute') || row.details?.leg === 'home' || !!(row.kind === 'Commute' && row.details?.to)) : -1);
+
+/** The flight that takes them there: the first one on day 1. */
+export const isWayOut = (flight: Pick<PlanItem, 'kind' | 'day'>, others: PlanItem[]) => flight.kind === 'Flight' && flight.day === 1 && !others.some((row) => row.kind === 'Flight' && !openLeg(row));
 
 /** Where the flight out goes on day 1: before all they do there, but after what has an earlier time and the ride to the airport. */
 export function outboundSlot(rows: PlanItem[], flight: Pick<PlanItem, 'time'>) {

@@ -325,6 +325,25 @@ describe('trip planner over HTTP', () => {
     }
   });
 
+  it('puts a flight they booked before what was already on day 1', async () => {
+    const answers = { destination: 'Sri Lanka', areas: ['Colombo'], dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-11', who: 'Solo' };
+    const made = (await call('dev', 'POST', '/plans', { answers, mode: 'self', items: [] })).body;
+    const path = `/plans/${made.id}`;
+    const day1 = (body: any) => body.days[0].items.map((row: any) => row.title);
+    await call('dev', 'POST', `${path}/items`, { day: 1, kind: 'Sight', title: 'Colombo National Museum' });
+    const booked = await call('dev', 'POST', `${path}/bookings`, { bookings: [{ day: 1, kind: 'Flight', title: 'BLR to CMB' }] });
+    expect(day1(booked.body)).toEqual(['BLR to CMB', 'Colombo National Museum']);
+    // Its time comes later: it is still the way there.
+    const flight = booked.body.days[0].items[0];
+    expect(day1((await call('dev', 'PATCH', `${path}/items/${flight.id}`, { time: '09:00' })).body)).toEqual(['BLR to CMB', 'Colombo National Museum']);
+    // What they booked for the day they get home has a day too.
+    await call('dev', 'PUT', `${path}/home-night`, { on: true });
+    const cab = await call('dev', 'POST', `${path}/bookings`, { bookings: [{ day: 4, kind: 'Commute', title: 'Cab home' }] });
+    expect(cab.body.days[3].items.map((row: any) => row.title)).toEqual(['Cab home']);
+    expect((await call('dev', 'POST', `${path}/bookings`, { bookings: [{ day: 5, kind: 'Commute', title: 'Cab' }] })).status).toBe(400);
+    await call('dev', 'DELETE', path);
+  });
+
   it('adds a day to get home on, and takes a name for the trip', async () => {
     const answers = { destination: 'Thailand', areas: ['Bangkok'], dateMode: 'specific', startDate: '2027-03-09', endDate: '2027-03-11', who: 'Solo' };
     const made = (await call('dev', 'POST', '/plans', { answers, mode: 'self', items: [] })).body;
