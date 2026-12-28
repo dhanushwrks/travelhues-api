@@ -642,6 +642,11 @@ describe('trip planner over HTTP', () => {
       expect(await photo('Thipsamai Pad Thai')).toEqual(found);
       expect(await photo('Krabi street food')).toBeNull();
       expect(await photo('Anything', { placeId: 'known' })).toEqual(found);
+      // Google has none of Beijing itself: a sight there stands in. Other cities stay without.
+      search.mockImplementation(async (words) => [{ ...place(words.startsWith('Forbidden City') ? 'palace' : 'city', words.split(',')[0]), country: 'CN' }]);
+      details.mockImplementation(async (id) => (id === 'palace' ? { photos: [{ name: 'places/palace/photos/a' }] } : {}));
+      expect(await photo('Beijing', { place: 'Beijing', destination: 'China' })).toMatchObject({ name: 'places/palace/photos/a' });
+      expect(await photo('Suzhou', { place: 'Suzhou', destination: 'China' })).toBeNull();
       details.mockRejectedValue(new Error('down'));
       expect(await photo('Anything', { placeId: 'new' })).toBeNull();
     } finally {

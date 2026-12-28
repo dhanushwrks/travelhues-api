@@ -353,3 +353,7 @@ The four countries have places, legs, a starting route, budgets, airports, apps,
 ## [2026-12-28] feature | Creators' days from nearby towns, and by any name
 
 The search for creators' days went by the exact words, so "UAE", "Munnar", "Cappadocia" and Chiang Rai found nothing. `like-places.ts` now goes by country and distance. Still Pro only. No migration and nothing to embed again. See `concepts/pro-and-creator-days.md`.
+
+## [2026-12-28] fix | Photos for four cities
+
+`POST /planner/photo` gives a sight's photo for Beijing, Shanghai, Xi'an and Kazbegi, which have none of their own at Google (`sightFor` in `place-photos.ts`). No migration, no new app needed.

@@ -40,6 +40,14 @@ export function samePlace(said: string, match: PlaceMatch, country: string, ask:
   return theirs.every((word) => ours.has(word)) && theirs.some((word) => word.length > 3 && !town.has(word) && !anywhere.has(word));
 }
 
+/** Google has no picture for these cities themselves: a sight there stands in. */
+const sightFor: Record<string, string> = {
+  'beijing|china': 'Forbidden City',
+  'shanghai|china': 'The Bund',
+  "xi'an|china": 'Giant Wild Goose Pagoda',
+  'kazbegi|georgia': 'Gergeti Trinity Church',
+};
+
 const hours12 = 12 * 60 * 60 * 1000;
 
 /**
@@ -60,6 +68,12 @@ export class PlacePhotos {
   constructor(private readonly google: PlacesSearch) {}
 
   async of(ask: PlaceAsk): Promise<PlacePhoto | null> {
+    const photo = await this.find(ask);
+    const sight = photo ? undefined : sightFor[`${ask.name}|${ask.destination}`.toLowerCase()];
+    return sight ? this.find({ ...ask, placeId: '', name: sight, place: ask.name }) : photo;
+  }
+
+  private async find(ask: PlaceAsk): Promise<PlacePhoto | null> {
     if (!process.env.GOOGLE_MAPS_SERVER_KEY) return null;
     try {
       const id = ask.placeId || (await this.idOf(ask));
