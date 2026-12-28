@@ -115,8 +115,9 @@ export function legSeeds(journey: Partial<Journey>, getting: Getting, route: Rou
 /** How many days after it leaves a journey arrives: said, or read from an arrival at an earlier hour. */
 export function landsAfter(row: Pick<PlanItem, 'kind' | 'time' | 'details'>) {
   if (!['Flight', 'Train', 'Ferry', 'Commute'].includes(row.kind)) return 0;
-  const { arriveDay, arrive, overnight } = row.details ?? {};
-  return arriveDay ?? (overnight || (row.time && arrive && arrive < row.time) ? 1 : 0);
+  const { arriveDay, arrive, overnight, leg, part } = row.details ?? {};
+  // Leaving for home late in the evening: they are home the next day.
+  return arriveDay ?? (overnight || (leg === 'home' && part === 'Night') || (row.time && arrive && arrive < row.time) ? 1 : 0);
 }
 
 const held = (row: PlanItem) => row.booking === 'booked' || row.booking === 'attached';

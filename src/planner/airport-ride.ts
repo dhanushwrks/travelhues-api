@@ -16,6 +16,10 @@ export type AirportRide = {
   dayBefore: boolean;
   /** Google Maps, from where the traveler is, or from the stay on the way home. */
   url: string;
+  /** Where they set out from: home, the stay, or the last place of the day. Null when they are travelling already. */
+  start: { kind: 'home' | 'stay' | 'place'; title: string } | null;
+  /** The ways from there. Empty while one of the two is not on the map. */
+  options: CommuteOption[];
   /** A ride that is on the day already. */
   itemId: string | null;
   bookAt: PartnerLink[];
@@ -34,6 +38,7 @@ const names: Record<string, string> = {
   KTM: 'Kathmandu', PKR: 'Pokhara', PBH: 'Paro', MLE: 'Malé', MRU: 'Mauritius', CEB: 'Cebu', MNL: 'Manila', ALA: 'Almaty', NAN: 'Nadi', HKG: 'Hong Kong', MFM: 'Macau', SIN: 'Singapore', DXB: 'Dubai',
   PEK: 'Beijing Capital', PKX: 'Beijing Daxing', XIY: "Xi'an", PVG: 'Shanghai Pudong', SHA: 'Shanghai Hongqiao', HGH: 'Hangzhou', KWL: 'Guilin', DYG: 'Zhangjiajie', CAN: 'Guangzhou', TFU: 'Chengdu Tianfu', CTU: 'Chengdu Shuangliu', LJG: 'Lijiang',
   TBS: 'Tbilisi', KUT: 'Kutaisi', BUS: 'Batumi', EVN: 'Yerevan', GYD: 'Baku',
+  CMB: 'Colombo', JAF: 'Jaffna',
 };
 
 const home = 'India';
@@ -102,7 +107,7 @@ export function longTaxi(from: string, people: Pick<Answers, 'adults' | 'childre
 /** Whether a taxi is the one to the airport. Ours carry its code. */
 const goesTo = (row: PlanItem, airport: string) => row.kind === 'Commute' && (row.details?.to === airport || /\bairport\b/i.test(row.title));
 
-export function airportRide(flight: PlanItem, day: PlanItem[], airports: { from: string; to: string; sure: boolean }, trip: { stay: string; country: string; date: string; people: Pick<Answers, 'adults' | 'children' | 'infants'> }): AirportRide | null {
+export function airportRide(flight: PlanItem, day: PlanItem[], airports: { from: string; to: string; sure: boolean }, trip: { stay: string; country: string; date: string; people: Pick<Answers, 'adults' | 'children' | 'infants'>; start?: AirportRide['start']; options?: CommuteOption[] }): AirportRide | null {
   const { from, to } = airports;
   const name = names[from];
   if (!name) return null;
@@ -121,6 +126,8 @@ export function airportRide(flight: PlanItem, day: PlanItem[], airports: { from:
     beThereBy: there === null ? '' : clock((there + 1440) % 1440),
     dayBefore: there !== null && there < 0,
     url: directionsUrl(indian.has(from) ? '' : [trip.stay, trip.country].filter(Boolean).join(', '), `${name} airport (${from})`),
+    start: trip.start ?? null,
+    options: trip.options ?? [],
     itemId: ride?.id ?? null,
     bookAt: ride && (ride.booking === 'booked' || ride.booking === 'attached') ? [] : transferLinks(from, trip.people, trip.date),
   };

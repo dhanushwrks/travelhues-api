@@ -3,16 +3,16 @@ import type { Request } from 'express';
 
 const WINDOW_MS = 60_000;
 
-/** Per-minute counter held in memory. The API runs as one process. */
+/** Counter held in memory, for a minute unless asked for longer. The API runs as one process. */
 @Injectable()
 export class RateLimit {
   private readonly hits = new Map<string, { count: number; resetAt: number }>();
 
-  take(key: string, limit: number, now = Date.now(), message = 'Too many map requests. Try again in a minute.') {
+  take(key: string, limit: number, now = Date.now(), message = 'Too many map requests. Try again in a minute.', windowMs = WINDOW_MS) {
     const entry = this.hits.get(key);
     if (!entry || entry.resetAt <= now) {
       if (this.hits.size > 5_000) this.prune(now);
-      this.hits.set(key, { count: 1, resetAt: now + WINDOW_MS });
+      this.hits.set(key, { count: 1, resetAt: now + windowMs });
       return;
     }
     if (entry.count >= limit) {
@@ -22,6 +22,12 @@ export class RateLimit {
       );
     }
     entry.count += 1;
+  }
+
+  /** For something that was counted and then did not happen. */
+  giveBack(key: string) {
+    const entry = this.hits.get(key);
+    if (entry && --entry.count <= 0) this.hits.delete(key);
   }
 
   private prune(now: number) {

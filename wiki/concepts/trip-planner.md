@@ -2,7 +2,7 @@
 title: Trip planner and creator studio
 tags: [api, planner, studio]
 sources: [Design canvas "TravelHues traveler and creator app mock", rounds 5 and 6]
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Trip planner and creator studio
@@ -47,7 +47,7 @@ Left out: one search for a whole multi-city ticket (the flight sheet says to sea
 
 ### Answers
 
-- **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days.
+- **Dates:** `dateMode` `specific` (`startDate`, `endDate`) or `flexible` (`days`, `month`). Flexible plans have empty `startDate` / `endDate`, days labelled "Day 1", and become dated with `PUT /plans/:id/dates`. Trips are 2 to 31 days. The first day may be up to 10 years ago (`startDay` in `planner.parse.ts`, two days of slack): see "Trips that already happened".
 - **People:** Solo is 1 and Couple is 2. Friends and Family count `adults`, `children` (2 to 11) and `infants` (under 2), 12 at most.
 - **Budget:** Budget / Comfort / Luxury. Old app versions may still send `Splurge`; it is read as Luxury.
 - **Areas:** parts of the country in visit order, from `planner.areas.ts` or, for other countries, the agent. Empty means "suggest places". Bali and Lombok can be picked whole (`areasToPick`), each right before its own towns; plans we suggest still use the towns.
@@ -65,6 +65,10 @@ A plan has **stops** (`trip_plan_stops`: place, nights, stay), **items** per day
 
 `src/planner/airport-ride.ts`. Every flight in a plan carries `ride` for people who can edit: the airport it leaves from, when to be there (3 hours before a flight abroad, 2 inside a country; `dayBefore` for the evening before), Google Maps directions (from where the phone is at home, from the stay on the way back), the ride already on the day (`itemId`) and partners to book one with. The airport comes from the ticket (`details.from`), then the title ("BLR to BKK", "Mumbai to Phuket"), then the trip: home airport on the first day, the last stop's on the last. `sure: false` says it was a guess. Airports without a name in the file get no ride. A ride is an ordinary `Commute` item with `details.to` set to the airport code.
 
+`start` says where they set out from: `home` (never its name), `stay`, `place` with a `title`, or null when they are on the way already; `options` are the ways from there when both ends are known.
+
+**Airports as stops.** Every flight in a plan view has `leaves` `{code, name, through}` and `lands` `{code, name, time}`, or null when the airport is not known; everyone on the trip sees them. `through`: they landed there a moment ago and fly on. A way after a flight (`hops`) starts at the airport it lands at. After a night in the air without a stay to wake up in, `start` of the day is that airport (`itemId` is the flight), and `arrivals[].airport` names it. Where an airport is comes from Google at view time and stays in memory only.
+
 ### Planning together
 
 A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or `viewer`; migration `20261224120000_plan_sharing.sql`). The owner turns an invite on (`invite_code`, 8 letters without look-alikes, and the role new people get); turning it off ends the link but keeps the people. Every plan response carries `share`: `role`, `people` and, for those who may see it, `invite`.
@@ -74,11 +78,21 @@ A plan has one owner and up to 11 members (`trip_plan_members`, role `editor` or
 - `GET /trip/:code` is a public page for phones without the app: title, dates, days and place names only. Flights, stays, codes, notes and tickets are never on it. It sends `noindex`.
 - `trip_plan_items.added_by` says who added an item; the app shows it on shared trips.
 
+#### Inviting by email
+
+`trip-invite-mail.ts`, templates `src/partner-invites/templates/trip-invite.html` and `.txt` (change both together). `POST /plans/:id/invite/email` turns the invite on with the chosen role and mails its link. A trip has one link, so a new role also counts for links that are out already.
+
+- The answer is `{plan, results: [{email, state, message}]}`. States: `sent`, `member` (already on the trip), `recent`, `limit`, `failed`. The app shows `message` as it is. Whether an address has an account is never said; `member` is only for people the owner sees on the trip.
+- Limits, in memory (`RateLimit`, so a restart clears them): 10 addresses at a time, 6 requests a minute, 20 emails a day for a trip, 30 for a person, 5 to one address from everybody, and one an hour to the same address for the same trip. An email that did not go out is not counted. When the mail service itself fails, the rest is not tried.
+- Addresses are not stored and not logged; the counters hold a hash. Resend gets the address to deliver to.
+- Names, titles and places are typed by people: `plainWords` shortens them and takes out web and email addresses, then the template escapes them. Only the owner's first name is in the email.
+- Settings, all optional: `TRIP_MAIL_FROM` (`Travelhues <trips@travelhues.in>` when unset), `API_PUBLIC_URL` (`https://api.travelhues.in`, for the link) and `APP_LINK`, where anybody can get the app. **Set `APP_LINK` when the app is in a store**: until then the email says to ask the person who invited. Without `RESEND_API_KEY` the route answers 503 and changes nothing.
+
 ### Niya, the assistant in a trip
 
 `trip-assistant.service.ts`. `POST /plans/:id/ask` answers a question or proposes changes (`add`, `remove`, `move`, `nights`, `addPlace`, `removePlace`, `overnight`) and changes nothing itself. The app sends back the ones the traveler ticked to `POST /plans/:id/changes`, which returns the plan and an `undo` id. It is told what is still to sort: missing flights, nights and moves, and every item still marked `to_book`. Booked items and items with a ticket are never offered for change. Undo (`POST /plans/:id/undo`) is held in memory for 30 minutes, so an API restart ends it, and it is refused when the trip changed since.
 
-`POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen. Days are counted as written: "three days in Bali" is 3 days, not 3 nights (`countedAsSaid` corrects the AI when that is the only length in the sentence).
+`POST /plans/:id/read-bookings` reads every booking in a pasted message or a file and suggests the day for each; `POST /plans/:id/bookings` saves the ones the traveler confirmed, also with undo. `POST /planner/wish` turns a sentence into answers for the start screen. Its `past` is true when they say the trip is over ("we went to Bali last March"); only then are old dates kept, and never a month. Days are counted as written: "three days in Bali" is 3 days, not 3 nights (`countedAsSaid` corrects the AI when that is the only length in the sentence).
 
 **Acting with few words.** `NIYA` in `trip-ai.ts` is one guide: how a trip is built, each action with the few fields it needs, and what to do for common wishes. Rules for the road are added only on a started trip. `askText` writes the trip: every item with its code, but the stay and the time on the road only for the days the message is about (`daysAsked`), entry facts and what is still to sort only when asked about. `swap` is one change for Niya and becomes `remove` and `add` for the app. A new place needs no hour: `bySpot` puts it where the detour is smallest, counting from the stay and back. `placed` looks each new place up, takes away an hour within 60 minutes of a booking, and adds `way` and `unsure` to the change.
 
@@ -142,6 +156,7 @@ Read on 22 December 2026:
 | Bali | [Lonely Planet](https://www.lonelyplanet.com/articles/best-time-to-visit-bali) |
 | Andaman | [PADI](https://www.padi.com/diving-in/india/havelock-island-swaraj-dweep/) |
 | El Nido | [Girl on a Zebra](https://girlonazebra.com/the-best-time-to-visit-el-nido/) |
+| Mirissa whales, Sri Lanka's east coast | [Rough Guides](https://www.roughguides.com/sri-lanka/when-to-go) |
 
 The Korean autumn dates are our own estimate, without a source yet.
 
@@ -164,7 +179,9 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 
 `checkOut` is the stay they leave for good that morning: `{itemId, title, time, booked}`, or null. It is worked out from the nights, so it moves with them. The time is `details.checkOut` of the stay (`HH:MM`; an empty one takes it away), and the check-in is the item's own `time`.
 
-**Back to the stay** is a `Commute` with `details.back: true`, added by the traveler (`end` then is null). Its title, way and `mapUrl` are written again for every view from where they are last and where they sleep that night, so another hotel needs no change. A new item without a place in the day goes before it. A second one, or one on a night without a stay, is a 400.
+**Back to the stay** is a `Commute` with `details.back: true`, added by the traveler. A day can have several: out, back to freshen up, out again, back for the night. `at` puts one anywhere; two in a row are a 400, and so is one without a stay. Its title, way and `mapUrl` are written again for every view (`stayBehind` in `day-base.ts`): the old stay until they check in at the new one, on the last day the one they leave. The way to what comes after it starts at the stay. `end` is null only when the day closes with a ride back. Each day carries `stays: {woke, sleeps}`.
+
+**A day to get home on.** `PUT /plans/:id/home-night {on}` lets the way home take the night: the last day of the trip keeps the journey, and one day more follows with `homeward: true`, `place: 'Home'` and no stay. `last` stays on the day before it. The same day comes by itself when a booked flight home lands the next day. It is kept with the journey home, so there is no migration.
 
 ### Packing list
 
@@ -201,8 +218,10 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `POST /plans/:id/days/:day/ideas` | user | Up to 6 ideas for a day, `{ask}` optional |
 | `GET /plans/:id/days/:day/commutes` | user | Ways into the area and between the day's pinned places |
 | `PUT /plans/:id/route`, `PUT /plans/:id/dates` | user | The whole route, `stops: [{id?, place, nights, country?, overnight?, early?}]`, what is left out stays as it is; set the first date |
+| `PUT /plans/:id/title` | user | `{title}`, 80 letters at most; empty calls the trip after its countries again |
+| `PUT /plans/:id/home-night` | user | `{on}`: travel home overnight, with a day to get home on |
 | `GET /planner/places?place&q` | guest | Built-in places (fallback list) |
-| `GET /plans/:id/places?day&q` | user | Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
+| `GET /plans/:id/places?day&q&want` | user | `want=eat`: food only. `want=do`: things to do, with `bookAt`, the same words searched on GetYourGuide, Klook and Viator (links only). Without it: Google Places text search biased to that day's stop (`source: google`); falls back to the built-in list (`source: catalog`) when Google is not set up or fails. 60 searches a minute per user |
 | `POST /plans/:id/items/:itemId/files`, `DELETE .../files/:fileId` | user | Tickets and vouchers (`{fileName, dataUrl}`; PDF / JPEG / PNG / WebP / HEIC, 8 MB, 8 per item). A file on an item marks it `attached` |
 | `GET /plans/:id/files/:fileId/link`, `GET /plan-files/:id?exp&sig` | user / signed | 10-minute signed link to open a file |
 | `GET /planner/entry` | optional | Visa and entry rules, see [entry-rules.md](entry-rules.md) |
@@ -215,6 +234,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
 | `PUT /plans/:id/days/:day/order` | user | `{ids, moved}`: the whole day in its new order. `moved` may come from another day. Its time is dropped when it no longer fits, a booking's never. A stay cannot change day (400); a day that changed meanwhile is a 409 |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
+| `POST /plans/:id/invite/email` | owner | `{emails, role}`: mails the invite link, see [Inviting by email](#inviting-by-email) |
 | `PATCH/DELETE /plans/:id/people/:userId` | owner (or yourself, to leave) | Change a partner's role, remove, leave |
 | `GET /plan-invites/:code`, `POST /plan-invites/:code/join` | guest / user | Look at an invite, join |
 | `GET /trip/:code` | public | Invite page |
@@ -235,7 +255,9 @@ The detail response for a template spreads the card and then sets `days` to the 
 
 ## Countries
 
-Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working. China, Georgia, Armenia and Azerbaijan (visa needed) are at the same level.
+Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working. China, Georgia, Armenia and Azerbaijan (visa needed) and Sri Lanka (free ETA) are at the same level.
+
+**Sri Lanka** has two coasts with opposite seasons: the south and west are dry from December to March, the east and north from about May to September. So Mirissa, Trincomalee, Arugam Bay and Jaffna are `sea` places (their own weather decides), and the best months of the country are January to March with both coasts in the text. The railway is closed on both sides of Kandy after Cyclone Ditwah (slrailwayforum.com on 27 December 2026 and byc.lk on 28 December; the railway's own site did not answer), so the legs have no train to Kandy and send people by road to Nanu Oya for the train to Ella. Put the trains back in `planner.areas.ts` and `sri-lanka.json` when it opens. The ferry from Nagapattinam is not offered: no official page says it runs. Nuwara Eliya has a page but no weather and no month guide: NASA's square lies about 1,200 m below the town and reads about 8 degrees too warm. The trip weather there has the same fault.
 
 ## Creator studio
 
@@ -332,6 +354,19 @@ A place we cannot put on the map, and a trip without dates, has no weather. We d
 - "Today" is the phone's: the server only refuses a day that has not begun anywhere on earth.
 - Only places to go to and notes can be moved when a day is closed. Stays and journeys follow the route.
 - New dates take closed days along. A trip that is now far away counts as not started.
+- A trip that is over takes ticks and lines without being started. Closing its last day then sets no `endedAt`.
+
+### Trips that already happened
+
+A trip whose last day is over everywhere on earth (`isOver` in `trip-mode.ts`, 12 hours behind UTC) is a completed trip, whether it was planned here or added afterwards. Nothing is stored for it, so no migration: new dates to come make it a trip to plan again.
+
+- `todo`, `nudges`, `checks` and the weather are empty, and items have no partner links, ride or creator link. Apps that do not know past trips show nothing to book or prepare for them either.
+- `bookings` counts only what is booked ("2 bookings kept"), and `dateRange` ends with the year.
+- `POST /plans` adds no journeys to sort, and `POST /planner/drafts` ignores `getting`. Both use `mayBeOver`, which is over as soon as it is somewhere on earth: people who came back yesterday are not asked how to get there.
+- Niya writes down what they say they did and adds one or two well-known places to a day they say nothing about, to keep or take out (`BEEN` in `trip-ai.ts`). Our checks do not repair these days and creators' days are not used. Without the AI the days are empty, never our own ideas.
+- In a trip that is over, Niya (`over`, `lookingBack`) only changes what they say they did.
+
+Tests: `src/planner/past-trip.http.spec.ts`.
 
 ### Niya on the way
 

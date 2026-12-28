@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backTo, bestSlot, checkOutOf, dayEnds } from './day-base.js';
+import { backTo, bestSlot, checkOutOf, dayEnds, stayBehind, staysOn } from './day-base.js';
 import { daysFromStops } from './plan-builder.js';
 import { problemsIn, withRoom, type CheckedItem } from './plan-check.js';
 import type { PlanItem } from './planner.types.js';
@@ -43,6 +43,16 @@ describe('a day from stay to stay', () => {
     expect(backTo(back, rows, days)).toMatchObject({ title: 'Back to Hotel', sub: expect.stringMatching(/^Taxi or tuk-tuk, 7\.\d km, about \d+ min/), mapUrl: expect.stringContaining('google.com/maps') });
     expect(backTo(back, [back], days)).toEqual({ title: 'Back to your stay', sub: '', mapUrl: '' });
     expect(bestSlot([rows[1], back], { title: 'New', lat: 13.76, lng: 100.5 }, days[1], hotel, hotel)).toBeLessThan(2);
+  });
+  it('goes back to the old stay until they check in at the new one', () => {
+    const resort = item('Resort', 3, 'Stay', 8.01, { details: { nights: 1 } });
+    const [early, late] = ['Early', 'Late'].map((id) => item(id, 3, 'Commute', null, { details: { back: true } }));
+    const rows = [hotel, item('Market', 3, 'Food', 13.8), early, resort, item('Beach', 3, 'Sight', 8), late];
+    expect([early, late].map((row) => stayBehind(rows, days, row)?.id)).toEqual(['Hotel', 'Resort']);
+    expect(staysOn(rows, days, 3)).toEqual({ woke: { itemId: 'Hotel', title: 'Hotel' }, sleeps: { itemId: 'Resort', title: 'Resort' } });
+    // The last day has only the one they leave, and a day after it none.
+    expect(stayBehind(rows, days, { id: '', day: 4 })?.id).toBe('Resort');
+    expect(staysOn(rows, days, 5)).toEqual({ woke: null, sleeps: null });
   });
   it('puts a new place where the detour is smallest', () => {
     const rows = [item('Near', 2, 'Sight', 13.76), item('Far', 2, 'Sight', 13.9)];

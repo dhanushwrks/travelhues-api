@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
-import { canStart, dayLogId, latestToday, movable, parseClosedDay, parseVisit } from './trip-mode.js';
+import { canStart, dayLogId, latestToday, mayBeOver, movable, parseClosedDay, parseVisit } from './trip-mode.js';
 import { AiAllowance } from './ai-allowance.js';
 import { isTravelling } from './under-way.js';
 import type { ItemVisit, PlanItem } from './planner.types.js';
@@ -75,7 +75,9 @@ export class TripModeService {
     if (marks.length) await this.planner.put('visits', marks);
     const now = new Date().toISOString();
     await this.planner.put('dayLogs', { id: dayLogId(id, day.date), planId: id, onDate: day.date, line: input.line, closedAt: now, closedBy: user.id });
-    if (day.last) await this.planner.put('progress', { ...this.progress(id)!, endedAt: now });
+    // A trip that was over before anybody started it has nothing to finish.
+    const progress = this.progress(id);
+    if (day.last && progress) await this.planner.put('progress', { ...progress, endedAt: now });
     return this.plans.open(user, id);
   }
 
@@ -83,8 +85,8 @@ export class TripModeService {
   async reopenDay(user: Actor, id: string, n: number) {
     const { day } = this.day(user, id, n);
     await this.planner.remove('dayLogs', (row) => row.id === dayLogId(id, day.date));
-    const progress = this.progress(id)!;
-    if (day.last && progress.endedAt) await this.planner.put('progress', { ...progress, endedAt: null });
+    const progress = this.progress(id);
+    if (day.last && progress?.endedAt) await this.planner.put('progress', { ...progress, endedAt: null });
     return this.plans.open(user, id);
   }
 
@@ -92,9 +94,11 @@ export class TripModeService {
     return this.planner.find('progress', (row) => row.planId === id);
   }
 
+  /** Started, or over already: then people tick places and write their lines looking back. */
   private started(user: Actor, id: string) {
     const plan = this.plans.editable(user, id);
-    if (!this.progress(id)) throw new BadRequestException('Start your trip first');
+    const last = this.plans.daysOf(plan).at(-1)?.date;
+    if (!this.progress(id) && !mayBeOver(last ?? '')) throw new BadRequestException('Start your trip first');
     return plan;
   }
 

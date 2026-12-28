@@ -27,6 +27,7 @@ const spellings: Record<string, string> = {
   'czech republic': 'Czechia',
   türkiye: 'Turkey',
   turkiye: 'Turkey',
+  srilanka: 'Sri Lanka',
   andamans: 'Andaman',
   'andaman and nicobar': 'Andaman',
   'andaman and nicobar islands': 'Andaman',
@@ -51,7 +52,7 @@ export const schengen = new Set('AT BE BG CH CZ DE DK EE ES FI FR GR HR HU IS IT
 const squeeze = (text = '') => text.trim().replace(/\s+/g, ' ');
 
 /** Countries and parts of countries the planner has places or rules for. */
-const planned = ['Thailand', 'Indonesia', 'Malaysia', 'Vietnam', 'Japan', 'Bali', 'Andaman', 'Kerala', 'Korea', 'Nepal', 'Bhutan', 'Maldives', 'Mauritius', 'Philippines', 'Kazakhstan', 'Fiji', 'Hong Kong', 'Macao', 'China', 'Georgia', 'Armenia', 'Azerbaijan'];
+const planned = ['Thailand', 'Indonesia', 'Malaysia', 'Vietnam', 'Japan', 'Bali', 'Andaman', 'Kerala', 'Korea', 'Nepal', 'Bhutan', 'Maldives', 'Mauritius', 'Philippines', 'Kazakhstan', 'Fiji', 'Hong Kong', 'Macao', 'China', 'Georgia', 'Armenia', 'Azerbaijan', 'Sri Lanka'];
 const proper = new Map([...planned, ...Object.keys(otherCountries)].map((name) => [name.toLowerCase(), name]));
 
 /** The name we use for a place people typed: "Macau" is Macao, "korea" is Korea. Unknown names stay as they are. */

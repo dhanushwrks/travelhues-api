@@ -1,0 +1,17 @@
+{{heading}}
+
+When: {{when}}
+How long: {{days}}
+Where: {{places}}
+
+{{can}}
+
+See the trip: {{tripUrl}}
+
+Link not working? Open the Travelhues app, go to Trips, tap Join with a code and enter {{code}}
+
+No app yet? {{app}} {{appUrl}}
+
+{{why}}
+
+Travelhues. Your complete travel partner

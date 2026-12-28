@@ -88,7 +88,8 @@ export class TripAssistantService {
     const view = this.plans.view(user, id);
     const missing = view.todo.map((row) => (row.kind === 'Flight' ? `${row.modes && row.modes.length > 1 ? (row.mode ? `${row.mode.toLowerCase()} ` : 'way ') : 'flight '}${row.place === 'home' ? 'home' : `to ${row.place}`}` : row.kind === 'Stay' ? `stay in ${row.place}, ${row.nights} ${row.nights > 1 ? 'nights' : 'night'} from day ${row.day}` : `way from ${row.from} to ${row.place} on day ${row.day}`));
     // Already on a day but not paid for: as open as what is missing altogether.
-    const toBook = this.plans.itemsOf(id).filter((row) => row.booking === 'to_book' && !row.details?.leg).map((row) => `book ${row.title} on day ${row.day}`);
+    const over = this.plans.over(plan);
+    const toBook = over ? [] : this.plans.itemsOf(id).filter((row) => row.booking === 'to_book' && !row.details?.leg).map((row) => `book ${row.title} on day ${row.day}`);
     const open = [...missing, ...toBook];
     const now = underWay(this.planner, id, view.days, parseClock(input.now));
     const left = now ? leftToday(now, this.plans.itemsOf(id)) : [];
@@ -103,7 +104,7 @@ export class TripAssistantService {
           {
             answers: this.plans.answersOf(plan),
             route: view.stops.map((row, i) => `[s${i + 1}] ${row.place}, ${row.country}, ${row.dayTrip ? 'day trip' : `${row.nights} ${row.nights === 1 ? 'night' : 'nights'}`}${row.overnight ? ', reached by an overnight journey' : ''}`).join('; '),
-            days: view.days.map((day) => ({
+            days: view.days.filter((day) => !day.homeward).map((day) => ({
               n: day.n,
               label: day.label,
               place: day.home ? `leaving home in the evening for ${day.overnight}` : [day.place, ...day.trips.map((row) => `day trip to ${row.place}`), ...(day.overnight ? [`overnight to ${day.overnight}`] : [])].join(', '),
@@ -111,6 +112,7 @@ export class TripAssistantService {
               items: items.filter((row) => row.day === day.n).map((row) => `[${codeOf.get(row.id)}] ${row.time ? `${row.time} ` : ''}${row.kind === 'Note' ? 'Note: ' : ''}${row.title}${this.held(row) ? ' (booked)' : row.booking === 'to_book' ? ' (not booked yet)' : ''}${now?.visits.has(row.id) ? ` (${now.visits.get(row.id)})` : ''}`),
             })),
             open,
+            ...(over ? { over } : {}),
             ...(now ? { now: { day: now.day, time: now.time, last: this.lastSeen(id, now), next: left.map((row) => `${row.time ? `${row.time} ` : ''}${row.title}`).join(', ') } } : {}),
             entry: view.entries.length ? `${view.entries.map((row) => `${view.entries.length > 1 ? `${row.countryName}: ` : ''}${row.headline}. ${row.summary}`).join(' ')} Checklist: ${view.checks.map((row) => row.title).join(', ')}` : '',
           },
@@ -128,6 +130,7 @@ export class TripAssistantService {
       const next = left.length ? `Still on today's plan: ${left.slice(0, 4).map((row) => `${row.title}${row.time ? ` at ${row.time}` : ''}`).join('; ')}.` : "Nothing more is planned today.";
       return { source: 'builtin', answer: `Niya is not available right now. ${next} For emergency numbers, tap Help on the Today page.`, changes: [] };
     }
+    if (over) return { source: 'builtin', answer: 'Niya is not available right now. You can still add what you did to any day, and photos in your journal.', changes: [] };
     const todo = open.length ? `Still to sort on this trip: ${open.join('; ')}.` : 'Everything on this trip is sorted.';
     return { source: 'builtin', answer: `Niya is not available right now. ${todo}`, changes: [] };
   }

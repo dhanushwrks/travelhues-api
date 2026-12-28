@@ -203,6 +203,21 @@ export const areas: Record<string, Area[]> = {
     area('Mountains', 'Shahdag', 'Ski slopes, mountain resort', 1, 'GYD', 41.32, 48.14),
     area('West', 'Ganja', 'Second city, poet Nizami', 1, 'GYD', 40.6828, 46.3606),
   ],
+  'Sri Lanka': [
+    area('Colombo and the west', 'Colombo', 'Seafront, temples, markets', 1, 'CMB', 6.9271, 79.8612),
+    area('Colombo and the west', 'Bentota', 'Easy beach, river, turtles', 2, 'CMB', 6.421, 80.001),
+    area('Old cities', 'Sigiriya', 'Lion Rock, Dambulla caves, elephants', 2, 'CMB', 7.957, 80.7603),
+    area('Old cities', 'Anuradhapura', 'Sacred tree, giant stupas', 1, 'CMB', 8.3114, 80.4037),
+    area('Hill country', 'Kandy', 'Temple of the Tooth, lake, gardens', 2, 'CMB', 7.2906, 80.6337),
+    area('Hill country', 'Nuwara Eliya', 'Tea estates, cool air', 1, 'CMB', 6.9497, 80.7891),
+    area('Hill country', 'Ella', 'Nine Arch Bridge, easy walks', 2, 'CMB', 6.8667, 81.0466),
+    area('South coast', 'Galle', 'Dutch fort, Unawatuna beach', 2, 'CMB', 6.0329, 80.2168),
+    area('South coast', 'Mirissa', 'Whales, surf, December to March', 2, 'CMB', 5.9483, 80.4716),
+    area('South coast', 'Yala', 'Leopard safari, stay in Tissamaharama', 1, 'CMB', 6.279, 81.2877),
+    area('East coast', 'Trincomalee', 'Beaches, cliff temple, May to September', 3, 'CMB', 8.5874, 81.2152),
+    area('East coast', 'Arugam Bay', 'Surf, lagoons, May to September', 3, 'CMB', 6.8404, 81.8368),
+    area('North', 'Jaffna', 'Tamil food, temples, islands', 2, 'JAF', 9.6615, 80.0255),
+  ],
 };
 
 export function areasFor(destination: string): Area[] {
@@ -343,6 +358,37 @@ const legs: Record<string, Way[]> = {
   'Quba|Shahdag': [['Private car', 'Commute', 'About 1 h']],
   'Baku|Ganja': [['Private car', 'Commute', 'About 4 h 30 min'], ['Train', 'Train', 'Check the day train and the night train']],
   'Baku|Lankaran': [['Private car', 'Commute', 'About 3 h 15 min']],
+  // Sri Lanka, 28 December 2026: storm damage keeps the line closed on both sides of Kandy. Put the trains back when it opens.
+  'Colombo|Kandy': [['Private car', 'Commute', 'About 3 h to 3 h 30 min'], ['Bus', 'Commute', 'About 3 h 15 min. No trains for now: the line is under repair']],
+  'Colombo|Sigiriya': [['Private car', 'Commute', 'About 4 h'], ['Bus to Dambulla, then a tuk-tuk', 'Commute', 'About 5 h']],
+  'Kandy|Sigiriya': [['Private car', 'Commute', 'About 2 h 30 min'], ['Bus to Dambulla, then a tuk-tuk', 'Commute', 'About 3 h']],
+  'Kandy|Nuwara Eliya': [['Private car', 'Commute', 'About 2 h 30 min, past tea estates'], ['Bus', 'Commute', 'About 2 h 30 min to 3 h']],
+  'Ella|Nuwara Eliya': [['Train from Nanu Oya', 'Train', 'About 3 h through tea country. Nanu Oya station is 8 km from town'], ['Private car', 'Commute', 'About 2 h']],
+  'Ella|Kandy': [['Car to Nanu Oya, then the train', 'Train', 'About 3 h by road and 3 h by train. The line from Kandy itself is under repair'], ['Private car', 'Commute', 'About 4 h 30 min to 5 h']],
+  'Colombo|Nuwara Eliya': [['Private car', 'Commute', 'About 5 to 6 h'], ['Bus', 'Commute', 'About 6 h']],
+  'Colombo|Ella': [['Private car', 'Commute', 'About 5 to 6 h']],
+  'Colombo|Galle': [['Train', 'Train', 'About 2 to 3 h, along the sea'], ['Private car or highway bus', 'Commute', 'About 2 h']],
+  'Bentota|Colombo': [['Train to Aluthgama', 'Train', 'About 1 h 30 min to 2 h, 2 km from Bentota'], ['Private car or bus', 'Commute', 'About 2 h']],
+  'Bentota|Galle': [['Private car', 'Commute', 'About 1 h 15 min'], ['Train from Aluthgama', 'Train', 'About 1 h to 1 h 30 min']],
+  'Colombo|Mirissa': [['Private car', 'Commute', 'About 2 h 30 min on the highway'], ['Train to Weligama, then a tuk-tuk', 'Train', 'About 3 to 4 h']],
+  'Galle|Mirissa': [['Tuk-tuk or private car', 'Commute', 'About 1 h along the coast'], ['Bus', 'Commute', 'About 1 h 15 min']],
+  'Mirissa|Yala': [['Private car', 'Commute', 'About 2 h 30 min to 3 h']],
+  'Galle|Yala': [['Private car', 'Commute', 'About 3 h'], ['Bus', 'Commute', 'About 4 to 5 h']],
+  'Ella|Yala': [['Private car', 'Commute', 'About 2 h to 2 h 30 min']],
+  'Ella|Galle': [['Private car', 'Commute', 'About 4 h'], ['Bus', 'Commute', 'About 6 h']],
+  'Ella|Mirissa': [['Private car', 'Commute', 'About 4 h'], ['Bus', 'Commute', 'About 5 to 6 h']],
+  'Arugam Bay|Ella': [['Private car', 'Commute', 'About 3 h'], ['Bus, with a change', 'Commute', 'About 4 to 5 h']],
+  'Arugam Bay|Colombo': [['Private car', 'Commute', 'About 7 to 8 h'], ['Night bus', 'Commute', 'About 6 to 10 h']],
+  'Arugam Bay|Trincomalee': [['Private car', 'Commute', 'About 5 to 6 h']],
+  'Sigiriya|Trincomalee': [['Private car', 'Commute', 'About 2 h'], ['Bus, with a change', 'Commute', 'About 3 h 30 min']],
+  'Anuradhapura|Sigiriya': [['Private car', 'Commute', 'About 1 h 45 min']],
+  'Anuradhapura|Trincomalee': [['Private car', 'Commute', 'About 2 h 15 min'], ['Bus', 'Commute', 'About 3 h 30 min']],
+  'Anuradhapura|Kandy': [['Private car', 'Commute', 'About 3 h 30 min'], ['Bus', 'Commute', 'About 3 to 4 h']],
+  'Anuradhapura|Jaffna': [['Train', 'Train', 'About 4 h'], ['Private car', 'Commute', 'About 3 h 30 min to 4 h']],
+  'Anuradhapura|Colombo': [['Train', 'Train', 'About 4 h 30 min'], ['Private car or bus', 'Commute', 'About 4 to 5 h']],
+  'Colombo|Jaffna': [['Train', 'Train', 'About 8 h, one by day and one by night'], ['Night bus', 'Commute', 'About 7 to 8 h']],
+  'Jaffna|Trincomalee': [['Private car', 'Commute', 'About 4 h 30 min'], ['Bus', 'Commute', 'About 8 h']],
+  'Colombo|Trincomalee': [['Train', 'Train', 'About 7 to 8 h, one by day and one by night'], ['Private car', 'Commute', 'About 6 h']],
 };
 
 /** Between two countries, whatever the towns. */
@@ -352,6 +398,9 @@ const borders: Record<string, Way[]> = {
   // Closed on land: with Armenia for years, and Azerbaijan lets nobody in by land from Georgia either.
   'Azerbaijan|Georgia': [['Flight', 'Flight', 'About 1 h 15 min in the air. The land border is closed to visitors']],
   'Armenia|Azerbaijan': [['Flight through Tbilisi', 'Flight', 'Two flights, most of a day. The border between them is closed']],
+  // An island. The ferry from Nagapattinam to Jaffna stops for months at a time, and no official page says it runs now.
+  'Kerala|Sri Lanka': [['Flight', 'Flight', 'About 1 h in the air to Colombo']],
+  'Maldives|Sri Lanka': [['Flight', 'Flight', 'About 1 h 30 min in the air']],
   'Malaysia|Singapore': [['Flight', 'Flight', 'About 1 h from Kuala Lumpur'], ['Bus', 'Commute', 'About 6 h from Kuala Lumpur with the border']],
 };
 

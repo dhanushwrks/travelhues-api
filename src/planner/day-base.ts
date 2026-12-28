@@ -24,6 +24,27 @@ const isBooked = (stay: PlanItem) => stay.booking === 'booked' || stay.booking =
 /** A ride back to the stay: ours, or one they typed themself. */
 const goesBack = (row: PlanItem, stay: PlanItem) => !!row.details?.back || (rides.has(row.kind) && row.title.toLowerCase().includes(nameOf(stay).toLowerCase()));
 
+/** The stay they wake up in and the one they sleep in, for the way back to it during the day. */
+export function staysOn(items: PlanItem[], days: DayShape[], n: number) {
+  const named = (stay?: PlanItem) => (stay ? { itemId: stay.id, title: nameOf(stay) } : null);
+  return { woke: named(stayOfNight(items, days, n - 1)), sleeps: named(stayOfNight(items, days, n)) };
+}
+
+/**
+ * The stay a ride back goes to. They can go back in the middle of a day, to
+ * freshen up and go out again. On a day that changes stays it is the old one
+ * until they check in at the new one; on the last day it is the one they leave.
+ */
+export function stayBehind(items: PlanItem[], days: DayShape[], row: Pick<PlanItem, 'id' | 'day'>): PlanItem | undefined {
+  const woke = stayOfNight(items, days, row.day - 1);
+  const sleeps = stayOfNight(items, days, row.day);
+  if (!woke || !sleeps || woke.id === sleeps.id) return sleeps ?? woke;
+  const today = items.filter((other) => other.day === row.day);
+  const at = today.findIndex((other) => other.id === row.id);
+  const checkIn = today.findIndex((other) => other.id === sleeps.id);
+  return at >= 0 && checkIn > at ? woke : sleeps;
+}
+
 /** The day ends with the ride back we added. What is new goes before it. */
 export const endsBack = (rows: PlanItem[]) => !!rows.at(-1)?.details?.back;
 
@@ -57,7 +78,7 @@ export function dayEnds(items: PlanItem[], days: DayShape[], n: number): { start
   const sleeps = stayOfNight(items, days, n);
   const [first, last] = [today[0], today.at(-1)!];
   return {
-    start: woke && first.id !== woke.id ? end(woke, first, false) : null,
+    start: woke && first.id !== woke.id && !first.details?.back ? end(woke, first, false) : null,
     // They are there already, or put their own ride back on the day.
     end: sleeps && last.id !== sleeps.id && !goesBack(last, sleeps) ? end(sleeps, last, true) : null,
   };
@@ -72,9 +93,24 @@ export function checkOutOf(items: PlanItem[], days: DayShape[], n: number): { it
   return { itemId: woke.id, title: nameOf(woke), time: woke.details?.checkOut ?? '', booked: isBooked(woke) };
 }
 
+type Leaving = Pick<DayShape, 'last' | 'overnight'>;
+const leaves = (day?: Leaving) => !!day && (day.last || !!day.overnight);
+
+/** Whether the day closes with the ride back, so that whatever is added goes before it. On a day they leave, they go on from the stay. */
+export const closesBack = (rows: PlanItem[], day?: Leaving) => !leaves(day) && endsBack(rows);
+
+/** Where the journey away starts on the day they leave: its ride to the airport, else the flight or train itself. -1: not a day like that. */
+export const leavesAt = (rows: PlanItem[], day?: Leaving) => (leaves(day) ? rows.findIndex((row) => (rides.has(row.kind) && row.kind !== 'Commute') || row.details?.leg === 'home' || !!(row.kind === 'Commute' && row.details?.to)) : -1);
+
+/** Where the flight out goes on day 1: before all they do there, but after what has an earlier time and the ride to the airport. */
+export function outboundSlot(rows: PlanItem[], flight: Pick<PlanItem, 'time'>) {
+  const at = rows.findIndex((row) => !(row.time && flight.time && row.time <= flight.time) && !(row.kind === 'Commute' && row.details?.to) && row.kind !== 'Note');
+  return at < 0 ? rows.length : at;
+}
+
 /** The words of a ride back, from where they are then to where they sleep now. */
 export function backTo(row: PlanItem, items: PlanItem[], days: DayShape[]): { title: string; sub: string; mapUrl: string } {
-  const stay = stayOfNight(items, days, row.day);
+  const stay = stayBehind(items, days, row);
   if (!stay) return { title: 'Back to your stay', sub: '', mapUrl: '' };
   const today = items.filter((other) => other.day === row.day && other.kind !== 'Note');
   const before = today.slice(0, Math.max(0, today.findIndex((other) => other.id === row.id))).at(-1);
@@ -96,7 +132,7 @@ export function bestSlot(others: PlanItem[], row: Pick<PlanItem, 'title' | 'lat'
   const lastRide = others.findLastIndex((item) => rides.has(item.kind) && item.kind !== 'Commute');
   const away = others.findIndex((item) => (day.last ? rides.has(item.kind) : landsAfter(item) > 0));
   const from = leaving ? 0 : lastRide + 1;
-  const to = leaving && away >= 0 ? away : others.length - Number(endsBack(others));
+  const to = leaving && away >= 0 ? away : others.length - Number(closesBack(others, day));
   let best = { slot: -1, extra: Infinity };
   for (let slot = from; slot <= to; slot++) {
     const before = at(others.slice(0, slot).findLast((item) => item.kind !== 'Note')) ?? (slot === from ? at(woke) : null);

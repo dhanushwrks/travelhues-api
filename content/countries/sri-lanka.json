@@ -1,0 +1,295 @@
+{
+ "id": "sri-lanka",
+ "land": "Sri Lanka",
+ "checkedOn": "2026-12-28",
+ "tagline": "Rock fortress, tea hills, wild elephants and two coasts of beaches",
+ "intro": "Sri Lanka fits ancient cities, tea country, safaris and beaches into short distances. The two coasts have their dry months at different times, so choose your beach by the month. Vegetarians eat well on rice with many vegetable curries.",
+ "days": {
+  "from": 7,
+  "to": 10,
+  "text": "A week covers Sigiriya, Kandy, the tea hills and Galle. Ten days or more leave time for a safari and the beach, or for the north and east.",
+  "source": "https://www.roughguides.com/sri-lanka/itineraries/"
+ },
+ "best": {
+  "months": [
+   1,
+   2,
+   3
+  ],
+  "text": "December to March suits the south and west coasts and the tea hills. The east coast and the north are best from about May to September. October and November can bring heavy rain anywhere.",
+  "source": "https://www.roughguides.com/sri-lanka/when-to-go"
+ },
+ "areas": [
+  {
+   "name": "Sigiriya and the old cities",
+   "text": "The Lion Rock, the cave temple of Dambulla and the stupas of Anuradhapura, all in the dry plains.",
+   "goodFor": "History, first visits",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "name": "Kandy",
+   "text": "A hill city around a lake, with the Temple of the Tooth and large botanical gardens near by.",
+   "goodFor": "Temples, culture",
+   "source": "https://en.wikivoyage.org/wiki/Kandy"
+  },
+  {
+   "name": "Tea hills: Nuwara Eliya and Ella",
+   "text": "Cool air, tea factories and waterfalls, and easy walks to Little Adam's Peak and the Nine Arch Bridge.",
+   "goodFor": "Walks, train views",
+   "source": "https://en.wikivoyage.org/wiki/Ella"
+  },
+  {
+   "name": "South and west coast",
+   "text": "Galle and its fort, Bentota for an easy beach break, Mirissa for surf and whales. Best from December to March.",
+   "goodFor": "Beaches, whales, old streets",
+   "source": "https://www.roughguides.com/sri-lanka/when-to-go"
+  },
+  {
+   "name": "Yala",
+   "text": "Leopards, elephants and crocodiles, seen from a jeep. Most people sleep in Tissamaharama, outside the park.",
+   "goodFor": "Safari",
+   "source": "https://en.wikivoyage.org/wiki/Yala_National_Park"
+  },
+  {
+   "name": "East coast: Trincomalee and Arugam Bay",
+   "text": "Quiet beaches and a cliff temple in Trincomalee, surf in Arugam Bay. Best from about May to September.",
+   "goodFor": "Beaches, surf",
+   "source": "https://en.wikivoyage.org/wiki/Trincomalee"
+  },
+  {
+   "name": "Jaffna and the north",
+   "text": "Tamil culture, the Nallur temple, a sea fort and islands reached by road and ferry.",
+   "goodFor": "Temples, food, islands",
+   "source": "https://en.wikivoyage.org/wiki/Jaffna"
+  }
+ ],
+ "food": [
+  {
+   "name": "Rice and curry",
+   "text": "A mound of rice with several small curries. Many are vegetables, so ask for a plate without fish or meat.",
+   "veg": false,
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "name": "Dhal curry",
+   "text": "Red lentils with green chilli and spices, called parippu, served with almost everything.",
+   "veg": true,
+   "source": "https://charlieontravel.com/sri-lankan-food-vegetarian/"
+  },
+  {
+   "name": "Hoppers",
+   "text": "Bowl shaped pancakes of rice batter and coconut milk with a crisp edge. An egg hopper has an egg inside.",
+   "veg": true,
+   "source": "https://charlieontravel.com/sri-lankan-food-vegetarian/"
+  },
+  {
+   "name": "String hoppers",
+   "text": "Steamed nests of thin rice noodles, eaten with dhal or a coconut sambol.",
+   "veg": true,
+   "source": "https://inditales.com/vegetarian-food-in-sri-lanka/"
+  },
+  {
+   "name": "Pol sambol",
+   "text": "Fresh coconut with chilli, onion and lime. Some cooks add dried fish, so ask first.",
+   "veg": false,
+   "source": "https://inditales.com/vegetarian-food-in-sri-lanka/"
+  },
+  {
+   "name": "Gotu kola sambol",
+   "text": "Grated coconut mixed with finely cut green pennywort leaves.",
+   "veg": true,
+   "source": "https://inditales.com/vegetarian-food-in-sri-lanka/"
+  },
+  {
+   "name": "Kottu",
+   "text": "Chopped roti fried on a hot plate with vegetables, egg, meat or fish. Ask for a vegetable one, without egg if you like.",
+   "veg": false,
+   "source": "https://charlieontravel.com/sri-lankan-food-vegetarian/"
+  },
+  {
+   "name": "Kiribath",
+   "text": "Rice cooked in coconut milk, soft and mild, often with palm treacle.",
+   "veg": true,
+   "source": "https://charlieontravel.com/sri-lankan-food-vegetarian/"
+  },
+  {
+   "name": "Curd and treacle",
+   "text": "Thick buffalo curd with dark palm syrup poured over it.",
+   "veg": true,
+   "source": "https://charlieontravel.com/sri-lankan-food-vegetarian/"
+  }
+ ],
+ "around": [
+  {
+   "mode": "Car",
+   "title": "Car with a driver",
+   "text": "The easy way to link the hills, the old cities and the coast. Hire for a day or the whole trip. Roads are slow, so plan short drives.",
+   "when": "About 100 km a day is comfortable",
+   "source": "https://en.wikivoyage.org/wiki/Nuwara_Eliya"
+  },
+  {
+   "mode": "Train",
+   "title": "Nanu Oya to Ella, the tea country line",
+   "text": "The famous ride. Storm damage closed the line around Kandy, so go by road to Nanu Oya, near Nuwara Eliya, and take the train to Ella from there.",
+   "when": "Checked 27 December 2026. Look again before you go",
+   "source": "https://www.slrailwayforum.com/guides/train-status"
+  },
+  {
+   "mode": "Train",
+   "title": "Along the coast and to the north",
+   "text": "Trains run from Colombo along the sea to Galle, and north to Anuradhapura and Jaffna. Reserved seats sell out early.",
+   "when": "Tickets open 30 days ahead",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "mode": "Bus",
+   "title": "Public and private buses",
+   "text": "They go everywhere and are cheap, but fast and full. Air conditioned ones between cities can be booked online.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "mode": "Tuk-tuk",
+   "title": "Tuk-tuks with an app",
+   "text": "PickMe works in most of the country and Uber in the big cities. The app shows the price, so there is no haggling.",
+   "when": "",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  }
+ ],
+ "know": [
+  {
+   "title": "At temples",
+   "text": "Cover your legs and shoulders, and take off your shoes and hat.",
+   "source": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+  },
+  {
+   "title": "Buddha images",
+   "text": "Do not pose with your back to a Buddha statue or touch it. A Buddha tattoo can get you turned away, so keep it covered.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Full moon days",
+   "text": "Every full moon is a Poya holiday. No alcohol is sold, and temples are at their busiest.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Money",
+   "text": "Sri Lanka has its own rupee. ATMs are common in towns and rarer in villages, so carry cash for buses, tuk-tuks and small places.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Water",
+   "text": "Do not drink from the tap. Buy sealed bottles with the SLS mark.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Plugs",
+   "text": "Sockets are of British types, at 230 volts. Bring an adapter.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Language",
+   "text": "Sinhala in most of the country, Tamil in the north and east. English is common in cities and at hotels.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Signs in the north",
+   "text": "Some land in the north still has mines from the war. Stay on roads and paths, and take the warning signs seriously.",
+   "source": "https://www.gov.uk/foreign-travel-advice/sri-lanka/regional-risks"
+  }
+ ],
+ "tips": [
+  {
+   "title": "Pick the beach by the month",
+   "text": "December to March: Bentota, Galle, Mirissa. May to September: Trincomalee and Arugam Bay. The other coast is then wet and the sea rough.",
+   "source": "https://www.roughguides.com/sri-lanka/when-to-go"
+  },
+  {
+   "title": "Climb Sigiriya early",
+   "text": "It opens at 7 and there is no water for sale inside. The steps are steep, and slippery after rain.",
+   "source": "https://en.wikivoyage.org/wiki/Sigiriya"
+  },
+  {
+   "title": "Ask before you swim",
+   "text": "Many beaches have strong currents at some times of the year. Ask at your stay which part is safe today.",
+   "source": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+  },
+  {
+   "title": "Closed, they say",
+   "text": "A stranger who says your hotel or the station is closed usually earns from the next stop. Check for yourself.",
+   "source": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "title": "Take leech care in the hills",
+   "text": "After rain, wear closed shoes and long trousers on the paths around Ella.",
+   "source": "https://en.wikivoyage.org/wiki/Ella"
+  },
+  {
+   "title": "Watch your card",
+   "text": "Card fraud is common. Keep the card in sight when you pay, and use ATMs at banks.",
+   "source": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+  }
+ ],
+ "sources": [
+  {
+   "label": "Wikivoyage: Sri Lanka",
+   "url": "https://en.wikivoyage.org/wiki/Sri_Lanka"
+  },
+  {
+   "label": "Wikivoyage: Sigiriya",
+   "url": "https://en.wikivoyage.org/wiki/Sigiriya"
+  },
+  {
+   "label": "Wikivoyage: Kandy",
+   "url": "https://en.wikivoyage.org/wiki/Kandy"
+  },
+  {
+   "label": "Wikivoyage: Nuwara Eliya",
+   "url": "https://en.wikivoyage.org/wiki/Nuwara_Eliya"
+  },
+  {
+   "label": "Wikivoyage: Ella",
+   "url": "https://en.wikivoyage.org/wiki/Ella"
+  },
+  {
+   "label": "Wikivoyage: Yala National Park",
+   "url": "https://en.wikivoyage.org/wiki/Yala_National_Park"
+  },
+  {
+   "label": "Wikivoyage: Trincomalee",
+   "url": "https://en.wikivoyage.org/wiki/Trincomalee"
+  },
+  {
+   "label": "Wikivoyage: Jaffna",
+   "url": "https://en.wikivoyage.org/wiki/Jaffna"
+  },
+  {
+   "label": "Rough Guides: when to go to Sri Lanka",
+   "url": "https://www.roughguides.com/sri-lanka/when-to-go"
+  },
+  {
+   "label": "Rough Guides: Sri Lanka itineraries",
+   "url": "https://www.roughguides.com/sri-lanka/itineraries/"
+  },
+  {
+   "label": "Inditales: vegetarian food in Sri Lanka",
+   "url": "https://inditales.com/vegetarian-food-in-sri-lanka/"
+  },
+  {
+   "label": "Charlie on Travel: Sri Lankan food for vegetarians",
+   "url": "https://charlieontravel.com/sri-lankan-food-vegetarian/"
+  },
+  {
+   "label": "UK travel advice: safety in Sri Lanka",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security"
+  },
+  {
+   "label": "UK travel advice: regional risks in Sri Lanka",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/regional-risks"
+  },
+  {
+   "label": "Sri Lanka Railway Forum: which lines are open",
+   "url": "https://www.slrailwayforum.com/guides/train-status"
+  }
+ ]
+}

@@ -130,6 +130,42 @@ describe('China, Georgia, Armenia and Azerbaijan', () => {
   });
 });
 
+describe('Sri Lanka', () => {
+  it('asks Indians for the free ETA, from official pages only', () => {
+    const guide = entryGuide('Sri Lanka', 'IN')!;
+    expect(guide).toMatchObject({ specific: true, country: 'LK', maxVisaFreeDays: 30, headline: 'Free ETA needed before you fly' });
+    for (const { url } of [...guide.sources, ...guide.rules.flatMap((rule) => rule.links)]) expect(url).toMatch(/^https:\/\/([a-z-]+\.)*(gov\.lk|mea\.gov\.in|passportindia\.gov\.in)(\/|$)/);
+    expect(guide.rules.some((rule) => rule.key === 'arrival-card')).toBe(false);
+    const visa = (nights: number) => planChecks(guide, '2027-04-10', nights, []).find((row) => row.key === 'visa')!;
+    expect(visa(6)).toMatchObject({ urgent: true, attach: 'ETA approval' });
+    expect(visa(35).sub).toContain('more than 30');
+    // Two arrivals on one ETA.
+    expect(entryGuide('Sri Lanka', 'IN')!.rules[0]).toMatchObject({ key: 'visa', everyVisit: true, attach: 'ETA approval' });
+    expect(visaFreeCard('Sri Lanka')).toMatchObject({ label: 'Free ETA online', days: 30, checkedOn: '2026-12-28' });
+  });
+
+  it('sends other passports to the official ETA site, without an arrival card nobody confirmed', () => {
+    for (const pass of ['NP', 'US']) {
+      const guide = entryGuide('Sri Lanka', pass)!;
+      expect(guide).toMatchObject({ specific: false, maxVisaFreeDays: null, sources: [{ url: 'https://www.eta.gov.lk/slvisa/' }, {}, {}, {}] });
+      expect(guide.summary).not.toContain('arrival card');
+      expect(guide.rules[0].links[0].url).toBe('https://www.eta.gov.lk/slvisa/');
+    }
+    expect(entryGuide('Thailand', 'US')!.summary).toContain('arrival card');
+  });
+
+  it('puts every place on the island, with a train only where one runs', () => {
+    const rows = areasFor('srilanka');
+    expect(rows).toHaveLength(13);
+    for (const row of rows) expect(row.lat > 5.9 && row.lat < 9.9 && row.lng > 79.6 && row.lng < 81.95, row.name).toBe(true);
+    const ways = (from: string, to: string) => movesBetween(from, to, 'Sri Lanka').map((row) => row.kind);
+    expect(ways('Colombo', 'Kandy')).not.toContain('Train');
+    expect(movesBetween('Kandy', 'Ella', 'Sri Lanka')[0].title).toBe('Kandy to Ella: car to Nanu Oya, then the train');
+    expect(ways('Nuwara Eliya', 'Ella')[0]).toBe('Train');
+    expect(movesBetween('Kochi', 'Colombo', 'Kerala', 'Sri Lanka').map((row) => row.kind)).toEqual(['Flight']);
+  });
+});
+
 describe('apps to download', () => {
   it('has a list for every country we offer', () => {
     for (const { name } of destinations) {
@@ -230,7 +266,7 @@ describe('visa-free countries', () => {
       const guide = entryGuide(row.name, 'IN', '2027-03-10')!;
       expect(guide).toMatchObject({ country: row.country, specific: true, maxVisaFreeDays: row.days });
       for (const { url } of [...row.sources, ...(row.arrival ? [row.arrival.link] : [])]) {
-        expect(new URL(url).hostname).toMatch(/(\.go\.th|thaiembassy\.org|\.gov\.(in|np|mv|fj|ph|mo|hk)|govmu\.org|bhutan\.travel)$/);
+        expect(new URL(url).hostname).toMatch(/(\.go\.th|thaiembassy\.org|\.gov\.(in|np|mv|fj|ph|mo|hk|lk)|govmu\.org|bhutan\.travel)$/);
       }
     }
     expect(['Malaysia', 'Indonesia', 'Japan'].map(visaFreeCard)).toEqual([null, null, null]);

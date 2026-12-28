@@ -3,7 +3,15 @@ import { Injectable, Logger } from '@nestjs/common';
 export type Mail = { to: string; subject: string; html: string; text: string; /** The same key within a day is sent once. */ key: string; /** Not the address invites come from. */ from?: string };
 
 /** Something went wrong that the admin can read as it is. */
-export class MailProblem extends Error {}
+export class MailProblem extends Error {
+  constructor(
+    message: string,
+    /** This address, not the service: others can still be tried. */
+    readonly badAddress = false,
+  ) {
+    super(message);
+  }
+}
 
 /** Sends email through Resend. Off without `RESEND_API_KEY`. */
 @Injectable()
@@ -38,7 +46,7 @@ export class Mailer {
     this.logger.warn(`Email not sent: ${status} ${name}`);
     if (status === 401 || status === 403) throw new MailProblem('The mail service refused our key or our sender address');
     if (status === 429) throw new MailProblem('The mail service has reached its sending limit. Try again later');
-    if (status === 400 || status === 422) throw new MailProblem('The mail service did not accept this email address');
+    if (status === 400 || status === 422) throw new MailProblem('The mail service did not accept this email address', true);
     throw new MailProblem('The mail service did not answer. Try again in a few minutes');
   }
 }

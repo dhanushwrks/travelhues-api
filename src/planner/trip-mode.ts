@@ -17,6 +17,19 @@ export function latestToday(now = Date.now()) {
   return new Date(now + 14 * 3_600_000).toISOString().slice(0, 10);
 }
 
+/**
+ * Whether a trip is a completed one: its last day is over everywhere on earth.
+ * Nothing is asked, offered or booked for it any more. No dates: never.
+ */
+export function isOver(lastDay: string, now = Date.now()) {
+  return !!lastDay && lastDay < new Date(now - 12 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/** The same where the traveler may be: somewhere on earth its last day is over. */
+export function mayBeOver(lastDay: string) {
+  return !!lastDay && lastDay < latestToday();
+}
+
 /** A trip can be started from the day before it begins. */
 export function canStart(plan: Pick<TripPlan, 'dateMode' | 'startDate'>, now = Date.now()) {
   return plan.dateMode !== 'flexible' && latestToday(now) >= addDays(plan.startDate, -1);

@@ -5,6 +5,7 @@ import { crowdLevels, toGuide, type PlaceGuide } from './place-details.js';
 import { dayLabel, addDays, daysFromStops, peopleText } from './plan-builder.js';
 import { travelModes, type Getting, type TravelMode, type Way } from './getting-there.js';
 import { ourName } from './country-names.js';
+import { mayBeOver } from './trip-mode.js';
 import { countryOf, homeOfArea, isCountry, splitCountries, type RouteStop } from './trip-route.js';
 import { budgets, itemKinds, paces, whos, type Answers, type AnswerPlace, type DraftItem, type ItemKind } from './planner.types.js';
 
@@ -192,8 +193,9 @@ const wishSchema = {
     budget: { type: 'STRING' },
     pace: { type: 'STRING' },
     interests: { type: 'ARRAY', items: { type: 'STRING', enum: [...interestNames] } },
+    past: { type: 'BOOLEAN' },
   },
-  required: ['countries', 'places', 'overnight', 'startDate', 'endDate', 'days', 'month', 'who', 'adults', 'children', 'infants', 'budget', 'pace', 'interests'],
+  required: ['past', 'countries', 'places', 'overnight', 'startDate', 'endDate', 'days', 'month', 'who', 'adults', 'children', 'infants', 'budget', 'pace', 'interests'],
 };
 
 const FOUND = `You copy booking facts out of travel confirmations. ${GUARD}
@@ -247,6 +249,17 @@ They are on the trip right now. "Now" gives the day and the time there. Answer f
 - Food or "what now": two or three real places in the area of the last or next stop, with how to choose. You do not know where they stand or what is open, so tell them to check the hours on the map.
 - Illness, an accident, danger, theft or a lost passport: be brief and calm, tell them to tap Help on the Today page for the checked emergency and embassy numbers, and propose no changes. Never write a phone number yourself.`;
 
+const lookingBack = `
+This trip is over and they are home. They write down what they did.
+- Add, move or remove only what they say they did, on the day they name. Never suggest things to do, book, pack or prepare, and never guess what they saw.
+- When they ask for ideas, ask what they remember of that day. Photos and a line for each day go in the journal of the trip.`;
+
+/** Added to the planner's rules for a trip people have already made. */
+const BEEN = `This trip has already happened. They want to keep it, not plan it:
+- Put everything they say they did on its day, in their words, before anything else. Keep an order or a time they name.
+- Where they say nothing about a day, add one or two of the best known places of that area as a reminder, never more. They take out what they did not do.
+- No advice, booking tips or things to prepare in sub or summary. The summary says in one sentence what came from their words and that the rest is a guess to check.`;
+
 const aboutEntry = /\b(visas?|passports?|entry|enter|immigration|customs|arrival card|documents?|e-?visa|embassy|consulate|before (?:you|i|we) go|checklist)\b/i;
 const aboutOpen = /\b(sort|sorted|book|booked|bookings?|missing|left|pending|ready|todo|to do|need|stays?|hotels?|flights?|check)\b/i;
 
@@ -287,7 +300,7 @@ export function askText(trip: AskTrip, message: string, history: { me: boolean; 
     answers.dateMode === 'specific' ? '' : `When: ${answers.month || 'any month'}, dates not fixed.`,
     `Route: ${trip.route}`,
     `Days:\n${trip.days.map(line).join('\n')}`,
-    trip.open.length && aboutOpen.test(message) ? `Still to sort: ${trip.open.join('; ')}.` : trip.open.length ? 'Some bookings are still to sort.' : 'Nothing is left to sort.',
+    trip.over ? '' : trip.open.length && aboutOpen.test(message) ? `Still to sort: ${trip.open.join('; ')}.` : trip.open.length ? 'Some bookings are still to sort.' : 'Nothing is left to sort.',
     aboutEntry.test(message) ? `Entry facts: ${trip.entry || 'none available'}.` : '',
     trip.now ? `Now: day ${trip.now.day}, ${trip.now.time} there. Last stop: ${trip.now.last || 'none yet'}. Next: ${trip.now.next || 'nothing more today'}.` : '',
     open ? `Day ${open} is open on their screen.` : '',
@@ -306,6 +319,8 @@ export type AskTrip = {
   entry: string;
   /** Only while they are on the trip. */
   now?: { day: number; time: string; last: string; next: string };
+  /** They are back: it is about what they did. */
+  over?: boolean;
 };
 export type AskChange = { type: 'add' | 'remove' | 'move' | 'nights' | 'addPlace' | 'removePlace' | 'overnight'; item: string; day: number; time: string; kind: ItemKind; title: string; sub: string; place: string; country?: string; nights: number };
 export type FoundBooking = { kind: (typeof bookingKinds)[number] } & Record<(typeof foundKeys)[number], string>;
@@ -329,6 +344,8 @@ export type Wish = {
   budget: string;
   pace: string;
   interests: string[];
+  /** They have been already: a trip to keep, not to plan. */
+  past: boolean;
 };
 
 export type AiTrip = { used?: LikeDay[]; wishes?: PlanWish[]; question?: PlanQuestion | null; summary: string; route: RouteStop[]; days: DraftItem[][]; travel?: { india: boolean; there: { best: TravelMode | ''; ways: Way[] }; home: { best: TravelMode | ''; ways: Way[] } } };
@@ -358,7 +375,7 @@ export class TripAi {
     const last = edit?.previous.length
       ? `\n\nNights now: ${nightsNow(edit.previous)}. Count nights from these numbers.\nCurrent itinerary:\n<current>\n${edit.previous.map((day, i) => `Day ${i + 1}, ${day.home ? 'at home, leaving in the evening' : day.place}${day.overnight && !day.home ? `, then overnight to ${day.overnight}` : ''}: ${day.items.join('; ') || 'free'}`).join('\n')}\n</current>\n\nChange only what this asks for and keep the rest. You may add or remove days only if it asks for that:\n<change>\n${edit.change}\n</change>`
       : '';
-    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, getting ? TRAVEL : '', like.length ? CREATORS : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}${like.length ? `\n\n<creator_days>\n${like.map((row, i) => `${i + 1}. ${row.near ? `Nearby, about ${row.near.km} km from ${row.near.to}: ` : ''}${row.text}`).join('\n')}\n</creator_days>` : ''}` }], schema: withUsed(getting ? travelSchema : tripSchema, like.length), temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
+    const { value } = await this.gemini.generate({ system: [PLANNER, WISHES, beenOn(answers) ? BEEN : '', getting ? TRAVEL : '', like.length ? CREATORS : ''].filter(Boolean).join('\n'), parts: [{ text: `${describe(answers)}${travel(getting)}${last || schedule(answers, getting)}${like.length ? `\n\n<creator_days>\n${like.map((row, i) => `${i + 1}. ${row.near ? `Nearby, about ${row.near.km} km from ${row.near.to}: ` : ''}${row.text}`).join('\n')}\n</creator_days>` : ''}` }], schema: withUsed(getting ? travelSchema : tripSchema, like.length), temperature: 0.5, timeoutMs: 55_000, backupAfterMs: 15_000 });
     const used = list((value as { used?: unknown } | null)?.used);
     return { ...readTrip(value, answers, !!last, getting), used: like.filter((_, i) => used.includes(i + 1)) };
   }
@@ -478,7 +495,7 @@ If this is not a ${kind === 'flight' ? 'flight' : 'hotel or stay'} booking, retu
 
   /** Answers a question about a saved trip and proposes changes. Nothing is changed here. */
   async ask(trip: AskTrip, message: string, history: { me: boolean; text: string }[], day: number): Promise<{ answer: string; changes: AskChange[] }> {
-    const system = [NIYA, trip.now ? onTheRoad(trip.now.time) : ''].filter(Boolean).join('\n');
+    const system = [NIYA, trip.now ? onTheRoad(trip.now.time) : trip.over ? lookingBack : ''].filter(Boolean).join('\n');
     const text = askText(trip, message, history, day);
     const { value } = await this.gemini.generate({ system, parts: [{ text }], schema: askSchema, temperature: 0.4, timeoutMs: 45_000, backupAfterMs: 10_000 });
     const root = (value ?? {}) as Record<string, unknown>;
@@ -540,7 +557,8 @@ Fill in only what is said or plainly meant; use "" or 0 or an empty list for the
 countries: every country of the trip in the order they visit it, as people say it ("Thailand"), without India unless the trip itself is there; for a trip inside India the state or city instead. For a city or island use its country (Bali is in Indonesia, Seoul in Korea) and put the city in places. "Korea, Hong Kong and Macau" are three countries.
 places: towns or islands named, in the order they visit them, each with its country spelled as in countries. A town they come back to is named again: "Seoul, Busan and back to Seoul" is Seoul, Busan, Seoul. A country is not a place, unless they give it nights or a day and name no town there: "Hong Kong 3 nights with a day in Macau" is Hong Kong, 3 nights, and Macau, dayTrip. nights: only when they say how many nights, else 0. Days are not nights: "three days in Bali" is days 3 and nights 0. dayTrip: true when they go there for the day and sleep elsewhere. overnight: true when they travel to it by night from the place before it, such as on a night train.
 overnight (of the trip): true only when they say they leave home at night, or on an overnight or red-eye flight there.
-startDate and endDate: YYYY-MM-DD, only when exact dates are said; both in the future. days: number of days of the whole trip including the first and last ("three days" is 3, "a week" is 7, "5 nights" is 6). A day trip is inside those days and never adds one. month: like "Mar 2027", the next one that is not over, when a month but no exact date is said.
+past: true only when they say this trip is over, as in "we went to Bali last March"; an earlier trip they only mention does not count.
+startDate and endDate: YYYY-MM-DD, only when exact dates are said; both in the future, or both over when past is true. days: number of days of the whole trip including the first and last ("three days" is 3, "a week" is 7, "5 nights" is 6). A day trip is inside those days and never adds one. month: like "Mar 2027", the next one that is not over, when a month but no exact date is said; "" when past is true.
 who: exactly Solo, Couple, Family or Friends. Solo for one person, Couple for two partners, Family with parents or children, Friends for friends or an adult group. adults, children (2 to 11) and infants (under 2) only for Friends and Family, counting the writer.
 budget: exactly Budget for cheap, Comfort for mid-range, Luxury for high-end. pace: exactly Relaxed for slow, Balanced, or Packed for seeing a lot.`,
       parts: [{ text: `<wish>\n${text}\n</wish>` }],
@@ -586,6 +604,9 @@ export function schedule(answers: Answers, getting: Getting | null) {
 
 const peopleLine = (answers: Answers) =>
   answers.children || answers.infants ? `${answers.adults} adults, ${answers.children} children aged 2 to 11, ${answers.infants} infants under 2` : peopleText(answers);
+
+/** The last day of these answers is over. */
+export const beenOn = (answers: Answers) => answers.dateMode === 'specific' && mayBeOver(addDays(answers.startDate, answers.days - 1));
 
 function describe(answers: Answers) {
   const people = peopleLine(answers);
@@ -778,10 +799,12 @@ export function readWish(value: unknown, today: string): Wish {
   const one = (raw: unknown, allowed: readonly string[]) => (allowed.includes(raw as string) ? (raw as string) : '');
   let startDate = day(row.startDate);
   let endDate = day(row.endDate);
-  if (startDate < today) startDate = '';
+  const past = row.past === true;
+  // An old date is only right when they say they have been.
+  if (past ? startDate > today : startDate < today) startDate = '';
   if (!startDate || endDate <= startDate) endDate = '';
   let month = /^([A-Z][a-z]{2}) (\d{4})$/.exec(str(row.month, 20)) && months.includes(str(row.month, 20).slice(0, 3)) ? str(row.month, 20) : '';
-  if (month && `${month.slice(4)}-${String(months.indexOf(month.slice(0, 3)) + 1).padStart(2, '0')}` < today.slice(0, 7)) month = '';
+  if (past || (month && `${month.slice(4)}-${String(months.indexOf(month.slice(0, 3)) + 1).padStart(2, '0')}` < today.slice(0, 7))) month = '';
   const named = list(row.countries).flatMap((name) => splitCountries(str(name, 80)));
   const countries = [...new Set(named.length ? named : splitCountries(str(row.destination, 80)))].slice(0, 8);
   const places: AnswerPlace[] = [];
@@ -822,6 +845,7 @@ export function readWish(value: unknown, today: string): Wish {
     budget: one(row.budget, budgets),
     pace: one(row.pace, paces),
     interests: interestNames.filter((name) => list(row.interests).includes(name)),
+    past,
   };
 }
 
@@ -859,6 +883,10 @@ function countriesSaid(lower: string, known: string[]) {
     .map((row) => row.name);
 }
 
+/** "We went to Bali last March", and not "we want to go where my sister went". */
+const beenThere = /\b(?:we|i)(?: \w+)? (?:went|visited|came back|got back|spent|travelled|traveled|were in|was in)\b/;
+const wantsTo = /\b(?:want|would like|wish|hope|plan|planning|next)\b/;
+
 /** The same without the AI: a known place, a number of days, a month and who, when written plainly. */
 export function readWishText(text: string, known: string[], today: string): Wish {
   const lower = text.toLowerCase();
@@ -878,6 +906,7 @@ export function readWishText(text: string, known: string[], today: string): Wish
       who,
       budget: /\b(luxury|luxurious)\b/.test(lower) ? 'Luxury' : /\b(cheap|budget)\b/.test(lower) ? 'Budget' : '',
       pace: /\b(slow|relaxed|relaxing)\b/.test(lower) ? 'Relaxed' : '',
+      past: beenThere.test(lower) && !wantsTo.test(lower),
       interests: interestNames.filter((name) => lower.includes(name.toLowerCase().replace(/(es|s)$/, ''))),
     },
     today,

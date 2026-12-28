@@ -11,6 +11,7 @@ import { StudioService } from './studio.service.js';
 import { PackingService } from './packing.service.js';
 import { TravelersService } from './travelers.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripInviteMail } from './trip-invite-mail.js';
 import { TripJournalService } from './trip-journal.service.js';
 import { TripModeService } from './trip-mode.service.js';
 import { TripReviews } from './trip-reviews.js';
@@ -36,6 +37,7 @@ export class PlannerController {
     private readonly mode: TripModeService,
     private readonly journal: TripJournalService,
     private readonly pro: ProService,
+    private readonly inviteMail: TripInviteMail,
   ) {}
 
   /** Reasons to go now, for Home. */
@@ -153,6 +155,19 @@ export class PlannerController {
     return this.planner.nameDay(request.user, id, Number(day), body);
   }
 
+  @Put('plans/:id/title')
+  @UseGuards(UserGuard)
+  rename(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.rename(request.user, id, body);
+  }
+
+  /** `{on}`: the way home takes the night, so the trip has one more day to get home. */
+  @Put('plans/:id/home-night')
+  @UseGuards(UserGuard)
+  homeNight(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.planner.setHomeNight(request.user, id, body);
+  }
+
   // During the trip.
   @Put('plans/:id/start')
   @UseGuards(UserGuard)
@@ -251,6 +266,14 @@ export class PlannerController {
   @UseGuards(UserGuard)
   setInvite(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.planner.setInvite(request.user, id, body);
+  }
+
+  /** Emails the invite link. Each address gets its own answer. */
+  @Post('plans/:id/invite/email')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  emailInvite(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.inviteMail.send(request.user, id, body);
   }
 
   @Patch('plans/:id/people/:userId')
@@ -502,8 +525,8 @@ export class PlannerController {
   @Get('plans/:id/places')
   @UseGuards(UserGuard)
   @Header('Cache-Control', 'private, no-store')
-  planPlaces(@Req() request: AuthedRequest, @Param('id') id: string, @Query('day') day = '1', @Query('q') q = '') {
-    return this.planner.placeSearch(request.user, id, Number.parseInt(day, 10) || 1, q);
+  planPlaces(@Req() request: AuthedRequest, @Param('id') id: string, @Query('day') day = '1', @Query('q') q = '', @Query('want') want = '') {
+    return this.planner.placeSearch(request.user, id, Number.parseInt(day, 10) || 1, q, want === 'eat' || want === 'do' ? want : '');
   }
 
   @Post('plans/:id/items/:itemId/files')
