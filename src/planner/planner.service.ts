@@ -401,7 +401,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       if (input.change) await this.allowance.check(who);
       try {
         const began = Date.now();
-        const like = this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates()) : [];
+        const like = this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates(), (place, home) => this.findTown(place, home)) : [];
         const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting, like));
         if (trip.travel?.india) this.rememberIndia(input.answers.destination);
         const days = await this.checked(input.answers, trip, Date.now() - began);
@@ -1024,22 +1024,25 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   /** Looks up places the traveler typed, so the plan's map can open there. Known areas need no lookup. */
   private async locate(plan: TripPlan) {
-    if (!process.env.GOOGLE_MAPS_SERVER_KEY) return;
-    if (this.typedPlaces.size > 2000) this.typedPlaces.clear();
-    const key = (row: { place: string; country?: string }) => `${row.place}|${row.country}`.toLowerCase();
-    const places = new Map(this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !islandNamed(row.place, row.country ?? '') && !this.typedPlaces.has(key(row))).map((row) => [key(row), row]));
-    await Promise.all(
-      [...places].map(async ([at, { place, country = '' }]) => {
-        try {
-          const code = codeOf(country);
-          const [match] = await this.google.search(ourName(place) === country ? place : `${place}, ${country}`, code, null, 1);
-          const point = match && confidentMatch(place, match, code) ? { lat: match.lat, lng: match.lng } : null;
-          this.typedPlaces.set(at, point);
-        } catch {
-          // The plan opens without this place on the map; the next visit tries again.
-        }
-      }),
-    );
+    const typed = this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !islandNamed(row.place, row.country ?? ''));
+    await Promise.all([...new Map(typed.map((row) => [`${row.place}|${row.country}`.toLowerCase(), row])).values()].map((row) => this.findTown(row.place, row.country ?? '')));
+  }
+
+  /** Where a typed town is. Kept in memory only; when the map does not answer, the next visit tries again. */
+  private async findTown(place: string, country: string) {
+    const at = `${place}|${country}`.toLowerCase();
+    const known = this.typedPlaces.get(at);
+    if (known !== undefined || !process.env.GOOGLE_MAPS_SERVER_KEY) return known ?? null;
+    try {
+      const code = codeOf(country);
+      const [match] = await this.google.search(ourName(place) === country ? place : `${place}, ${country}`, code, null, 1);
+      const point = match && confidentMatch(place, match, code) ? { lat: match.lat, lng: match.lng } : null;
+      if (this.typedPlaces.size > 2000) this.typedPlaces.clear();
+      this.typedPlaces.set(at, point);
+      return point;
+    } catch {
+      return null;
+    }
   }
 
   /** The plan as the traveler opens it, with every place it can put on the map. */

@@ -1,14 +1,20 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { DayVectors, type DayRow } from './day-vectors.js';
+import { likeTowns, unplaced, type LikeTown, type Spot } from './like-places.js';
 import type { Answers, TripTemplate } from './planner.types.js';
 
 /** A creator's day that is like what the traveller asked for. */
-export type LikeDay = { template: TripTemplate; day: number; place: string; text: string; names: string[] };
+export type LikeDay = { template: TripTemplate; day: number; place: string; text: string; names: string[]; near?: LikeTown['near'] };
 
 const plain = (value: string) => value.trim().toLowerCase();
 /** The model reads about 500 tokens. */
 const maxText = 1500;
+/** Looks a town up on the map; a second time it comes from memory. */
+export type FindTown = (place: string, home: string) => Promise<Spot | null>;
+/** How long the map may take, and how many towns it is asked for. */
+const mapMs = 2_000;
+const mapTowns = 12;
 /** How many days Niya sees, and how alike they must be. Real days in the same place score 0.86 to 0.94 whatever was asked, so the order says more than the score. */
 const shown = 3;
 const alike = 0.78;
@@ -65,26 +71,55 @@ export class CreatorDays {
   }
 
   /** Never fails and never holds a plan up for long: without an answer Niya plans without examples. */
-  async near(answers: Answers, live: () => TripTemplate[]): Promise<LikeDay[]> {
+  async near(answers: Answers, live: () => TripTemplate[], find: FindTown = async () => null): Promise<LikeDay[]> {
     if (!this.vectors.configured()) return [];
     try {
-      const countries = (answers.countries?.length ? answers.countries : [answers.destination]).map(plain);
+      const days = live().filter((row) => row.creatorId).flatMap((template) => openDays(template).map((row) => ({ ...row, template, country: template.country })));
+      const key = (row: { place: string; country: string }) => `${plain(row.country)}|${plain(row.place)}`;
+      const written = [...new Map(days.map((row) => [key(row), { place: row.place, country: row.country }])).values()];
+      const like = (spots: Map<string, Spot>) => new Map(likeTowns(answers, written, (place, home) => spots.get(`${place}|${home}`) ?? null).map((row) => [key(row), row]));
+      let towns = like(new Map());
+      const here = days.filter((row) => towns.has(key(row)) && !towns.get(key(row))!.near);
+      const lost = here.length < shown ? unplaced(answers, written).slice(0, mapTowns) : [];
+      // Nothing to learn from: do not make them wait for the search.
+      if (!towns.size && !lost.length) return [];
       const words = `${answers.areas.join(', ') || answers.destination}. For: ${[answers.who, answers.pace, ...answers.interests].filter(Boolean).join(', ')}. ${answers.brief}`.slice(0, maxText);
-      const [vector] = await this.vectors.embed([words], 3_000);
-      const found = await this.vectors.match(vector, countries, answers.areas.map(plain), shown * 3, 2_000);
-      const trips = new Map(live().map((row) => [row.id, row]));
-      return found
-        .filter((row) => row.score >= alike)
-        .flatMap((row) => {
-          const template = trips.get(row.templateId);
-          const day = template && openDays(template).find((at) => at.day === row.day && at.hash === row.hash);
-          return template && day ? [{ template, day: day.day, place: day.place, text: day.text, names: day.names }] : [];
-        })
-        .slice(0, shown);
+      const [[vector], spots] = await Promise.all([this.vectors.embed([words], 3_000), this.look(lost, find)]);
+      if (spots.size) towns = like(spots);
+      const nearby = days.filter((row) => towns.get(key(row))?.near);
+      const best = async (from: typeof days): Promise<LikeDay[]> => {
+        if (!from.length) return [];
+        const names = (pick: (row: (typeof days)[number]) => string) => [...new Set(from.map((row) => plain(pick(row))))];
+        const found = await this.vectors.match(vector, names((row) => row.country), names((row) => row.place), shown * 3, 2_000);
+        return found
+          .filter((row) => row.score >= alike)
+          .flatMap((row) => {
+            const day = from.find((at) => at.template.id === row.templateId && at.day === row.day && at.hash === row.hash);
+            const near = day && towns.get(key(day))?.near;
+            return day ? [{ template: day.template, day: day.day, place: day.place, text: day.text, names: day.names, ...(near ? { near } : {}) }] : [];
+          });
+      };
+      // Days in the towns they asked for come first; those close by only fill what is left.
+      const [there, around] = await Promise.all([best(here), here.length < shown ? best(nearby) : []]);
+      return [...there, ...around].slice(0, shown);
     } catch (error) {
       this.warn("Planned without creators' days", error as Error);
       return [];
     }
+  }
+
+  /** Where towns are that we do not hold. Those the map is late with are left out this time. */
+  private async look(towns: { place: string; home: string }[], find: FindTown) {
+    const spots = new Map<string, Spot>();
+    if (!towns.length) return spots;
+    const all = Promise.allSettled(towns.map(async ({ place, home }) => {
+      const spot = await find(place, home);
+      if (spot) spots.set(`${place}|${home}`, spot);
+    }));
+    let timer: NodeJS.Timeout | undefined;
+    await Promise.race([all, new Promise((done) => (timer = setTimeout(done, mapMs)))]);
+    clearTimeout(timer);
+    return new Map(spots);
   }
 
   /** The same trouble is logged once, not on every plan. */
