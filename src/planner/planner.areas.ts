@@ -1,5 +1,6 @@
 import { overWhat } from './by-sea.js';
 import { ourName } from './country-names.js';
+import { railBetween, ridesFor } from './local-rides.js';
 import type { ItemKind } from './planner.types.js';
 
 /**
@@ -252,7 +253,17 @@ export function areaNamed(place: string, country = ''): Area | undefined {
   return (own.length ? own : Object.values(areas).flat()).find((row) => row.name.toLowerCase() === name);
 }
 
-export type CommuteOption = { mode: string; kind: ItemKind; title: string; sub: string; url: string };
+export type CommuteOption = {
+  mode: string;
+  kind: ItemKind;
+  title: string;
+  sub: string;
+  url: string;
+  /** For the whole car: "₹65 to ₹80", worked out from `costFrom`. Missing where nobody sets the fare; `tip` says what to do then. */
+  cost?: string;
+  costFrom?: string;
+  tip?: string;
+};
 type Way = [mode: string, kind: ItemKind, about: string];
 
 const legs: Record<string, Way[]> = {
@@ -456,8 +467,11 @@ export function streetMinutes(from: Point, to: Point) {
 }
 const speedFor = (km: number) => (km <= 1.5 ? 4.5 : km < 15 ? 20 : 45);
 
-/** Ways between two pinned places on a day, estimated from the distance. The first is what most people would do. */
-export function hopBetween(from: Point, to: Point, country = 'Thailand'): CommuteOption[] {
+/**
+ * Ways between two pinned places on a day, estimated from the distance. The
+ * first is what most people would do; with their own `car` along that is driving.
+ */
+export function hopBetween(from: Point, to: Point, country = 'Thailand', car = false): CommuteOption[] {
   const km = streetKm(from, to);
   if (km === null) return [];
   const minutes = (speed: number) => Math.max(2, Math.round((km / speed) * 60));
@@ -465,21 +479,33 @@ export function hopBetween(from: Point, to: Point, country = 'Thailand'): Commut
   const far = `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
   const origin = `${from.lat},${from.lng}`;
   const end = `${to.lat},${to.lng}`;
-  const option = (mode: string, sub: string, travel: 'walking' | 'transit' | 'driving'): CommuteOption => ({
+  const option = (mode: string, sub: string, travel: 'walking' | 'transit' | 'driving', more: Partial<CommuteOption> = {}): CommuteOption => ({
     mode,
     kind: 'Commute',
     title: `${mode} to ${to.name}`.slice(0, 160),
     sub,
     url: directionsUrl(origin, end, travel),
+    ...Object.fromEntries(Object.entries(more).filter(([, value]) => value)),
   });
   const over = between(from, to, km);
   // Farther than this over water is a flight, and that is an item of its own.
-  if (over === 'boat') return km > 200 ? [] : [{ ...option('Boat', `${far}, check the times and the last one back`, 'transit'), kind: 'Ferry' }];
+  if (over === 'boat') return km > 200 ? [] : [option('Boat', `${far}, check the times and the last one back`, 'transit', { kind: 'Ferry' })];
   const walk = option('Walk', `${far}, ${say(minutes(4.5))}`, 'walking');
   if (over === 'foot') return [walk];
-  const ride = option(country === 'Thailand' ? 'Taxi or tuk-tuk' : 'Taxi', `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`, 'driving');
+  const here = { lat: from.lat!, lng: from.lng! };
+  const there = { lat: to.lat!, lng: to.lng! };
+  const byRoad = `${far}, ${say(minutes(km < 15 ? 20 : 45))} without traffic`;
+  const { taxi, tuk } = ridesFor(here, there, km, country);
+  const rail = railBetween(here, there, km, country);
+  const drive = option('Drive', byRoad, 'driving', { tip: car ? '' : 'Your own car or a hired one' });
+  const rides = [option('Taxi', byRoad, 'driving', taxi), ...(tuk ? [option('Tuk tuk', byRoad, 'driving', tuk)] : [])];
+  // China lets nobody drive on a foreign licence.
+  const onWheels = car ? [drive, ...rides] : country === 'China' ? rides : [...rides, drive];
   return [
-    ...(km <= 1.5 ? [walk, ride] : km <= 3 ? [ride, walk] : [ride]),
-    ...(km > 1 ? [option('Public transport', `${far}, check times on Google Maps`, 'transit')] : []),
+    ...(km <= 1.5 ? [walk, ...onWheels] : onWheels),
+    ...(rail ? [option(rail, `${far}, check stations and times on Google Maps`, 'transit')] : []),
+    // Where a train has its own line, what is left is the bus.
+    ...(km > 1 ? [option(rail ? 'Bus' : 'Public transport', `${far}, check times on Google Maps`, 'transit')] : []),
+    ...(km > 1.5 && km <= 3 ? [walk] : []),
   ];
 }

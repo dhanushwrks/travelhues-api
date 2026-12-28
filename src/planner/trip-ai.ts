@@ -1,3 +1,4 @@
+import { cleanLine, type JournalDay } from './journal-writer.js';
 import type { LikeDay } from './creator-days.js';
 import { Injectable, Logger } from '@nestjs/common';
 import { GeminiClient, type GeminiPart } from '../reels/gemini.client.js';
@@ -260,6 +261,15 @@ const BEEN = `This trip has already happened. They want to keep it, not plan it:
 - Where they say nothing about a day, add one or two of the best known places of that area as a reminder, never more. They take out what they did not do.
 - No advice, booking tips or things to prepare in sub or summary. The summary says in one sentence what came from their words and that the rest is a guess to check.`;
 
+const JOURNAL = `You write the travel journal of someone who is back from a trip, from the facts of each day. ${GUARD}
+- One entry for each day given, with its number "n": 1 to 3 short sentences, at most 320 characters.
+- Write as they would themselves, in the past tense: "we" when they travelled together, "I" when alone. Warm and plain, like a note to a friend. When <their_lines> are given, sound like those.
+- Use only the facts of that day and what <memories> say about it. Never make up what they ate, saw, felt or thought, nor the weather, people, times or prices. With few facts, write one short sentence.
+- "did" is what they went to. "notes" are reminders from before or during the day: use one only when it clearly says something that happened. "captions" are under their own photos.
+- Never write a booking code, a price, a phone number, an email address, a surname or a web address.
+- No headings, hashtags, emojis or exclamation marks.`;
+const journalSchema = { type: 'OBJECT', properties: { days: { type: 'ARRAY', items: { type: 'OBJECT', properties: { n: { type: 'INTEGER' }, line: { type: 'STRING' } }, required: ['n', 'line'] } } }, required: ['days'] };
+
 const aboutEntry = /\b(visas?|passports?|entry|enter|immigration|customs|arrival card|documents?|e-?visa|embassy|consulate|before (?:you|i|we) go|checklist)\b/i;
 const aboutOpen = /\b(sort|sorted|book|booked|bookings?|missing|left|pending|ready|todo|to do|need|stays?|hotels?|flights?|check)\b/i;
 
@@ -418,6 +428,21 @@ ${ask || 'No special wish.'}
     const ideas = items((value as { ideas?: unknown } | null)?.ideas).filter((row) => !taken.has(row.title.toLowerCase()));
     if (!ideas.length) throw new Error('No ideas came back');
     return ideas.slice(0, 6);
+  }
+
+  /** A line for each of these days of a trip that is over. A draft: they read it before it is kept. */
+  async journal(trip: { title: string; who: string }, days: JournalDay[], theirs: string[], memories: string): Promise<Map<number, string>> {
+    const facts = days.map((row) => `Day ${row.n}, ${row.label}, ${row.place}\n${[['did', row.did], ['travelled', row.rides], ['slept at', row.stay ? [row.stay] : []], ['notes', row.notes], ['captions', row.captions]].flatMap(([name, said]) => (said.length ? [`  ${name as string}: ${(said as string[]).join('; ')}`] : [])).join('\n')}`).join('\n');
+    const text = [`Trip: ${trip.title}. Travelled: ${trip.who}.`, `<days>\n${facts}\n</days>`, theirs.length ? `<their_lines>\n${theirs.join('\n')}\n</their_lines>` : '', memories ? `<memories>\n${memories}\n</memories>` : ''].filter(Boolean).join('\n\n');
+    const { value } = await this.gemini.generate({ system: JOURNAL, parts: [{ text }], schema: journalSchema, temperature: 0.5, timeoutMs: 40_000, backupAfterMs: 10_000 });
+    const wanted = new Set(days.map((row) => row.n));
+    const lines = new Map(list((value as { days?: unknown } | null)?.days).flatMap((raw) => {
+      const row = (raw ?? {}) as Record<string, unknown>;
+      const line = cleanLine(str(row.line, 500));
+      return wanted.has(row.n as number) && line ? [[row.n as number, line] as const] : [];
+    }));
+    if (!lines.size) throw new Error('No journal came back');
+    return lines;
   }
 
   /** What to expect at a place, from what the model knows of it. Nothing from Google goes in. */

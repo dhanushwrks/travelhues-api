@@ -385,3 +385,11 @@ A flight saved through `POST /plans/:id/bookings`, or given a time later, went a
 ## [2026-12-28] fix | No malls among the stays
 
 Google calls some malls lodging too. `pick` in `nearby.ts` leaves out a mall that is not also a hotel, for `want: stay`. No migration.
+
+## [2026-12-28] feature | Past trips are worth keeping
+
+A trip that is over answers with `missing`, the flights and stays nobody wrote down. New routes: `POST /plans/:id/copy` (the same days as a new trip, for anyone who can see it), `POST /plans/:id/journal/write` (Niya's lines for days without words, saved only when they keep them) and `POST /me/studio/trips/from-plan` (a creator's draft itinerary from a trip they took, with their story and the photos they pick). Pictures in a creator's notes can be the cover. No migration. Deploy before the app that uses them; older apps keep working. See `concepts/trip-planner.md`.
+
+## [2026-12-28] feature | Drive, train and tuk tuk, with what a ride costs
+
+The ways between two stops now have a tuk tuk, driving and trains where there are any, and `cost`, `costFrom` and `tip` say what a taxi or tuk tuk costs about and whose fares that is from (`local-rides.ts`). `Taxi or tuk-tuk` is gone: they are two options. People who came in their own car see driving first. No new route, no migration, and older apps show the new ways without the costs. See `concepts/trip-planner.md`, "What a ride costs".

@@ -15,6 +15,9 @@ export type DayEnd = {
   options: CommuteOption[];
 };
 
+/** They came in their own car, so they drive around there too. */
+export const withCar = (items: PlanItem[]) => items.some((row) => row.details?.leg === 'there' && row.details?.mode === 'Drive');
+
 const rides = new Set(['Flight', 'Train', 'Ferry', 'Commute']);
 const pinned = (row: PlanItem) => row.lat !== null && row.lng !== null;
 const point = (row: PlanItem, name = row.title) => ({ name, lat: row.lat, lng: row.lng });
@@ -63,6 +66,7 @@ export function dayEnds(items: PlanItem[], days: DayShape[], n: number): { start
   const day = days[n - 1];
   const today = items.filter((row) => row.day === n && row.kind !== 'Note');
   if (!day || day.home || !today.length) return { start: null, end: null };
+  const car = withCar(items);
   const end = (stay: PlanItem, place: PlanItem, back: boolean): DayEnd => {
     const known = !rides.has(place.kind) && pinned(stay) && pinned(place);
     const [from, to] = back ? [point(place), point(stay, nameOf(stay))] : [point(stay, nameOf(stay)), point(place)];
@@ -71,7 +75,7 @@ export function dayEnds(items: PlanItem[], days: DayShape[], n: number): { start
       itemId: stay.id,
       booked: isBooked(stay),
       placeId: rides.has(place.kind) ? '' : place.id,
-      options: known ? hopBetween(from, to, day.country || undefined) : [],
+      options: known ? hopBetween(from, to, day.country || undefined, car) : [],
     };
   };
   const woke = stayOfNight(items, days, n - 1);
@@ -117,7 +121,7 @@ export function backTo(row: PlanItem, items: PlanItem[], days: DayShape[]): { ti
   if (!stay) return { title: 'Back to your stay', sub: '', mapUrl: '' };
   const today = items.filter((other) => other.day === row.day && other.kind !== 'Note');
   const before = today.slice(0, Math.max(0, today.findIndex((other) => other.id === row.id))).at(-1);
-  const [way] = before && !rides.has(before.kind) && pinned(before) && pinned(stay) && before.id !== stay.id ? hopBetween(point(before), point(stay, nameOf(stay)), days[row.day - 1]?.country || undefined) : [];
+  const [way] = before && !rides.has(before.kind) && pinned(before) && pinned(stay) && before.id !== stay.id ? hopBetween(point(before), point(stay, nameOf(stay)), days[row.day - 1]?.country || undefined, withCar(items)) : [];
   return { title: `Back to ${nameOf(stay)}`.slice(0, 160), sub: way ? `${way.mode}, ${way.sub}` : '', mapUrl: way?.url ?? '' };
 }
 

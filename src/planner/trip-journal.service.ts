@@ -9,8 +9,12 @@ import { RateLimit } from '../maps/rate-limit.js';
 import { StoreService } from '../store/store.service.js';
 import { journalPage, missingJournalPage } from './journal-page.js';
 import { PlannerService } from './planner.service.js';
+import { AiAllowance } from './ai-allowance.js';
+import { stayOfNight } from './day-base.js';
+import { factsOf, hasFacts, plainLine } from './journal-writer.js';
+import { TripAi } from './trip-ai.js';
 import { PlannerStore } from './planner.store.js';
-import type { TripPhoto } from './planner.types.js';
+import type { PlanItem, TripPhoto } from './planner.types.js';
 import { latestToday, visitKinds } from './trip-mode.js';
 import { maxPhotos, newJournalCode, photoPath, photoUrl, removePhotos } from './trip-photos.js';
 
@@ -33,7 +37,45 @@ export class TripJournalService {
     private readonly plans: PlannerService,
     private readonly store: StoreService,
     private readonly limit: RateLimit,
+    private readonly ai: TripAi,
+    private readonly allowance: AiAllowance,
   ) {}
+
+  /**
+   * Words for the days of a trip that is over and that have none yet. Nothing
+   * is kept here: the app shows them, and saves each one as their own line once
+   * they have read it. `memories`: what they told Niya about the trip.
+   */
+  async write(user: Actor, id: string, body: unknown) {
+    const plan = this.plans.editable(user, id);
+    if (!this.plans.over(plan)) throw new BadRequestException('Niya can write your journal once the trip is over');
+    const input = obj(body ?? {}, 'Journal');
+    const memories = text(input.memories, 'What you remember', 1500);
+    const only = Array.isArray(input.days) ? new Set(input.days) : null;
+    const days = this.plans.daysOf(plan);
+    const items = this.plans.itemsOf(id);
+    const visits = new Map(this.planner.filter('visits', (row) => row.planId === id).map((row) => [row.itemId, row.state]));
+    const lines = new Map(this.planner.filter('dayLogs', (row) => row.planId === id && !!row.line).map((row) => [row.onDate, row.line]));
+    const photos = this.photos(id);
+    const open = days
+      .filter((day) => !lines.has(day.date) && (!only || only.has(day.n)))
+      .map((day) => factsOf({ n: day.n, label: day.label, place: day.home ? '' : day.place }, items, visits, day.last || day.overnight ? '' : nightAt(items, days, day.n), photos.filter((row) => dayOf(days, row.onDate) === day.n).map((row) => row.caption)));
+    const told = open.filter((day) => hasFacts(day) || memories);
+    const empty = open.filter((day) => !hasFacts(day) && !memories).map((day) => day.n);
+    if (!told.length) return { source: 'none', days: [], empty };
+    const plain = () => told.filter(hasFacts).map((day) => ({ n: day.n, line: plainLine(day) }));
+    if (this.ai.configured()) {
+      this.limit.take(`ai-journal:${user.id}`, 6, undefined, slowDown);
+      await this.allowance.check(user.id);
+      try {
+        const written = await this.allowance.use(user.id, () => this.ai.journal({ title: plan.title, who: plan.who }, told, [...lines.values()].slice(0, 3), memories));
+        return { source: 'ai', days: told.flatMap((day) => (written.has(day.n) ? [{ n: day.n, line: written.get(day.n)! }] : [])), empty };
+      } catch (error) {
+        this.ai.warn('Writing a journal', error);
+      }
+    }
+    return { source: 'builtin', days: plain(), empty };
+  }
 
   view(user: Actor, id: string) {
     const plan = this.plans.editable(user, id);
@@ -227,6 +269,8 @@ export class TripJournalService {
     return this.planner.filter('photos', (row) => row.planId === id).sort((a, b) => a.onDate.localeCompare(b.onDate) || a.createdAt.localeCompare(b.createdAt));
   }
 }
+
+const nightAt = (items: PlanItem[], days: Days, n: number) => (stayOfNight(items, days, n)?.title ?? '').replace(/, \d+ nights?$/, '');
 
 /** The day a date is on. A trip that got shorter keeps its photos on the nearest day. */
 function dayOf(days: Days, date: string) {

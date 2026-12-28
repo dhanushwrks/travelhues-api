@@ -175,7 +175,20 @@ Home gets ten at most: promoted first, then creators take turns, newest first. A
 
 ### Between two stops
 
-Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi. `by-sea.ts` lists islands without a road to the land next to them: between two of them, or to and from the mainland, the only way is `Boat` (kind `Ferry`) without a time, and no way at all beyond 200 km. Where no cars drive (the Gilis, Phi Phi, Komodo) it is a walk up to 3 km, then a boat. Add an island there when one is missing; those with a bridge stay out. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones. After a flight that lands the same day, the hop to the first place starts at its airport, without a time. `start` and `end` (`day-base.ts`): `{title, itemId, booked, placeId, options}`, the stay they leave and the one they go back to; null without a stay, on a free day, after or before a night on the way, and `end` on the last day.
+Each day of a plan view has `hops: [{from, to, options}]`: how to get from one pinned stop to the next, by item id. Notes in between are skipped; transport, or a stop without a place, breaks the chain. Up to 1.5 km walking comes first, beyond that a taxi, a tuk tuk and driving, or driving first when they came in their own car (the way there is `Drive`). See "What a ride costs" below. `by-sea.ts` lists islands without a road to the land next to them: between two of them, or to and from the mainland, the only way is `Boat` (kind `Ferry`) without a time, and no way at all beyond 200 km. Where no cars drive (the Gilis, Phi Phi, Komodo) it is a walk up to 3 km, then a boat. Add an island there when one is missing; those with a bridge stay out. Distances and times are worked out from the pins, not asked from Google, so the app says they are typical and links to Google Maps for live ones. After a flight that lands the same day, the hop to the first place starts at its airport, without a time. `start` and `end` (`day-base.ts`): `{title, itemId, booked, placeId, options}`, the stay they leave and the one they go back to; null without a stay, on a free day, after or before a night on the way, and `end` on the last day.
+
+#### What a ride costs
+
+`local-rides.ts` holds the fares, each with the page it was read on. An option can carry `cost` ("₹60 to ₹75", for the whole car; abroad with rupees after it), `costFrom` ("the official fares in Dakshina Kannada") and `tip` (what to do without a number, or "Your own car or a hired one"). All three are optional and older apps ignore them.
+
+- **Only fares somebody has set**: a state, a district, a city, or a taxi company for its own cars. Where we found none there is no number: "See the price in Grab first", "Agree on the price before you get in". Never fill a gap with a guess.
+- **The range** is the fare for the distance, up to that fare (or the dearest class) with room on top for traffic and a longer way round. Night fares, tolls and airport fees are not in it, and the app says so.
+- **India**: the nearest town in `towns` tells the state. Known: Karnataka (taxis), Bengaluru, Dakshina Kannada, around Mumbai, Pune (autos), Delhi, Kerala, Tamil Nadu and Telangana (autos), Goa (taxis). Elsewhere the range runs from the lowest to the highest of these and says "other parts of India".
+- **Tuk tuks** in India, Thailand and Sri Lanka, up to 15 km, not in old Mumbai, Leh, Shimla, Darjeeling and Gangtok.
+- **Trains**: `Metro or train` when both ends are in a city that has one, `Train` from 25 km where a railway could go. Then the bus is `Bus`; without a train it stays `Public transport`. We do not know stations or times, so the link opens Google Maps.
+- **China** has no `Drive`: a foreign licence is not valid there.
+
+Look at again: **Kerala in January 2027** (the range already covers the fares proposed from 1 January; once they are decided `low` should follow), Karnataka's taxi fares (from 2024, disputed in court), Delhi (from 2023), the Philippines (a new meter fare was asked for), and all of them with the exchange rates by June 2027.
 
 `checkOut` is the stay they leave for good that morning: `{itemId, title, time, booked}`, or null. It is worked out from the nights, so it moves with them. The time is `details.checkOut` of the stay (`HH:MM`; an empty one takes it away), and the check-in is the item's own `time`.
 
@@ -270,6 +283,7 @@ Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between t
 | `GET /me/studio/earnings` | Rows by source: unlocks (the creator's share, kept with each unlock; 80% on older ones), calls, DMs, custom plans, group trips (less 8% fee); booking and product commissions read 0 until partner reports exist |
 | `GET /me/studio/builder/presets[/:name]`, `GET /me/studio/builder/catalog?place` | Build-a-trip presets (stay options A / B / own affiliate link) and day catalog |
 | `POST /me/studio/trips/build` | Same body as `POST /plans`, with a number of days instead of dates. Makes a draft trip and the plan it is built in; answers with the plan, `buildsTripId` set |
+| `POST /me/studio/trips/from-plan` | `{planId, story?, photos?}`: a draft from a trip they took. See "From a trip they took". Answers like `trips/build` |
 | `POST /me/studio/trips/:id/plan` | `{planId}`: where the days are changed. Trips from the first builder get their plan now |
 | `POST /me/studio/trips/:id/publish` | `{title, price, freeDays, who, mood, status, cover}` (`stays: [{place, url}]` from older apps still works; `cover` must be one of the trip's own pictures): copies the days from the plan into the trip. At least one day needs something on it |
 | `POST /me/studio/photo` | `{dataUrl}` gives `{url}`: a picture for a place or a note. Not used within a day: deleted (`PromoPhotos.tidy`) |
@@ -289,6 +303,14 @@ Creators build in the travellers' planner (`src/planner/creator-builds.ts`). The
 - `outline()` decides what is copied: places, food, activities, tips, reels, things to buy, transport, times and the name of the stay. Never copied: prices, booking codes, notes, the way from the creator's home, rides back to the stay.
 - A reel is a note with source `reel`, a thing to buy a note with source `partner`.
 - Deleting the plan of a draft archives the draft. A published trip stays.
+
+### From a trip they took
+
+`StudioService.fromPlan`: only the owner, only a trip that is over, not one made from another creator's itinerary. The draft and its working copy get the days as `copyItems` leaves them.
+
+- `story` puts the journal lines the creator wrote (`closedBy`) in a Story note called "How it went, Mar 2026". Lines of travel partners are never used.
+- `photos`: up to 5 ids of their own trip photos. Only these become public pictures (`PromoPhotos.keep`), in the story note, with place and time cut out as always. Pictures of notes can be the cover too (`picturesIn`).
+- Notes on the days become tips, so the app asks them to read the draft first. Nothing is public until they publish.
 
 ### What creators add to a trip
 
@@ -361,12 +383,14 @@ A place we cannot put on the map, and a trip without dates, has no weather. We d
 A trip whose last day is over everywhere on earth (`isOver` in `trip-mode.ts`, 12 hours behind UTC) is a completed trip, whether it was planned here or added afterwards. Nothing is stored for it, so no migration: new dates to come make it a trip to plan again.
 
 - `todo`, `nudges`, `checks` and the weather are empty, and items have no partner links, ride or creator link. Apps that do not know past trips show nothing to book or prepare for them either.
+- `missing` lists what nobody wrote down: flights, stays, ways between places. The same rows as `todo`, without `bookAt`, and empty for people who only look. The app asks about them ("Where did you stay in Krabi?"); it is never a thing to buy.
+- `POST /plans/:id/copy` (`{startDate}`, or `{month?}` without dates) makes a new trip of the same days for whoever can see it (`trip-copy.ts`). It works for coming trips too. It takes places, stays, rides, notes and times. It leaves out the way from and back home, what they skipped, prices, codes, tickets, booking notes, photos and journal. Stays, flights, trains, ferries and tours that had a booking become `to_book`. A trip made from a paid itinerary can only be copied by people who unlocked it.
 - `bookings` counts only what is booked ("2 bookings kept"), and `dateRange` ends with the year.
 - `POST /plans` adds no journeys to sort, and `POST /planner/drafts` ignores `getting`. Both use `mayBeOver`, which is over as soon as it is somewhere on earth: people who came back yesterday are not asked how to get there.
 - Niya writes down what they say they did and adds one or two well-known places to a day they say nothing about, to keep or take out (`BEEN` in `trip-ai.ts`). Our checks do not repair these days and creators' days are not used. Without the AI the days are empty, never our own ideas.
 - In a trip that is over, Niya (`over`, `lookingBack`) only changes what they say they did.
 
-Tests: `src/planner/past-trip.http.spec.ts`.
+Tests: `src/planner/past-trip.http.spec.ts`, `past-trip-value.http.spec.ts`.
 
 ### Niya on the way
 
@@ -391,10 +415,12 @@ Tests: `src/planner/trip-mode.http.spec.ts`, `emergency.spec.ts`.
 | `GET /plans/:id/journal` | `{canShare, shared, code, withLines, photos: [{id, day, caption, shared, url, mine, by, canRemove}]}`. Every change below answers with it too |
 | `POST /plans/:id/photos` | `{id?, day, dataUrl, caption?, shared?}`. `id` is a UUID made on the phone: the same photo sent again after a lost answer is kept once. JPEG or PNG under 8 MB, 300 for a trip, not for a day to come |
 | `PATCH`, `DELETE /plans/:id/photos/:photoId` | `{caption?, shared?, day?}`, by who added it or the owner. The owner cannot share what someone kept private |
+| `POST /plans/:id/journal/write` | `{memories?, days?}` gives `{source: ai\|builtin\|none, days: [{n, line}], empty: [n]}` for the days without a line. Saves nothing |
 | `PUT /plans/:id/journal/share` | `{on, withLines?, fresh?}`, owner only |
 | `GET /trip-photos/:id?exp&sig` | The picture for the app; the link works for three to six hours |
 | `GET /journal/:code`, `/journal/:code/photos/:id` | The shared page and its pictures. Both stop at once when the link, or the photo, is not shared any more |
 
+- **Niya writes it** (`journal-writer.ts`, `TripAi.journal`): only for a trip that is over, by people who can edit it. She gets what is on the day (places, ticks, stay, notes, photo captions) and what they typed in `memories`, never codes. A day with nothing on it is in `empty`, never made up. Lines they have are never in the answer. Without the AI each line is a plain sentence of the day's places. One request counts, only when it worked. The app saves what they keep with `PUT /plans/:id/days/:n/close`; ticks stay.
 - Works for a trip that was never started, so people can keep a trip that is over.
 - Location, time, phone and live-photo video are cut out of every photo before it is saved; only its turn and colours stay. Files are encrypted with the tickets (`TRIP_FILES_DIR/plans`).
 - The shared page has the title, dates, places, the owner's first name, visited places, shared photos and, if chosen, the lines. Never bookings, stays, flights, codes, notes or who else was there. Not for search engines.

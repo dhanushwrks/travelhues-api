@@ -131,7 +131,7 @@ describe('plan builder', () => {
   it('knows common routes and estimates short hops', () => {
     expect(movesBetween('Phi Phi', 'Krabi')[0]).toMatchObject({ kind: 'Ferry', title: 'Phi Phi to Krabi: ferry' });
     const hop = hopBetween({ name: 'Wat Pho', lat: 13.7465, lng: 100.493 }, { name: 'Wat Arun', lat: 13.7437, lng: 100.4889 });
-    expect(hop.map((o) => o.mode)).toEqual(['Walk', 'Taxi or tuk-tuk']);
+    expect(hop.map((o) => o.mode)).toEqual(['Walk', 'Taxi', 'Tuk tuk', 'Drive']);
     expect(hopBetween({ name: 'a', lat: null, lng: null }, { name: 'b', lat: 1, lng: 1 })).toEqual([]);
   });
 
