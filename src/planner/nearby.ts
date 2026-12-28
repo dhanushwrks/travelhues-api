@@ -78,7 +78,9 @@ const plain = (text: string) => text.toLowerCase().normalize('NFKD').replace(/[^
 /** Well liked places other than the one on screen, in Google's order of popularity. */
 export function pick(found: PlaceMatch[], ask: NearbyAsk) {
   const self = plain(ask.name);
-  const others = found.filter((row) => row.name && row.googlePlaceId !== ask.placeId && plain(row.name) !== self);
+  // Google calls some malls lodging as well.
+  const mall = (row: PlaceMatch) => ask.want === 'stay' && row.types.includes('shopping_mall') && !row.types.some((type) => /hotel|hostel|guest_house|inn$/.test(type));
+  const others = found.filter((row) => row.name && row.googlePlaceId !== ask.placeId && plain(row.name) !== self && !mall(row));
   const liked = others.filter((row) => (row.rating ?? 0) >= 4 && (row.ratingCount ?? 0) >= 20);
   return liked.length >= minCards ? liked.slice(0, maxCards) : [];
 }
