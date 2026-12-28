@@ -361,3 +361,7 @@ The search for creators' days went by the exact words, so "UAE", "Munnar", "Capp
 ## [2026-12-28] feature | One account for travelling and creating
 
 A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. See `concepts/partner-invites.md`.
+
+## [2026-12-28] feature | Trips that already happened
+
+`POST /plans`, `POST /planner/drafts` and `PUT /plans/:id/dates` take a first day up to 10 years back; before, they refused anything before today. A trip that is over has nothing to book, prepare or be reminded of, and takes ticks and lines for the journal without being started. `POST /planner/wish` answers with a new field, `past`. No new route, no migration, and older apps keep working. See `concepts/trip-planner.md`, "Trips that already happened".

@@ -150,6 +150,17 @@ function parseJourney(value: unknown): Partial<Journey> {
   );
 }
 
+/** Trips people already made can be kept too, this many years back. */
+const yearsBack = 10;
+
+/** The first day of a trip: to come, going on, or long over. */
+function startDay(value: string) {
+  const [year, ...rest] = new Date().toISOString().slice(0, 10).split('-');
+  // Two days of slack: another date where the traveler is, and 29 February.
+  if (value < addDays([Number(year) - yearsBack, ...rest].join('-').replace(/02-29$/, '02-28'), -2)) throw new BadRequestException(`Trips can go back up to ${yearsBack} years`);
+  return value;
+}
+
 /** Specific: first and last day. Flexible: a number of days and a month. */
 function parseWhen(body: Record<string, unknown>): Pick<Answers, 'dateMode' | 'month' | 'startDate' | 'days' | 'lengthLabel'> {
   const startDate = date(body.startDate, 'Start date');
@@ -159,8 +170,7 @@ function parseWhen(body: Record<string, unknown>): Pick<Answers, 'dateMode' | 'm
     if (!startDate) throw new BadRequestException('Pick the day you leave');
     const endDate = date(body.endDate, 'End date');
     if (endDate) days = daysBetween(startDate, endDate) + 1;
-    // One day of slack: it may still be yesterday in UTC where the traveler is.
-    if (startDate < addDays(new Date().toISOString().slice(0, 10), -1)) throw new BadRequestException('The trip has to start today or later');
+    startDay(startDate);
   }
   if (!days && body.days !== undefined) days = int(body.days, 'Days', 2, maxTripDays);
   if (!days) {
@@ -258,9 +268,7 @@ export function parseBookingRead(value: unknown) {
 }
 
 export function parseStartDate(value: unknown) {
-  const start = date(obj(value, 'Dates').startDate, 'Start date', { required: true });
-  if (start < addDays(new Date().toISOString().slice(0, 10), -1)) throw new BadRequestException('The trip has to start today or later');
-  return start;
+  return startDay(date(obj(value, 'Dates').startDate, 'Start date', { required: true }));
 }
 
 export function parseNewItem(value: unknown) {

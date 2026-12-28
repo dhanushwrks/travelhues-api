@@ -163,7 +163,7 @@ describe('trip planner over HTTP', () => {
     const dated = await call('dev', 'PUT', `/plans/${plan.id}/dates`, { startDate: '2027-03-20' });
     expect(dated.body).toMatchObject({ dateMode: 'specific', startDate: '2027-03-20', endDate: '2027-03-25' });
     expect(dated.body.days[0].label).toBe('Sat 20 Mar');
-    expect((await call('dev', 'PUT', `/plans/${plan.id}/dates`, { startDate: '2020-01-01' })).status).toBe(400);
+    expect((await call('dev', 'PUT', `/plans/${plan.id}/dates`, { startDate: '2002-01-01' })).status).toBe(400);
 
     const list = await call('dev', 'GET', '/me/plans');
     expect(list.body).toHaveLength(1);
