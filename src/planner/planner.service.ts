@@ -22,7 +22,7 @@ import { StoreService } from '../store/store.service.js';
 import { addDays, arrivesOn, buildPlan, builtInDraft, dayLabel, daysFromStops, draftView, firstNight, monthOf, movesOn, type BuiltPlan, type DayShape, type SeedItem } from './plan-builder.js';
 import { pageOf } from '../places/plannable.js';
 import { areaNamed, areasToPick, hopBetween, islandNamed, movesBetween, type Area } from './planner.areas.js';
-import { backTo, bestSlot, checkOutOf, closesBack, dayEnds, endsBack, leavesAt, outboundSlot, stayBehind, stayOfNight, staysOn, type DayEnd } from './day-base.js';
+import { backTo, bestSlot, checkOutOf, closesBack, dayEnds, endsBack, isWayOut, leavesAt, outboundSlot, stayBehind, stayOfNight, staysOn, type DayEnd } from './day-base.js';
 import type { DraftItem } from './planner.types.js';
 import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
@@ -1278,7 +1278,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   }
 
   /** How many days the traveler sees, with the one they get home on. */
-  private dayCount(plan: TripPlan) {
+  dayCount(plan: TripPlan) {
     const days = this.daysOf(plan);
     return days.length + (this.homeDay(plan, days, this.itemsOf(plan.id)) ? 1 : 0);
   }
@@ -1907,7 +1907,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const shape = days[input.day - 1];
     // On the day they leave, a place or the way back to the stay goes before the journey home.
     const away = transport.has(input.kind) && !input.details.back ? -1 : leavesAt(existing, shape);
-    const out = input.kind === 'Flight' && input.day === 1 && !existing.some((row) => row.kind === 'Flight' && !openLeg(row));
+    const out = isWayOut(input, existing);
     const at = asked ?? (out ? outboundSlot(existing, input) : away >= 0 && !input.time ? away : undefined);
     // The same note or taxi can be there twice.
     if (input.kind !== 'Note' && input.kind !== 'Commute' && existing.some((row) => row.title === input.title && row.id !== replaces)) throw new BadRequestException('That is already on this day');
@@ -1954,9 +1954,13 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return [...others.slice(0, slot), row, ...others.slice(slot)].map((item, position) => ({ ...item, position }));
   }
 
-  /** Puts an item with a time in order among the timed ones, one without a time last, and numbers the day again. */
+  /** Puts an item with a time in order among the timed ones, one without a time last, and numbers the day again. The flight out goes before what they do there. */
   byTime(others: PlanItem[], row: PlanItem): PlanItem[] {
     const rest = others.filter((item) => item.id !== row.id);
+    if (isWayOut(row, rest)) {
+      const first = outboundSlot(rest, row);
+      return [...rest.slice(0, first), row, ...rest.slice(first)].map((item, position) => ({ ...item, position }));
+    }
     const later = rest.findIndex((item) => item.time > row.time);
     const lastTimed = rest.findLastIndex((item) => !!item.time);
     const plan = this.planner.find('plans', (item) => item.id === row.planId);
