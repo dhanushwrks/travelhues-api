@@ -11,6 +11,7 @@ import { StudioService } from './studio.service.js';
 import { PackingService } from './packing.service.js';
 import { TravelersService } from './travelers.service.js';
 import { TripAssistantService } from './trip-assistant.service.js';
+import { TripInviteMail } from './trip-invite-mail.js';
 import { TripJournalService } from './trip-journal.service.js';
 import { TripModeService } from './trip-mode.service.js';
 import { TripReviews } from './trip-reviews.js';
@@ -36,6 +37,7 @@ export class PlannerController {
     private readonly mode: TripModeService,
     private readonly journal: TripJournalService,
     private readonly pro: ProService,
+    private readonly inviteMail: TripInviteMail,
   ) {}
 
   /** Reasons to go now, for Home. */
@@ -264,6 +266,14 @@ export class PlannerController {
   @UseGuards(UserGuard)
   setInvite(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.planner.setInvite(request.user, id, body);
+  }
+
+  /** Emails the invite link. Each address gets its own answer. */
+  @Post('plans/:id/invite/email')
+  @HttpCode(200)
+  @UseGuards(UserGuard)
+  emailInvite(@Req() request: AuthedRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.inviteMail.send(request.user, id, body);
   }
 
   @Patch('plans/:id/people/:userId')

@@ -2251,6 +2251,27 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return this.view(user, id);
   }
 
+  /** What an invite email says, and who is on the trip already. Never sent to anyone as it is. */
+  inviteFacts(user: Actor, id: string) {
+    const plan = this.plan(user, id, 'owner');
+    const members = this.planner.filter('members', (row) => row.planId === id);
+    if (members.length >= maxMembers) throw new ConflictException(`A trip can have up to ${maxMembers + 1} people`);
+    const { title, startDate, endDate, month, nights, places } = this.summary(plan);
+    const profiles = this.profiles();
+    return {
+      owner: profiles.get(plan.ownerId)?.displayName ?? '',
+      title,
+      startDate: isBuild(plan) ? '' : startDate,
+      endDate,
+      month,
+      days: nights + 1,
+      places,
+      code: plan.inviteCode ?? '',
+      role: plan.inviteRole ?? ('editor' as const),
+      emails: [plan.ownerId, ...members.map((row) => row.userId)].map((who) => profiles.get(who)?.email?.toLowerCase() ?? '').filter(Boolean),
+    };
+  }
+
   private invited(code: string) {
     const wanted = cleanInviteCode(code);
     const plan = wanted ? this.planner.find('plans', (row) => row.inviteCode === wanted) : undefined;

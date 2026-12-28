@@ -45,7 +45,7 @@ Run it on the server, in the folder of the API, after a build. It looks for each
 
 A new admin route that returns a person uses `shownName`, `shownHandle` and `maskEmail`. Trips, tickets, and passport and visa dates are never on an admin route.
 
-Invite emails and callback requests also hold names, addresses and phone numbers. They are hidden the same way and deleted on their own dates: [[concepts/partner-invites]].
+Invite emails and callback requests also hold names, addresses and phone numbers. They are hidden the same way and deleted on their own dates: [[concepts/partner-invites]]. Addresses that travellers invite to a trip are not kept at all: [[concepts/trip-planner]].
 
 ## Where accounts are kept
 

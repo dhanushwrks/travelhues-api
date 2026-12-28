@@ -39,3 +39,13 @@ export async function noticeEmail(siteUrl: string, { subject, label, heading, te
     text: [heading, text, button && `${button.label}: ${button.url}`, `Travelhues, ${siteUrl}`].filter(Boolean).join('\n\n'),
   };
 }
+
+export type TripInviteText = { subject: string; heading: string; when: string; days: string; places: string; can: string; why: string; code: string; tripUrl: string; app: string; /** Empty while nobody can download the app by themselves. */ appUrl: string };
+
+/** An invite to a trip, from `templates/trip-invite.html` and its plain text twin. */
+export async function tripInviteEmail(values: TripInviteText) {
+  const [html, text] = await Promise.all([file('trip-invite.html'), file('trip-invite.txt')]);
+  const [before, after] = html.split('<!-- /app -->');
+  const page = values.appUrl ? html : before.split('<!-- app -->')[0] + after;
+  return { subject: values.subject, html: fill(page, values, escape), text: fill(text, values, (value) => value).replace(/ +$/gm, '') };
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{subject}}</title>
+<style>
+  :root { color-scheme: light dark; }
+  @media (max-width: 620px) {
+    .pad { padding: 30px 24px 32px !important; }
+    .title { font-size: 31px !important; line-height: 36px !important; letter-spacing: -0.8px !important; }
+    .go { display: block !important; text-align: center !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .ground { background: #0f191e !important; }
+    .card { background: #19272d !important; }
+    .ink { color: #edf3f3 !important; }
+    .soft { color: #a3b6bc !important; }
+    .red { color: #ff8b88 !important; }
+    .line { border-color: #33474f !important; }
+  }
+</style>
+</head>
+<body class="ground ink" style="margin:0;padding:0;background:#f4f7f6;color:#12232a;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:25px;-webkit-text-size-adjust:100%;">
+<table role="presentation" class="ground" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f7f6;">
+<tr><td align="center" style="padding:24px 12px 40px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+
+  <tr><td class="red" style="padding:0 12px 18px;font-size:21px;line-height:26px;font-weight:bold;letter-spacing:-0.4px;color:#d4292a;">Travelhues</td></tr>
+
+  <tr><td class="card pad" style="background:#ffffff;border-radius:28px;padding:40px 36px 42px;">
+    <h1 class="title ink" style="margin:0 0 22px;font-size:38px;line-height:43px;letter-spacing:-1.2px;font-weight:bold;color:#12232a;word-break:break-word;">{{heading}}</h1>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr><td class="soft line" width="84" valign="top" style="padding:11px 0;border-top:1px solid #e5eeef;font-size:14px;color:#4a6168;">When</td><td class="ink line" valign="top" style="padding:11px 0;border-top:1px solid #e5eeef;color:#12232a;">{{when}}</td></tr>
+      <tr><td class="soft line" width="84" valign="top" style="padding:11px 0;border-top:1px solid #e5eeef;font-size:14px;color:#4a6168;">How long</td><td class="ink line" valign="top" style="padding:11px 0;border-top:1px solid #e5eeef;color:#12232a;">{{days}}</td></tr>
+      <tr><td class="soft line" width="84" valign="top" style="padding:11px 0;border-top:1px solid #e5eeef;border-bottom:1px solid #e5eeef;font-size:14px;color:#4a6168;">Where</td><td class="ink line" valign="top" style="padding:11px 0;border-top:1px solid #e5eeef;border-bottom:1px solid #e5eeef;color:#12232a;word-break:break-word;">{{places}}</td></tr>
+    </table>
+    <p class="ink" style="margin:20px 0 24px;color:#12232a;">{{can}}</p>
+    <a class="go" href="{{tripUrl}}" style="display:inline-block;padding:16px 34px;border-radius:40px;background:#d4292a;color:#ffffff;font-size:17px;line-height:22px;font-weight:bold;text-decoration:none;">See the trip</a>
+    <p class="soft" style="margin:24px 0 0;font-size:14px;line-height:22px;color:#4a6168;">Button not working? Open the Travelhues app, go to Trips, tap Join with a code and enter <b class="ink" style="color:#12232a;letter-spacing:1px;">{{code}}</b></p>
+    <p class="soft" style="margin:10px 0 0;font-size:14px;line-height:22px;color:#4a6168;">No app yet? {{app}}<!-- app --> <a class="ink" href="{{appUrl}}" style="color:#12232a;">Get the app</a><!-- /app --></p>
+  </td></tr>
+
+  <tr><td class="soft" style="padding:22px 12px 0;font-size:13px;line-height:20px;color:#4a6168;">
+    <p style="margin:0 0 8px;">{{why}}</p>
+    <p style="margin:0;">Travelhues. Your complete travel partner</p>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
