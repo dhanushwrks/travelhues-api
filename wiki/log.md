@@ -381,3 +381,7 @@ Sri Lanka as a full country: page, 13 places with legs, weather, budget, airport
 ## [2026-12-28] fix | A booked flight goes first on day 1
 
 A flight saved through `POST /plans/:id/bookings`, or given a time later, went after the places already on day 1. The rule (`isWayOut` in `day-base.ts`) now sits in `byTime`, which every way of saving uses. Bookings can also go on the day they get home. No migration.
+
+## [2026-12-28] fix | No malls among the stays
+
+Google calls some malls lodging too. `pick` in `nearby.ts` leaves out a mall that is not also a hotel, for `want: stay`. No migration.
