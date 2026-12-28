@@ -27,7 +27,7 @@ import { backTo, bestSlot, checkOutOf, closesBack, dayEnds, endsBack, isWayOut, 
 import type { DraftItem } from './planner.types.js';
 import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
-import { homeCountry, inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
+import { homeCountry, inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, leavesInTheNight, modesTo, nightRide, openLeg, takesAway, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, placesToEat, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
 import { dailySpending, tripBudget } from './trip-budget.js';
@@ -1194,6 +1194,10 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       addedBy: share.people.length > 1 && row.addedBy ? (names.get(row.addedBy) ?? '') : '',
     });
     const { startDate: _placeholder, ...answers } = fullAnswers;
+    const leavesOn = (n: number) => {
+      const row = nightRide(items, n);
+      return row ? { itemId: row.id, kind: row.kind, title: row.title, time: row.time } : null;
+    };
     const todo = this.todo(items, days, plan, stops);
     // Asked as "how was it", never as something to book. Apart from `todo`, which older apps show as still to do.
     const missing = over && share.role !== 'viewer' ? this.gaps(items, days, plan, stops).map(({ bookAt: _links, ...row }) => row) : [];
@@ -1227,13 +1231,15 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         trips: day.trips.map(({ place, country }) => ({ place, country })),
         // What arrives in the morning after a night on the way.
         arrivals: items.filter((row) => landsAfter(row) > 0 && row.day + landsAfter(row) === day.n).map((row) => ({ itemId: row.id, kind: row.kind, title: row.title, time: row.details?.arrive ?? '', airport: row.kind === 'Flight' ? this.landsAt(row, plan, fullAnswers, days, stops).name : '' })),
-        stay: day.last || day.overnight ? day.stay : (this.stayOn(items, day.n)?.title ?? day.stay),
+        /** What they leave with that night, after midnight. No stay is needed then. */
+        leaves: leavesOn(day.n),
+        stay: (day.last && !leavesOn(day.n)) || day.overnight ? day.stay : (this.stayOn(items, day.n)?.title ?? day.stay),
         last: day.last,
         closedAt: logs.get(day.date)?.closedAt ?? '',
         // Theirs, like the notes: people who only look do not see it.
         line: share.role === 'viewer' ? '' : (logs.get(day.date)?.line ?? ''),
         items: items.filter((row) => row.day === day.n).map(shown),
-        hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination, (row) => (row.day === days.length ? null : this.landsAt(row, plan, fullAnswers, days, stops)), (row) => stayBehind(items, days, row), withCar(items)),
+        hops: this.hopsOf(items.filter((row) => row.day === day.n), day.country || plan.destination, (row) => (row.day >= days.length ? null : this.landsAt(row, plan, fullAnswers, days, stops)), (row) => stayBehind(items, days, row), withCar(items)),
         // A day starts at the stay and ends back there. After a night in the air it starts at the airport.
         ...this.endsOf(items, days, day.n, (row) => this.landsAt(row, plan, fullAnswers, days, stops), day.country || plan.destination),
         stays: staysOn(items, days, day.n),
@@ -1318,10 +1324,10 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     return { ...ends, start: { title: airport.name, itemId: flight.id, booked: flight.booking === 'booked' || flight.booking === 'attached', placeId: first.id, options } };
   }
 
-  /** The day they only get home, when the way back takes the night. Nothing says so but the journey itself. */
+  /** The day they only get home: the way back takes the night, or leaves after midnight. Nothing says so but the journey itself. */
   private homeDay(plan: TripPlan, days: DayShape[], items: PlanItem[]): DayShape | null {
     const last = days.at(-1)!;
-    if (isBuild(plan) || days.length < 2 || !items.some((row) => row.day === last.n && landsAfter(row) > 0)) return null;
+    if (isBuild(plan) || days.length < 2 || !items.some((row) => (row.day === last.n && landsAfter(row) > 0) || (row.day === last.n + 1 && takesAway(row)))) return null;
     const n = last.n + 1;
     const date = last.date ? addDays(last.date, 1) : '';
     return { ...last, n, date, ...(date ? dayLabel(date) : { dow: 'Day', num: String(n), label: `Day ${n}` }), place: 'Home', country: '', stay: '', last: false, trips: [] };
@@ -1331,6 +1337,12 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
   dayCount(plan: TripPlan) {
     const days = this.daysOf(plan);
     return days.length + (this.homeDay(plan, days, this.itemsOf(plan.id)) ? 1 : 0);
+  }
+
+  /** The latest day something may go on. A way home that leaves after midnight makes the day after the trip. */
+  private latestDay(plan: TripPlan, row: Pick<PlanItem, 'kind' | 'title' | 'time'>) {
+    const days = this.daysOf(plan).length;
+    return Math.max(this.dayCount(plan), !isBuild(plan) && days > 1 && leavesInTheNight(row) ? days + 1 : 0);
   }
 
   /** A creator's stay is for as long as its stop. Its nights are told apart from its name, as for any other stay. */
@@ -1366,7 +1378,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     // There and back. The kind stays "Flight" for apps that know no other way.
     const travel = (leg: Leg, day: number) => {
       const own = items.find((row) => row.details?.leg === leg);
-      if ((own && legDone(own)) || items.some((row) => row.day === day && !isLeg(row) && (row.kind === 'Flight' || isTicket(row, india)))) return [];
+      if ((own && legDone(own)) || items.some((row) => (row.day === day || (leg === 'home' && row.day > day)) && !isLeg(row) && (row.kind === 'Flight' || isTicket(row, india)))) return [];
       return [{ kind: 'Flight' as const, place: leg === 'there' ? (days[0]?.place ?? '') : 'home', from: leg === 'there' ? '' : days[day - 1].place, day, nights: 0, country: leg === 'there' ? (days[0]?.country ?? '') : '', leg, mode: own?.details.mode ?? '', modes, ...(leg === 'there' && days[0]?.home ? { overnight: true } : {}) }];
     };
     const last = days.length;
@@ -1383,7 +1395,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         const bookAt = abroad && way.kind === 'Flight' ? hopLinks({ place: a.place, country: a.country ?? '' }, { place: b.place, country: b.country ?? '' }, answers, day.date) : [];
         rows.push({ kind: 'Move', place: b.place, from: a.place, day: day.n, nights: 0, country: b.country ?? '', ...(overnight ? { overnight } : {}), ...(bookAt.length ? { bookAt } : {}) });
       }
-      if (day.overnight || day.stay || this.stayOn(items, day.n)) continue;
+      if (day.overnight || day.stay || this.stayOn(items, day.n) || nightRide(items, day.n)) continue;
       const open = rows.at(-1);
       if (open?.kind === 'Stay' && open.place === day.place && open.country === day.country && open.day + open.nights === day.n) open.nights += 1;
       else rows.push({ kind: 'Stay', place: day.place, from: '', day: day.n, nights: 1, country: day.country, ...(stops[day.stopIndex].early === 'before' && firstNight(days, day.stopIndex) === day.n ? { nightBefore: true } : {}) });
@@ -1600,7 +1612,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const move = movesOn(days, flight.day).at(-1);
     const [a, b] = move ? [stops[move.from], stops[move.to]] : [];
     const airports = flightAirports(flight, {
-      homeAirport: plan.homeAirport, first: flight.day === 1, last: flight.day === days.length, there, back,
+      homeAirport: plan.homeAirport, first: flight.day === 1, last: flight.day >= days.length, there, back,
       ...(a && b ? { move: { from: airportOf(a.place, a.country ?? ''), to: airportOf(b.place, b.country ?? '') } } : {}),
     });
     return { airports, a };
@@ -1630,20 +1642,24 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   /** How to get to the airport a flight leaves from. */
   private rideTo(flight: PlanItem, plan: TripPlan, answers: Answers, items: PlanItem[], days: DayShape[], stops: PlanStop[]) {
-    const day = days.find((row) => row.n === flight.day);
+    const home = flight.day > days.length;
+    const last = days.at(-1)!;
+    const day = days.find((row) => row.n === flight.day) ?? (home ? { ...last, date: last.date ? addDays(last.date, 1) : '' } : undefined);
     const { airports, a } = this.airportsOf(flight, plan, answers, days, stops);
     if (this.through(flight, airports.from, plan, answers, items, days, stops)) return {};
     const slept = stayOfNight(items, days, flight.day - 1);
     // What they do right before it: home on the first day, else the last place, or the stay.
     const today = items.filter((row) => row.day === flight.day && row.kind !== 'Note');
-    const earlier = today.slice(0, today.findIndex((row) => row.id === flight.id)).filter((row) => rideAirport(row) !== airports.from);
+    // They go to a flight after midnight on the evening before, from the stay or from the last place of that day.
+    const evening = flight.day > 1 && leavesInTheNight(flight) ? items.filter((row) => row.day === flight.day - 1) : [];
+    const earlier = [...(slept ? [] : evening.filter((row) => row.kind !== 'Note' && row.kind !== 'Stay')), ...today.slice(0, today.findIndex((row) => row.id === flight.id))].filter((row) => rideAirport(row) !== airports.from);
     const fromHome = flight.day === 1 && !earlier.some((row) => transport.has(row.kind));
     const before = earlier.at(-1);
     const behind = fromHome ? undefined : !before ? slept : before.details?.back ? stayBehind(items, days, before) : transport.has(before.kind) ? undefined : before;
     const start = fromHome ? { kind: 'home' as const, title: '' } : behind ? { kind: behind.kind === 'Stay' ? ('stay' as const) : ('place' as const), title: behind.title.replace(/, \d+ nights?$/, '') } : null;
     const point = this.airportPoints.get(airports.from);
     const options = behind && point ? hopBetween({ name: start!.title, lat: behind.lat, lng: behind.lng }, { name: airportName(airports.from), ...point }, a?.country || day?.country || plan.destination, withCar(items)).filter((way) => way.mode !== 'Walk') : [];
-    const ride = airportRide(flight, items.filter((row) => row.day === flight.day), airports, {
+    const ride = airportRide(flight, [...evening, ...items.filter((row) => row.day === flight.day)], airports, {
       stay: slept?.title || a?.place || day?.place || '',
       country: a?.country || day?.country || plan.destination,
       date: plan.dateMode === 'flexible' ? '' : (day?.date ?? ''),
@@ -1954,7 +1970,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     const { booking, ...input } = parseNewItem(body);
     Object.assign(input.details, this.extrasOf(plan, input.kind, body));
     const days = this.daysOf(plan);
-    const count = this.dayCount(plan);
+    const count = this.latestDay(plan, input);
     if (input.day > count) throw new BadRequestException(`This trip has ${count} days`);
     const existing = this.itemsOf(id).filter((row) => row.day === input.day);
     const { at: asked, replaces } = parseSpot(body);
@@ -2097,6 +2113,11 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     if (typeof on !== 'boolean') throw new BadRequestException('Say if you travel home overnight');
     const last = this.daysOf(plan).length;
     if (last < 2) throw new BadRequestException('Add a night to your trip first');
+    // A ticket that leaves after midnight says it already.
+    if (this.itemsOf(id).some((row) => row.day > last && takesAway(row))) {
+      if (on) return this.view(user, id);
+      throw new BadRequestException('Your way home leaves on that day. Change it first');
+    }
     const today = () => this.itemsOf(id).filter((row) => row.day === last);
     let way = today().findLast((row) => transport.has(row.kind) && (row.kind !== 'Commute' || isLeg(row)));
     if (!way && !on) return this.view(user, id);
@@ -2132,7 +2153,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
     // Anything can carry the traveler's own booking; partner bookings need a price.
     if (patch.booking && patch.booking !== 'attached' && row.booking === 'none' && !isLeg(row)) throw new BadRequestException('There is nothing to book for this item');
     if (patch.day !== undefined) {
-      const days = this.dayCount(plan);
+      const days = this.latestDay(plan, { kind: row.kind, title: patch.title ?? row.title, time: patch.time ?? row.time });
       if (patch.day > days) throw new BadRequestException(`This trip has ${days} days`);
     }
     const next: PlanItem = {

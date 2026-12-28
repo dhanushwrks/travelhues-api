@@ -151,7 +151,7 @@ function parseJourney(value: unknown): Partial<Journey> {
 }
 
 /** Trips people already made can be kept too, this many years back. */
-const yearsBack = 10;
+export const yearsBack = 10;
 
 /** The first day of a trip: to come, going on, or long over. */
 function startDay(value: string) {

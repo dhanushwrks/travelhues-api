@@ -209,6 +209,28 @@ describe('bookings by email', () => {
     expect(item).toMatchObject({ planId: null, newTrip: { destination: 'Vietnam', startDate: '2027-06-01', endDate: '2027-06-04' } });
   });
 
+  it('takes tickets of a trip that is over, and starts one from them', async () => {
+    const flight = { ...blank, kind: 'Flight' as const, reference: 'OLD123', from: 'BKK', to: 'BLR', country: 'TH' };
+    const past = await newPlan('2025-03-10', '2025-03-15');
+    reads([{ ...flight, date: '2025-03-16', time: '02:00', endTime: '04:30' }]);
+    await deliver(raw('dev@gmail.com'));
+    const [item] = (await found()).items;
+    expect(item).toMatchObject({ planId: past.id, newTrip: null, startDate: '', bookings: [{ day: 7, after: 'night' }] });
+    const saved = (await call('dev', 'POST', `/me/found-bookings/${item.id}/confirm`, { planId: past.id, bookings: toSave(item.bookings) })).body;
+    expect(saved.days[6]).toMatchObject({ homeward: true, items: [{ kind: 'Flight', confirmation: 'OLD123', booking: 'attached' }] });
+    // The night before it began: the trip can start there.
+    reads([{ ...flight, reference: 'OUT1', from: 'BLR', to: 'BKK', date: '2025-03-09', time: '23:30', endTime: '04:50' }]);
+    await deliver(raw('dev@gmail.com', { text: 'Out' }));
+    expect((await found()).items[0]).toMatchObject({ planId: past.id, startDate: '2025-03-09' });
+    // No trip on the app for it yet.
+    reads([{ ...stay, reference: 'V9', country: 'VN', date: '2024-06-01', endDate: '2024-06-04' }]);
+    await deliver(raw('dev@gmail.com', { text: 'Hanoi' }));
+    expect((await found()).items[0]).toMatchObject({ planId: null, newTrip: { destination: 'Vietnam', startDate: '2024-06-01', endDate: '2024-06-04' } });
+    reads([{ ...stay, reference: 'V8', country: 'VN', date: '2001-06-01', endDate: '2001-06-04' }]);
+    await deliver(raw('dev@gmail.com', { text: 'Long ago' }));
+    expect((await found()).items[0].newTrip).toBeNull();
+  });
+
   it('knows a booking that is there already, one that changed and one that was cancelled', async () => {
     const plan = await newPlan();
     reads([stay]);

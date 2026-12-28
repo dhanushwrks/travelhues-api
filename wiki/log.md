@@ -397,3 +397,7 @@ The ways between two stops now have a tuk tuk, driving and trains where there ar
 ## [2026-12-28] feature | Messages and orders arrive live
 
 `GET /me/orders/live` streams messages, order changes and who is typing to both sides of an order; `POST /orders/:id/typing` and `/seen` are new. Orders carry `unread`, `seenAt` and `last`, and a message can bring its own id so a retry never doubles it. Changes to an order now start from the row as it is, so an answer and a request for files at the same moment both stay. To-dos and earnings read "2 balances due 10 Jan" and "1 DM". No migration. Deploy before the app that uses it; older apps keep working. See `concepts/creator-commerce.md`, "Live orders".
+
+## [2026-12-28] feature | A way home after midnight, tickets of past trips
+
+A flight home that leaves before 05:00 no longer needs a hotel the night before, and can be saved on the day after the trip (`days[].leaves`, `bookings[].after`). One that leaves later that day makes the trip a night longer. Forwarded tickets can start a trip that is over. No migration. See `concepts/trip-planner.md` and `concepts/booking-emails.md`.

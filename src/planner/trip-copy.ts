@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { rideAirport } from './airport-ride.js';
-import { isLeg, isTicket } from './getting-there.js';
+import { isLeg, isTicket, leavesInTheNight } from './getting-there.js';
 import type { ItemDetails, PlanItem } from './planner.types.js';
 
 export type CopyInput = {
@@ -27,7 +27,9 @@ function detailsFor({ nights, checkOut, back, from, to, carrier, arrive, arriveD
  * and what was written on them.
  */
 export function copyItems(items: PlanItem[], { planId, ownerId, last, india, skipped, now }: CopyInput): PlanItem[] {
-  const fromHome = (row: PlanItem) => isLeg(row) || ((row.day === 1 || row.day === last) && (isTicket({ ...row, source: 'search' }, india) || !!rideAirport(row)));
+  // A flight after midnight: they went to the airport on the evening before.
+  const early = items.some((row) => row.day === last && leavesInTheNight(row)) ? last - 1 : last;
+  const fromHome = (row: PlanItem) => isLeg(row) || (row.day >= early && !!rideAirport(row)) || ((row.day === 1 || row.day === last) && (isTicket({ ...row, source: 'search' }, india) || !!rideAirport(row)));
   const count = new Map<number, number>();
   return items
     .filter((row) => row.day <= last && !skipped.has(row.id) && !fromHome(row))

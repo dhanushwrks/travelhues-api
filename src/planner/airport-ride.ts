@@ -1,6 +1,7 @@
 import { boatFromAirport } from './by-sea.js';
 import { partnerLink, type PartnerLink } from '../partners/partner-links.js';
 import { areas, directionsUrl, type CommuteOption } from './planner.areas.js';
+import { addDays } from './plan-builder.js';
 import type { Answers, PlanItem } from './planner.types.js';
 
 /** Getting to the airport a flight leaves from. */
@@ -129,7 +130,7 @@ export function airportRide(flight: PlanItem, day: PlanItem[], airports: { from:
     start: trip.start ?? null,
     options: trip.options ?? [],
     itemId: ride?.id ?? null,
-    bookAt: ride && (ride.booking === 'booked' || ride.booking === 'attached') ? [] : transferLinks(from, trip.people, trip.date),
+    bookAt: ride && (ride.booking === 'booked' || ride.booking === 'attached') ? [] : transferLinks(from, trip.people, trip.date && there !== null && there < 0 ? addDays(trip.date, -1) : trip.date),
   };
 }
 
