@@ -393,3 +393,7 @@ A trip that is over answers with `missing`, the flights and stays nobody wrote d
 ## [2026-12-28] feature | Drive, train and tuk tuk, with what a ride costs
 
 The ways between two stops now have a tuk tuk, driving and trains where there are any, and `cost`, `costFrom` and `tip` say what a taxi or tuk tuk costs about and whose fares that is from (`local-rides.ts`). `Taxi or tuk-tuk` is gone: they are two options. People who came in their own car see driving first. No new route, no migration, and older apps show the new ways without the costs. See `concepts/trip-planner.md`, "What a ride costs".
+
+## [2026-12-28] feature | Messages and orders arrive live
+
+`GET /me/orders/live` streams messages, order changes and who is typing to both sides of an order; `POST /orders/:id/typing` and `/seen` are new. Orders carry `unread`, `seenAt` and `last`, and a message can bring its own id so a retry never doubles it. Changes to an order now start from the row as it is, so an answer and a request for files at the same moment both stay. To-dos and earnings read "2 balances due 10 Jan" and "1 DM". No migration. Deploy before the app that uses it; older apps keep working. See `concepts/creator-commerce.md`, "Live orders".

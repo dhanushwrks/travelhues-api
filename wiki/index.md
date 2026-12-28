@@ -17,7 +17,7 @@
 | [concepts/password-reset.md](concepts/password-reset.md) | A new password with an emailed code: routes, limits, what is not told |
 | [concepts/reel-places.md](concepts/reel-places.md) | Saved places: from reels (Supadata transcript → Gemini day-wise places → Google Places) and any place kept with a heart |
 | [concepts/admin-desk.md](concepts/admin-desk.md) | What admins see and set: accounts, creator content, trip costs, AI limits, history |
-| [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, who gets what (creators' shares, founding creators), availability, kits, extraction jobs, creator referrals |
+| [concepts/creator-commerce.md](concepts/creator-commerce.md) | v2.0 services, orders and mock payments, live messages, who gets what (creators' shares, founding creators), availability, kits, extraction jobs, creator referrals |
 | [concepts/entry-rules.md](concepts/entry-rules.md) | Visa and entry rules per destination, or per country of a longer trip, and passport (for Indian passports: Thailand, Indonesia, Malaysia, Vietnam, Japan, South Korea, the Schengen area and nine visa-free countries), the before-you-go list with files, choices and travellers' passport dates |
 | [concepts/personal-data.md](concepts/personal-data.md) | How uploads are encrypted, the file key, when replaced and unused pictures are deleted, what is hidden from admins and the public, and unmasking with a reason |
 | [concepts/upload-backup.md](concepts/upload-backup.md) | The copy of every upload in a private bucket: how it follows the disk, why Supabase and not S3, the safe copy of the key, switching it on, restoring |

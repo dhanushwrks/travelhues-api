@@ -885,7 +885,7 @@ export class StudioService {
     if (plans) todos.push({ mark: 'PLAN', title: plans === 1 ? '1 plan to deliver' : `${plans} plans to deliver`, sub: 'Deliver before the deadline or the buyer is refunded', go: 'inbox:Requests' });
     for (const g of groups) {
       const left = g.seats - g.filled;
-      todos.push({ mark: 'GROUP', title: `${g.title}: ${left > 0 ? `${left} seats left` : 'full'}`, sub: g.balancesDue ? `${g.balancesDue} balances due ${g.balanceDueOn}` : g.link, go: 'group', ref: g.id });
+      todos.push({ mark: 'GROUP', title: `${g.title}: ${left > 0 ? `${left} seats left` : 'full'}`, sub: g.balancesDue ? `${g.balancesDue} ${g.balancesDue === 1 ? 'balance' : 'balances'} due ${dayOf(g.balanceDueOn)}` : g.link, go: 'group', ref: g.id });
     }
     for (const t of templates.filter((row) => row.status === 'draft')) {
       todos.push({ mark: 'DRAFT', title: `${t.title} is a draft`, sub: 'Price it and publish', go: 'trip', ref: t.id });
@@ -912,14 +912,18 @@ export class StudioService {
     const groupPaid = this.planner.filter('signups', (s) => groups.has(s.groupTripId) && s.status !== 'cancelled').reduce((a, s) => a + s.paidPaise, 0);
     const products = this.planner.filter('products', (row) => row.creatorId === user.id);
     const rows = [
-      { key: 'unlocks', label: 'Trip unlocks', sub: `${unlocks.filter((u) => u.pricePaise > 0).length} plans sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + tripNetPaise(u), 0)) },
+      { key: 'unlocks', label: 'Trip unlocks', sub: `${many(unlocks.filter((u) => u.pricePaise > 0).length, 'trip')} sold`, amount: rupeesOf(unlocks.reduce((a, u) => a + tripNetPaise(u), 0)) },
       { key: 'bookings', label: 'Booking commissions', sub: 'Stays, ferries, activities', amount: 0 },
-      { key: 'calls', label: '1:1 calls', sub: `${count('call')} calls`, amount: rupeesOf(net('call')) },
-      { key: 'dms', label: 'Priority DMs', sub: `${count('dm')} answered`, amount: rupeesOf(net('dm')) },
-      { key: 'custom', label: 'Custom itineraries', sub: `${count('custom_plan') + count('plan_review')} plans`, amount: rupeesOf(net('custom_plan') + net('plan_review')) },
+      { key: 'calls', label: '1:1 calls', sub: many(count('call'), 'call'), amount: rupeesOf(net('call')) },
+      { key: 'dms', label: 'Priority DMs', sub: many(count('dm'), 'DM'), amount: rupeesOf(net('dm')) },
+      { key: 'custom', label: 'Custom itineraries', sub: many(count('custom_plan') + count('plan_review'), 'plan'), amount: rupeesOf(net('custom_plan') + net('plan_review')) },
       { key: 'products', label: 'Product sales', sub: `${products.reduce((a, p) => a + p.sales, 0)} products sold`, amount: 0 },
       { key: 'groups', label: 'Group trips', sub: `Collected ${rupeesOf(groupPaid).toLocaleString('en-IN')}`, amount: rupeesOf(Math.round(groupPaid * (1 - groupFeeBps / 10_000))) },
     ];
     return { total: rows.reduce((a, r) => a + r.amount, 0), rows, note: 'Booking commissions and product sales arrive when partner reports are connected.' };
   }
 }
+
+const many = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+const dayOf = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });

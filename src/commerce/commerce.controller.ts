@@ -12,6 +12,7 @@ import {
   Query,
   Req,
   Res,
+  Sse,
   StreamableFile,
   UseGuards,
 } from '@nestjs/common';
@@ -75,6 +76,30 @@ export class CommerceController {
   @Header('Cache-Control', 'private, no-store')
   myOrders(@Req() request: AuthedRequest) {
     return this.orders.mine(request.user);
+  }
+
+  /**
+   * Stays open. Events: `hello` (load everything again), `message {order, message}`,
+   * `order {order}`, `typing {orderId}` and `ping`.
+   */
+  @Sse('me/orders/live')
+  @UseGuards(UserGuard)
+  live(@Req() request: AuthedRequest) {
+    return this.orders.watch(request.user);
+  }
+
+  @Post('orders/:id/typing')
+  @HttpCode(204)
+  @UseGuards(UserGuard)
+  typing(@Req() request: AuthedRequest, @Param('id') id: string) {
+    this.orders.typing(request.user, id);
+  }
+
+  @Post('orders/:id/seen')
+  @HttpCode(204)
+  @UseGuards(UserGuard)
+  seen(@Req() request: AuthedRequest, @Param('id') id: string) {
+    return this.orders.seen(request.user, id);
   }
 
   @Get('orders/:id')
