@@ -51,13 +51,21 @@ export const schengen = new Set('AT BE BG CH CZ DE DK EE ES FI FR GR HR HU IS IT
 const squeeze = (text = '') => text.trim().replace(/\s+/g, ' ');
 
 /** Countries and parts of countries the planner has places or rules for. */
-const planned = ['Thailand', 'Indonesia', 'Malaysia', 'Vietnam', 'Japan', 'Bali', 'Andaman', 'Kerala', 'Korea', 'Nepal', 'Bhutan', 'Maldives', 'Mauritius', 'Philippines', 'Kazakhstan', 'Fiji', 'Hong Kong', 'Macao'];
+const planned = ['Thailand', 'Indonesia', 'Malaysia', 'Vietnam', 'Japan', 'Bali', 'Andaman', 'Kerala', 'Korea', 'Nepal', 'Bhutan', 'Maldives', 'Mauritius', 'Philippines', 'Kazakhstan', 'Fiji', 'Hong Kong', 'Macao', 'China', 'Georgia', 'Armenia', 'Azerbaijan'];
 const proper = new Map([...planned, ...Object.keys(otherCountries)].map((name) => [name.toLowerCase(), name]));
 
 /** The name we use for a place people typed: "Macau" is Macao, "korea" is Korea. Unknown names stay as they are. */
 export function ourName(typed: string) {
   const name = squeeze(typed);
   return spellings[name.toLowerCase()] ?? proper.get(name.toLowerCase()) ?? name;
+}
+
+const regions = new Intl.DisplayNames(['en'], { type: 'region' });
+
+/** Our name of a country from its code: "Korea", not "South Korea". */
+export function countryName(code: string) {
+  if (!/^[A-Z]{2}$/.test(code)) return '';
+  return ourName(regions.of(code) ?? '').replace(/ SAR China$/, '');
 }
 
 /** "Korea", "Korea and Macao", "Korea, Hong Kong and Macao", "Korea, Hong Kong + 3 more". */

@@ -12,7 +12,7 @@ The message says which, and nothing is changed.
 ## What goes
 
 - Trip plans with their days, checks and tickets (rows and files on disk), and files they put on other people's plans.
-- Saved reels and places, likes, comments, saves, content purchases, unlocks, phone tokens.
+- Saved reels, places and trips, likes, comments, saves, content purchases, unlocks, phone tokens.
 - Travellers with their passport dates and visas, packing lists, links they added, reviews they wrote, and notifications to them or about them.
 - Forwarded confirmations, the raw emails on disk, and the addresses they send from.
 - Creators they referred.

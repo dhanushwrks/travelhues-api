@@ -137,6 +137,16 @@ const missions: Record<string, { site?: { label: string; url: string }; rows: Mi
       mission('Representative Office of India, Almaty', '48 Iskenderov Street, Medeu District, Almaty 050059', 43.24, 76.95, emergency('+77057548329', 'Leave a WhatsApp message if nobody answers'), office('+77272623214')),
     ],
   },
+  CN: {
+    site: { label: 'Embassy of India, Beijing', url: 'https://www.eoibeijing.gov.in/page/contact-us/' },
+    rows: [
+      mission('Embassy of India, Beijing', 'Chaoyang, Beijing 100125', 39.9, 116.41, emergency('+8618514284905', 'After office hours and on holidays'), office('+861085312559')),
+      mission('Consulate General of India, Shanghai', 'Tower B, 6th Floor, Dawning Centre, 500 Hongbaoshi Road, Shanghai 201103', 31.23, 121.47, emergency('+8618930314575', 'After office hours and on holidays'), office('+862162758882')),
+      mission('Consulate General of India, Guangzhou', 'Units 1401-1404, 14th Floor, HNA Tower, 8 Linhe Zhong Road, Tianhe, Guangzhou 510610', 23.13, 113.26, emergency('+8618924181065'), office('+862085501501')),
+    ],
+  },
+  AM: { site: { label: 'Embassy of India, Yerevan', url: 'https://eoiyerevan.gov.in/' }, rows: [mission('Embassy of India, Yerevan', '50/2 India Street, Yerevan 0015', 40.18, 44.51, emergency('+37455009118'), office('+37410539173'))] },
+  AZ: { site: { label: 'Embassy of India, Baku', url: 'https://www.indianembassybaku.gov.in/page/contact-us/' }, rows: [mission('Embassy of India, Baku', '6A Olimpia Street, Narimanov District, Baku AZ1072', 40.41, 49.87, emergency('+994512071621'), office('+994125646344'))] },
   FJ: { site: { label: 'High Commission of India, Suva', url: 'https://www.indiainfiji.gov.in/page/contact-us/' }, rows: [mission('High Commission of India, Suva', 'LICI Building, Level 5 and 7, Butt Street, Suva', -18.14, 178.44, emergency('+6799921474'), office('+6793301125'))] },
   HK: { site: { label: 'Consulate General of India, Hong Kong', url: 'https://cgihk.gov.in/' }, rows: [mission('Consulate General of India, Hong Kong', 'Unit A, 16th Floor, United Centre, 95 Queensway, Admiralty', 22.28, 114.17, emergency('+85290771083', 'Day and night'), office('+85239709900'))] },
 };

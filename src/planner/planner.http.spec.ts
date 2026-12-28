@@ -240,6 +240,23 @@ describe('trip planner over HTTP', () => {
     expect((await call('dev', 'PATCH', `${path}/items/${stay.id}`, { details: { checkOut: '25:00' } })).status).toBe(400);
   });
 
+  it('plans China, Georgia, Armenia and Azerbaijan with their own places, visa and help', async () => {
+    const offered = (await call(null, 'GET', '/planner/destinations')).body;
+    for (const [name, first, cover] of [['China', 'Beijing', 'china'], ['Georgia', 'Tbilisi', 'georgia'], ['Armenia', 'Yerevan', 'armenia'], ['Azerbaijan', 'Baku', 'azerbaijan']]) {
+      expect(JSON.stringify(offered), name).toContain(`"name":"${name}"`);
+      const page = await call(null, 'GET', `/planner/guide/countries/${name.toLowerCase()}`);
+      expect(page.body).toMatchObject({ country: name, cover });
+      expect(page.body.places.length).toBeGreaterThan(3);
+      const made = await call('dev', 'POST', '/plans', { answers: { destination: name, areas: [first], dateMode: 'specific', startDate: '2027-04-10', endDate: '2027-04-14', who: 'Couple', budget: 'Comfort' }, mode: 'self' });
+      expect(made.status, JSON.stringify(made.body)).toBe(201);
+      const view = JSON.stringify(made.body);
+      expect(view).toContain(first);
+      expect(view).toMatch(/isa needed before you fly/);
+      // The mission in Tbilisi could not be read, so Georgia has the emergency number only.
+      expect(view.includes('Embassy of India')).toBe(name !== 'Georgia');
+    }
+  });
+
   it('offers whole islands beside their towns, and counts the ride between two places', async () => {
     const names = async (country: string) => (await call('', 'GET', `/planner/areas?destination=${country}`)).body.areas.map((row: any) => row.name);
     const indonesia = await names('Indonesia');
@@ -507,6 +524,8 @@ describe('trip planner over HTTP', () => {
     await call('nila', 'PUT', '/me/services/call', { enabled: true, priceInr: 999 });
     await call('nila', 'PUT', '/me/services/custom_plan', { enabled: true, priceInr: 2999 });
     expect((await call('nila', 'GET', '/me/studio/setup')).body.steps.map((s: any) => s.key)).toContain('hours');
+    // Never changed: trips before services.
+    expect((await call('', 'GET', '/creators/nila/page')).body.sections).toEqual(['feat', 'trips', 'help', 'group', 'gear', 'reels']);
     expect((await call('', 'GET', '/creators/nila/page')).body.services).toEqual([]);
     expect((await call('dev', 'POST', '/orders', { kind: 'dm', creator: 'nila', details: { question: 'Hi?' } })).status).toBe(403);
     expect((await call('nila', 'PATCH', '/me/creator/settings', { status: 'live' })).status).toBe(400);

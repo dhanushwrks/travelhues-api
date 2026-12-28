@@ -11,10 +11,12 @@ import { GeminiClient } from '../reels/gemini.client.js';
 import { StoreService } from '../store/store.service.js';
 import { CreatorDays, openDays } from './creator-days.js';
 import { DayVectors, type DayKey, type DayRow } from './day-vectors.js';
+import { parseAnswers } from './planner.parse.js';
 import { PlannerService } from './planner.service.js';
 import { PlannerStore } from './planner.store.js';
 import type { TripTemplate } from './planner.types.js';
 import { ProService } from './pro.service.js';
+import { TripAi } from './trip-ai.js';
 
 process.env.STORE_PATH = join(mkdtempSync(join(tmpdir(), 'th-days-')), 'store.json');
 process.env.ADMIN_TOKEN = 'test-admin';
@@ -170,6 +172,30 @@ describe("creators' days and Pro", () => {
     vectors.down = true;
     expect((await call('POST', '/planner/drafts', { answers }, 'dev')).body.source).toBe('ai');
     expect(sent[1].text).not.toContain('creator_days');
+  });
+
+  it('fills up with days from a town close by, says how far it is, and asks nothing when there are none', async () => {
+    const near = (more: object) => app.get(CreatorDays).near({ destination: 'Thailand', areas: [], interests: [], brief: '', ...more } as never, () => app.get(PlannerService).liveTemplates());
+    await app.get(PlannerStore).put('templates', trip('ruins', { dayPlan: [{ title: 'Ruins', sub: '', place: 'Ayutthaya', stay: '', items: [{ kind: 'Sight', name: 'Wat Mahathat', sub: '' }] }] as never }));
+    await sync();
+    // 'free' is taken down, so one Bangkok day is left.
+    expect((await near({ areas: ['Bangkok'] })).map((row) => [row.place, row.near])).toEqual([['Bangkok', undefined], ['Ayutthaya', { to: 'Bangkok', km: 67 }]]);
+    // Not a town we hold: the map says where it is. When the map is slow or down, the plan goes on.
+    const asked: string[] = [];
+    const typed = (find: (place: string) => Promise<{ lat: number; lng: number } | null>) => app.get(CreatorDays).near({ ...answers, areas: ['Lopburi'] } as never, () => app.get(PlannerService).liveTemplates(), (place) => (asked.push(place), find(place)));
+    const like = await typed(async () => ({ lat: 14.7995, lng: 100.6534 }));
+    expect(like.map((row) => `${row.place} ${row.near?.km} km from ${row.near?.to}`).sort()).toEqual(['Ayutthaya 50 km from Lopburi', 'Bangkok 117 km from Lopburi']);
+    expect(asked).toEqual(['Lopburi']);
+    expect(await typed(async () => Promise.reject(new Error('down')))).toEqual([]);
+    const began = Date.now();
+    expect(await typed(() => new Promise(() => {}))).toEqual([]);
+    expect(Date.now() - began).toBeLessThan(3_000);
+    await app.get(TripAi).trip(parseAnswers({ ...answers, areas: ['Lopburi'] }), undefined, null, like);
+    expect(sent[0].text).toMatch(/\d\. Nearby, about \d+ km from Lopburi: Ayutthaya, Thailand/);
+    expect(sent[0].system).toContain('A day marked Nearby is in another town');
+    const embedded = vectors.embedded.length;
+    expect(await near({ destination: 'Nepal' })).toEqual([]);
+    expect(vectors.embedded).toHaveLength(embedded);
   });
 
   it('ends Pro when it is taken back or runs out', async () => {

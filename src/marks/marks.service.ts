@@ -5,6 +5,9 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { AuthUser } from '../auth/auth.user.js';
+import type { Story } from '../content/content.types.js';
+import { countryName } from '../planner/country-names.js';
+import { homeCountry } from '../planner/getting-there.js';
 import { StoreService } from '../store/store.service.js';
 import type { ContentMark } from './marks.types.js';
 
@@ -64,11 +67,11 @@ export class MarksService {
     if (mark.kind === 'itinerary') {
       const itinerary = story.itineraries.find((item) => item.slug === mark.itinerarySlug);
       if (!itinerary) return null;
-      return { ...mark, title: itinerary.title, storyTitle: story.title };
+      return { ...mark, title: itinerary.title, ...about(story) };
     }
     const spot = story.spots.find((item) => item.id === mark.spotId);
     if (!spot) return null;
-    return { ...mark, title: spot.title, storyTitle: story.title };
+    return { ...mark, title: spot.title, ...about(story) };
   }
 
   private counts(marks: ContentMark[], stories: ReturnType<MarksService['published']>) {
@@ -95,6 +98,9 @@ export class MarksService {
     return this.store.getStories().filter((story) => !story.deletedAt);
   }
 }
+
+/** `homeCountry` is what saved things are grouped by. */
+const about = (story: Story) => ({ storyTitle: story.title, coverUrl: story.coverUrl ?? '', homeCountry: homeCountry(countryName(story.destination.country) || story.destination.country) });
 
 export function markKey(mark: Pick<ContentMark, 'kind' | 'storySlug' | 'itinerarySlug' | 'spotId'>) {
   return mark.kind === 'spot'

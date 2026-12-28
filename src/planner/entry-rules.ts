@@ -751,6 +751,235 @@ const singaporeForIndia: EntryGuide = {
 };
 
 /** The guide for a country where Indians need no visa to arrange: its card, plus the lines every trip has. */
+const mea: EntryLink = { label: 'Ministry of External Affairs: visa facilities for Indians', url: 'https://www.mea.gov.in/vffin' };
+
+const CN_SOURCES: EntryLink[] = [
+  { label: 'Embassy of China in India: how to apply', url: 'https://in.china-embassy.gov.cn/eng/lsfw/tzts/202408/t20240820_11476941.htm' },
+  { label: 'China visa form (official)', url: 'https://consular.mfa.gov.cn/VISA/' },
+  { label: 'Embassy of China in India: visa fees', url: 'https://in.china-embassy.gov.cn/eng/embassy_news/202612/t20261216_12080956.htm' },
+  { label: 'China arrival card (official, free)', url: 'https://s.nia.gov.cn/ArrivalCardFillingPC/' },
+  { label: 'China immigration: the arrival card online', url: 'https://en.nia.gov.cn/n147418/n147463/c191530/content.html' },
+  { label: 'China immigration: registering where you stay', url: 'https://en.nia.gov.cn/n147418/n147463/c237273/content.html' },
+];
+
+const chinaForIndia: EntryGuide = {
+  country: 'CN',
+  countryName: 'China',
+  passport: 'IN',
+  headline: 'Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for China. You fill in the form online, wait for the embassy to approve it, then hand in your passport in New Delhi or Mumbai. A single entry costs ₹2,900 until 31 December 2027. Every visitor also fills in a free arrival card.',
+  maxVisaFreeDays: null,
+  checkedOn: '2026-12-28',
+  sources: CN_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'China tourist visa',
+      sub: '₹2,900 for one entry, 7 working days once handed in',
+      steps: [
+        'Fill in the form on the official visa site and upload your papers. It is accepted only when you enter China within 90 days.',
+        'Wait for the email that says it is approved. Within 30 days, hand in your passport and papers.',
+        'Hand them in at the Embassy in New Delhi, or at the Consulate in Mumbai if you live in Maharashtra or Karnataka. The visa centres stopped taking applications on 26 October 2026.',
+        'You need a passport valid for more than 6 months with 2 blank pages, 2 photos of 48 by 33 mm, and bank statements of 6 months with ₹1 lakh or more on average.',
+        'Fees: ₹2,900 for one entry, ₹4,400 for two. Express costs ₹1,800 more. You pay by demand draft only.',
+        'Allow more than the 7 working days: the approval of the online form comes first, and no time is given for it.',
+      ],
+      links: [CN_SOURCES[1], CN_SOURCES[0], CN_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 90,
+      dueDaysBefore: 30,
+      attach: 'Visa',
+    },
+    passportRule('China'),
+    {
+      key: 'arrival-card',
+      title: 'China arrival card',
+      sub: 'Free, online before you land',
+      steps: [
+        'Fill it in on the official immigration site. It is free: a site that asks for money is not the real one.',
+        'No time for it? You can still fill it in at the airport, on a screen or on paper.',
+      ],
+      links: [CN_SOURCES[3], CN_SOURCES[4]],
+      urgent: false,
+      dueDaysBefore: 1,
+      attach: 'Arrival card',
+    },
+    flights,
+    { ...firstStay, steps: [...firstStay.steps, 'A hotel registers you with the police. In a home or a private flat, you or your host must do it within 24 hours.'] },
+    insurance,
+    {
+      ...money('yuan', 'some shops do not take foreign cards.'),
+      steps: [
+        'Nearly everyone pays by phone, with Alipay or WeChat. Neither is in the app stores in India, so do not count on them.',
+        'Carry yuan in cash for shops, taxis and small places, and small notes too.',
+        'Take a card that works abroad for hotels and ATMs, and tell your bank you are travelling.',
+      ],
+    },
+    {
+      ...esim,
+      sub: 'Google, WhatsApp and Instagram are blocked on local internet',
+      steps: [
+        'Google, WhatsApp, Instagram and YouTube do not open on Chinese networks or hotel Wi-Fi.',
+        'Roaming from your Indian number or a travel eSIM usually keeps them working. Ask the seller before you buy.',
+        'Save your tickets, hotel address in Chinese and an offline map before you fly.',
+      ],
+    },
+  ],
+};
+
+const GE_SOURCES: EntryLink[] = [
+  { label: 'Georgia e-Visa (official)', url: 'https://www.evisa.gov.ge/GeoVisa/en/VisaApp' },
+  { label: 'Georgia e-Visa: questions and answers', url: 'https://www.evisa.gov.ge/GeoVisa/en/Home/FAQ' },
+  { label: 'Government of Georgia: visas and permits that let you in', url: 'https://gc-pfiles.mfa.gov.ge/DocFiles//2023/12/14/LegalAct/37/9be1574b-1684-4cfd-89d0-d57c572df9fc.pdf' },
+  mea,
+];
+
+const georgiaForIndia: EntryGuide = {
+  country: 'GE',
+  countryName: 'Georgia',
+  passport: 'IN',
+  headline: 'e-Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Georgia. The e-Visa costs US$20 plus a 2% charge, and a check of your identity costs US$15 more. With a valid visa or residence permit of the US, UK, Schengen, a Gulf country, Japan and some others, you can stay 90 days without one. Travel insurance is compulsory.',
+  maxVisaFreeDays: null,
+  stay: { days: 90, over: 'the e-Visa is only for stays under 90 days, so ask a Georgian mission' },
+  checkedOn: '2026-12-28',
+  sources: GE_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Georgia e-Visa',
+      sub: 'US$20 plus 2%, then US$15 for the identity check',
+      steps: [
+        'Hold a visa or residence permit of the US, UK, a Schengen country, Canada, Australia, Japan, South Korea, the UAE, Saudi Arabia, Qatar, Kuwait, Oman or Bahrain? If it is valid on the day you land, you need no visa for 90 days in any 180. Carry it with you.',
+        'With a UAE visa, ask your airline first: Georgia sets extra conditions for some of them.',
+        'Everyone else applies on the official e-Visa site. Allow at least 5 working days. The fee is not refunded.',
+        'Upload a photo, your passport, your hotel booking, a return ticket, insurance and proof of money.',
+        'You then get a link by email to check your identity. Do it within 24 hours; it costs US$15.',
+        'The visa says how many days you can stay. Read it before you book longer.',
+      ],
+      links: [GE_SOURCES[0], GE_SOURCES[1], GE_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 60,
+      dueDaysBefore: 14,
+      attach: 'e-Visa or permit',
+    },
+    { ...passportRule('Georgia'), sub: 'Georgia asks for 3 months after the visa ends; 6 is the safe choice' },
+    flights,
+    firstStayNoCard,
+    {
+      ...insurance,
+      sub: 'Compulsory for every visitor',
+      steps: [
+        'Every tourist needs health and accident insurance since 1 January 2026.',
+        'It must cover at least 30,000 lari, for every day of the trip, with the day you land and the day you leave.',
+        'Carry the policy in English or Georgian.',
+      ],
+      links: [{ label: 'Georgian National Tourism Administration', url: 'https://gnta.ge/' }],
+      optional: false,
+      choices: insurance.choices!.filter((row) => row.key !== 'skip'),
+    },
+    money('lari', 'minibuses, markets and mountain villages prefer cash.'),
+    esim,
+  ],
+};
+
+const AM_SOURCES: EntryLink[] = [
+  { label: 'Embassy of Armenia in India: visa for Indians', url: 'https://india.mfa.am/en/visaforindians/' },
+  { label: 'Armenia e-Visa (official)', url: 'https://evisa.mfa.am/' },
+  { label: 'Armenian Foreign Ministry: fees', url: 'https://www.mfa.am/en/fees/' },
+  mea,
+];
+
+const armeniaForIndia: EntryGuide = {
+  country: 'AM',
+  countryName: 'Armenia',
+  passport: 'IN',
+  headline: 'e-Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Armenia. You get an e-Visa in about 3 working days with a valid visa or permit of the US, UK, Schengen, a Gulf residence permit or some others. Without one, you need an invitation from Armenia, such as from a tour company.',
+  maxVisaFreeDays: null,
+  stay: { days: 120, over: 'the longest visitor visa is 120 days, so ask the Embassy of Armenia' },
+  checkedOn: '2026-12-28',
+  sources: AM_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Armenia e-Visa',
+      sub: 'Up to 21 or 120 days, about 3 working days',
+      steps: [
+        'Live in the US, the EU, a Schengen country or a Gulf country? With a residence permit valid for 6 more months you need no visa until 1 July 2027. Carry the card itself.',
+        'Hold a valid visa or permit of the US, UK, EU or Schengen, Canada, Australia, New Zealand, Japan, South Korea or Russia? Apply for the e-Visa and upload it with your insurance.',
+        'None of these? You need an invitation from someone in Armenia, for example a tour company, with a return ticket and proof of money.',
+        'The Foreign Ministry lists 3,000 dram for up to 21 days and 15,000 dram for up to 120 days. The e-Visa site shows what you pay.',
+        'Print the e-Visa and carry the visa or permit you applied with.',
+      ],
+      links: [AM_SOURCES[1], AM_SOURCES[0], AM_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 60,
+      dueDaysBefore: 14,
+      attach: 'e-Visa or permit',
+    },
+    { ...passportRule('Armenia'), sub: 'Armenia asks for the whole stay; 6 months is the safe choice' },
+    flights,
+    firstStayNoCard,
+    { ...insurance, sub: 'You need it for the visa', optional: false },
+    money('dram', 'minibuses, markets and places outside Yerevan prefer cash.'),
+    esim,
+  ],
+};
+
+const AZ_SOURCES: EntryLink[] = [
+  { label: 'Azerbaijan e-Visa (official)', url: 'https://evisa.gov.az/en/' },
+  { label: 'Embassy of Azerbaijan in India: e-Visa', url: 'https://newdelhi.mfa.gov.az/en/category/asan-visa-e-visa' },
+  { label: 'Azerbaijan migration service: registering your stay', url: 'https://migration.gov.az/en/oyq' },
+  mea,
+];
+
+const azerbaijanForIndia: EntryGuide = {
+  country: 'AZ',
+  countryName: 'Azerbaijan',
+  passport: 'IN',
+  headline: 'e-Visa needed before you fly',
+  summary:
+    'Indian passport holders need a visa for Azerbaijan. The e-Visa costs US$20 and takes 3 working days, for one visit of up to 30 days. You can only fly in: the land borders are closed.',
+  maxVisaFreeDays: null,
+  stay: { days: 30, over: 'the e-Visa covers 30 days, so ask the Embassy of Azerbaijan' },
+  checkedOn: '2026-12-28',
+  sources: AZ_SOURCES,
+  specific: true,
+  rules: [
+    {
+      key: 'visa',
+      title: 'Azerbaijan e-Visa',
+      sub: 'US$20, 3 working days, up to 30 days',
+      steps: [
+        'Apply on the official site only. The normal e-Visa costs US$20 and takes 3 working days; the urgent one costs US$60 and takes 3 hours.',
+        'It is for one visit of up to 30 days. Check your name and passport number letter by letter before you pay.',
+        'Live in a Gulf country? With a residence permit valid for 6 more months you can get the visa when you land.',
+        'Plan to fly in and out. The land and sea borders are closed to visitors, also the one with Georgia.',
+        'Staying more than 15 days? Register your address with the migration service within 15 days of landing. It is free, and many hotels do it for you: ask.',
+        'If you have been to Nagorno-Karabakh without permission from Baku, you can be refused.',
+      ],
+      links: [AZ_SOURCES[0], AZ_SOURCES[1], AZ_SOURCES[2]],
+      urgent: true,
+      opensDaysBefore: 60,
+      dueDaysBefore: 10,
+      attach: 'e-Visa',
+    },
+    passportRule('Azerbaijan'),
+    flights,
+    firstStayNoCard,
+    insurance,
+    money('manat', 'markets, minibuses and hill towns prefer cash.'),
+    esim,
+  ],
+};
+
 function visaFreeGuide(row: VisaFree): EntryGuide {
   const [currency, why] = row.cash;
   const permit = row.country === 'BT';
@@ -815,6 +1044,10 @@ const writtenForIndia: Record<string, (landing: string) => EntryGuide> = {
   AE: () => emiratesForIndia,
   TR: () => turkeyForIndia,
   SG: () => singaporeForIndia,
+  CN: () => chinaForIndia,
+  GE: () => georgiaForIndia,
+  AM: () => armeniaForIndia,
+  AZ: () => azerbaijanForIndia,
 };
 const forIndia = (country: string, landing: string) => writtenForIndia[country]?.(landing) ?? visaFreeGuides.get(country) ?? null;
 

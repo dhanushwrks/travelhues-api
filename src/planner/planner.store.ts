@@ -10,6 +10,7 @@ type RowOf<K extends PlannerKind> = PlannerData[K][number];
 const tables: Record<PlannerKind, { table: string; key: string; later?: boolean }> = {
   templates: { table: 'trip_templates', key: 'id' },
   unlocks: { table: 'template_unlocks', key: 'id' },
+  savedTrips: { table: 'saved_trips', key: 'id', later: true },
   plans: { table: 'trip_plans', key: 'id' },
   members: { table: 'trip_plan_members', key: 'id' },
   stops: { table: 'trip_plan_stops', key: 'id' },
@@ -42,6 +43,7 @@ function blank(): PlannerData {
   return {
     templates: [],
     unlocks: [],
+    savedTrips: [],
     plans: [],
     members: [],
     stops: [],

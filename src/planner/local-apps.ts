@@ -78,6 +78,16 @@ const byCountry: Record<string, LocalApp[]> = {
     { name: 'Citymapper', why: 'Metro, buses, trams and ferries together', android: 'com.citymapper.app.release', ios: 469463298 },
   ],
   MO: [{ name: 'Bus Traveling System', why: "Live buses, from Macao's transport office", android: 'mo.gov.dsat.bis', ios: 1122920020 }, translate('Chinese')],
+  // Alipay and WeChat are not in the stores in India (looked up on 2026-12-28), so they are not offered here.
+  CN: [
+    { name: 'AMap Global', why: 'The map that works there; Google Maps does not', android: 'com.autonavi.minimap', ios: 461703208 },
+    { name: 'DiDi China', why: 'Taxis, in English', android: 'com.sdu.didi.psnger', ios: 554499054 },
+    { name: 'Trip.com', why: 'Train tickets in English, with your passport', android: 'ctrip.english', ios: 681752345 },
+    translate('Chinese'),
+  ],
+  GE: [{ name: 'Bolt', why: 'Taxis with the price up front', android: 'ee.mtakso.client', ios: 675033630 }, { name: 'Yandex Go', why: 'A second ride app to compare prices', android: 'ru.yandex.taxi', ios: 472650686 }, whatsapp('How guest houses and drivers chat'), translate('Georgian')],
+  AM: [{ name: 'Yandex Go', why: 'Taxis with the price up front', android: 'ru.yandex.taxi', ios: 472650686 }, { name: 'gg', why: 'The local taxi app, also between towns', android: 'am.ggtaxi.main', ios: 852874923 }, translate('Armenian')],
+  AZ: [{ name: 'Bolt', why: 'Taxis with the price up front', android: 'ee.mtakso.client', ios: 675033630 }, { name: 'Uber', why: 'A second ride app in Baku', android: 'com.ubercab', ios: 368677368 }, whatsapp('How hotels and tour desks chat'), translate('Azerbaijani')],
   IN: [digiYatra, { name: 'IRCTC Rail Connect', why: 'Train tickets and live status', android: 'cris.org.in.prs.ima', ios: 1386197253 }, { name: 'Uber', why: 'Rides in the cities', android: 'com.ubercab', ios: 368677368 }],
 };
 

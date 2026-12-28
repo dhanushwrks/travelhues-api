@@ -30,6 +30,10 @@ const aDay: Record<string, [number, number, number]> = {
   Fiji: [7000, 15000, 35000],
   'Hong Kong': [7000, 14000, 32000],
   Macao: [6500, 13000, 30000],
+  China: [4200, 8500, 22000],
+  Georgia: [3200, 7000, 18000],
+  Armenia: [3000, 6500, 16000],
+  Azerbaijan: [3500, 7500, 19000],
 };
 
 /** What an admin changed, by country. Filled by ControlsService. */

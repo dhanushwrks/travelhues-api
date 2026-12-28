@@ -338,6 +338,22 @@ On every start `StoreService` put five sample glimpses on the first creator with
 
 `entry-rules.ts` has written rules for Indian passports for `AE` (also Dubai, Abu Dhabi), `TR` and `SG`, from u.ae, gdrfad.gov.ae, mfa.gov.tr and ica.gov.sg. `trip-art.ts` knows the drawings of Dubai, Istanbul, Cappadocia and Singapore. No migration. See `concepts/entry-rules.md` for what is not confirmed.
 
+## [2026-12-28] feature | Saved trips, countries for Saved, forgotten passwords
+
+Trips can be kept for later (`saved_trips`, migration `20270117120000_saved_trips.sql`, applied on 28 December). Reels, trips, plans and marks say their country for grouping. `POST /auth/password/forgot` and `/reset` give a new password with an emailed code; they need `RESEND_API_KEY` on the server. See `concepts/trip-planner.md`, `concepts/password-reset.md`.
+
+## [2026-12-28] change | Trips first on a creator's page
+
+The default section order is now `feat`, `trips`, `help`, `group`, `gear`, `reels`. Creators who saved their own order keep it. No migration.
+
+## [2026-12-28] feature | China, Georgia, Armenia and Azerbaijan
+
+The four countries have places, legs, a starting route, budgets, airports, apps, emergency numbers, written entry rules for Indian passports, a country page (`content/countries/`), 28 guide places and their weather (`content/climate.json`). `borders` in `planner.areas.ts` never sends anyone over the closed borders of Azerbaijan. Alipay and WeChat are not in the app stores in India, so the China lists do not offer them. Cities have the short page, none has a full file in `content/places/` yet, and there is no starter trip. New cover keys `china`, `armenia`, `azerbaijan`: apps without the drawings show the dunes. No migration. See `concepts/entry-rules.md` for what is not confirmed.
+
+## [2026-12-28] feature | Creators' days from nearby towns, and by any name
+
+The search for creators' days went by the exact words, so "UAE", "Munnar", "Cappadocia" and Chiang Rai found nothing. `like-places.ts` now goes by country and distance. Still Pro only. No migration and nothing to embed again. See `concepts/pro-and-creator-days.md`.
+
 ## [2026-12-28] feature | One account for travelling and creating
 
-A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. Not deployed yet. See `concepts/partner-invites.md`.
+A creator account can do everything a traveller can: buy (not their own content), save, like, join and be added to trips. `POST /auth/login` no longer refuses creators for `intent: traveler`; no intent is needed. `POST /invites/:token/redeem` opens a creator side on an existing traveller account, proved by its password or by being signed in (then no email or password is sent). Trips made before that stay private through `privateTrips` in `admin_controls`. No migration. See `concepts/partner-invites.md`.

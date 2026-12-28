@@ -210,6 +210,8 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `POST /planner/wish` | guest | A sentence about the trip → answers |
 | `POST /plans/:id/ask`, `POST /plans/:id/changes`, `POST /plans/:id/undo` | user | Assistant: propose, apply, take back |
 | `POST /plans/:id/read-bookings`, `POST /plans/:id/bookings` | user | Read confirmations, then save them on the right days |
+| `GET /me/saved/trips` | user | Trips kept for later, newest first, each with `savedAt`. Hidden and unfinished ones are left out until they are live again |
+| `PUT`, `DELETE /planner/templates/:id/saved` | user | Keeps a trip, or takes it out. Table `saved_trips`, one row for a person and a trip |
 | `GET /me/bought-trips` | user | Creators' trips this person bought or had made for them, newest first |
 | `PUT /plans/:id/days/:day/order` | user | `{ids, moved}`: the whole day in its new order. `moved` may come from another day. Its time is dropped when it no longer fits, a booking's never. A stay cannot change day (400); a day that changed meanwhile is a 409 |
 | `PUT /plans/:id/invite` | owner | `{on, role}`: invite link |
@@ -222,7 +224,7 @@ Each day of a plan view has `hops: [{from, to, options}]`: how to get from one p
 | `GET /plans/:id/items/:itemId/quotes` | user | Always empty; kept for older apps |
 | `GET /plans/:id/days/:day/offers` | user | Picks near the stay, offers by tab |
 | `PATCH /plans/:id/checks/:key`, `.../files`, `.../links`, `PUT /plans/:id/travelers` | user | Before-you-go list: [entry-rules.md](entry-rules.md) |
-| `GET /creators/:username/page` | guest | Public storefront in the creator's section order |
+| `GET /creators/:username/page` | guest | Public storefront in the creator's section order; trips come first until they change it (`storefrontSections`) |
 | `GET /group-trips/:slug`, `POST /group-trips/:slug/join` | guest / user | Group trip and mock deposit |
 
 The detail response for a template spreads the card and then sets `days` to the day list, so clients count days from that list.
@@ -233,7 +235,7 @@ The detail response for a template spreads the card and then sets `days` to the 
 
 ## Countries
 
-Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working.
+Thailand, Indonesia and Malaysia have areas (`planner.areas.ts`), legs between them, activities, a starter trip each and written entry rules. The visa-free countries (Nepal, Bhutan, Maldives, Mauritius, Philippines, Kazakhstan, Fiji, Macao) have areas, a starting route and entry rules, but no starter trip yet. Bali is a region of Indonesia: it is hidden from the picker (`within`), and older Bali trips keep working. China, Georgia, Armenia and Azerbaijan (visa needed) are at the same level.
 
 ## Creator studio
 
@@ -364,3 +366,7 @@ Tests: `src/planner/trip-mode.http.spec.ts`, `emergency.spec.ts`.
 - View-only partners do not see the journal. New dates take photos along. Deleting the trip deletes the files; deleting an account deletes the person's photos and their journal links.
 
 Tests: `src/planner/trip-journal.http.spec.ts`.
+
+## The country of a trip
+
+`homeCountry` on a trip card, `homeCountries` on a plan's `summary` and `homeCountry` on a mark (`homeCountry()` in `getting-there.ts`) is what saved things are grouped by: India for Kerala, Indonesia for Bali, United Arab Emirates for Dubai. `country` and `countries` stay as the traveller sees them.

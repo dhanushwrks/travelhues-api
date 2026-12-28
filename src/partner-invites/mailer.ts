@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 
-export type Mail = { to: string; subject: string; html: string; text: string; /** The same key within a day is sent once. */ key: string };
+export type Mail = { to: string; subject: string; html: string; text: string; /** The same key within a day is sent once. */ key: string; /** Not the address invites come from. */ from?: string };
 
 /** Something went wrong that the admin can read as it is. */
 export class MailProblem extends Error {}
@@ -18,14 +18,14 @@ export class Mailer {
     return process.env.INVITE_MAIL_FROM || 'Travelhues <partner-invites@travelhues.in>';
   }
 
-  async send({ to, subject, html, text, key }: Mail) {
+  async send({ to, subject, html, text, key, from = this.from() }: Mail) {
     let status: number;
     let name = '';
     try {
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { authorization: `Bearer ${process.env.RESEND_API_KEY?.trim()}`, 'content-type': 'application/json', 'idempotency-key': key },
-        body: JSON.stringify({ from: this.from(), to: [to], subject, html, text }),
+        body: JSON.stringify({ from, to: [to], subject, html, text }),
         signal: AbortSignal.timeout(15_000),
       });
       status = response.status;

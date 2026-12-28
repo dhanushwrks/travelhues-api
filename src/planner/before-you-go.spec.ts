@@ -94,6 +94,42 @@ describe('the UAE, Turkey and Singapore', () => {
   });
 });
 
+describe('China, Georgia, Armenia and Azerbaijan', () => {
+  const four = ['China', 'Georgia', 'Armenia', 'Azerbaijan'];
+  const line = (name: string, key: string, nights = 6) => planChecks(entryGuide(name, 'IN'), '2027-04-10', nights, []).find((row) => row.key === key)!;
+
+  it('says a visa is needed, from government pages only', () => {
+    for (const name of four) {
+      const guide = entryGuide(name, 'IN')!;
+      expect(guide, name).toMatchObject({ specific: true, countryName: name, maxVisaFreeDays: null, headline: expect.stringMatching(/isa needed before you fly$/) });
+      expect(line(name, 'visa')).toMatchObject({ urgent: true, attach: expect.stringMatching(/visa/i) });
+      for (const { url } of [...guide.sources, ...guide.rules.flatMap((rule) => rule.links)]) expect(url).toMatch(/^https:\/\/([a-z-]+\.)*(china-embassy\.gov\.cn|mfa\.gov\.cn|nia\.gov\.cn|mfa\.gov\.ge|evisa\.gov\.ge|gnta\.ge|mfa\.am|gov\.az|mea\.gov\.in|passportindia\.gov\.in)(\/|$)/);
+      expect(entryGuide(name, 'GB')!.specific).toBe(false);
+    }
+  });
+
+  it('asks for an arrival card only in China, and insurance where it is a must', () => {
+    expect(four.filter((name) => entryGuide(name, 'IN')!.rules.some((rule) => rule.key === 'arrival-card'))).toEqual(['China']);
+    expect(four.filter((name) => !line(name, 'insurance').optional)).toEqual(['Georgia', 'Armenia']);
+  });
+
+  it('warns when the trip is longer than the visa', () => {
+    expect(line('Azerbaijan', 'visa', 29).sub).toContain('US$20');
+    expect(line('Azerbaijan', 'visa', 35).sub).toContain('more than 30');
+  });
+
+  it('never sends anyone over a closed border', () => {
+    expect(movesBetween('Baku', 'Tbilisi', 'Azerbaijan', 'Georgia').map((row) => row.kind)).toEqual(['Flight']);
+    expect(movesBetween('Yerevan', 'Baku', 'Armenia', 'Azerbaijan').map((row) => row.kind)).toEqual(['Flight']);
+    expect(movesBetween('Tbilisi', 'Yerevan', 'Georgia', 'Armenia').map((row) => row.kind)).toEqual(['Commute', 'Train']);
+  });
+
+  it('names no app that people in India cannot get', () => {
+    expect(line('China', 'apps').apps.map((row) => row.name)).not.toEqual(expect.arrayContaining(['Alipay']));
+    expect(line('China', 'money-sim').steps.join(' ')).toContain('Neither is in the app stores in India');
+  });
+});
+
 describe('apps to download', () => {
   it('has a list for every country we offer', () => {
     for (const { name } of destinations) {

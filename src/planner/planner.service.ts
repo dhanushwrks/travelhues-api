@@ -1,6 +1,6 @@
 import { CreatorDays, type LikeDay } from './creator-days.js';
 import { ProService } from './pro.service.js';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException, type OnApplicationBootstrap, type OnApplicationShutdown } from '@nestjs/common';
@@ -26,7 +26,7 @@ import { backTo, bestSlot, checkOutOf, dayEnds, endsBack, stayOfNight } from './
 import type { DraftItem } from './planner.types.js';
 import { onlyUnsure, problemsIn, waysTo, withRoom, type CheckedDay, type CheckedItem } from './plan-check.js';
 import { airportName, airportRide, airportWays, flightAirports, homeAirportOf, startAirport, longTaxi, rideAirport, townOf, transferLinks } from './airport-ride.js';
-import { inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
+import { homeCountry, inIndia, isLeg, isTicket, journeyView, landsAfter, legChoice, legDone, legItem, legMap, legNames, legSeeds, modesTo, openLeg, waysFor, withTickets, type Getting, type Journey, type Leg } from './getting-there.js';
 import { activityLinks, bookedWithPartners, searchWords } from './activity-partners.js';
 import { anyStay, ideaCard, notBooked, parseNearby, pick, placesToEat, reach, sameKindOfStay, stayLinksFor, thingsToSee, toCard } from './nearby.js';
 import { dailySpending, tripBudget } from './trip-budget.js';
@@ -68,6 +68,9 @@ const shown = (guide: PlaceGuide | null) => (guide?.about ? guide : null);
 
 /** What the partner buttons on a line of the list are for. */
 const partnersTitles: Record<string, string> = { flights: 'Book now', stay: 'Book now', insurance: 'Get it now', 'money-sim': 'Buy forex', esim: 'Get an eSIM', visa: 'Get visa support' };
+
+/** Always the same for a person and a trip, so two quick taps save it once. */
+const savedTripId = (userId: string, templateId: string) => createHash('sha256').update(`${userId}|${templateId}`).digest('hex').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/, '$1-$2-$3-$4-$5');
 
 const visaHelp = 'They apply for you, for a fee';
 
@@ -209,6 +212,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       slug: template.slug,
       title: template.title,
       country: template.country,
+      homeCountry: homeCountry(template.country),
       places: template.places,
       cover: template.cover,
       mood: template.mood,
@@ -218,7 +222,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       creator,
       ...this.reviews.score([template.id]),
       buyers: template.buyers,
-      saves: template.saves,
+      saves: template.saves + this.planner.filter('savedTrips', (row) => row.templateId === template.id).length,
       status: template.status,
     };
   }
@@ -284,6 +288,40 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
         const template = this.planner.find('templates', (item) => item.id === row.templateId && item.status !== 'archived');
         return template ? [{ ...this.cardView(template, profiles), paid: rupeesOf(row.pricePaise), boughtAt: row.createdAt }] : [];
       });
+  }
+
+  /** Kept for later, newest first. One its creator took down is left out until it is back. */
+  savedTrips(user: Actor) {
+    const profiles = this.profiles();
+    return this.planner
+      .filter('savedTrips', (row) => row.userId === user.id)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .flatMap((row) => {
+        try {
+          const template = this.template(row.templateId);
+          this.requireVisible(template, user.id);
+          return [{ ...this.cardView(template, profiles), savedAt: row.createdAt }];
+        } catch (error) {
+          if (error instanceof NotFoundException) return [];
+          throw error;
+        }
+      });
+  }
+
+  /** Saving one twice keeps the first. */
+  async saveTrip(user: Actor, id: string) {
+    const template = this.template(id);
+    this.requireVisible(template, user.id);
+    if (!this.planner.find('savedTrips', (row) => row.userId === user.id && row.templateId === template.id)) {
+      if (this.planner.filter('savedTrips', (row) => row.userId === user.id).length >= 500) throw new BadRequestException('You have saved 500 trips. Remove some first');
+      await this.planner.put('savedTrips', { id: savedTripId(user.id, template.id), userId: user.id, templateId: template.id, createdAt: new Date().toISOString() });
+    }
+    return { saved: true };
+  }
+
+  async unsaveTrip(user: Actor, id: string) {
+    await this.planner.remove('savedTrips', (row) => row.userId === user.id && row.templateId === (this.planner.find('templates', (item) => item.slug === id)?.id ?? id));
+    return { saved: false };
   }
 
   /** Mock payment: unlocks a paid creator trip. Real payments go through orders. */
@@ -363,7 +401,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       if (input.change) await this.allowance.check(who);
       try {
         const began = Date.now();
-        const like = this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates()) : [];
+        const like = this.pro.allows(who, 'creatorDays') ? await this.creatorDays.near(input.answers, () => this.liveTemplates(), (place, home) => this.findTown(place, home)) : [];
         const trip = await this.allowance.use(who, () => this.ai.trip(input.answers, input.change && input.previous.length ? { previous: input.previous, change: input.change } : undefined, input.getting, like));
         if (trip.travel?.india) this.rememberIndia(input.answers.destination);
         const days = await this.checked(input.answers, trip, Date.now() - began);
@@ -956,6 +994,7 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
       title: plan.title,
       destination: countriesIn(stops)[0] || plan.destination,
       countries: countriesIn(stops),
+      homeCountries: [...new Set((countriesIn(stops).length ? countriesIn(stops) : [plan.destination]).map(homeCountry))],
       cover: plan.cover,
       mode: plan.mode,
       dateMode: plan.dateMode ?? 'specific',
@@ -985,22 +1024,25 @@ export class PlannerService implements OnApplicationBootstrap, OnApplicationShut
 
   /** Looks up places the traveler typed, so the plan's map can open there. Known areas need no lookup. */
   private async locate(plan: TripPlan) {
-    if (!process.env.GOOGLE_MAPS_SERVER_KEY) return;
-    if (this.typedPlaces.size > 2000) this.typedPlaces.clear();
-    const key = (row: { place: string; country?: string }) => `${row.place}|${row.country}`.toLowerCase();
-    const places = new Map(this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !islandNamed(row.place, row.country ?? '') && !this.typedPlaces.has(key(row))).map((row) => [key(row), row]));
-    await Promise.all(
-      [...places].map(async ([at, { place, country = '' }]) => {
-        try {
-          const code = codeOf(country);
-          const [match] = await this.google.search(ourName(place) === country ? place : `${place}, ${country}`, code, null, 1);
-          const point = match && confidentMatch(place, match, code) ? { lat: match.lat, lng: match.lng } : null;
-          this.typedPlaces.set(at, point);
-        } catch {
-          // The plan opens without this place on the map; the next visit tries again.
-        }
-      }),
-    );
+    const typed = this.stopsOf(plan.id).filter((row) => !areaNamed(row.place, row.country) && !islandNamed(row.place, row.country ?? ''));
+    await Promise.all([...new Map(typed.map((row) => [`${row.place}|${row.country}`.toLowerCase(), row])).values()].map((row) => this.findTown(row.place, row.country ?? '')));
+  }
+
+  /** Where a typed town is. Kept in memory only; when the map does not answer, the next visit tries again. */
+  private async findTown(place: string, country: string) {
+    const at = `${place}|${country}`.toLowerCase();
+    const known = this.typedPlaces.get(at);
+    if (known !== undefined || !process.env.GOOGLE_MAPS_SERVER_KEY) return known ?? null;
+    try {
+      const code = codeOf(country);
+      const [match] = await this.google.search(ourName(place) === country ? place : `${place}, ${country}`, code, null, 1);
+      const point = match && confidentMatch(place, match, code) ? { lat: match.lat, lng: match.lng } : null;
+      if (this.typedPlaces.size > 2000) this.typedPlaces.clear();
+      this.typedPlaces.set(at, point);
+      return point;
+    } catch {
+      return null;
+    }
   }
 
   /** The plan as the traveler opens it, with every place it can put on the map. */
